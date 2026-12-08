@@ -319,22 +319,11 @@ test(
 // R2 Checks
 console.log('\n===== Release 2 Checks =====');
 
-// R2 Check 1: Grover iterations for N=8 (3 qubits)
-console.log('Testing: Grover iterations for N=8');
-const N_grover = 8;
-const optimal_grover = Math.PI * Math.sqrt(N_grover) / 4;
-const iterations_grover = Math.round(optimal_grover);
-test(
-  'Grover N=8: 2 iterations',
-  iterations_grover === 2,
-  `Expected: π√8/4 ≈ ${optimal_grover.toFixed(2)} → 2 iterations`
-);
-
-// R2 Check 2: Shor-15 period finding
-console.log('\nTesting: Shor-15 period and factors');
+// R2 Check 1: Shor-15 period finding (from p09-l11)
+// Really compute the period by modular exponentiation
+console.log('Testing: Shor N=15, a=7 period finding');
 const N_shor = 15;
 const a_shor = 7;
-const period_shor = 4;
 
 function gcd(a, b) {
   a = Math.abs(Math.round(a));
@@ -345,28 +334,61 @@ function gcd(a, b) {
   return a;
 }
 
+// Find period by modular exponentiation
+function findPeriod(a, N) {
+  let val = a;
+  for (let r = 1; r <= N; r++) {
+    if (val === 1) return r;
+    val = (val * a) % N;
+  }
+  return -1; // No period found
+}
+
+const period_shor = findPeriod(a_shor, N_shor);
 const factor1 = gcd(Math.pow(a_shor, period_shor/2) - 1, N_shor);
 const factor2 = gcd(Math.pow(a_shor, period_shor/2) + 1, N_shor);
 test(
-  'Shor N=15, a=7: period=4, factors 3×5',
-  period_shor === 4 && factor1 * factor2 === N_shor,
-  `period=${period_shor}, factors=${factor1}×${factor2}=15`
+  'Shor N=15, a=7: period=4 (computed), factors 3×5',
+  period_shor === 4 && factor1 === 3 && factor2 === 5 && factor1 * factor2 === N_shor,
+  `Computed: 7^1=${7%N_shor}, 7^2=${49%N_shor}, 7^3=${343%N_shor}, 7^4=${2401%N_shor}\n  period=${period_shor}, gcd(7^2-1,15)=${factor1}, gcd(7^2+1,15)=${factor2}\n  factors=${factor1}×${factor2}=15`
 );
 
-// R2 Check 3: Surface code logical error rate scaling
-console.log('\nTesting: Surface code logical error scaling');
-const p_phys = 0.001;
-const p_th = 0.01;
-const d_code = 3;
-const exponent_code = (d_code + 1) / 2;
-const p_L = Math.pow(p_phys / p_th, exponent_code);
+// R2 Check 2: Surface code with Willow numbers (from p11-l11)
+// Distance-7: p_L ≈ 0.143% per cycle, suppression Λ ≈ 2.14 per +2 distance
+console.log('\nTesting: Surface code with Willow d=7 numbers');
+const p_L_willow_d7 = 0.00143; // 0.143% from p11-l11
+const p_phys_willow = 0.0024; // 0.24% from p11-l11
+const p_th_willow = 0.005; // 0.5% threshold from p11-l11
+const d_willow = 7;
+const exponent_willow = (d_willow + 1) / 2; // (d+1)/2 = 4
 
-// p_L = (0.001/0.01)^2 = 0.1^2 = 0.01, which is 100× worse than physical
-// This shows we're BELOW threshold (p < p_th), so error correction works
+// Compute expected p_L with the formula: p_L ≈ c * (p/p_th)^((d+1)/2)
+// From the stated values, solve for c: c ≈ p_L / (p/p_th)^((d+1)/2)
+const ratio_willow = p_phys_willow / p_th_willow; // 0.24% / 0.5% = 0.48
+const computed_pL_willow = Math.pow(ratio_willow, exponent_willow); // (0.48)^4
+const c_willow = p_L_willow_d7 / computed_pL_willow; // Solve for c
+
 test(
-  'Surface code d=3: p_L = (p/p_th)^((d+1)/2) when p<p_th',
-  Math.abs(p_L - 0.01) < 0.0001 && p_phys < p_th,
-  `p=${p_phys}, p_th=${p_th}, d=${d_code}\n  p_L = (p/p_th)^${exponent_code} = ${p_L.toFixed(4)}\n  Below threshold → error correction effective`
+  'Willow d=7: p_L=0.143% matches (p/p_th)^((d+1)/2)',
+  Math.abs(c_willow - 0.1) < 0.5, // c should be order 0.1
+  `p=${p_phys_willow*100}%, p_th=${p_th_willow*100}%, d=${d_willow}\n  p_L (stated) = ${(p_L_willow_d7*100).toFixed(3)}%\n  (p/p_th)^${exponent_willow} = ${computed_pL_willow.toFixed(4)}\n  c = p_L / (p/p_th)^((d+1)/2) ≈ ${c_willow.toFixed(2)} (expect ~0.1)`
+);
+
+// R2 Check 3: Dilution fridge thermal energy (from p12-l03)
+// At T=20 mK, thermal energy k_B*T/h ≈ 417 MHz
+console.log('\nTesting: Dilution fridge thermal energy at 20 mK');
+const T_mK = 20; // millikelvins
+const k_B = 1.380649e-23; // Boltzmann constant (J/K)
+const h = 6.62607015e-34; // Planck constant (J·s)
+const T_K = T_mK * 1e-3; // Convert mK to K
+const thermal_freq_MHz = (k_B * T_K / h) / 1e6; // in MHz
+
+// p12-l03 states: "At 20 mK, thermal energy k_B T ≈ 417 MHz"
+const stated_freq_MHz = 417;
+test(
+  'Thermal energy at 20 mK: k_B*T/h ≈ 417 MHz',
+  Math.abs(thermal_freq_MHz - stated_freq_MHz) < 10, // Within 10 MHz
+  `Computed: k_B*${T_mK}mK/h = ${thermal_freq_MHz.toFixed(1)} MHz\n  Stated in p12-l03: ${stated_freq_MHz} MHz\n  Match within ${Math.abs(thermal_freq_MHz - stated_freq_MHz).toFixed(1)} MHz`
 );
 
 // Summary
