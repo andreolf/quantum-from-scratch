@@ -1,31 +1,42 @@
 import { test, expect } from '@playwright/test';
+import fs from 'fs';
+import path from 'path';
 
 /**
  * Lab Placement Test
  * Verifies that labs render at their placeholder position, near their heading,
  * at every depth level (Standard, Like I'm 5, Go deeper) and viewport (1280, 390).
+ * Derives lesson-to-lab mapping from actual lesson files.
  */
 
-// All lessons with labs (R1 + R2)
-const testCases = [
-  { lesson: 'p01-l03', lab: 'phasor-playground-lab', name: 'Phasor playground' },
-  { lesson: 'p03-l09', lab: 'bloch-sphere-lab', name: 'Bloch sphere' },
-  { lesson: 'p04-l08', lab: 'circuit-builder-lab', name: 'Circuit builder' },
-  { lesson: 'p04-l11', lab: 'chsh-game-lab', name: 'CHSH game' },
-  { lesson: 'p05-l11', lab: 'teleportation-lab', name: 'Teleportation' },
-  { lesson: 'p07-l02', lab: 'mach-zehnder-lab', name: 'Mach-Zehnder' },
-  { lesson: 'p08-l03', lab: 'grover-lab', name: 'Grover' },
-  { lesson: 'p08-l06', lab: 'qft-clock-lab', name: 'QFT clock' },
-  { lesson: 'p09-l03', lab: 'shor-15-lab', name: 'Shor N=15' },
-  { lesson: 'p09-l06', lab: 'decoherence-lab', name: 'Decoherence' },
-  { lesson: 'p11-l06', lab: 'surface-code-lab', name: 'Surface code' },
-  { lesson: 'p12-l03', lab: 'dilution-fridge-lab', name: 'Dilution fridge' },
-  { lesson: 'p12-l06', lab: 'ion-trap-lab', name: 'Ion trap' },
-  { lesson: 'p13-l05', lab: 'transpiler-viz-lab', name: 'Transpiler viz' },
-  { lesson: 'p14-l06', lab: 'crypto-toy-rsa-ecc-lab', name: 'RSA/ECC' },
-  { lesson: 'p14-l14', lab: 'crypto-lattice-lamport-lab', name: 'Lattice/Lamport' }
-];
+// Build lesson-to-lab mapping from lesson markdown files
+function getLessonLabMapping() {
+  const lessonsDir = path.join(process.cwd(), '../lessons');
+  const lessons = fs.readdirSync(lessonsDir).filter(f => f.endsWith('.md'));
+  const mapping = [];
+  
+  for (const file of lessons) {
+    const content = fs.readFileSync(path.join(lessonsDir, file), 'utf-8');
+    const lessonId = file.replace('.md', '');
+    
+    // Extract all lab IDs from this lesson
+    const labMatches = content.matchAll(/id="([^"]*-lab)"/g);
+    for (const match of labMatches) {
+      const labId = match[1];
+      // Convert lab ID to friendly name
+      const name = labId.replace('-lab', '').split('-').map(w => 
+        w.charAt(0).toUpperCase() + w.slice(1)
+      ).join(' ');
+      
+      mapping.push({ lesson: lessonId, lab: labId, name });
+      break; // Only test first lab per lesson
+    }
+  }
+  
+  return mapping;
+}
 
+const testCases = getLessonLabMapping();
 const depths = ['standard', 'like5', 'deeper'];
 const viewports = [
   { width: 1280, height: 800, name: '1280' },
@@ -54,7 +65,7 @@ for (const { lesson, lab, name } of testCases) {
           test.setTimeout(60000);
           
           // Navigate to lesson
-          await page.goto(`#/learn/${lesson}`);
+          await page.goto(`/#/learn/${lesson}`);
           await page.waitForLoadState('networkidle');
           await page.waitForTimeout(2000);
           

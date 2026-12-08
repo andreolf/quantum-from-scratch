@@ -77,51 +77,67 @@ function buildLesson(lessonPath) {
   }
   
   // Extract labs from all sections and ensure they appear in every section
+  // New lab placement contract: each depth carries its own placeholder, no injection
   // Match both old R1 format (<div id="xxx-lab"></div>) and new format (<div class="lab-embed" id="xxx-lab">...</div>)
   const labPattern = /<div[^>]*id="([^"]*-lab)"[^>]*>(?:[\s\S]*?<\/div>)?/g;
-  const allLabsMap = new Map(); // labId -> labHtml
   
-  ['standard', 'like5', 'deeper'].forEach(section => {
-    if (lesson[section]) {
-      const matches = [...lesson[section].matchAll(labPattern)];
-      matches.forEach(match => {
-        const labId = match[1];
-        if (!allLabsMap.has(labId)) {
-          allLabsMap.set(labId, match[0]);
-        }
-      });
-    }
-  });
+  // Check if this lesson has labs in standard section
+  const standardLabs = new Set();
+  if (lesson.standard) {
+    const matches = [...lesson.standard.matchAll(labPattern)];
+    matches.forEach(match => standardLabs.add(match[1]));
+  }
   
-  // Inject missing labs into each section after first paragraph block
-  ['like5', 'deeper'].forEach(section => {
-    if (lesson[section]) {
-      allLabsMap.forEach((labHtml, labId) => {
+  // If this lesson has labs, verify each depth has them
+  if (standardLabs.size > 0) {
+    ['like5', 'deeper'].forEach(section => {
+      if (!lesson[section]) return;
+      
+      standardLabs.forEach(labId => {
         if (!lesson[section].includes(`id="${labId}"`)) {
-          // Split by double newline to find paragraph blocks
-          const paragraphs = lesson[section].split(/\n\n+/);
-          
-          // Find first non-heading paragraph
-          let insertAfterParagraph = 0;
-          for (let i = 0; i < paragraphs.length; i++) {
-            const para = paragraphs[i].trim();
-            if (para && !para.startsWith('#')) {
-              insertAfterParagraph = i;
-              break;
-            }
-          }
-          
-          // Insert after first paragraph
-          if (insertAfterParagraph >= 0 && paragraphs.length > 1) {
-            const before = paragraphs.slice(0, insertAfterParagraph + 1).join('\n\n');
-            const after = paragraphs.slice(insertAfterParagraph + 1).join('\n\n');
-            lesson[section] = before + '\n\n' + labHtml + '\n\n' + after;
-          } else {
-            // Fallback: insert at beginning
-            lesson[section] = labHtml + '\n\n' + lesson[section];
-          }
+          throw new Error(
+            `BUILD FAILED: Lesson ${path.basename(lessonPath, '.md')} has lab ${labId} in standard section but not in ${section} section. ` +
+            `Each depth must have its own lab placeholder where the author wants it.`
+          );
         }
       });
+    });
+  }
+  
+  // Validate lab placement: not after ':' or inside list
+  ['standard', 'like5', 'deeper'].forEach(section => {
+    if (!lesson[section]) return;
+    
+    const lines = lesson[section].split('\n');
+    for (let i = 0; i < lines.length; i++) {
+      const line = lines[i];
+      
+      // Check if this line is a lab placeholder
+      if (line.match(/<div[^>]*id="[^"]*-lab"[^>]*>/)) {
+        // Check previous non-empty line
+        let prevIdx = i - 1;
+        while (prevIdx >= 0 && !lines[prevIdx].trim()) prevIdx--;
+        
+        if (prevIdx >= 0) {
+          const prevLine = lines[prevIdx].trim();
+          
+          // Fail if previous line ends with ':'
+          if (prevLine.endsWith(':')) {
+            throw new Error(
+              `BUILD FAILED: Lesson ${path.basename(lessonPath, '.md')} ${section} section has lab after line ending with ':' (line ${prevIdx + 1}). ` +
+              `Labs must not render between a line ending in ':' and the following block.`
+            );
+          }
+          
+          // Fail if inside a list (previous line starts with - or digit.)
+          if (prevLine.match(/^[-*+]\s/) || prevLine.match(/^\d+\.\s/)) {
+            throw new Error(
+              `BUILD FAILED: Lesson ${path.basename(lessonPath, '.md')} ${section} section has lab inside a list (line ${i + 1}). ` +
+              `Labs must not render inside lists.`
+            );
+          }
+        }
+      }
     }
   });
   

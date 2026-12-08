@@ -22,7 +22,7 @@ test.describe('Verify Certificate', () => {
       if ((i + 1) % 4 === 0 && i < 11) code += '-';
     }
     
-    await page.goto(`http://localhost:4792/quantum-from-scratch/#/verify?name=${encodeURIComponent(name)}&completed=${completed}&points=${points}&code=${code}`);
+    await page.goto(`/#/verify?name=${encodeURIComponent(name)}&completed=${completed}&points=${points}&code=${code}`);
     await page.waitForLoadState('networkidle');
     
     // Should show success, not "Invalid Data"
@@ -39,7 +39,7 @@ test.describe('Verify Certificate', () => {
     const points = 1960;
     const code = 'FAKE-CODE-1234';
     
-    await page.goto(`http://localhost:4792/quantum-from-scratch/#/verify?name=${encodeURIComponent(name)}&completed=${completed}&points=${points}&code=${code}`);
+    await page.goto(`/#/verify?name=${encodeURIComponent(name)}&completed=${completed}&points=${points}&code=${code}`);
     await page.waitForLoadState('networkidle');
     
     const content = await page.textContent('body');
@@ -52,7 +52,7 @@ test.describe('Verify Certificate', () => {
     const points = 3000; // More than max 2750
     const code = 'FAKE-CODE-1234';
     
-    await page.goto(`http://localhost:4792/quantum-from-scratch/#/verify?name=${encodeURIComponent(name)}&completed=${completed}&points=${points}&code=${code}`);
+    await page.goto(`/#/verify?name=${encodeURIComponent(name)}&completed=${completed}&points=${points}&code=${code}`);
     await page.waitForLoadState('networkidle');
     
     const content = await page.textContent('body');
@@ -62,16 +62,16 @@ test.describe('Verify Certificate', () => {
 
 test.describe('Phase 0 Count', () => {
   test('Rail shows "Lesson N of 7" for Phase 0', async ({ page }) => {
-    await page.goto('http://localhost:4792/quantum-from-scratch/#/learn/p00-l01');
+    await page.goto('/#/learn/p00-l01');
     await page.waitForLoadState('networkidle');
     
-    const rail = await page.locator('.lesson-meta').textContent();
+    const rail = await page.locator('.lesson-progress').textContent();
     expect(rail).toContain('Lesson 1 of 7');
   });
   
   test('p00-l07 shows "Phase 0 Complete!" message', async ({ page }) => {
     // Complete p00-l07 quiz to trigger completion
-    await page.goto('http://localhost:4792/quantum-from-scratch/#/learn/p00-l07');
+    await page.goto('/#/learn/p00-l07');
     await page.waitForLoadState('networkidle');
     
     // Answer quiz questions
@@ -108,7 +108,7 @@ test.describe('Phase Test Buttons', () => {
   for (const { lesson, phase } of phaseTests) {
     test(`Phase ${phase} test button appears at ${lesson}`, async ({ page }) => {
       // Set progress to simulate all lessons in phase complete
-      await page.goto(`http://localhost:4792/quantum-from-scratch/#/learn/${lesson}`);
+      await page.goto(`/#/learn/${lesson}`);
       await page.waitForLoadState('networkidle');
       
       // Complete all previous lessons via localStorage
@@ -131,9 +131,9 @@ test.describe('Phase Test Buttons', () => {
       await page.reload();
       await page.waitForLoadState('networkidle');
       
-      // Check for phase test button
-      const button = page.locator(`button:has-text("Take Phase ${phase} Test")`);
-      await expect(button).toBeVisible();
+      // Check for phase test link (it's an <a> tag, not <button>)
+      const link = page.locator(`a.btn:has-text("Take Phase ${phase} Test")`);
+      await expect(link).toBeVisible();
     });
   }
 });
