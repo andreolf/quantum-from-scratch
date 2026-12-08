@@ -6,12 +6,13 @@
   "license": "MIT",
   "scripts": {
     "dev": "vite",
-    "build": "node scripts/build-lessons.mjs && vite build --base=/quantum-from-scratch/",
+    "build": "node scripts/build-lessons.mjs && node scripts/check-internal-links.mjs && vite build --base=/quantum-from-scratch/",
     "preview": "vite preview --port 4792 --strictPort",
     "test": "npm run build && playwright test",
     "test:sim": "node --test tests-unit/*.test.mjs",
     "test:e2e": "playwright test",
-    "lessons": "node scripts/build-lessons.mjs"
+    "lessons": "node scripts/build-lessons.mjs",
+    "check-links": "node scripts/check-internal-links.mjs"
   },
   "dependencies": {
     "@fontsource/archivo": "^5.1.3",
