@@ -19,7 +19,7 @@ export function renderHome() {
   if (heroCanvas && !heroBlochMounted) {
     heroBlochMounted = true;
     import('../labs/bloch.js').then(m => {
-      m.mountBlochLab(heroCanvas);
+      m.mountBlochHero(heroCanvas);
     });
   }
   

@@ -4,6 +4,81 @@
  */
 import * as THREE from 'three';
 
+export function mountBlochHero(container) {
+  // Clean hero version: just the rotating sphere, no controls
+  container.innerHTML = `
+    <div style="width: 100%; height: 100%; background: #000; border-radius: 8px; position: relative;"></div>
+  `;
+
+  const canvas = container.firstElementChild;
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(45, container.clientWidth / container.clientHeight, 0.1, 1000);
+  camera.position.set(3, 3, 3);
+  camera.lookAt(0, 0, 0);
+
+  const renderer = new THREE.WebGLRenderer({ antialias: true });
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  renderer.setPixelRatio(dpr);
+  renderer.setSize(container.clientWidth, container.clientHeight);
+  renderer.setClearColor(0x000000);
+  canvas.appendChild(renderer.domElement);
+
+  const resizeObserver = new ResizeObserver(() => {
+    const width = container.clientWidth;
+    const height = container.clientHeight;
+    camera.aspect = width / height;
+    camera.updateProjectionMatrix();
+    renderer.setSize(width, height);
+  });
+  resizeObserver.observe(canvas);
+
+  // Sphere
+  const sphereGeometry = new THREE.SphereGeometry(1, 32, 32);
+  const sphereMaterial = new THREE.MeshBasicMaterial({ 
+    color: 0x222222, 
+    wireframe: true, 
+    transparent: true, 
+    opacity: 0.3 
+  });
+  const sphere = new THREE.Mesh(sphereGeometry, sphereMaterial);
+  scene.add(sphere);
+
+  // Axes
+  const axisLength = 1.3;
+  const xAxis = new THREE.ArrowHelper(new THREE.Vector3(1, 0, 0), new THREE.Vector3(0, 0, 0), axisLength, 0x666666, 0.1, 0.1);
+  const yAxis = new THREE.ArrowHelper(new THREE.Vector3(0, 1, 0), new THREE.Vector3(0, 0, 0), axisLength, 0x666666, 0.1, 0.1);
+  const zAxis = new THREE.ArrowHelper(new THREE.Vector3(0, 0, 1), new THREE.Vector3(0, 0, 0), axisLength, 0x666666, 0.1, 0.1);
+  scene.add(xAxis, yAxis, zAxis);
+
+  // State arrow (start at |+⟩ for visual interest)
+  const stateArrow = new THREE.ArrowHelper(
+    new THREE.Vector3(1, 0, 0).normalize(), 
+    new THREE.Vector3(0, 0, 0), 
+    1, 
+    0xEEFF41, 
+    0.3, 
+    0.2
+  );
+  scene.add(stateArrow);
+
+  // Slow auto-rotation
+  let time = 0;
+  function animate() {
+    requestAnimationFrame(animate);
+    time += 0.003;
+    camera.position.x = 3 * Math.cos(time);
+    camera.position.z = 3 * Math.sin(time);
+    camera.lookAt(0, 0, 0);
+    renderer.render(scene, camera);
+  }
+  animate();
+
+  return () => {
+    resizeObserver.disconnect();
+    renderer.dispose();
+  };
+}
+
 export function mountBlochLab(container) {
   container.innerHTML = `
     <div class="lab-container" style="max-width: 600px; margin: 2rem auto;">
