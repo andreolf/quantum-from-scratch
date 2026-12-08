@@ -7,17 +7,22 @@ test.describe('New Labs (Release 2) at 360px', () => {
   test('L10 Decoherence lab mounts and responds to controls', async ({ page }) => {
     await page.goto('/#/learn/p10-l03');
     await page.waitForLoadState('networkidle');
-    await page.waitForTimeout(2000);
+    
+    // Wait for lab to fully mount (Three.js needs time to initialize)
+    await page.waitForFunction(() => {
+      const canvas = document.querySelector('#decohere-canvas canvas');
+      return canvas && canvas.width > 0;
+    }, { timeout: 10000 });
 
     // Check canvas renders
     const canvas = page.locator('#decohere-canvas canvas');
-    await expect(canvas).toBeVisible({ timeout: 10000 });
+    await expect(canvas).toBeVisible();
     
     // Check canvas has content (non-zero dimensions)
     const canvasBox = await canvas.boundingBox();
     expect(canvasBox.width).toBeGreaterThan(100);
     expect(canvasBox.height).toBeGreaterThan(100);
-
+    
     // Test T1 slider
     const t1Slider = page.locator('#t1-slider');
     await expect(t1Slider).toBeVisible();

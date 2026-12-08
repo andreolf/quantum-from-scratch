@@ -15,6 +15,7 @@ const LAB_REGISTRY = {
   'teleportation-lab': () => import('../labs/teleportation.js').then(m => m.mountTeleportationLab),
   'grover-lab': () => import('../labs/grover.js').then(m => m.mountGroverLab),
   'qft-clock-lab': () => import('../labs/qft-clock.js').then(m => m.mountQFTClockLab),
+  'shor-15-lab': () => import('../labs/shor-15.js').then(m => m.initShorOn15),
   'decoherence-lab': () => import('../labs/decoherence.js').then(m => m.mountDecoherenceLab),
   'transpiler-viz-lab': () => import('../labs/transpiler-viz.js').then(m => m.mountTranspilerVizLab),
   'surface-code-lab': () => import('../labs/surface-code.js').then(m => m.mountSurfaceCodeLab),
@@ -251,7 +252,28 @@ export async function renderLesson(lessonId, container) {
     container.setAttribute('aria-busy', 'true');
     
     const depthLevel = store.getDepthLevel();
-    const content = lesson[depthLevel] || lesson.standard;
+    let content = lesson[depthLevel] || lesson.standard;
+    
+    // Extract all labs from all three depths (so labs always render regardless of depth)
+    const allDepths = [lesson.standard, lesson.like5, lesson.deeper].filter(Boolean);
+    const labDivs = [];
+    const labIds = new Set();
+    for (const depthContent of allDepths) {
+      const labMatches = depthContent.matchAll(/<div[^>]*id="([^"]*-lab)"[^>]*>[\s\S]*?<\/div>/g);
+      for (const match of labMatches) {
+        const labId = match[1];
+        if (!labIds.has(labId)) {
+          labIds.add(labId);
+          labDivs.push({ id: labId, html: match[0] });
+        }
+      }
+    }
+    const labsHtml = labDivs.map(d => d.html).join('\n');
+    
+    // Remove lab divs from content to avoid duplicates
+    for (const labId of labIds) {
+      content = content.replace(new RegExp(`<div[^>]*id="${labId}"[^>]*>[\\s\\S]*?<\\/div>`, 'g'), '');
+    }
     
     const html = `
       <article class="lesson">
@@ -272,6 +294,7 @@ export async function renderLesson(lessonId, container) {
             <div class="lesson-body">
               ${restoreMath(marked.parse(preprocessMath(content)))}
             </div>
+            ${labsHtml ? `<div class="lesson-labs">${labsHtml}</div>` : ''}
             <div class="lesson-quiz-container"></div>
             <div class="lesson-nav">
               ${lesson.prev ? `<a href="#/learn/${lesson.prev}" class="btn btn-quiet">← Previous</a>` : '<span></span>'}

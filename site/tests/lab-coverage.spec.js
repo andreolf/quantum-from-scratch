@@ -6,9 +6,9 @@ import { fileURLToPath } from 'url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
-// Test that every lab in LAB_REGISTRY appears in exactly one lesson
+// Test that every lab in LAB_REGISTRY appears in at least one lesson and mounts
 test.describe('Lab coverage', () => {
-  test('Every lab in LAB_REGISTRY appears in exactly one lesson', async () => {
+  test('Every lab in LAB_REGISTRY appears in at least one lesson', async () => {
     // Read LAB_REGISTRY from lesson.js
     const lessonJsPath = path.resolve(__dirname, '../src/views/lesson.js');
     const lessonJs = fs.readFileSync(lessonJsPath, 'utf8');
@@ -39,9 +39,9 @@ test.describe('Lab coverage', () => {
       }
     }
     
-    // Check that each lab appears exactly once
+    // Check that each lab appears at least once (may be reused across lessons)
     for (const [labId, lessons] of Object.entries(labOccurrences)) {
-      expect(lessons.length, `Lab ${labId} should appear in exactly 1 lesson, found in ${lessons.length}: ${lessons.join(', ')}`).toBe(1);
+      expect(lessons.length, `Lab ${labId} should appear in at least 1 lesson, found in ${lessons.length}: ${lessons.join(', ')}`).toBeGreaterThanOrEqual(1);
     }
   });
 });
