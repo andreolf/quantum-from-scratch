@@ -17,6 +17,29 @@ const LAB_REGISTRY = {
   // Add future labs here as needed
 };
 
+// Process $ and $$ delimiters for KaTeX
+function preprocessMath(markdown) {
+  // Replace display math $$...$$ (must come before inline to avoid conflicts)
+  markdown = markdown.replace(/\$\$([^\$]+)\$\$/g, (match, tex) => {
+    try {
+      return katex.renderToString(tex, { displayMode: true, throwOnError: false });
+    } catch {
+      return match;
+    }
+  });
+  
+  // Replace inline math $...$
+  markdown = markdown.replace(/\$([^\$\n]+)\$/g, (match, tex) => {
+    try {
+      return katex.renderToString(tex, { displayMode: false, throwOnError: false });
+    } catch {
+      return match;
+    }
+  });
+  
+  return markdown;
+}
+
 marked.use({
   renderer: {
     code(code, lang) {
@@ -52,7 +75,7 @@ export async function renderLesson(lessonId, container) {
           </div>
         </div>
         <div class="lesson-body wrap">
-          ${marked.parse(content)}
+          ${marked.parse(preprocessMath(content))}
         </div>
         <div class="lesson-quiz-container wrap"></div>
         <div class="lesson-nav wrap">
