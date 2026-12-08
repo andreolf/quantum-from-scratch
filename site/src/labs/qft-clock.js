@@ -42,7 +42,7 @@ export function mountQFTClockLab(container) {
       
       <div class="lab-output" style="margin-top: 1rem; font-family: 'Courier New', monospace; font-size: 0.9rem;">
         <div>Input: |j⟩ = <span id="qft-input-display">|10⟩ (j=2)</span></div>
-        <div>After QFT: each qubit k gets phase <span style="color: #EEFF41;">2πijk/N</span></div>
+        <div>After QFT: each qubit k gets phase <span style="color: #EEFF41;">2π·j·2^k/N</span></div>
         <div id="qft-phases" style="margin-top: 0.5rem; color: #aaa;">Computing phases...</div>
       </div>
       
@@ -132,14 +132,15 @@ export function mountQFTClockLab(container) {
       const x = startX + k * spacing;
       group.position.set(x, 0, 0);
 
-      // Circle (clock face)
-      const circleGeom = new THREE.CircleGeometry(0.8, 32);
+      // Circle (clock face) - truly circular by using equal x/y scale in world space
+      const circleRadius = 0.8;
+      const circleGeom = new THREE.CircleGeometry(circleRadius, 32);
       const circleMat = new THREE.MeshBasicMaterial({ color: 0x222222, side: THREE.DoubleSide });
       const circle = new THREE.Mesh(circleGeom, circleMat);
       group.add(circle);
 
       // Circle outline
-      const outlineGeom = new THREE.RingGeometry(0.75, 0.8, 32);
+      const outlineGeom = new THREE.RingGeometry(0.75 * circleRadius, circleRadius, 32);
       const outlineMat = new THREE.MeshBasicMaterial({ color: 0x444444, side: THREE.DoubleSide });
       const outline = new THREE.Mesh(outlineGeom, outlineMat);
       group.add(outline);
@@ -221,7 +222,7 @@ export function mountQFTClockLab(container) {
       
       const clock = clocks[k];
       clock.arrow.rotation.z = -phase; // Rotate arrow
-      clock.head.rotation.z = Math.PI - phase; // Rotate arrowhead
+      clock.head.rotation.z = -phase; // Rotate arrowhead to match arrow direction
     }
   }
 

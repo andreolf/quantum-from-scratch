@@ -121,6 +121,38 @@ test.describe('Circuit lab L03 (p05-l11)', () => {
   });
 });
 
+test.describe('Bloch sphere lab (p03-l09)', () => {
+  test('H then S gives physics vector (0, 1, 0)', async ({ page }) => {
+    await page.goto(`#/learn/p03-l09`);
+    await page.waitForLoadState('networkidle');
+    await page.waitForTimeout(2000);
+    
+    // Apply H gate
+    const hBtn = page.locator('button[data-gate="H"]');
+    await hBtn.click();
+    await page.waitForTimeout(500);
+    
+    // Apply S gate
+    const sBtn = page.locator('button[data-gate="S"]');
+    await sBtn.click();
+    await page.waitForTimeout(500);
+    
+    // Read physics vector from exposed lab state
+    const physicsVector = await page.evaluate(() => {
+      const labDiv = document.querySelector('#bloch-sphere-lab');
+      if (!labDiv || !labDiv._blochLabState) {
+        throw new Error('Bloch lab state not exposed');
+      }
+      return labDiv._blochLabState.getPhysicsVector();
+    });
+    
+    // Assert approximately (0, 1, 0)
+    expect(Math.abs(physicsVector.x)).toBeLessThan(0.01);
+    expect(Math.abs(physicsVector.y - 1.0)).toBeLessThan(0.01);
+    expect(Math.abs(physicsVector.z)).toBeLessThan(0.01);
+  });
+});
+
 test.describe('Mobile 360px - no overflow', () => {
   test.use({ viewport: { width: 360, height: 640 } });
   
