@@ -156,9 +156,9 @@ function extractCitations(content, filename) {
   
   while ((match = doiRegex.exec(content)) !== null) {
     const doi = match[1];
-    // Get surrounding context (100 chars before and after)
-    const start = Math.max(0, match.index - 100);
-    const end = Math.min(content.length, match.index + 150);
+    // Get surrounding context (200 chars before to capture full title, 100 after)
+    const start = Math.max(0, match.index - 200);
+    const end = Math.min(content.length, match.index + 100);
     const context = content.substring(start, end).replace(/\n/g, ' ');
     
     citations.push({ type: 'doi', value: doi, context, file: filename });
@@ -169,8 +169,8 @@ function extractCitations(content, filename) {
   
   while ((match = arxivRegex.exec(content)) !== null) {
     const arxivId = match[1];
-    const start = Math.max(0, match.index - 100);
-    const end = Math.min(content.length, match.index + 150);
+    const start = Math.max(0, match.index - 200);
+    const end = Math.min(content.length, match.index + 100);
     const context = content.substring(start, end).replace(/\n/g, ' ');
     
     citations.push({ type: 'arxiv', value: arxivId, context, file: filename });
