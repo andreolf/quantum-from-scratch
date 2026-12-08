@@ -2,6 +2,9 @@ import { test, expect } from '@playwright/test';
 import { globSync } from 'glob';
 import fs from 'fs';
 import path from 'path';
+import { fileURLToPath } from 'url';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 // Test that every lab in LAB_REGISTRY appears in exactly one lesson
 test.describe('Lab coverage', () => {

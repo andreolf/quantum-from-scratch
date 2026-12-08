@@ -1,57 +1,57 @@
 {
-  "title": "Circuit compilation deep dive",
-  "like5": "",
+  "title": "New way:",
+  "like5": "Qiskit 1.0 (2024) replaced the old `execute()` function with **primitives**: Sampler (measure bitstrings) and Estimator (compute expectation values). They're cleaner, faster, and work the same way on simulators and real hardware.\n\nI'll show you both.\n\n## Sampler: get bitstrings\n\n**Use case:** You want to measure qubits and get counts: `{'00': 503, '11': 497}`. This is for algorithms like Grover, QAOA, and anything that samples from a probability distribution.\n\n**Example: Bell state**\n\n```python\nfrom qiskit import QuantumCircuit\nfrom qiskit.primitives import StatevectorSampler  # Local simulator\n\nqc = QuantumCircuit(2)\nqc.h(0)\nqc.cx(0, 1)\nqc.measure_all()\n\nsampler = StatevectorSampler()\njob = sampler.run([qc], shots=1000)\nresult = job.result()\n\ncounts = result[0].data.meas.get_counts()\nprint(counts)  # {'00': 503, '11': 497}\n```\n\nThe V2 Sampler returns a `PubResult` object (pub = primitive unified bloc, the unit of work). Access counts with `result[0].data.meas.get_counts()`.\n\n**On real hardware:**\n\n```python\nfrom qiskit_ibm_runtime import QiskitRuntimeService, SamplerV2\n\nservice = QiskitRuntimeService()\nbackend = service.least_busy(operational=True, simulator=False, min_num_qubits=2)\n\nsampler = SamplerV2(backend)\njob = sampler.run([qc], shots=1000)\nresult = job.result()\ncounts = result[0].data.meas.get_counts()\n\nprint(counts)  # e.g., {'00': 0.48, '11': 0.47, '01': 0.03, '10': 0.02}\n```\n\nThe V2 API is identical for simulators and real hardware. Just swap the backend.\n\n## Estimator: get expectation values\n\n**Use case:** You want $\\langle \\psi | H | \\psi \\rangle$ for a Hamiltonian $H = \\sum_k c_k P_k$ (Pauli terms). This is for VQE, QAOA, and quantum chemistry.\n\n**Example: Measure $\\langle Z_0 Z_1 \\rangle$ for the Bell state**\n\nThe Bell state $|\\Phi^+\\rangle = \\frac{1}{\\sqrt{2}}(|00\\rangle + |11\\rangle)$ has $\\langle Z_0 Z_1 \\rangle = 1$ (both qubits are correlated: same parity).\n\n```python\nfrom qiskit import QuantumCircuit\nfrom qiskit.quantum_info import SparsePauliOp\nfrom qiskit.primitives import StatevectorEstimator\n\nqc = QuantumCircuit(2)\nqc.h(0)\nqc.cx(0, 1)\n\nobservable = SparsePauliOp([\"ZZ\"], coeffs=[1.0])\n\nestimator = StatevectorEstimator()\njob = estimator.run([(qc, observable)])\nresult = job.result()\n\nexpectation_value = result[0].data.evs\nprint(expectation_value)  # 1.0 (perfect correlation)\n```\n\nThe V2 Estimator takes **pairs** of `(circuit, observable)`. For multiple observables, pass a list of SparsePauliOp objects.\n\n**On real hardware:**\n\n```python\nfrom qiskit_ibm_runtime import EstimatorV2\n\nestimator = EstimatorV2(backend)\njob = estimator.run([(qc, observable)])\nresult = job.result()\nexpectation_value = result[0].data.evs\n\nprint(expectation_value)  # ~0.95 (noise causes slight decorrelation)\n```\n\n## Why primitives?\n\n**Before Qiskit 1.0 (deprecated):**\n```python\nfrom qiskit import execute\njob = execute(qc, backend, shots=1000)\nresult = job.result()\ncounts = result.get_counts()\n```\n\n**After Qiskit 1.0 (use this):**\n```python\nsampler = SamplerV2(backend)\njob = sampler.run([qc], shots=1000)\ncounts = job.result()[0].data.meas.get_counts()\n```\n\nPrimitives are **more explicit** (Sampler for bitstrings, Estimator for expectation values). They also enable **error mitigation** (zero-noise extrapolation, measurement error mitigation) under the hood. The old `execute()` didn't.\n\n## Sampler vs Estimator: when to use each\n\n| Task                              | Primitive   | Example                              |\n|-----------------------------------|-------------|--------------------------------------|\n| Measure qubits, get bitstrings    | Sampler     | Grover, QAOA, random sampling        |\n| Compute $\\langle H \\rangle$       | Estimator   | VQE, quantum chemistry, ground state |\n| Run many circuits in parallel     | Sampler     | Batch jobs (1000 circuits at once)   |\n| Optimize circuit parameters       | Estimator   | Variational algorithms (VQE, QAOA)   |\n\n**Rule of thumb:** If your algorithm ends with `measure_all()`, use Sampler. If it computes $\\langle \\psi | H | \\psi \\rangle$, use Estimator.\n\n## Practical tip: batch jobs\n\nPrimitives accept **lists** of circuits. Run them together (parallelized on the backend):\n\n```python\ncircuits = [qc1, qc2, qc3]  # 3 different circuits\nsampler = SamplerV2(backend)\njob = sampler.run(circuits, shots=1000)\nresults = job.result()\n\nfor i, pub_result in enumerate(results):\n    print(f\"Circuit {i}: {pub_result.data.meas.get_counts()}\")\n```\n\nThis is 3× faster than running 3 separate jobs (the backend processes them in one queue submission).\n\n**Further reading:** Qiskit primitives guide ([docs.quantum.ibm.com/api/qiskit/primitives](https://docs.quantum.ibm.com/api/qiskit/primitives)); Qiskit 1.0 migration guide ([qiskit.org/documentation/migration_guides/qiskit_1.0_features.html](https://docs.quantum.ibm.com/migration-guides/qiskit-1.0-features)); IBM Quantum Runtime documentation ([quantum.ibm.com/services/resources](https://docs.quantum.ibm.com/)).\n\n---\n\n\nYou have two **magic boxes** (primitives):\n\n**Sampler box:** You put a circuit in, shake it, and get a pile of coins (bitstrings). Some say \"00,\" some say \"11.\" You count them.\n\n**Estimator box:** You put a circuit AND a question (\"How much energy?\") in, shake it, and get a number (expectation value). The box does the counting for you.\n\nUse Sampler when you want coins. Use Estimator when you want a number.\n\n---",
   "standard": "",
-  "deeper": "Compilation (or \"transpilation\" in Qiskit terms) is where the rubber meets the road. Your abstract circuit gets mapped to real hardware with all its quirks: limited connectivity, imperfect gates, and qubits that die after 100 microseconds.\n\nI'm going to show you what actually happens inside `transpile()`.\n\n## The four passes\n\n**Pass 1: Layout (qubit mapping)**  \nYour circuit uses logical qubits 0, 1, 2. The hardware has physical qubits Q0–Q126. The compiler picks a **layout**: which physical qubit runs which logical qubit. Goal: minimize SWAP gates (by placing interacting qubits near each other on the connectivity graph).\n\nExample: Your circuit has `cx(0, 1)` and `cx(1, 2)`. If the hardware is a linear chain (Q0—Q1—Q2—Q3), the compiler maps 0→Q0, 1→Q1, 2→Q2. Done. If the hardware is a grid with no Q0—Q1 edge, it inserts SWAP gates to shuttle qubits around.\n\n**Pass 2: Routing (SWAP insertion)**  \nFor every two-qubit gate `cx(i, j)`, check if physical qubits $Q_i$ and $Q_j$ are neighbors (connected by a coupler). If not, insert SWAP gates to move them closer. Repeat until all gates are executable.\n\nSWAP insertion is **NP-hard** (the traveling salesman problem, essentially). Qiskit uses heuristics: greedy lookahead, Sabre routing ([arXiv:1809.02573](https://arxiv.org/abs/1809.02573)), stochastic SWAP. `optimization_level=3` tries multiple strategies and picks the best.\n\n**Pass 3: Optimization**  \nMerge consecutive rotations: $R_z(\\alpha) R_z(\\beta) = R_z(\\alpha + \\beta)$. Cancel $H H = I$. Commute gates to increase parallelism. Remove no-ops (like $R_z(0)$). This pass can shrink circuit depth by 20–50%.\n\n**Pass 4: Synthesis (gate decomposition)**  \nDecompose every gate into the hardware's **native gate set**. For IBM: $\\{R_z(\\theta), X_{\\pi/2}, \\text{ECR}\\}$. For IonQ: $\\{R_x(\\theta), R_y(\\theta), R_z(\\theta), XX(\\pi/4)\\}$. Any single-qubit gate decomposes to 3 rotations (Euler angles). Any two-qubit gate decomposes to 1 native two-qubit gate + 6 single-qubit gates (see Vatan-Williams decomposition, [Phys. Rev. A 2004](https://doi.org/10.1103/PhysRevA.69.032315)).\n\nAfter these four passes, you have a circuit that runs on the hardware: every gate is native, every qubit pair is connected, and the circuit is as short as possible (given the routing constraints).\n\n## Why compilation matters\n\nA bad layout can **triple** your circuit depth. Example: running a 10-qubit QFT on a linear chain requires $O(n^2)$ SWAPs. On an all-to-all ion trap? Zero SWAPs. Same algorithm, 3× fewer gates.\n\nGate fidelity compounds: $(0.995)^{100} = 60$%. $(0.995)^{300} = 22$%. If your transpiler adds 200 extra gates, you lose 40% of your signal.\n\nThis is why **hardware-aware algorithm design** matters. Write your circuit knowing the target hardware's connectivity. Use native gates when possible. Qiskit won't save you if your algorithm is poorly matched to the hardware.\n\n**Further reading:** Qiskit transpiler documentation ([docs.quantum.ibm.com/api/qiskit/transpiler](https://docs.quantum.ibm.com/api/qiskit/transpiler)); Sabre routing paper ([arXiv:1809.02573](https://arxiv.org/abs/1809.02573)); Vatan-Williams decomposition ([Phys. Rev. A 2004](https://doi.org/10.1103/PhysRevA.69.032315)).\n\n---\n\nFor the **five-year-old**: The compiler is like a **puzzle solver**. You give it a picture (your circuit) and a bag of pieces (the hardware). It figures out how to build your picture using only those pieces, moving them around if needed.\n\n---\n\n\n**Commutation analysis:** If $[A, B] = 0$, gates $A$ and $B$ can be reordered. Example: $R_z(\\alpha)$ on qubit 0 commutes with $R_z(\\beta)$ on qubit 1. The compiler uses this to schedule gates in parallel (minimize idle time) or move gates across each other to cancel later gates.\n\n**Template matching:** The compiler recognizes common patterns (e.g., $H CX H = CZ$ up to phase) and replaces them with cheaper equivalents. Qiskit has a library of ~50 templates.\n\n**Pulse-level optimization:** At `optimization_level=3`, Qiskit can merge gates into single pulses. Example: $R_x(\\alpha) R_z(\\beta)$ becomes one shaped pulse (instead of two sequential pulses). This saves time and reduces leakage. Only works if you have pulse-level control (IBM Quantum, not all backends).\n\n**Noise-aware compilation:** Some compilers (Qiskit, Cirq) use **calibration data** (gate fidelities, coherence times) to pick the best layout. Example: if Q5 has 99.8% fidelity and Q7 has 99.3%, prefer Q5. This can improve success rate by 5–10%. See noise-adaptive compilation ([arXiv:1902.11228](https://arxiv.org/abs/1902.11228)).",
+  "deeper": "**Why V2?** Qiskit had **V1 primitives** (Sampler, Estimator) in 2022. They were slow and didn't support batching. **V2 primitives** (SamplerV2, EstimatorV2, 2024) are rewritten in Rust, 10× faster, and support parallel execution. Always use V2 (the default in Qiskit 1.0+).\n\n**Error mitigation:** V2 primitives include **readout error mitigation** by default (if the backend provides calibration data). This corrects for bit-flip errors during measurement (Q0 reads \"1\" when it should be \"0\"). Typical improvement: 2–5% higher fidelity.\n\n**Zero-noise extrapolation (ZNE):** IBM Quantum Runtime can run your circuit at **multiple noise levels** (by stretching gate durations), then extrapolate to zero noise. This is automatic for EstimatorV2 (opt-in with `resilience_level=2`). See ZNE tutorial ([learn.qiskit.org/course/algorithm-design/error-mitigation](https://learning.quantum.ibm.com/tutorial/configure-error-mitigation)).\n\n**SparsePauliOp details:** A Hamiltonian $H = c_1 Z_0 + c_2 X_1 + c_3 Z_0 Z_1$ is represented as:\n```python\nH = SparsePauliOp([\"Z__\", \"_X_\", \"ZZ_\"], coeffs=[c1, c2, c3])\n```\nUnderscores mean identity ($I$). The Estimator measures each Pauli term separately (requires $O(m)$ circuit runs for $m$ terms), then returns $\\langle H \\rangle = \\sum_k c_k \\langle P_k \\rangle$.\n\n**Pub (primitive unified bloc):** V2 primitives take **pubs** (lists of circuits + metadata). A pub is a tuple `(circuit, observable, parameter_values)`. For the Sampler, `observable` is omitted. For the Estimator, it's required. This design supports **parameterized circuits** (circuits with free variables $\\theta$), so you can run 100 parameter sweeps in one job. See parameterized circuits tutorial ([learn.qiskit.org](https://learning.quantum.ibm.com/)).\n\n### Try it\n1. Run the Bell state example with the Sampler. Verify $\\langle Z_0 Z_1 \\rangle = 1$ (perfect correlation).\n2. Run the same circuit with the Estimator and measure $\\langle X_0 X_1 \\rangle$. (Answer: also 1, because $|\\Phi^+\\rangle$ is maximally entangled.)\n3. Add noise to the simulator (using `AerSimulator` with a noise model) and see how $\\langle Z_0 Z_1 \\rangle$ drops below 1. (Answer: ~0.95 for typical gate errors.)",
   "quiz": [
     {
-      "question": "What are the four main passes in circuit compilation?",
+      "question": "What is the Sampler primitive for?",
       "options": [
-        "Layout (qubit mapping), Routing (SWAP insertion), Optimization, Synthesis (gate decomposition)",
-        "Parsing, Compiling, Linking, Execution",
-        "Qubits, Gates, Measurements, Results"
+        "Measuring qubits and getting bitstring counts (e.g., {'00': 503, '11': 497})",
+        "Computing expectation values ⟨ψ|H|ψ⟩",
+        "Transpiling circuits"
       ],
       "correct": 0,
-      "explanation": "The four passes: (1) Layout (map logical→physical qubits), (2) Routing (insert SWAPs for connectivity), (3) Optimization (merge/cancel gates), (4) Synthesis (decompose into native gates)."
+      "explanation": "Sampler: measure qubits, get bitstrings. Use for Grover, QAOA, any algorithm that samples from a probability distribution."
     },
     {
-      "question": "Why does the compiler insert SWAP gates?",
+      "question": "What is the Estimator primitive for?",
       "options": [
-        "To move qubits around so two-qubit gates can be applied to neighboring physical qubits",
-        "To speed up the circuit",
-        "To measure the qubits"
+        "Computing expectation values ⟨H⟩ for a Hamiltonian H (used in VQE, QAOA)",
+        "Measuring qubits",
+        "Optimizing circuits"
       ],
       "correct": 0,
-      "explanation": "SWAP gates move qubit states between physical qubits. If your circuit needs cx(0, 1) but Q0 and Q1 aren't neighbors, insert SWAPs to bring them together."
+      "explanation": "Estimator: compute ⟨ψ|H|ψ⟩ where H = Σ c_k P_k (Pauli terms). Used in VQE, quantum chemistry, variational algorithms."
     },
     {
-      "question": "What is the native gate set for IBM hardware?",
+      "question": "What is the difference between V1 and V2 primitives?",
       "options": [
-        "{Rz(θ), X_π/2, ECR}",
-        "{H, CX, Rz(θ)}",
-        "{Rx(θ), Ry(θ), Rz(θ)}"
+        "V2 is 10× faster (rewritten in Rust), supports batching, and includes error mitigation",
+        "V1 is faster",
+        "No difference"
       ],
       "correct": 0,
-      "explanation": "IBM uses {Rz(θ), X_π/2, ECR} (echoed cross-resonance). Your circuit gates (H, CX, etc.) are decomposed into these."
+      "explanation": "V2 primitives (Qiskit 1.0+) are rewritten in Rust, 10× faster, support parallel execution, and include readout error mitigation. Always use V2."
     },
     {
-      "question": "True or false: A bad qubit layout can triple your circuit depth.",
+      "question": "How do you run multiple circuits in parallel?",
+      "options": [
+        "Pass a list of circuits to the Sampler: sampler.run([qc1, qc2, qc3], shots=1000)",
+        "Run each circuit separately",
+        "Use a for loop"
+      ],
+      "correct": 0,
+      "explanation": "Primitives accept lists of circuits. The backend processes them in one queue submission (parallel execution). This is 3× faster than 3 separate jobs."
+    },
+    {
+      "question": "True or false: The old execute() function is deprecated in Qiskit 1.0.",
       "options": [
         "True",
         "False"
       ],
       "correct": 0,
-      "explanation": "True. Poor layout forces many SWAP insertions (each SWAP = 3 CNOTs). This triples circuit depth and kills fidelity."
-    },
-    {
-      "question": "What is optimization_level=3?",
-      "options": [
-        "Most aggressive compilation (tries multiple strategies, picks best, may merge gates into pulses)",
-        "No optimization",
-        "Medium optimization"
-      ],
-      "correct": 0,
-      "explanation": "optimization_level=3: most aggressive. Tries multiple routing strategies, template matching, pulse-level merging. Takes longer to compile but produces shortest circuits."
+      "explanation": "True. execute() is deprecated. Use SamplerV2 for bitstrings, EstimatorV2 for expectation values. Primitives are more explicit and support error mitigation."
     }
   ],
   "prev": "p13-l02",

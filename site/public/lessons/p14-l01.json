@@ -55,7 +55,7 @@
       "explanation": "Harvest-now-decrypt-later: record TLS sessions today (when quantum computers don't exist), store them, and decrypt them in 10–20 years when Shor-capable quantum computers become available."
     }
   ],
-  "prev": "p13-l07",
+  "prev": "p13-l15",
   "next": "p14-l02",
   "id": "p14-l01"
 }

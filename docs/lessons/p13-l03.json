@@ -54,7 +54,7 @@
       "explanation": "True. execute() is deprecated. Use SamplerV2 for bitstrings, EstimatorV2 for expectation values. Primitives are more explicit and support error mitigation."
     }
   ],
-  "prev": "p13-l03-old",
+  "prev": "p13-l02",
   "next": "p13-l04",
   "id": "p13-l03"
 }

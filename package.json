@@ -1,0 +1,5 @@
+{
+  "devDependencies": {
+    "glob": "^15.0.2"
+  }
+}
