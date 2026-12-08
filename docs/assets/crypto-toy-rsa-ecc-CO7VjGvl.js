@@ -52,7 +52,7 @@ function e(e){e.innerHTML=`
         <div class="crypto-section">
           <h3>Elliptic curve: y² = x³ + 2x + 3 (mod 97)</h3>
           <p>Tap to add point P to itself (scalar multiplication):</p>
-          <div class="crypto-status" id="ecc-status">P = (3, 6)</div>
+          <div class="crypto-status" id="ecc-status">P = (17, 10)</div>
           <div class="crypto-buttons">
             <button class="crypto-btn" id="ecc-double">2P</button>
             <button class="crypto-btn" id="ecc-add3">3P</button>
@@ -68,8 +68,8 @@ function e(e){e.innerHTML=`
           <p>Given Q = kP, brute-force k by trying k = 1, 2, 3, ...</p>
           <div class="crypto-input-row">
             <label>Target Q (x, y):</label>
-            <input type="number" id="dlog-x" placeholder="x" value="88">
-            <input type="number" id="dlog-y" placeholder="y" value="51">
+            <input type="number" id="dlog-x" placeholder="x" value="1">
+            <input type="number" id="dlog-y" placeholder="y" value="43">
             <button class="crypto-btn" id="dlog-btn">Find k</button>
           </div>
           <div class="crypto-result" id="dlog-result"></div>
@@ -82,7 +82,7 @@ function e(e){e.innerHTML=`
         </div>
       </div>
     </div>
-  `;let t={p:null,q:null,N:null,e:17,d:null,phi:null,ciphertext:null},n={x:3,y:6,k:1};e.querySelectorAll(`.crypto-tab`).forEach(t=>{t.addEventListener(`click`,()=>{let n=t.getAttribute(`data-tab`);e.querySelectorAll(`.crypto-tab`).forEach(e=>e.classList.remove(`active`)),t.classList.add(`active`),e.querySelectorAll(`.crypto-tab-content`).forEach(e=>e.style.display=`none`),e.querySelector(`#${n}-tab`).style.display=`block`})});let r=0;e.querySelectorAll(`.prime-btn`).forEach(n=>{n.addEventListener(`click`,()=>{let a=parseInt(n.getAttribute(`data-p`));n.classList.add(`active`),n.disabled=!0,r===0?(t.p=a,r=1,e.querySelector(`#rsa-status`).innerHTML=`p = ${a}. Pick another prime for q.`):r===1&&(t.q=a,r=2,i())})});function i(){let{p:n,q:r}=t;t.N=n*r,t.phi=(n-1)*(r-1),t.d=l(t.e,t.phi),e.querySelector(`#rsa-status`).innerHTML=`
+  `;let t={p:null,q:null,N:null,e:17,d:null,phi:null,ciphertext:null};e.querySelectorAll(`.crypto-tab`).forEach(t=>{t.addEventListener(`click`,()=>{let n=t.getAttribute(`data-tab`);e.querySelectorAll(`.crypto-tab`).forEach(e=>e.classList.remove(`active`)),t.classList.add(`active`),e.querySelectorAll(`.crypto-tab-content`).forEach(e=>e.style.display=`none`),e.querySelector(`#${n}-tab`).style.display=`block`})});let n=0;e.querySelectorAll(`.prime-btn`).forEach(i=>{i.addEventListener(`click`,()=>{let a=parseInt(i.getAttribute(`data-p`));i.classList.add(`active`),i.disabled=!0,n===0?(t.p=a,n=1,e.querySelector(`#rsa-status`).innerHTML=`p = ${a}. Pick another prime for q.`):n===1&&(t.q=a,n=2,r())})});function r(){let{p:n,q:r}=t;t.N=n*r,t.phi=(n-1)*(r-1),t.d=l(t.e,t.phi),e.querySelector(`#rsa-status`).innerHTML=`
       <strong>RSA key generated:</strong><br>
       N = ${n} × ${r} = ${t.N}<br>
       φ(N) = ${n-1} × ${r-1} = ${t.phi}<br>
@@ -96,9 +96,11 @@ function e(e){e.innerHTML=`
           <strong>Factored!</strong> ${n} = ${a} × ${n/a}<br>
           Tried ${i} divisors in ${(o-r).toFixed(1)} ms<br>
           <span class="crypto-error">Your private key d = ${t.d} is now compromised!</span>
-        `;return}});function a(e,t){if(!e)return t;if(!t)return e;if(e.x===t.x&&e.y===t.y){let t=(3*e.x*e.x+2)*l(2*e.y,97)%97,n=(t*t-2*e.x)%97,r=(t*(e.x-n)-e.y)%97;return{x:(n+97)%97,y:(r+97)%97}}if(e.x===t.x)return null;{let n=(t.y-e.y)*l((t.x-e.x+97)%97,97)%97,r=(n*n-e.x-t.x)%97,i=(n*(e.x-r)-e.y)%97;return{x:(r+97)%97,y:(i+97)%97}}}function o(e,t){let n=null;for(let r=0;r<t;r++)n=a(n,e);return n}e.querySelector(`#ecc-double`).addEventListener(`click`,()=>{n.k=2;let t=o({x:3,y:6},2);n.x=t.x,n.y=t.y,e.querySelector(`#ecc-status`).textContent=`2P = (${t.x}, ${t.y})`,e.querySelector(`#ecc-result`).innerHTML=``}),e.querySelector(`#ecc-add3`).addEventListener(`click`,()=>{n.k=3;let t=o({x:3,y:6},3);n.x=t.x,n.y=t.y,e.querySelector(`#ecc-status`).textContent=`3P = (${t.x}, ${t.y})`,e.querySelector(`#ecc-result`).innerHTML=``}),e.querySelector(`#ecc-add5`).addEventListener(`click`,()=>{n.k=5;let t=o({x:3,y:6},5);n.x=t.x,n.y=t.y,e.querySelector(`#ecc-status`).textContent=`5P = (${t.x}, ${t.y})`,e.querySelector(`#ecc-result`).innerHTML=``}),e.querySelector(`#ecc-add13`).addEventListener(`click`,()=>{n.k=13;let t=o({x:3,y:6},13);n.x=t.x,n.y=t.y,e.querySelector(`#ecc-status`).textContent=`13P = (${t.x}, ${t.y})`,e.querySelector(`#ecc-result`).innerHTML=``}),e.querySelector(`#ecc-reset`).addEventListener(`click`,()=>{n={x:3,y:6,k:1},e.querySelector(`#ecc-status`).textContent=`P = (3, 6)`,e.querySelector(`#ecc-result`).innerHTML=``}),e.querySelector(`#dlog-btn`).addEventListener(`click`,()=>{let t=parseInt(e.querySelector(`#dlog-x`).value),n=parseInt(e.querySelector(`#dlog-y`).value),r={x:3,y:6},i=performance.now();for(let a=1;a<=100;a++){let s=o(r,a);if(s&&s.x===t&&s.y===n){let t=performance.now();e.querySelector(`#dlog-result`).innerHTML=`
-          <strong>Found!</strong> k = ${a} (tried ${a} values in ${(t-i).toFixed(1)} ms)
-        `;return}}e.querySelector(`#dlog-result`).innerHTML=`<span class="crypto-error">Not found in first 100 multiples</span>`});let s=[{bits:112,classical:56,quantum:56},{bits:128,classical:64,quantum:64},{bits:192,classical:96,quantum:96},{bits:256,classical:128,quantum:128}].map(e=>`
+        `;return}});function i(e,t){if(!e)return t;if(!t)return e;if(e.x===t.x&&e.y===t.y){let t=(3*e.x*e.x+2)*l(2*e.y,97)%97,n=(t*t-2*e.x)%97,r=(t*(e.x-n)-e.y)%97;return{x:(n+97)%97,y:(r+97)%97}}if(e.x===t.x)return null;{let n=(t.y-e.y)*l((t.x-e.x+97)%97,97)%97,r=(n*n-e.x-t.x)%97,i=(n*(e.x-r)-e.y)%97;return{x:(r+97)%97,y:(i+97)%97}}}function a(e,t){if(t===0)return null;let n=null;for(let r=0;r<t;r++)if(n=i(n,e),n===null&&r<t-1)return null;return n}let o={x:17,y:10};e.querySelector(`#ecc-double`).addEventListener(`click`,()=>{let t=a(o,2);t?(t.x,t.y,e.querySelector(`#ecc-status`).textContent=`2P = (${t.x}, ${t.y})`,e.querySelector(`#ecc-result`).innerHTML=``):(e.querySelector(`#ecc-status`).textContent=`2P = O (point at infinity)`,e.querySelector(`#ecc-result`).innerHTML=`<span class="crypto-error">Hit point at infinity</span>`)}),e.querySelector(`#ecc-add3`).addEventListener(`click`,()=>{let t=a(o,3);t?(t.x,t.y,e.querySelector(`#ecc-status`).textContent=`3P = (${t.x}, ${t.y})`,e.querySelector(`#ecc-result`).innerHTML=``):(e.querySelector(`#ecc-status`).textContent=`3P = O (point at infinity)`,e.querySelector(`#ecc-result`).innerHTML=`<span class="crypto-error">Hit point at infinity</span>`)}),e.querySelector(`#ecc-add5`).addEventListener(`click`,()=>{let t=a(o,5);t?(t.x,t.y,e.querySelector(`#ecc-status`).textContent=`5P = (${t.x}, ${t.y})`,e.querySelector(`#ecc-result`).innerHTML=``):(e.querySelector(`#ecc-status`).textContent=`5P = O (point at infinity)`,e.querySelector(`#ecc-result`).innerHTML=`<span class="crypto-error">Hit point at infinity</span>`)}),e.querySelector(`#ecc-add13`).addEventListener(`click`,()=>{let t=a(o,13);t?(t.x,t.y,e.querySelector(`#ecc-status`).textContent=`13P = (${t.x}, ${t.y})`,e.querySelector(`#ecc-result`).innerHTML=``):(e.querySelector(`#ecc-status`).textContent=`13P = O (point at infinity)`,e.querySelector(`#ecc-result`).innerHTML=`<span class="crypto-error">Hit point at infinity</span>`)}),e.querySelector(`#ecc-reset`).addEventListener(`click`,()=>{e.querySelector(`#ecc-status`).textContent=`P = (17, 10)`,e.querySelector(`#ecc-result`).innerHTML=``}),e.querySelector(`#dlog-btn`).addEventListener(`click`,()=>{let t=parseInt(e.querySelector(`#dlog-x`).value,10),n=parseInt(e.querySelector(`#dlog-y`).value,10);for(let r=1;r<=100;r++){let i=a(o,r);if(i&&i.x===t&&i.y===n){e.querySelector(`#dlog-result`).innerHTML=`
+          Found k = ${r}<br>
+          Verification: ${r}P = (${i.x}, ${i.y})<br>
+          <span style="color: #EEFF41;">Brute-force took ${r} additions</span>
+        `;return}if(i===null){e.querySelector(`#dlog-result`).innerHTML=`<span class="crypto-error">Generator has order ${r}, target not reachable</span>`;return}}e.querySelector(`#dlog-result`).innerHTML=`<span class="crypto-error">Not found in first 100 multiples</span>`});let s=[{bits:112,classical:56,quantum:56},{bits:128,classical:64,quantum:64},{bits:192,classical:96,quantum:96},{bits:256,classical:128,quantum:128}].map(e=>`
     <div class="crypto-chart-row">
       <div class="crypto-chart-label">${e.bits}-bit key</div>
       <div class="crypto-chart-bar">
