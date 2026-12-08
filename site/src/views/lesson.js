@@ -6,6 +6,18 @@ import { mountPhasorLab } from '../labs/phasor.js';
 import { mountBlochLab } from '../labs/bloch.js';
 import { mountCircuitBuilder } from '../labs/circuit.js';
 
+// Lab registry: maps div IDs to mount functions
+// Add new labs here for automatic mounting (parallel PRs merge cleanly)
+const LAB_REGISTRY = {
+  'phasor-playground-lab': mountPhasorLab,
+  'bloch-sphere-lab': mountBlochLab,
+  'circuit-builder-lab': mountCircuitBuilder,
+  // Add future labs here:
+  // 'interference-lab': mountInterferenceLab,
+  // 'chsh-game-lab': mountCHSHLab,
+  // etc.
+};
+
 marked.use({
   renderer: {
     code(code, lang) {
@@ -62,21 +74,18 @@ export async function renderLesson(lessonId, container) {
       }
     });
     
-    // Mount labs if present
-    const phasorLab = container.querySelector('#phasor-playground-lab');
-    if (phasorLab) {
-      mountPhasorLab(phasorLab);
-    }
-    
-    const blochLab = container.querySelector('#bloch-sphere-lab');
-    if (blochLab) {
-      mountBlochLab(blochLab);
-    }
-    
-    const circuitLab = container.querySelector('#circuit-builder-lab');
-    if (circuitLab) {
-      mountCircuitBuilder(circuitLab);
-    }
+    // Mount labs if present (data-driven from LAB_REGISTRY)
+    Object.entries(LAB_REGISTRY).forEach(([divId, mountFn]) => {
+      const labDiv = container.querySelector(`#${divId}`);
+      if (labDiv) {
+        try {
+          mountFn(labDiv);
+        } catch (err) {
+          console.error(`Failed to mount lab ${divId}:`, err);
+          labDiv.innerHTML = `<div class="lab-error">Lab failed to load. Please refresh the page.</div>`;
+        }
+      }
+    });
     
     // Render quiz if present
     if (lesson.quiz && lesson.quiz.length > 0) {
