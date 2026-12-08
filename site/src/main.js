@@ -14,26 +14,39 @@ import { renderPhaseTestView } from './views/phase-test.js';
 
 // Scroll restoration system
 history.scrollRestoration = 'manual';
-const getKey = () => history.state?.k;
-if (!getKey()) history.replaceState({ k: crypto.randomUUID() }, '');
 
-const scrollPositions = JSON.parse(sessionStorage.getItem('qfs-scroll') || '{}');
-let currentKey = getKey(); // Track the ACTUAL current key
+// Persistent scroll position map
+const getScrollPositions = () => JSON.parse(sessionStorage.getItem('qfs-scroll') || '{}');
+const saveScrollPositions = (pos) => sessionStorage.setItem('qfs-scroll', JSON.stringify(pos));
+
+let pos = getScrollPositions();
+let currentKey = null;
 let isRouting = false;
+let rafId = null;
 
-window.addEventListener('scroll', () => {
-  if (isRouting) return; // Ignore scroll events during routing
-  if (currentKey) {
-    scrollPositions[currentKey] = window.scrollY;
-    sessionStorage.setItem('qfs-scroll', JSON.stringify(scrollPositions));
-  }
-}, { passive: true });
+// Throttled scroll saver with rAF
+function saveCurrentScroll() {
+  if (rafId) return;
+  rafId = requestAnimationFrame(() => {
+    if (!isRouting && currentKey) {
+      pos[currentKey] = window.scrollY;
+      saveScrollPositions(pos);
+    }
+    rafId = null;
+  });
+}
 
-// Save scroll position before unload (for reload)
+window.addEventListener('scroll', saveCurrentScroll, { passive: true });
 window.addEventListener('pagehide', () => {
-  if (currentKey) {
-    scrollPositions[currentKey] = window.scrollY;
-    sessionStorage.setItem('qfs-scroll', JSON.stringify(scrollPositions));
+  if (currentKey && !isRouting) {
+    pos[currentKey] = window.scrollY;
+    saveScrollPositions(pos);
+  }
+});
+window.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'hidden' && currentKey && !isRouting) {
+    pos[currentKey] = window.scrollY;
+    saveScrollPositions(pos);
   }
 });
 
@@ -53,24 +66,16 @@ async function route() {
   const hash = location.hash;
   
   // Ignore hashes that don't start with #/ (like skip links)
-  if (hash && !hash.startsWith('#/')) return;
-  
-  // Block scroll listener during routing
-  isRouting = true;
-  
-  // Assign new key for new navigations
-  if (!getKey()) {
-    history.replaceState({ k: crypto.randomUUID() }, '');
+  if (hash && !hash.startsWith('#/')) {
+    isRouting = false;
+    return;
   }
-  
-  // Update currentKey to the new destination key
-  currentKey = getKey();
   
   const path = hash.slice(1) || '/';
   const homeView = document.getElementById('view-home');
   const pageView = document.getElementById('view-page');
   
-  // Hide both views immediately to prevent flash
+  // Hide both views immediately to prevent flash and clamp scroll events
   homeView.hidden = true;
   pageView.hidden = true;
   
@@ -79,11 +84,25 @@ async function route() {
   
   updateNav();
   
+  // Determine target scroll position: new navigation = 0, back/forward = saved position
+  let key = history.state?.key;
+  let target = 0;
+  
+  if (!key) {
+    // NEW navigation: create key and set target to 0
+    key = crypto.randomUUID();
+    history.replaceState({ ...history.state, key }, '');
+    target = 0;
+  } else {
+    // Back, forward, or reload: restore saved position
+    target = pos[key] ?? 0;
+  }
+  
+  // Render the new view
   if (path === '/' || path === '') {
     homeView.hidden = false;
     renderHome();
   } else if (path.startsWith('/learn/')) {
-    // Set min-height to prevent CLS while loading
     pageView.style.minHeight = '100vh';
     pageView.hidden = false;
     const lessonId = path.split('/')[2];
@@ -125,20 +144,14 @@ async function route() {
     renderHome();
   }
   
-  // Let DOM settle, then wait for fonts/images with double rAF
+  // Wait for content to settle
   await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
   
-  // For course page, need extra time for phases to expand
-  if (path === '/course') {
-    await new Promise(resolve => setTimeout(resolve, 100));
-  }
+  // Apply target scroll position
+  window.scrollTo({ top: target, behavior: 'instant' });
   
-  // Restore scroll position or scroll to top for new navigations
-  const savedPosition = scrollPositions[currentKey];
-  window.scrollTo(0, savedPosition ?? 0);
-  
-  // Re-enable scroll listener after scroll settles
-  setTimeout(() => { isRouting = false; }, 100);
+  // Update currentKey and re-enable scroll listener
+  currentKey = key;
   
   // Focus h1 and set page title - use visible view
   const visibleView = document.querySelector('#app .view:not([hidden])');
@@ -147,7 +160,6 @@ async function route() {
   if (h1 && h1.offsetParent !== null) {
     h1.setAttribute('tabindex', '-1');
     h1.focus({ preventScroll: true });
-    // Handle br tags by replacing them with spaces in innerHTML, then get text
     let title = h1.innerHTML.replace(/<br\s*\/?>/gi, ' ').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
     if (title !== 'Quantum from Scratch') {
       document.title = title + ' · Quantum from Scratch';
@@ -157,20 +169,47 @@ async function route() {
   } else {
     document.title = 'Quantum from Scratch';
   }
+  
+  // Re-enable scroll listener on next frame
+  requestAnimationFrame(() => {
+    isRouting = false;
+  });
 }
 
-// Save scroll BEFORE hashchange updates history.state
 window.addEventListener('hashchange', () => {
-  // hashchange fires AFTER history.state is updated, so getKey() returns new key
-  // We need to save under the OLD currentKey before calling route
-  if (currentKey && !isRouting) {
-    scrollPositions[currentKey] = window.scrollY;
-    sessionStorage.setItem('qfs-scroll', JSON.stringify(scrollPositions));
-  }
+  isRouting = true;
+  route();
+});
+window.addEventListener('popstate', () => {
+  isRouting = true;
   route();
 });
 
 window.addEventListener('load', () => {
+  // Initialize key on first load if missing
+  if (!history.state?.key) {
+    history.replaceState({ key: crypto.randomUUID() }, '');
+  }
+  
+  // Handle skip link
+  const skipLink = document.getElementById('skip-link');
+  if (skipLink) {
+    const handleSkip = () => {
+      window.location.hash = 'app';
+      requestAnimationFrame(() => {
+        const app = document.getElementById('app');
+        if (app) app.focus();
+      });
+    };
+    skipLink.addEventListener('click', handleSkip);
+    skipLink.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        handleSkip();
+      }
+    });
+  }
+  
   route();
   showOnboarding();
 });
