@@ -22,34 +22,57 @@ const LAB_REGISTRY = {
   // Add future labs here as needed
 };
 
-// Process $ and $$ delimiters for KaTeX
+// Process $ and $$ delimiters for KaTeX using placeholders
+const mathStore = new Map();
+let mathId = 0;
+
 function preprocessMath(markdown) {
+  mathStore.clear();
+  mathId = 0;
+  
   // Replace display math $$...$$ (must come before inline to avoid conflicts)
-  markdown = markdown.replace(/\$\$([^\$]+)\$\$/g, (match, tex) => {
-    try {
-      return katex.renderToString(tex, { displayMode: true, throwOnError: false });
-    } catch {
-      return match;
-    }
+  markdown = markdown.replace(/\$\$([^\$]+?)\$\$/g, (match, tex) => {
+    const id = `\u0000QFSMATHDSP${mathId++}\u0000`;
+    mathStore.set(id, { tex, displayMode: true });
+    return id;
   });
   
   // Replace inline math $...$
-  markdown = markdown.replace(/\$([^\$\n]+)\$/g, (match, tex) => {
-    try {
-      return katex.renderToString(tex, { displayMode: false, throwOnError: false });
-    } catch {
-      return match;
-    }
+  markdown = markdown.replace(/\$([^\$\n]+?)\$/g, (match, tex) => {
+    const id = `\u0000QFSMATHINL${mathId++}\u0000`;
+    mathStore.set(id, { tex, displayMode: false });
+    return id;
   });
   
   return markdown;
 }
 
+function restoreMath(html) {
+  return html.replace(/\u0000QFSMATH(DSP|INL)(\d+)\u0000/g, (match) => {
+    const entry = mathStore.get(match);
+    if (!entry) return match;
+    try {
+      return katex.renderToString(entry.tex, { 
+        displayMode: entry.displayMode, 
+        throwOnError: false 
+      });
+    } catch {
+      return match;
+    }
+  });
+}
+
 marked.use({
   renderer: {
-    code(code, lang) {
+    code(token) {
+      const code = token.text;
+      const lang = token.lang || '';
       if (lang === 'math') {
-        return katex.renderToString(code, { displayMode: true, throwOnError: false });
+        try {
+          return katex.renderToString(code, { displayMode: true, throwOnError: false });
+        } catch {
+          return `<pre><code>${code}</code></pre>`;
+        }
       }
       return `<pre><code>${code}</code></pre>`;
     }
@@ -80,7 +103,7 @@ export async function renderLesson(lessonId, container) {
           </div>
         </div>
         <div class="lesson-body wrap">
-          ${marked.parse(preprocessMath(content))}
+          ${restoreMath(marked.parse(preprocessMath(content)))}
         </div>
         <div class="lesson-quiz-container wrap"></div>
         <div class="lesson-nav wrap">
@@ -126,6 +149,25 @@ export async function renderLesson(lessonId, container) {
     if (lesson.quiz && lesson.quiz.length > 0) {
       const quizContainer = container.querySelector('.lesson-quiz-container');
       renderQuiz(quizContainer, lesson.quiz, lessonId);
+    }
+    
+    // Add phase test button for last lesson of each phase
+    const phaseLastLessons = {
+      'p00-l07': 0, 'p01-l11': 1, 'p02-l15': 2, 'p03-l14': 3, 'p04-l12': 4,
+      'p05-l12': 5, 'p06-l13': 6, 'p07-l10': 7, 'p08-l11': 8, 'p09-l15': 9
+    };
+    
+    if (phaseLastLessons[lessonId] !== undefined) {
+      const phaseNum = phaseLastLessons[lessonId];
+      const navContainer = container.querySelector('.lesson-nav');
+      const testButton = document.createElement('div');
+      testButton.style.cssText = 'margin-top: 2rem; padding: 1rem; background: #222; border: 2px solid #EEFF41; border-radius: 8px; text-align: center; max-width: 100%; box-sizing: border-box;';
+      testButton.innerHTML = `
+        <h3 style="margin: 0 0 0.5rem 0; color: #EEFF41; font-size: 1.1rem;">Phase ${phaseNum} Complete!</h3>
+        <p style="margin: 0 0 1rem 0; opacity: 0.9; font-size: 0.9rem;">Test your knowledge with 10 questions.</p>
+        <a href="#/test/p${phaseNum.toString().padStart(2, '0')}" class="btn btn-primary" style="display: inline-block; max-width: 100%; word-wrap: break-word;">Take Phase ${phaseNum} Test</a>
+      `;
+      navContainer.parentElement.insertBefore(testButton, navContainer);
     }
     
     container.querySelectorAll('[data-depth]').forEach(btn => {

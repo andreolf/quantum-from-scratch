@@ -38,9 +38,9 @@ export function mountCircuitBuilder(container) {
         </div>
       </div>
 
-      <div class="circuit-canvas-wrapper">
-        <canvas class="circuit-canvas" width="800" height="400"></canvas>
-        <div class="circuit-hint">Tap a gate, then tap a wire to place it</div>
+      <div class="circuit-canvas-wrapper" style="position: relative; width: 100%; max-width: 800px; margin: 0 auto;">
+        <canvas class="circuit-canvas" style="width: 100%; height: auto; max-width: 800px;"></canvas>
+        <div class="circuit-hint" style="text-align: center; margin-top: 0.5rem; font-size: 0.9rem;">Tap a gate, then tap a wire to place it</div>
       </div>
 
       <div class="circuit-controls">
@@ -80,6 +80,35 @@ export function mountCircuitBuilder(container) {
   const ctx = canvas.getContext('2d');
   const histCanvas = container.querySelector('.histogram-canvas');
   const histCtx = histCanvas.getContext('2d');
+  
+  // Responsive canvas sizing
+  function resizeCanvas() {
+    const wrapper = canvas.parentElement;
+    const width = Math.min(wrapper.clientWidth, 800);
+    // Height needs to accommodate all qubits: 50 (top margin) + numQubits * 60 + 50 (bottom margin)
+    const minHeight = 50 + numQubits * 60 + 50;
+    const height = Math.max(minHeight, width / 2);
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    
+    canvas.width = width * dpr;
+    canvas.height = height * dpr;
+    canvas.style.width = `${width}px`;
+    canvas.style.height = `${height}px`;
+    ctx.scale(dpr, dpr);
+    
+    const histWidth = Math.min(wrapper.clientWidth, 400);
+    const histHeight = histWidth / 2;
+    histCanvas.width = histWidth * dpr;
+    histCanvas.height = histHeight * dpr;
+    histCanvas.style.width = `${histWidth}px`;
+    histCanvas.style.height = `${histHeight}px`;
+    histCtx.scale(dpr, dpr);
+    
+    drawCircuit();
+  }
+  
+  const resizeObserver = new ResizeObserver(resizeCanvas);
+  resizeObserver.observe(canvas.parentElement);
 
   // Colors (Signal brand)
   const BLACK = '#000';
@@ -142,15 +171,11 @@ export function mountCircuitBuilder(container) {
         const b = ensureComplex(state[i1]);
         const g00 = ensureComplex(gate[0][0]);
         const g01 = ensureComplex(gate[0][1]);
-        
-        newState[i0] = complexAdd(complexMul(g00, a), complexMul(g01, b));
-      } else {
-        const a = ensureComplex(state[i0 - qubitSize]);
-        const b = ensureComplex(state[i0]);
         const g10 = ensureComplex(gate[1][0]);
         const g11 = ensureComplex(gate[1][1]);
         
-        newState[i0] = complexAdd(complexMul(g10, a), complexMul(g11, b));
+        newState[i0] = complexAdd(complexMul(g00, a), complexMul(g01, b));
+        newState[i1] = complexAdd(complexMul(g10, a), complexMul(g11, b));
       }
     }
     
@@ -268,7 +293,10 @@ export function mountCircuitBuilder(container) {
 
   // Update histogram
   function updateHistogram() {
-    histCtx.clearRect(0, 0, histCanvas.width, histCanvas.height);
+    const logicalWidth = parseInt(histCanvas.style.width);
+    const logicalHeight = parseInt(histCanvas.style.height);
+    
+    histCtx.clearRect(0, 0, logicalWidth, logicalHeight);
     
     const entries = Object.entries(measurements).sort((a, b) => 
       parseInt(a[0], 2) - parseInt(b[0], 2)
@@ -277,12 +305,12 @@ export function mountCircuitBuilder(container) {
     if (entries.length === 0) return;
     
     const maxCount = Math.max(...entries.map(([_, count]) => count));
-    const barWidth = histCanvas.width / entries.length;
+    const barWidth = logicalWidth / entries.length;
     
     entries.forEach(([bitstring, count], idx) => {
-      const height = (count / maxCount) * (histCanvas.height - 40);
+      const height = (count / maxCount) * (logicalHeight - 40);
       const x = idx * barWidth;
-      const y = histCanvas.height - height - 20;
+      const y = logicalHeight - height - 20;
       
       // Bar
       histCtx.fillStyle = HIGHLIGHTER;
@@ -292,7 +320,7 @@ export function mountCircuitBuilder(container) {
       histCtx.fillStyle = BLACK;
       histCtx.font = '12px Archivo, sans-serif';
       histCtx.textAlign = 'center';
-      histCtx.fillText(bitstring, x + barWidth/2, histCanvas.height - 5);
+      histCtx.fillText(bitstring, x + barWidth/2, logicalHeight - 5);
       histCtx.fillText(count.toString(), x + barWidth/2, y - 5);
     });
   }
@@ -352,6 +380,49 @@ export function mountCircuitBuilder(container) {
         ctx.moveTo(x, wireY(op.control));
         ctx.lineTo(x, y);
         ctx.stroke();
+      } else if (op.gate === 'CZ') {
+        // Control dots on both qubits
+        ctx.fillStyle = BLACK;
+        ctx.beginPath();
+        ctx.arc(x, wireY(op.control), 6, 0, 2 * Math.PI);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(x, y, 6, 0, 2 * Math.PI);
+        ctx.fill();
+        
+        // Control line
+        ctx.strokeStyle = BLACK;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(x, wireY(op.control));
+        ctx.lineTo(x, y);
+        ctx.stroke();
+      } else if (op.gate === 'SWAP') {
+        // X marks on both qubits
+        ctx.strokeStyle = BLACK;
+        ctx.lineWidth = 2;
+        
+        // X on control
+        ctx.beginPath();
+        ctx.moveTo(x - 10, wireY(op.control) - 10);
+        ctx.lineTo(x + 10, wireY(op.control) + 10);
+        ctx.moveTo(x + 10, wireY(op.control) - 10);
+        ctx.lineTo(x - 10, wireY(op.control) + 10);
+        ctx.stroke();
+        
+        // X on target
+        ctx.beginPath();
+        ctx.moveTo(x - 10, y - 10);
+        ctx.lineTo(x + 10, y + 10);
+        ctx.moveTo(x + 10, y - 10);
+        ctx.lineTo(x - 10, y + 10);
+        ctx.stroke();
+        
+        // Connect line
+        ctx.beginPath();
+        ctx.moveTo(x, wireY(op.control));
+        ctx.lineTo(x, y);
+        ctx.stroke();
       } else if (op.gate === 'M') {
         // Measurement box
         ctx.strokeStyle = BLACK;
@@ -383,7 +454,7 @@ export function mountCircuitBuilder(container) {
   // Export to Qiskit
   function exportQiskit() {
     let code = `from qiskit import QuantumCircuit\n\n`;
-    code += `qc = QuantumCircuit(${numQubits})\n\n`;
+    code += `qc = QuantumCircuit(${numQubits}, ${numQubits})\n\n`;
     
     const sortedGates = [...circuit].sort((a, b) => a.col - b.col);
     
@@ -417,6 +488,7 @@ export function mountCircuitBuilder(container) {
       stateVector = new Array(Math.pow(2, numQubits)).fill(0);
       stateVector[0] = 1;
       measurements = {};
+      resizeCanvas();
       drawCircuit();
       updateAmplitudes();
       histCtx.clearRect(0, 0, histCanvas.width, histCanvas.height);

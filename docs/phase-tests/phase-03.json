@@ -1,0 +1,97 @@
+{
+  "title": "Phase 3 Test: Qubits & Single-Qubit Gates",
+  "description": "10 questions from Phase 3 lessons. Pass mark: 80% (8/10).",
+  "passThreshold": 0.8,
+  "questions": [
+    {
+      "question": "What is |0⟩ as a vector?",
+      "options": [
+        "[1, 0]",
+        "[0, 1]",
+        "[1, 1]/√2"
+      ],
+      "correct": 0
+    },
+    {
+      "question": "What does the Pauli X gate do?",
+      "options": [
+        "Flips |0⟩ ↔ |1⟩",
+        "Adds a phase",
+        "Creates superposition"
+      ],
+      "correct": 0
+    },
+    {
+      "question": "What is the Hadamard gate's effect on |0⟩?",
+      "options": [
+        "|1⟩",
+        "(|0⟩ + |1⟩)/√2",
+        "(|0⟩ − |1⟩)/√2"
+      ],
+      "correct": 1
+    },
+    {
+      "question": "What is the Bloch sphere?",
+      "options": [
+        "A 3D representation of single-qubit states",
+        "A measurement device",
+        "A type of quantum computer"
+      ],
+      "correct": 0
+    },
+    {
+      "question": "Where is |0⟩ on the Bloch sphere?",
+      "options": [
+        "North pole",
+        "South pole",
+        "Equator"
+      ],
+      "correct": 0
+    },
+    {
+      "question": "What does the Z gate do?",
+      "options": [
+        "Flips the qubit",
+        "Adds a phase of −1 to |1⟩",
+        "Creates superposition"
+      ],
+      "correct": 1
+    },
+    {
+      "question": "What is |+⟩?",
+      "options": [
+        "|0⟩",
+        "(|0⟩ + |1⟩)/√2",
+        "(|0⟩ − |1⟩)/√2"
+      ],
+      "correct": 1
+    },
+    {
+      "question": "What is a measurement in quantum computing?",
+      "options": [
+        "An irreversible operation that collapses the state",
+        "A reversible gate",
+        "A classical AND operation"
+      ],
+      "correct": 0
+    },
+    {
+      "question": "What does the S gate do?",
+      "options": [
+        "Rotates by π/2 around Z axis",
+        "Flips the qubit",
+        "Measures the qubit"
+      ],
+      "correct": 0
+    },
+    {
+      "question": "What is the probability of measuring |0⟩ from state (|0⟩ + |1⟩)/√2?",
+      "options": [
+        "0",
+        "1/2",
+        "1"
+      ],
+      "correct": 1
+    }
+  ]
+}

@@ -14,8 +14,8 @@ export function mountQFTClockLab(container) {
       </p>
       
       <div class="lab-controls" style="margin-bottom: 1rem;">
-        <label style="display: block; margin-bottom: 0.5rem;">Number of qubits:
-          <select id="qft-n-qubits" style="margin-left: 0.5rem; padding: 0.25rem; background: #222; color: #EEFF41; border: 1px solid #444; border-radius: 4px; font-size: 1rem;">
+        <label style="display: block; margin-bottom: 0.5rem; font-size: 0.9rem;">Number of qubits:
+          <select id="qft-n-qubits" style="margin-left: 0.5rem; padding: 0.5rem; min-height: 44px; background: #222; color: #EEFF41; border: 1px solid #444; border-radius: 4px; font-size: 1rem; max-width: 100%;">
             <option value="1">1 qubit (N=2)</option>
             <option value="2" selected>2 qubits (N=4)</option>
             <option value="3">3 qubits (N=8)</option>
@@ -23,8 +23,8 @@ export function mountQFTClockLab(container) {
           </select>
         </label>
         
-        <label style="display: block; margin-bottom: 0.5rem;">Input basis state |j⟩:
-          <select id="qft-input-state" style="margin-left: 0.5rem; padding: 0.25rem; background: #222; color: #EEFF41; border: 1px solid #444; border-radius: 4px; font-size: 1rem;">
+        <label style="display: block; margin-bottom: 0.5rem; font-size: 0.9rem;">Input basis state |j⟩:
+          <select id="qft-input-state" style="margin-left: 0.5rem; padding: 0.5rem; min-height: 44px; background: #222; color: #EEFF41; border: 1px solid #444; border-radius: 4px; font-size: 1rem; max-width: 100%;">
             <option value="0">|00⟩ (j=0)</option>
             <option value="1">|01⟩ (j=1)</option>
             <option value="2" selected>|10⟩ (j=2)</option>
@@ -33,16 +33,16 @@ export function mountQFTClockLab(container) {
         </label>
         
         <div style="margin-top: 1rem;">
-          <button id="qft-play-pause" style="padding: 0.5rem 1rem; background: #EEFF41; color: #000; border: none; border-radius: 4px; font-weight: bold; cursor: pointer; font-size: 1rem; margin-right: 0.5rem;">▶ Play</button>
-          <button id="qft-reset" style="padding: 0.5rem 1rem; background: #333; color: #EEFF41; border: 1px solid #666; border-radius: 4px; cursor: pointer; font-size: 1rem;">Reset</button>
+          <button id="qft-play-pause" style="min-height: 44px; padding: 0.5rem 1rem; background: #EEFF41; color: #000; border: none; border-radius: 4px; font-weight: bold; cursor: pointer; font-size: 1rem; margin-right: 0.5rem;">▶ Play</button>
+          <button id="qft-reset" style="min-height: 44px; padding: 0.5rem 1rem; background: #333; color: #EEFF41; border: 1px solid #666; border-radius: 4px; cursor: pointer; font-size: 1rem;">Reset</button>
         </div>
       </div>
       
-      <div id="qft-canvas" style="width: 100%; height: 400px; background: #111; border-radius: 8px; position: relative;"></div>
+      <div id="qft-canvas" style="width: 100%; aspect-ratio: 3/2; max-height: 400px; background: #111; border-radius: 8px; position: relative;"></div>
       
       <div class="lab-output" style="margin-top: 1rem; font-family: 'Courier New', monospace; font-size: 0.9rem;">
         <div>Input: |j⟩ = <span id="qft-input-display">|10⟩ (j=2)</span></div>
-        <div>After QFT: each qubit k gets phase <span style="color: #EEFF41;">2πijk/N</span></div>
+        <div>After QFT: each qubit k gets phase <span style="color: #EEFF41;">2π·j·2^k/N</span></div>
         <div id="qft-phases" style="margin-top: 0.5rem; color: #aaa;">Computing phases...</div>
       </div>
       
@@ -50,7 +50,7 @@ export function mountQFTClockLab(container) {
         <strong style="color: #EEFF41;">How to use:</strong>
         <ul style="margin: 0.5rem 0 0 1.5rem; color: #ccc; font-size: 0.9rem;">
           <li>Each circle is one qubit after QFT</li>
-          <li>The arrow shows the phase: e^(2πijk/N)</li>
+          <li>The arrow shows the phase: 2π·j·2^k/N reduced mod 2π</li>
           <li>Different inputs → different rotation patterns</li>
           <li>Try j=0 (all stationary) vs j=2 (alternating phases)</li>
         </ul>
@@ -78,9 +78,27 @@ export function mountQFTClockLab(container) {
   camera.position.z = 5;
 
   const renderer = new THREE.WebGLRenderer({ antialias: true });
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  renderer.setPixelRatio(dpr);
   renderer.setSize(canvas.clientWidth, canvas.clientHeight);
   renderer.setClearColor(0x111111);
   canvas.appendChild(renderer.domElement);
+  
+  // Handle resize
+  const resizeObserver = new ResizeObserver(() => {
+    const width = canvas.clientWidth;
+    const height = canvas.clientHeight;
+    const aspect = width / height;
+    // Keep vertical bounds fixed, adjust horizontal for aspect ratio
+    const verticalSize = 2;
+    camera.left = -verticalSize * aspect;
+    camera.right = verticalSize * aspect;
+    camera.top = verticalSize;
+    camera.bottom = -verticalSize;
+    camera.updateProjectionMatrix();
+    renderer.setSize(width, height);
+  });
+  resizeObserver.observe(canvas);
 
   const clocks = [];
 
@@ -116,14 +134,15 @@ export function mountQFTClockLab(container) {
       const x = startX + k * spacing;
       group.position.set(x, 0, 0);
 
-      // Circle (clock face)
-      const circleGeom = new THREE.CircleGeometry(0.8, 32);
+      // Circle (clock face) - truly circular by using equal x/y scale in world space
+      const circleRadius = 0.8;
+      const circleGeom = new THREE.CircleGeometry(circleRadius, 32);
       const circleMat = new THREE.MeshBasicMaterial({ color: 0x222222, side: THREE.DoubleSide });
       const circle = new THREE.Mesh(circleGeom, circleMat);
       group.add(circle);
 
       // Circle outline
-      const outlineGeom = new THREE.RingGeometry(0.75, 0.8, 32);
+      const outlineGeom = new THREE.RingGeometry(0.75 * circleRadius, circleRadius, 32);
       const outlineMat = new THREE.MeshBasicMaterial({ color: 0x444444, side: THREE.DoubleSide });
       const outline = new THREE.Mesh(outlineGeom, outlineMat);
       group.add(outline);
@@ -139,12 +158,12 @@ export function mountQFTClockLab(container) {
       const arrow = new THREE.Line(arrowGeom, arrowMat);
       group.add(arrow);
 
-      // Arrowhead
+      // Arrowhead (position will be updated in animate loop)
       const headGeom = new THREE.ConeGeometry(0.1, 0.2, 8);
       const headMat = new THREE.MeshBasicMaterial({ color: 0xEEFF41 });
       const head = new THREE.Mesh(headGeom, headMat);
-      head.position.y = 0.6;
-      head.rotation.z = Math.PI;
+      head.position.y = 0.6; // Initial position
+      head.rotation.z = Math.PI; // Initial rotation
       group.add(head);
 
       // Label
@@ -177,8 +196,18 @@ export function mountQFTClockLab(container) {
     // Show phases for each qubit (standard QFT convention: 2π·j·2^k/N)
     let phasesText = '';
     for (let k = 0; k < n; k++) {
-      const phase = (2 * Math.PI * j * Math.pow(2, k)) / N;
-      phasesText += `q${k}: e^(i·${(phase / Math.PI).toFixed(2)}π) `;
+      let phase = (2 * Math.PI * j * Math.pow(2, k)) / N;
+      // Reduce mod 2π
+      phase = phase % (2 * Math.PI);
+      // Format as π fraction
+      const piMultiple = phase / Math.PI;
+      let phaseStr;
+      if (Math.abs(piMultiple) < 0.01) phaseStr = '0';
+      else if (Math.abs(piMultiple - 1) < 0.01) phaseStr = 'π';
+      else if (Math.abs(piMultiple - 0.5) < 0.01) phaseStr = 'π/2';
+      else if (Math.abs(piMultiple - 1.5) < 0.01) phaseStr = '3π/2';
+      else phaseStr = piMultiple.toFixed(2) + 'π';
+      phasesText += `q${k}: e^(i·${phaseStr}) `;
     }
     phasesDisplay.textContent = phasesText;
   }
@@ -195,7 +224,12 @@ export function mountQFTClockLab(container) {
       
       const clock = clocks[k];
       clock.arrow.rotation.z = -phase; // Rotate arrow
-      clock.head.rotation.z = Math.PI - phase; // Rotate arrowhead
+      
+      // Position arrowhead at the rotated arrow tip
+      const arrowLength = 0.6;
+      clock.head.position.x = arrowLength * Math.sin(phase);
+      clock.head.position.y = arrowLength * Math.cos(phase);
+      clock.head.rotation.z = -phase; // Point outward along the hand
     }
   }
 
@@ -214,7 +248,7 @@ export function mountQFTClockLab(container) {
   playPauseBtn.addEventListener('click', () => {
     isPlaying = !isPlaying;
     playPauseBtn.innerHTML = isPlaying ? '⏸ Pause' : '▶ Play';
-    playPauseBtn.style.background = isPlaying ? '#FF6B81' : '#EEFF41';
+    playPauseBtn.style.background = isPlaying ? '#EEFF41' : '#666';
   });
 
   resetBtn.addEventListener('click', () => {
@@ -239,22 +273,6 @@ export function mountQFTClockLab(container) {
     renderer.render(scene, camera);
   }
   animate();
-
-  // Handle resize
-  const resizeObserver = new ResizeObserver(() => {
-    const width = canvas.clientWidth;
-    const height = canvas.clientHeight;
-    renderer.setSize(width, height);
-    
-    const aspect = width / height;
-    const frustumHeight = 4;
-    camera.top = frustumHeight / 2;
-    camera.bottom = -frustumHeight / 2;
-    camera.left = -(frustumHeight * aspect) / 2;
-    camera.right = (frustumHeight * aspect) / 2;
-    camera.updateProjectionMatrix();
-  });
-  resizeObserver.observe(canvas);
 
   return () => {
     resizeObserver.disconnect();

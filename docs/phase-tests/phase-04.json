@@ -1,0 +1,97 @@
+{
+  "title": "Phase 4 Test: Multi-Qubit Systems",
+  "description": "10 questions from Phase 4 lessons. Pass mark: 80% (8/10).",
+  "passThreshold": 0.8,
+  "questions": [
+    {
+      "question": "What is the tensor product |0⟩ ⊗ |1⟩?",
+      "options": [
+        "|01⟩ = [0, 1, 0, 0]",
+        "|10⟩ = [0, 0, 1, 0]",
+        "|11⟩"
+      ],
+      "correct": 0
+    },
+    {
+      "question": "How many basis states does a 3-qubit system have?",
+      "options": [
+        "3",
+        "6",
+        "8"
+      ],
+      "correct": 2
+    },
+    {
+      "question": "What is a separable state?",
+      "options": [
+        "A state that can be written as a tensor product",
+        "An entangled state",
+        "A measured state"
+      ],
+      "correct": 0
+    },
+    {
+      "question": "What does CNOT do?",
+      "options": [
+        "Flips the target if control is |1⟩",
+        "Always flips both qubits",
+        "Measures the control qubit"
+      ],
+      "correct": 0
+    },
+    {
+      "question": "Which gate creates entanglement?",
+      "options": [
+        "Hadamard alone",
+        "CNOT applied to a superposition",
+        "Pauli X"
+      ],
+      "correct": 1
+    },
+    {
+      "question": "What is a Bell state?",
+      "options": [
+        "A maximally entangled 2-qubit state",
+        "A single-qubit superposition",
+        "A classical bit pair"
+      ],
+      "correct": 0
+    },
+    {
+      "question": "What is |Φ⁺⟩?",
+      "options": [
+        "(|00⟩ + |11⟩)/√2",
+        "(|01⟩ + |10⟩)/√2",
+        "|00⟩"
+      ],
+      "correct": 0
+    },
+    {
+      "question": "Can you clone an arbitrary quantum state?",
+      "options": [
+        "Yes, with CNOT",
+        "No, the no-cloning theorem forbids it",
+        "Only if measured first"
+      ],
+      "correct": 1
+    },
+    {
+      "question": "What is the dimension of a 4-qubit state space?",
+      "options": [
+        "4",
+        "8",
+        "16"
+      ],
+      "correct": 2
+    },
+    {
+      "question": "What does the SWAP gate do?",
+      "options": [
+        "Exchanges two qubits",
+        "Creates entanglement",
+        "Measures both qubits"
+      ],
+      "correct": 0
+    }
+  ]
+}

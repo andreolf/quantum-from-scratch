@@ -1,0 +1,97 @@
+{
+  "title": "Phase 9 Test: QFT & Factoring",
+  "description": "10 questions from Phase 9 lessons. Pass mark: 80% (8/10).",
+  "passThreshold": 0.8,
+  "questions": [
+    {
+      "question": "What does the Quantum Fourier Transform (QFT) do?",
+      "options": [
+        "Transforms computational basis to Fourier basis",
+        "Factors numbers",
+        "Searches databases"
+      ],
+      "correct": 0
+    },
+    {
+      "question": "What is the runtime of QFT on n qubits?",
+      "options": [
+        "O(n²) gates",
+        "O(2^n)",
+        "O(n)"
+      ],
+      "correct": 0
+    },
+    {
+      "question": "What problem does Shor's algorithm solve efficiently?",
+      "options": [
+        "Integer factorization",
+        "Database search",
+        "Sorting"
+      ],
+      "correct": 0
+    },
+    {
+      "question": "What is the runtime of Shor's algorithm?",
+      "options": [
+        "Polynomial in the number of bits",
+        "Exponential",
+        "O(N)"
+      ],
+      "correct": 0
+    },
+    {
+      "question": "What classical problem is factoring reduced to in Shor's algorithm?",
+      "options": [
+        "Period finding",
+        "Sorting",
+        "Prime checking"
+      ],
+      "correct": 0
+    },
+    {
+      "question": "What cryptographic system would Shor's algorithm break?",
+      "options": [
+        "RSA",
+        "AES",
+        "One-time pad"
+      ],
+      "correct": 0
+    },
+    {
+      "question": "What is period finding?",
+      "options": [
+        "Finding r where f(x+r) = f(x) for all x",
+        "Counting primes",
+        "Measuring qubits"
+      ],
+      "correct": 0
+    },
+    {
+      "question": "How many qubits would be needed to factor RSA-2048?",
+      "options": [
+        "Hundreds of thousands to millions (depending on architecture)",
+        "10",
+        "Infinite"
+      ],
+      "correct": 0
+    },
+    {
+      "question": "What is the hidden subgroup problem?",
+      "options": [
+        "A generalization of period finding",
+        "A prime factorization",
+        "A sorting problem"
+      ],
+      "correct": 0
+    },
+    {
+      "question": "What phase is encoded in QFT output for input state |j⟩?",
+      "options": [
+        "2πjk/N for each basis state |k⟩",
+        "πj",
+        "No phase"
+      ],
+      "correct": 0
+    }
+  ]
+}

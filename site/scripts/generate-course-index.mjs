@@ -1,0 +1,73 @@
+#!/usr/bin/env node
+import fs from 'fs';
+import path from 'path';
+import { fileURLToPath } from 'url';
+import { globSync } from 'glob';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const lessonsDir = path.resolve(__dirname, '../../lessons');
+const outputPath = path.resolve(__dirname, '../public/course-index.json');
+
+const phases = [
+  { id: 0, title: 'Orientation', desc: 'What quantum computers are, how the course works, the roadmap' },
+  { id: 1, title: 'Complex numbers', desc: "Polar form, Euler's formula, phases and the unit circle" },
+  { id: 2, title: 'Linear algebra', desc: 'Vectors, matrices, unitaries, Hermitians, tensor products, bra-ket' },
+  { id: 3, title: 'One qubit', desc: 'Amplitudes, superposition, measurement, the Bloch sphere' },
+  { id: 4, title: 'Single-qubit gates', desc: 'X, Z, Y, Hadamard, S, T, rotations' },
+  { id: 5, title: 'Many qubits and circuits', desc: 'CNOT, controlled gates, universal sets, circuit depth' },
+  { id: 6, title: 'Entanglement', desc: 'Bell states, no-cloning, the CHSH game, teleportation, QKD' },
+  { id: 7, title: 'Interference and first algorithms', desc: 'Oracles, phase kickback, Deutsch-Jozsa, Bernstein-Vazirani, Simon' },
+  { id: 8, title: "Grover's search", desc: 'Unstructured search, inversion about the mean, √N speedup' },
+  { id: 9, title: 'QFT, phase estimation and Shor', desc: 'The quantum Fourier transform, factoring, discrete logs' },
+];
+
+function getLessonTitle(lessonPath) {
+  try {
+    const content = fs.readFileSync(lessonPath, 'utf8');
+    const titleMatch = content.match(/^# (.+)$/m);
+    if (!titleMatch) {
+      console.error(`No title found in ${path.basename(lessonPath)}`);
+      return null;
+    }
+    return titleMatch[1].trim();
+  } catch (e) {
+    console.error(`Failed to read ${path.basename(lessonPath)}:`, e.message);
+    return null;
+  }
+}
+
+const courseIndex = {
+  phases: phases.map(phase => {
+    const phaseIdStr = String(phase.id).padStart(2, '0');
+    const pattern = path.join(lessonsDir, `p${phaseIdStr}-l*.md`);
+    const lessonFiles = globSync(pattern).sort();
+    
+    if (lessonFiles.length === 0) {
+      console.error(`ERROR: Phase ${phase.id} has no lessons!`);
+      process.exit(1);
+    }
+    
+    const lessons = lessonFiles.map(filePath => {
+      const basename = path.basename(filePath, '.md');
+      const title = getLessonTitle(filePath);
+      if (!title) {
+        console.error(`ERROR: Failed to get title for ${basename}`);
+        process.exit(1);
+      }
+      return { id: basename, title };
+    });
+    
+    return {
+      id: phase.id,
+      title: phase.title,
+      desc: phase.desc,
+      lessonCount: lessons.length,
+      lessons
+    };
+  })
+};
+
+fs.mkdirSync(path.dirname(outputPath), { recursive: true });
+fs.writeFileSync(outputPath, JSON.stringify(courseIndex, null, 2));
+
+console.log(`✓ Generated course-index.json with ${courseIndex.phases.reduce((sum, p) => sum + p.lessonCount, 0)} lessons`);

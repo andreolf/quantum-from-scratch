@@ -1,0 +1,97 @@
+{
+  "title": "Phase 0 Test: Quantum in Context",
+  "description": "10 questions from Phase 0 lessons. Pass mark: 80% (8/10).",
+  "passThreshold": 0.8,
+  "questions": [
+    {
+      "question": "In 2019, what task did Google's Sycamore perform?",
+      "options": [
+        "Sampling random quantum circuits",
+        "Factoring a large number",
+        "Training an AI model"
+      ],
+      "correct": 0
+    },
+    {
+      "question": "What was IBM's main counter-argument to Google's quantum supremacy claim?",
+      "options": [
+        "Sycamore didn't work correctly",
+        "A classical supercomputer could do the task in days with secondary storage",
+        "The task wasn't useful"
+      ],
+      "correct": 1
+    },
+    {
+      "question": "Which algorithm could break RSA if run on a large-scale quantum computer?",
+      "options": [
+        "Grover's algorithm",
+        "Shor's algorithm",
+        "Deutsch-Jozsa algorithm"
+      ],
+      "correct": 1
+    },
+    {
+      "question": "What is the core mathematical structure used in quantum computing?",
+      "options": [
+        "Linear algebra with complex vectors",
+        "Boolean logic gates",
+        "Neural networks"
+      ],
+      "correct": 0
+    },
+    {
+      "question": "What makes a quantum computer different from a probabilistic classical computer?",
+      "options": [
+        "Quantum computers use randomness",
+        "Quantum amplitudes can interfere constructively and destructively",
+        "Quantum computers are faster"
+      ],
+      "correct": 1
+    },
+    {
+      "question": "What is a qubit?",
+      "options": [
+        "A quantum bit that can be |0⟩, |1⟩, or a superposition",
+        "A classical bit with error correction",
+        "A four-bit register"
+      ],
+      "correct": 0
+    },
+    {
+      "question": "In this course, what is the approach to learning quantum computing?",
+      "options": [
+        "Only high-level concepts, no math",
+        "Real maths and working code, no shortcuts",
+        "Using pre-built quantum libraries only"
+      ],
+      "correct": 1
+    },
+    {
+      "question": "What are the three depth levels in each lesson?",
+      "options": [
+        "Beginner, Intermediate, Advanced",
+        "Like I'm 5, Standard, Go deeper",
+        "Quick, Normal, Detailed"
+      ],
+      "correct": 1
+    },
+    {
+      "question": "What is the final phase (Phase 9) of this course about?",
+      "options": [
+        "Machine learning on quantum computers",
+        "Factoring and cryptography (Shor's algorithm)",
+        "Quantum error correction"
+      ],
+      "correct": 1
+    },
+    {
+      "question": "Which company built the Sycamore quantum processor?",
+      "options": [
+        "IBM",
+        "Microsoft",
+        "Google"
+      ],
+      "correct": 2
+    }
+  ]
+}

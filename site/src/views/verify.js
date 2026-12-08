@@ -1,13 +1,22 @@
 import { verifyCertificate } from '../certificate.js';
 
+function escapeHtml(unsafe) {
+  return unsafe
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#039;");
+}
+
 export function renderVerify(container) {
   container.innerHTML = `
     <div class="wrap page-wrap">
       <h1>Verify a Certificate</h1>
-      <p>Enter a certificate code to verify its authenticity.</p>
+      <p>Look up a certificate code stored on this device.</p>
       <div class="verify-form">
         <input type="text" id="cert-code" placeholder="XXXX-XXXX-XXXX" maxlength="14" />
-        <button class="btn btn-primary" id="verify-btn">Verify</button>
+        <button class="btn btn-primary" id="verify-btn">Look Up</button>
       </div>
       <div id="verify-result"></div>
     </div>
@@ -31,16 +40,18 @@ export function renderVerify(container) {
         month: 'long',
         day: 'numeric'
       });
+      const safeName = escapeHtml(cert.learnerName || 'Unknown');
       result.innerHTML = `
         <div class="verify-success">
-          <h3>✓ Valid Certificate</h3>
-          <p><strong>${cert.name}</strong></p>
+          <h3>✓ Certificate Found</h3>
+          <p><strong>${safeName}</strong></p>
           <p>Completed: ${date}</p>
           <p>${cert.lessonsCompleted} lessons • ${cert.phasesPassed} phase tests passed • ${cert.totalPoints} points</p>
+          <p class="cert-note"><small>This certificate was issued on this device.</small></p>
         </div>
       `;
     } else {
-      result.innerHTML = '<div class="verify-error">✗ Invalid code. This certificate could not be verified.</div>';
+      result.innerHTML = '<div class="verify-error">✗ Code not found on this device.</div>';
     }
   });
 }

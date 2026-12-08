@@ -1,0 +1,97 @@
+{
+  "title": "Phase 5 Test: Quantum Circuits",
+  "description": "10 questions from Phase 5 lessons. Pass mark: 80% (8/10).",
+  "passThreshold": 0.8,
+  "questions": [
+    {
+      "question": "What is a quantum circuit?",
+      "options": [
+        "A sequence of gates applied to qubits over time",
+        "A classical CPU",
+        "A measurement device"
+      ],
+      "correct": 0
+    },
+    {
+      "question": "In circuit notation, which direction does time flow?",
+      "options": [
+        "Top to bottom",
+        "Left to right",
+        "Right to left"
+      ],
+      "correct": 1
+    },
+    {
+      "question": "What does a circuit with H-CNOT-H do?",
+      "options": [
+        "Implements CNOT in a different basis",
+        "Creates a Bell state",
+        "Measures the qubit"
+      ],
+      "correct": 0
+    },
+    {
+      "question": "What is a Toffoli (CCX) gate?",
+      "options": [
+        "A 3-qubit controlled-controlled-NOT",
+        "A single-qubit gate",
+        "A measurement gate"
+      ],
+      "correct": 0
+    },
+    {
+      "question": "What does it mean for quantum gates to be universal?",
+      "options": [
+        "Any unitary can be approximated by them",
+        "They work on any quantum computer",
+        "They are fast"
+      ],
+      "correct": 0
+    },
+    {
+      "question": "What gate set is universal for quantum computation?",
+      "options": [
+        "H and T",
+        "H, T, and CNOT",
+        "Only CNOT"
+      ],
+      "correct": 1
+    },
+    {
+      "question": "Why can't we build arbitrary gates exactly with a finite set?",
+      "options": [
+        "Rotations require infinite precision",
+        "Qubits are too small",
+        "Measurements destroy states"
+      ],
+      "correct": 0
+    },
+    {
+      "question": "What is circuit depth?",
+      "options": [
+        "The number of sequential gate layers",
+        "The total number of gates",
+        "The number of qubits"
+      ],
+      "correct": 0
+    },
+    {
+      "question": "What is the difference between logical and physical qubits?",
+      "options": [
+        "Logical qubits are error-corrected, physical are raw",
+        "They are the same",
+        "Logical qubits are faster"
+      ],
+      "correct": 0
+    },
+    {
+      "question": "In a circuit, what does a vertical line connecting two qubits indicate?",
+      "options": [
+        "A controlled gate or entanglement",
+        "A measurement",
+        "A barrier"
+      ],
+      "correct": 0
+    }
+  ]
+}

@@ -176,6 +176,18 @@ body {
 .btn-small {
   padding: 0.5rem 1rem;
   font-size: 0.875rem;
+  background: var(--black);
+  color: var(--highlight);
+  border: 1px solid var(--highlight);
+}
+
+.btn-small:hover {
+  background: var(--highlight);
+  color: var(--black);
+}
+
+.btn-small:visited {
+  color: var(--highlight);
 }
 
 .hero-facts {
@@ -214,6 +226,17 @@ body {
   background: var(--gray-1);
   border-radius: 1rem;
   margin-bottom: 1rem;
+}
+
+.hero-caption a {
+  background: var(--black);
+  color: var(--highlight);
+  border: 1px solid var(--highlight);
+}
+
+.hero-caption a:hover {
+  background: var(--highlight);
+  color: var(--black);
 }
 
 .band {
@@ -394,6 +417,8 @@ body {
   padding: 0.125rem 0.375rem;
   border-radius: 0.25rem;
   font-size: 0.95em;
+  word-break: break-word;
+  overflow-wrap: anywhere;
 }
 
 .lesson-body pre {
@@ -408,6 +433,30 @@ body {
 .lesson-body pre code {
   background: none;
   padding: 0;
+}
+
+.lesson-body table {
+  border-collapse: collapse;
+  margin: 1.5rem 0;
+  overflow-x: auto;
+  display: block;
+  max-width: 100%;
+}
+
+.lesson-body table th,
+.lesson-body table td {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--gray-2);
+  text-align: left;
+}
+
+.lesson-body table th {
+  background: var(--gray-1);
+  font-weight: 600;
+}
+
+.lesson-body table td .katex {
+  white-space: nowrap;
 }
 
 .lesson-nav {
@@ -557,6 +606,211 @@ body {
   opacity: 0.7;
 }
 
+/* Course page */
+.course-intro {
+  text-align: left;
+  max-width: none;
+}
+
+.course-phase {
+  margin-bottom: 2rem;
+  border: 2px solid var(--gray-2);
+  border-radius: 0.5rem;
+  overflow: hidden;
+  background: var(--gray-1);
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.course-phase-heading {
+  margin: 0;
+  font-size: 1.75rem;
+  font-weight: inherit;
+}
+
+.course-phase-header {
+  width: 100%;
+  padding: 2rem;
+  background: transparent;
+  border: none;
+  color: inherit;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.2s;
+  display: block;
+}
+
+.course-phase-header:hover {
+  background: rgba(238, 255, 65, 0.03);
+}
+
+.course-phase-header:focus-visible {
+  outline: 2px solid var(--highlight);
+  outline-offset: -2px;
+}
+
+.course-phase-title {
+  display: block;
+  font-size: 1.75rem;
+  margin: 0 0 0.5rem 0;
+  color: var(--highlight);
+  font-weight: 700;
+}
+
+.course-phase-desc {
+  margin: 0.5rem 0 1rem 0;
+  opacity: 0.9;
+}
+
+.course-phase-meta {
+  display: flex;
+  gap: 1.5rem;
+  margin: 1rem 0;
+  font-size: 0.95rem;
+  opacity: 0.8;
+}
+
+.course-phase-hint {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  padding: 0.75rem 1.25rem;
+  background: var(--black);
+  color: var(--highlight);
+  border: 1px solid var(--highlight);
+  border-radius: 0.25rem;
+  font-size: 1rem;
+  transition: background 0.2s;
+  width: fit-content;
+}
+
+.course-phase-header:hover .course-phase-hint {
+  background: var(--gray-2);
+}
+
+.course-phase-hint svg {
+  transition: transform 0.2s;
+}
+
+.course-phase-header[aria-expanded="true"] .course-phase-hint svg {
+  transform: rotate(180deg);
+}
+
+.course-phase-lessons {
+  padding: 0 2rem 2rem 2rem;
+  border-top: 1px solid var(--gray-2);
+}
+
+.course-lesson-list {
+  list-style: none;
+  padding: 0;
+  margin: 1.5rem 0 0 0;
+}
+
+.course-lesson {
+  margin: 0;
+  padding: 0;
+  border-bottom: 1px solid var(--gray-2);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 44px;
+}
+
+.course-lesson:last-child {
+  border-bottom: none;
+}
+
+.course-lesson-check {
+  color: var(--highlight);
+  font-weight: bold;
+  flex-shrink: 0;
+}
+
+.course-lesson a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  display: block;
+  flex: 1;
+  padding: 0.75rem 0;
+  transition: all 0.2s;
+}
+
+.course-lesson a:hover {
+  color: var(--highlight);
+  text-decoration-color: var(--highlight);
+}
+
+.error-message {
+  color: var(--error);
+  padding: 2rem;
+  border: 2px solid var(--error);
+  border-radius: 0.5rem;
+  background: rgba(255, 107, 129, 0.05);
+}
+
+@media (max-width: 768px) {
+  .course-phase-header {
+    padding: 1.5rem;
+  }
+  
+  .course-phase-title {
+    font-size: 1.5rem;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+  }
+  
+  .course-phase-desc {
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+  }
+  
+  .course-phase-lessons {
+    padding: 0 1.5rem 1.5rem 1.5rem;
+  }
+  
+  .course-phase-meta {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  
+  .course-lesson {
+    min-height: 48px;
+  }
+  
+  .course-lesson a {
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+  }
+}
+
+@media (max-width: 450px) {
+  .course-phase-header {
+    padding: 1rem;
+  }
+  
+  .course-phase-title {
+    font-size: 1.25rem;
+  }
+  
+  .course-phase-hint {
+    padding: 0.6rem 1rem;
+    font-size: 0.9rem;
+  }
+  
+  .course-phase-lessons {
+    padding: 0 1rem 1rem 1rem;
+  }
+  
+  .course-lesson a {
+    font-size: 0.95rem;
+  }
+}
+
 .progress-bar-wrap {
   display: flex;
   align-items: center;
@@ -609,6 +863,12 @@ body {
   
   .hero-actions {
     justify-content: center;
+  }
+  
+  .hero-stage {
+    width: 100%;
+    max-width: 280px;
+    margin: 0 auto;
   }
   
   .site-head {
@@ -765,6 +1025,13 @@ body {
   color: var(--highlight);
 }
 
+.cert-learner {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin: 2rem 0 1rem 0;
+  color: var(--highlight);
+}
+
 .cert-title {
   font-size: 2rem;
   font-weight: 700;
@@ -775,6 +1042,11 @@ body {
   font-size: 1.25rem;
   opacity: 0.8;
   margin-bottom: 2rem;
+}
+
+.cert-storage-info {
+  margin: 2rem 0;
+  padding: 0 1rem;
 }
 
 .cert-body {
@@ -810,6 +1082,7 @@ body {
   color: var(--highlight);
   font-size: 1.5rem;
   letter-spacing: 0.1em;
+  white-space: nowrap;
 }
 
 .cert-footer {
@@ -1279,7 +1552,7 @@ body {
   margin-top: 2rem;
 }
 
-.amplitude-bars, .measurement-hist {
+.measurement-hist {
   margin-bottom: 2rem;
 }
 
@@ -1438,11 +1711,11 @@ body {
 }
 
 .qubit-box.alice {
-  border-color: #FF6B81;
+  border-color: #666;
 }
 
 .qubit-box.bob {
-  border-color: #4ECDC4;
+  border-color: #888;
 }
 
 .qubit-label {
@@ -1458,7 +1731,7 @@ body {
 }
 
 .qubit-state.success {
-  color: #4ECDC4;
+  color: var(--highlight);
 }
 
 .entanglement-line {
@@ -1521,7 +1794,7 @@ body {
   border-radius: 0.5rem;
 }
 
-.amplitude-display {
+.grover-lab .amplitude-display {
   display: flex;
   gap: 0.5rem;
   align-items: flex-end;
@@ -1549,7 +1822,7 @@ body {
 }
 
 .grover-bar.marked .grover-bar-fill {
-  background: #FF6B81;
+  background: var(--highlight);
 }
 
 .grover-bar-label, .grover-bar-value {
@@ -1734,6 +2007,7 @@ body {
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
+  margin-bottom: 2rem;
 }
 
 .amplitude-bar {
@@ -1859,7 +2133,7 @@ body {
 }
 
 .result-box.success {
-  border: 2px solid #4ECDC4;
+  border: 2px solid var(--highlight);
 }
 
 .result-box.error {
@@ -1868,7 +2142,7 @@ body {
 }
 
 .success-title {
-  color: #4ECDC4;
+  color: var(--highlight);
   font-weight: 600;
   margin-bottom: 1rem;
 }
@@ -1963,7 +2237,7 @@ body {
   font-weight: 600;
 }
 
-.amplitude-display {
+.grover-lab .amplitude-display {
   display: flex;
   justify-content: space-around;
   align-items: flex-end;
@@ -2081,7 +2355,7 @@ body {
     gap: 0.5rem;
   }
   
-  .amplitude-display {
+  .grover-lab .amplitude-display {
     height: 200px;
   }
   
@@ -2110,10 +2384,12 @@ body {
   }
 }
 
-/* Mobile overflow fixes (360px-390px) */
+/* Mobile responsive styling (360px-390px) */
 @media (max-width: 450px) {
   .site-head {
     padding: 1rem;
+    padding-left: 1rem;
+    padding-right: 1rem;
   }
   
   .site-nav {
@@ -2129,8 +2405,78 @@ body {
     display: none;
   }
   
+  /* Show Progress link on mobile */
+  .nav-label {
+    display: inline;
+  }
+  
+  .wrap {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+  
+  .lesson-head .wrap {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+  
   .lesson-body {
-    padding: 1rem !important;
+    padding: 1rem;
+  }
+  
+  .cert-code strong {
+    font-size: 1.125rem;
+  }
+  
+  /* Ensure tap targets are at least 44px */
+  .btn, button, select, input[type="button"], input[type="submit"] {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  
+  /* Lab containers */
+  .lab-container, .lab, .grover-lab, .chsh-lab, .teleport-lab, .mz-lab, .phasor-playground, .bloch-controls, .circuit-builder {
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+    box-sizing: border-box;
+  }
+  
+  /* Responsive canvases and their wrappers */
+  canvas, .circuit-canvas-wrapper, #bloch-canvas, #phasor-canvas, #qft-canvas, #mz-canvas {
+    max-width: 100%;
+    width: 100%;
+    box-sizing: border-box;
+  }
+  
+  /* Ensure controls wrap */
+  .lab-controls, .grover-controls, .control-row {
+    flex-wrap: wrap;
+  }
+  
+  /* Wide content scroll containers */
+  .katex-display {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 0.5rem 0;
+  }
+  
+  /* Inline math safety net */
+  .lesson-body .katex {
+    max-width: 100%;
+    overflow-x: auto;
+    display: inline-block;
+  }
+  
+  .lesson-body table {
+    display: block;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    max-width: 100%;
+  }
+  
+  /* Flex/grid children need min-width: 0 to allow shrinking */
+  .lesson-body > * {
+    min-width: 0;
   }
 }
 
@@ -2141,8 +2487,10 @@ body {
 
 /* Links styled in brand colors */
 a:not(.btn):not([class*="foot"]) {
-  color: var(--error);
-  text-decoration: underline;
+  color: #fff;
+  text-decoration-line: underline;
+  text-decoration-color: var(--highlight);
+  text-decoration-thickness: 1px;
 }
 
 a:not(.btn):not([class*="foot"]):hover {
@@ -2159,13 +2507,18 @@ input[type="range"] {
   outline: none;
 }
 
+input[type="range"]:focus {
+  outline: 2px solid var(--highlight);
+  outline-offset: 2px;
+}
+
 input[type="range"]::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
   width: 18px;
   height: 18px;
   border-radius: 50%;
-  background: var(--error);
+  background: var(--highlight);
   cursor: pointer;
 }
 
@@ -2173,7 +2526,7 @@ input[type="range"]::-moz-range-thumb {
   width: 18px;
   height: 18px;
   border-radius: 50%;
-  background: var(--error);
+  background: var(--highlight);
   cursor: pointer;
   border: none;
 }

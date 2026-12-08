@@ -78,12 +78,21 @@ export function mountGroverLab(container) {
     let rotationHTML = '';
     if (showRotation) {
       const theta = 2 * Math.asin(1 / Math.sqrt(N));
-      const angle = (iteration + 0.5) * theta; // Current angle
+      const angle = (iteration + 0.5) * theta; // Current angle (starts at θ/2)
       const optimalAngle = (optimal + 0.5) * theta;
-      const x = Math.sin(angle) * 80;
-      const y = -Math.cos(angle) * 80;
-      const targetX = Math.sin(Math.PI / 2) * 80;
-      const targetY = -Math.cos(Math.PI / 2) * 80;
+      
+      // Geometry: horizontal is |s'⟩, vertical up is |w⟩
+      // State starts at small angle θ/2 above horizontal, rotates toward vertical
+      const x = Math.cos(angle) * 80;
+      const y = -Math.sin(angle) * 80; // negative because SVG y increases downward
+      const targetX = Math.cos(optimalAngle) * 80;
+      const targetY = -Math.sin(optimalAngle) * 80;
+      
+      // Arc from initial position (angle = θ/2) to current
+      const angle0 = 0.5 * theta;
+      const x0 = Math.cos(angle0) * 80;
+      const y0 = -Math.sin(angle0) * 80;
+      const largeArc = (angle - angle0) > Math.PI ? 1 : 0;
       
       rotationHTML = `
         <div class="grover-rotation">
@@ -92,17 +101,17 @@ export function mountGroverLab(container) {
             <line x1="-90" y1="0" x2="90" y2="0" stroke="#333" stroke-width="1" opacity="0.3"/>
             <line x1="0" y1="-90" x2="0" y2="90" stroke="#333" stroke-width="1" opacity="0.3"/>
             
-            <!-- |s'⟩ axis (horizontal) -->
+            <!-- |s'⟩ axis (horizontal, unmarked superposition) -->
             <text x="85" y="-5" font-size="10" fill="#666">|s'⟩</text>
             
-            <!-- |ψ⟩ axis (vertical) -->
-            <text x="5" y="-85" font-size="10" fill="#666">|ψ⟩</text>
+            <!-- |w⟩ axis (vertical, marked state) -->
+            <text x="5" y="-85" font-size="10" fill="#666">|w⟩</text>
             
-            <!-- Arc showing rotation -->
-            <path d="M 0,-80 A 80,80 0 0,1 ${x},${y}" stroke="#EEFF41" stroke-width="2" fill="none" opacity="0.5"/>
+            <!-- Arc showing rotation from start to current -->
+            <path d="M ${x0},${y0} A 80,80 0 ${largeArc},0 ${x},${y}" stroke="#EEFF41" stroke-width="2" fill="none" opacity="0.5"/>
             
             <!-- Target (optimal) marker -->
-            <circle cx="${targetX}" cy="${targetY}" r="4" fill="#FF6B81" opacity="0.5"/>
+            <circle cx="${targetX}" cy="${targetY}" r="4" fill="#888" opacity="0.7"/>
             
             <!-- Current state vector -->
             <line x1="0" y1="0" x2="${x}" y2="${y}" stroke="#EEFF41" stroke-width="3"/>
@@ -114,7 +123,7 @@ export function mountGroverLab(container) {
             </text>
           </svg>
           <div class="grover-rotation-label">
-            2D rotation view: each iteration rotates by θ ≈ ${(theta * 180 / Math.PI).toFixed(1)}°
+            2D rotation view: starts at θ/2 ≈ ${(angle0 * 180 / Math.PI).toFixed(1)}° above |s'⟩, rotates by θ ≈ ${(theta * 180 / Math.PI).toFixed(1)}° per iteration
           </div>
         </div>
       `;
@@ -197,7 +206,7 @@ export function mountGroverLab(container) {
     const presentBtn = container.querySelector('#grover-present');
     if (presentBtn) {
       presentBtn.addEventListener('click', () => {
-        window.open(`${location.pathname}${location.hash}?present=1`, '_blank');
+        window.open(`${location.pathname}?present=1${location.hash}`, '_blank');
       });
     }
   }

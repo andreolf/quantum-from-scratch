@@ -5,6 +5,7 @@ import { fileURLToPath } from 'url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const lessonsDir = path.join(__dirname, '../../lessons');
+const basePath = '/quantum-from-scratch';
 
 // Get all lesson IDs
 function getAllLessonIds() {
@@ -17,27 +18,74 @@ function getAllLessonIds() {
 // Extract internal links from markdown
 function extractInternalLinks(content) {
   const links = [];
-  // Pattern: [text](#/...)
-  const hashLinkPattern = /\[([^\]]+)\]\(#\/([^)]+)\)/g;
+  // Pattern: [text](#/...) or [text](#...) or [text](/...) or [text](./...)
+  const linkPattern = /\[([^\]]+)\]\((#?\/[^)]+|\.\/[^)]+)\)/g;
   let match;
-  while ((match = hashLinkPattern.exec(content)) !== null) {
+  while ((match = linkPattern.exec(content)) !== null) {
     links.push({ text: match[1], href: match[2] });
   }
   return links;
 }
 
+// Validate a route path
+function validateRoute(href, lessonIds) {
+  // Remove leading # if present
+  let routePath = href.startsWith('#') ? href.slice(1) : href;
+  
+  // Handle absolute paths starting with /
+  if (routePath.startsWith('/')) {
+    // Check if it has the base path prefix
+    if (routePath.startsWith(basePath)) {
+      routePath = routePath.slice(basePath.length);
+    }
+    
+    // Remove leading / for route parsing
+    routePath = routePath.replace(/^\/+/, '');
+  }
+  
+  // Handle relative paths starting with ./
+  if (routePath.startsWith('./')) {
+    return { valid: false, error: 'Relative ./ paths not supported' };
+  }
+  
+  // Parse the route
+  const parts = routePath.split('/');
+  const route = parts[0];
+  
+  // Valid top-level routes (from main.js)
+  const validRoutes = {
+    '': true,  // home
+    'learn': (p) => p.length > 1 && lessonIds.has(p[1]),
+    'course': true,
+    'roadmap': true,
+    'progress': true,
+    'verify': true,
+    'certificate': true,
+    'resources': (p) => p.length > 1 && /^\d+$/.test(p[1]),
+    'test': (p) => p.length > 1 && /^p\d+$/.test(p[1])
+  };
+  
+  if (route === '') {
+    return { valid: true };
+  }
+  
+  if (!(route in validRoutes)) {
+    return { valid: false, error: `Unknown route: ${route}` };
+  }
+  
+  const validator = validRoutes[route];
+  if (typeof validator === 'function') {
+    if (!validator(parts)) {
+      return { valid: false, error: `Invalid path for route ${route}: ${routePath}` };
+    }
+  }
+  
+  return { valid: true };
+}
+
 function checkLinks() {
   const lessonIds = new Set(getAllLessonIds());
   const errors = [];
-  
-  // Valid internal routes
-  const validRoutes = new Set([
-    'roadmap',
-    'progress',
-    'verify',
-    'resources',
-    'learn'
-  ]);
   
   for (const lessonFile of fs.readdirSync(lessonsDir).filter(f => f.endsWith('.md'))) {
     const lessonPath = path.join(lessonsDir, lessonFile);
@@ -45,16 +93,9 @@ function checkLinks() {
     const links = extractInternalLinks(content);
     
     for (const link of links) {
-      const parts = link.href.split('/');
-      const route = parts[0];
-      
-      if (route === 'learn' && parts[1]) {
-        // Check lesson ID exists
-        if (!lessonIds.has(parts[1])) {
-          errors.push(`${lessonFile}: Broken lesson link #/learn/${parts[1]}`);
-        }
-      } else if (!validRoutes.has(route)) {
-        errors.push(`${lessonFile}: Unknown route #/${link.href}`);
+      const result = validateRoute(link.href, lessonIds);
+      if (!result.valid) {
+        errors.push(`${lessonFile}: ${result.error || 'Invalid link'} ${link.href}`);
       }
     }
   }

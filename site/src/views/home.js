@@ -1,6 +1,7 @@
 import { store } from '../store.js';
 
 let heroBlochMounted = false;
+let courseIndexCache = null;
 
 export function renderHome() {
   const stats = document.getElementById('stats');
@@ -14,12 +15,17 @@ export function renderHome() {
     `;
   }
   
+  const heroBtn = document.querySelector('.hero-actions .btn-quiet');
+  if (heroBtn) {
+    updateCourseButton(heroBtn);
+  }
+  
   // Mount hero Bloch sphere (once)
   const heroCanvas = document.getElementById('hero-canvas');
   if (heroCanvas && !heroBlochMounted) {
     heroBlochMounted = true;
     import('../labs/bloch.js').then(m => {
-      m.mountBlochLab(heroCanvas);
+      m.mountBlochHero(heroCanvas);
     });
   }
   
@@ -29,29 +35,50 @@ export function renderHome() {
   }
 }
 
-function renderPhaseList(container) {
-  const phases = [
-    { id: 0, title: 'Orientation', lessons: 7, desc: 'What quantum computers are, how the course works, the roadmap' },
-    { id: 1, title: 'Complex numbers', lessons: 11, desc: "Polar form, Euler's formula, phases and the unit circle" },
-    { id: 2, title: 'Linear algebra', lessons: 15, desc: 'Vectors, matrices, unitaries, Hermitians, tensor products, bra-ket' },
-    { id: 3, title: 'One qubit', lessons: 14, desc: 'Amplitudes, superposition, measurement, the Bloch sphere' },
-    { id: 4, title: 'Single-qubit gates', lessons: 12, desc: 'X, Z, Y, Hadamard, S, T, rotations' },
-    { id: 5, title: 'Many qubits and circuits', lessons: 12, desc: 'CNOT, controlled gates, universal sets, circuit depth' },
-    { id: 6, title: 'Entanglement', lessons: 13, desc: 'Bell states, no-cloning, the CHSH game, teleportation, QKD' },
-    { id: 7, title: 'Interference and first algorithms', lessons: 10, desc: 'Oracles, phase kickback, Deutsch-Jozsa, Bernstein-Vazirani, Simon' },
-    { id: 8, title: "Grover's search", lessons: 11, desc: 'Unstructured search, inversion about the mean, √N speedup' },
-    { id: 9, title: 'QFT, phase estimation and Shor', lessons: 15, desc: 'The quantum Fourier transform, factoring, discrete logs' },
-  ];
+async function loadCourseIndex() {
+  if (courseIndexCache) return courseIndexCache;
   
-  const html = phases.map(p => {
+  try {
+    const response = await fetch('course-index.json');
+    if (response.ok) {
+      courseIndexCache = await response.json();
+      return courseIndexCache;
+    }
+  } catch (e) {
+    console.error('Failed to load course index:', e);
+  }
+  return null;
+}
+
+async function updateCourseButton(btn) {
+  const index = await loadCourseIndex();
+  if (index) {
+    const totalLessons = index.phases.reduce((sum, p) => sum + p.lessonCount, 0);
+    btn.textContent = `See all ${index.phases.length} phases (${totalLessons} lessons)`;
+  }
+}
+
+async function renderPhaseList(container) {
+  const index = await loadCourseIndex();
+  
+  if (!index) {
+    container.innerHTML = `
+      <p class="error-message">
+        Failed to load course data. Please refresh the page to try again.
+      </p>
+    `;
+    return;
+  }
+  
+  const html = index.phases.map(p => {
     const lessonsCompleted = countCompletedInPhase(p.id);
-    const pct = Math.round((lessonsCompleted / p.lessons) * 100);
+    const pct = Math.round((lessonsCompleted / p.lessonCount) * 100);
     return `
       <div class="phase-card" data-phase="${p.id}">
         <h3>Phase ${p.id}: ${p.title}</h3>
         <p class="phase-desc">${p.desc}</p>
         <div class="phase-meta">
-          <span>${p.lessons} lessons</span>
+          <span>${p.lessonCount} lessons</span>
           <span>${lessonsCompleted} completed</span>
         </div>
         <div class="phase-progress"><div style="width:${pct}%"></div></div>

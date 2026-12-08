@@ -1,4 +1,5 @@
 import { store } from './store.js';
+import { canUnlockCertificate } from './certificate.js';
 
 // Fisher-Yates shuffle
 function shuffle(array) {
@@ -131,20 +132,47 @@ export function renderQuiz(container, questions, lessonId) {
   }
 }
 
-export function renderPhaseTest(container, phaseId, questions) {
+export function renderPhaseTest(container, phaseId, questions, title = null, description = null, passThreshold = 0.8) {
   const testId = `phase-test-${phaseId}`;
   const saved = store.get('phaseTests') || {};
-  const attempt = saved[testId];
+  let attempt = saved[testId];
   
-  let html = `<div class="phase-test">
-    <h2>Phase ${phaseId} Test</h2>
-    <p class="lede">Pass with 80% or better to unlock the certificate for this phase.</p>`;
+  // Create shuffled questions if no attempt or new attempt
+  if (!attempt || !attempt.shuffleMap) {
+    const shuffleMap = questions.map((q, idx) => {
+      const indices = q.options.map((_, i) => i);
+      const shuffled = shuffle(indices);
+      return shuffled;
+    });
+    if (attempt) {
+      attempt.shuffleMap = shuffleMap;
+      saved[testId] = attempt;
+      store.set('phaseTests', saved);
+    } else {
+      attempt = { shuffleMap };
+    }
+  }
+  
+  const displayTitle = title || `Phase ${phaseId} Test`;
+  const displayDesc = description || `Pass with ${Math.round(passThreshold * 100)}% or better.`;
+  
+  let html = `<div class="wrap"><article class="lesson">
+    <div class="lesson-head"><div class="wrap"><h1>${displayTitle}</h1></div></div>
+    <div class="lesson-body wrap">
+    <p class="lede">${displayDesc}</p>`;
   
   if (attempt && attempt.submitted) {
     const pct = Math.round((attempt.score / questions.length) * 100);
+    const tests = store.get('phaseTests') || {};
+    const passedCount = Object.values(tests).filter(t => t.passed).length;
+    const canUnlock = canUnlockCertificate();
+    const statusMsg = attempt.passed 
+      ? (canUnlock ? '✓ Passed! Certificate unlocked.' : `✓ Passed! (${passedCount}/10 phase tests complete)`)
+      : '✗ Not quite. Review the lessons and try again.';
+    
     html += `<div class="test-result ${attempt.passed ? 'pass' : 'fail'}">
       <div class="test-score">Score: ${attempt.score}/${questions.length} (${pct}%)</div>
-      ${attempt.passed ? '<div class="test-pass">✓ Passed! Certificate unlocked.</div>' : '<div class="test-fail">✗ Not quite. Review the lessons and try again.</div>'}
+      <div class="${attempt.passed ? 'test-pass' : 'test-fail'}">${statusMsg}</div>
     </div>`;
   }
   
@@ -154,12 +182,14 @@ export function renderPhaseTest(container, phaseId, questions) {
       <p>${q.question}</p>
       <div class="quiz-options">`;
     
-    q.options.forEach((opt, oidx) => {
-      const checked = attempt && attempt.answers[idx] === oidx ? 'checked' : '';
+    const shuffleMap = attempt.shuffleMap[idx];
+    shuffleMap.forEach(originalIdx => {
+      const opt = q.options[originalIdx];
+      const checked = attempt && attempt.answers && attempt.answers[idx] === originalIdx ? 'checked' : '';
       const disabled = attempt && attempt.submitted ? 'disabled' : '';
       html += `
         <label class="quiz-option">
-          <input type="radio" name="q${idx}" value="${oidx}" ${checked} ${disabled} />
+          <input type="radio" name="q${idx}" value="${originalIdx}" ${checked} ${disabled} />
           <span>${opt}</span>
         </label>`;
     });
@@ -181,9 +211,11 @@ export function renderPhaseTest(container, phaseId, questions) {
   
   if (!attempt || !attempt.submitted) {
     html += `<button class="btn btn-primary test-submit" data-test="${testId}">Submit Test</button>`;
+  } else {
+    html += `<button class="btn btn-quiet test-retake" data-test="${testId}">Retake Test</button>`;
   }
   
-  html += '</div>';
+  html += '</div></article></div>';
   container.innerHTML = html;
   
   const submitBtn = container.querySelector('.test-submit');
@@ -195,11 +227,18 @@ export function renderPhaseTest(container, phaseId, questions) {
       });
       
       const score = answers.filter((a, idx) => a === questions[idx].correct).length;
-      const passed = score >= Math.ceil(questions.length * 0.8);
+      const passed = score >= Math.ceil(questions.length * passThreshold);
       const points = passed ? 50 : 0;
       
       const tests = store.get('phaseTests') || {};
-      tests[testId] = { answers, score, submitted: true, passed, timestamp: Date.now() };
+      tests[testId] = { 
+        answers, 
+        score, 
+        submitted: true, 
+        passed, 
+        timestamp: Date.now(),
+        shuffleMap: attempt.shuffleMap 
+      };
       store.set('phaseTests', tests);
       
       if (passed) {
@@ -208,7 +247,23 @@ export function renderPhaseTest(container, phaseId, questions) {
         store.save();
       }
       
-      renderPhaseTest(container, phaseId, questions);
+      // Update points display immediately
+      const pointsPill = document.querySelector('#pts-pill');
+      if (pointsPill) {
+        pointsPill.textContent = `${store.data.totalPoints} pts`;
+      }
+      
+      renderPhaseTest(container, phaseId, questions, title, description, passThreshold);
+    });
+  }
+  
+  const retakeBtn = container.querySelector('.test-retake');
+  if (retakeBtn) {
+    retakeBtn.addEventListener('click', () => {
+      const tests = store.get('phaseTests') || {};
+      delete tests[testId];
+      store.set('phaseTests', tests);
+      renderPhaseTest(container, phaseId, questions, title, description, passThreshold);
     });
   }
 }

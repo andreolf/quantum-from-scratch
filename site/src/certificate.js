@@ -14,15 +14,7 @@ export function canUnlockCertificate() {
   const { completed } = store.getProgress();
   const tests = store.get('phaseTests') || {};
   const passedTests = Object.values(tests).filter(t => t.passed).length;
-  
-  // Require all lessons + all 16 phase tests (00-15) + final exam
-  const totalLessonsRequired = store.data.manifest?.lessons?.length || 0;
-  const totalPhaseTestsRequired = 16; // Phases 00-15
-  const finalExamPassed = tests['final-exam']?.passed || false;
-  
-  return completed >= totalLessonsRequired && 
-         passedTests >= totalPhaseTestsRequired && 
-         finalExamPassed;
+  return completed >= 120 && passedTests >= 10;
 }
 
 export function getCertificate() {
@@ -37,18 +29,14 @@ export function getCertificate() {
 
 export function generateCertificate(learnerName) {
   const code = generateVerificationCode();
-  const { completed } = store.getProgress();
-  const tests = store.get('phaseTests') || {};
-  const passedTests = Object.values(tests).filter(t => t.passed).length;
-  
   const cert = {
     code,
     learnerName,
-    courseName: 'Quantum from Scratch - Complete',
+    courseName: 'Quantum from Scratch - Part 1',
     completedAt: Date.now(),
     totalPoints: store.get('totalPoints'),
-    lessonsCompleted: completed,
-    phasesPassed: passedTests
+    lessonsCompleted: 120,
+    phasesPassed: 10
   };
   
   const certs = store.get('certificates') || [];
@@ -65,20 +53,13 @@ export function verifyCertificate(code) {
 
 export function renderCertificate(container) {
   if (!canUnlockCertificate()) {
-    const { completed } = store.getProgress();
-    const tests = store.get('phaseTests') || {};
-    const passedTests = Object.values(tests).filter(t => t.passed).length;
-    const totalLessons = store.data.manifest?.lessons?.length || 0;
-    const finalExamPassed = tests['final-exam']?.passed || false;
-    
     container.innerHTML = `
       <div class="cert-locked">
         <h2>Certificate Not Yet Available</h2>
-        <p>Complete all requirements to unlock your certificate:</p>
+        <p>Complete all 120 lessons and pass all 10 phase tests to unlock your certificate.</p>
         <div class="cert-progress">
-          <div>Lessons: ${completed} / ${totalLessons}</div>
-          <div>Phase tests (00-15): ${passedTests} / 16 (80% required)</div>
-          <div>Final exam: ${finalExamPassed ? '✓ Passed' : '✗ Not passed'}</div>
+          <div>Lessons: ${store.getProgress().completed} / 120</div>
+          <div>Phase tests passed: ${Object.values(store.get('phaseTests') || {}).filter(t => t.passed).length} / 10</div>
         </div>
       </div>
     `;
@@ -119,19 +100,25 @@ export function renderCertificate(container) {
     day: 'numeric' 
   });
   
+  const escapeName = (name) => {
+    const div = document.createElement('div');
+    div.textContent = name;
+    return div.innerHTML;
+  };
+  
   container.innerHTML = `
     <div class="certificate">
       <div class="cert-border">
         <div class="cert-content">
           <h1>Certificate of Completion</h1>
-          <div class="cert-learner">${cert.learnerName}</div>
+          <div class="cert-learner">${escapeName(cert.learnerName)}</div>
           <div class="cert-title">Quantum from Scratch</div>
-          <div class="cert-subtitle">Complete Course (Phases 0–15)</div>
+          <div class="cert-subtitle">Part 1: Phases 0–9</div>
           <div class="cert-body">
-            <p>This certifies that ${cert.learnerName} has successfully completed:</p>
+            <p>This certifies that ${escapeName(cert.learnerName)} has successfully completed:</p>
             <ul>
-              <li>${cert.lessonsCompleted} lessons across 16 phases</li>
-              <li>16 phase tests + final exam (passed with ≥80%)</li>
+              <li>120 lessons across 10 phases</li>
+              <li>10 phase tests (passed with ≥80%)</li>
               <li>Earned ${cert.totalPoints} points</li>
             </ul>
             <p class="cert-date">Completed on ${date}</p>
@@ -144,7 +131,7 @@ export function renderCertificate(container) {
         </div>
       </div>
       <div class="cert-storage-info">
-        <p><small>This certificate is stored in your browser's local storage. You can verify completion using the code above.</small></p>
+        <p><small>This certificate is stored in your browser's local storage. To verify this certificate, visit the verification page and enter the code above.</small></p>
       </div>
       <div class="cert-actions">
         <button class="btn btn-primary" id="print-cert">Print Certificate</button>

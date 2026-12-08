@@ -4,21 +4,115 @@
  */
 import * as THREE from 'three';
 
+/**
+ * Export the physics-to-three.js coordinate mapping.
+ * Physics convention: (x, y, z) where +z is |0⟩ (top), +y toward viewer, +x right.
+ * Three.js: (x, y, z) where +y is up, +z toward viewer, +x right.
+ * Mapping: physics (nx, ny, nz) → three.js (nx, nz, -ny)
+ * Exported for e2e testing - DO NOT REMOVE
+ */
+export function physicsToThreeCoords(nx, ny, nz) {
+  return { x: nx, y: nz, z: -ny };
+}
+
+// Ensure function is not tree-shaken by marking it as a used export
+if (typeof window !== 'undefined') {
+  window.__physicsToThreeCoords = physicsToThreeCoords;
+}
+
+export function mountBlochHero(container) {
+  // Clean hero version: just the rotating sphere, no controls
+  container.innerHTML = `
+    <div style="width: 100%; height: 100%; background: #000; border-radius: 8px; position: relative;"></div>
+  `;
+
+  const canvas = container.firstElementChild;
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(45, container.clientWidth / container.clientHeight, 0.1, 1000);
+  // Start camera on -z side for consistency with lab
+  camera.position.set(2.2, 2.2, -3.8);
+  camera.lookAt(0, 0, 0);
+
+  const renderer = new THREE.WebGLRenderer({ antialias: true });
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  renderer.setPixelRatio(dpr);
+  renderer.setSize(container.clientWidth, container.clientHeight);
+  renderer.setClearColor(0x000000);
+  canvas.appendChild(renderer.domElement);
+
+  const resizeObserver = new ResizeObserver(() => {
+    const width = container.clientWidth;
+    const height = container.clientHeight;
+    camera.aspect = width / height;
+    camera.updateProjectionMatrix();
+    renderer.setSize(width, height);
+  });
+  resizeObserver.observe(container);
+
+  // Sphere
+  const sphereGeometry = new THREE.SphereGeometry(1, 32, 32);
+  const sphereMaterial = new THREE.MeshBasicMaterial({ 
+    color: 0x222222, 
+    wireframe: true, 
+    transparent: true, 
+    opacity: 0.3 
+  });
+  const sphere = new THREE.Mesh(sphereGeometry, sphereMaterial);
+  scene.add(sphere);
+
+  // Axes (gray reference axes showing three.js basis that maps to physics)
+  const axisLength = 1.3;
+  const xAxis = new THREE.ArrowHelper(new THREE.Vector3(1, 0, 0), new THREE.Vector3(0, 0, 0), axisLength, 0x666666, 0.1, 0.1);
+  const yAxis = new THREE.ArrowHelper(new THREE.Vector3(0, 0, -1), new THREE.Vector3(0, 0, 0), axisLength, 0x666666, 0.1, 0.1);
+  const zAxis = new THREE.ArrowHelper(new THREE.Vector3(0, 1, 0), new THREE.Vector3(0, 0, 0), axisLength, 0x666666, 0.1, 0.1);
+  scene.add(xAxis, yAxis, zAxis);
+
+  // State arrow (start at |+⟩ for visual interest)
+  const stateArrow = new THREE.ArrowHelper(
+    new THREE.Vector3(1, 0, 0).normalize(), 
+    new THREE.Vector3(0, 0, 0), 
+    1, 
+    0xEEFF41, 
+    0.3, 
+    0.2
+  );
+  scene.add(stateArrow);
+
+  // Slow auto-rotation (orbit in x-z plane, centered on -z side, close to fill 75% of canvas)
+  let time = Math.PI; // Start at -z side
+  function animate() {
+    requestAnimationFrame(animate);
+    time += 0.003;
+    // Orbit radius ~2.5 centered around (0, 2.2, -3.8) for sphere to fill ~75% of view
+    camera.position.x = 1.8 * Math.cos(time);
+    camera.position.z = -3.8 + 1.5 * Math.sin(time);
+    camera.position.y = 2.2;
+    camera.lookAt(0, 0, 0);
+    renderer.render(scene, camera);
+  }
+  animate();
+
+  return () => {
+    resizeObserver.disconnect();
+    renderer.dispose();
+  };
+}
+
 export function mountBlochLab(container) {
   container.innerHTML = `
     <div class="lab-container" style="max-width: 600px; margin: 2rem auto;">
       <h3>Lab L02: Bloch Sphere</h3>
-      <div id="bloch-canvas" style="width: 100%; height: 400px; background: #111; border-radius: 8px; position: relative; touch-action: none;"></div>
+      <div id="bloch-canvas" style="width: 100%; aspect-ratio: 1; background: #111; border-radius: 8px; position: relative; touch-action: none; max-height: 400px;"></div>
       <div class="lab-controls" style="margin-top: 1rem; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem;">
-        <button class="gate-btn" data-gate="X" style="padding: 0.5rem; background: #333; color: #EEFF41; border: 1px solid #555; border-radius: 4px; cursor: pointer;">X</button>
-        <button class="gate-btn" data-gate="Y" style="padding: 0.5rem; background: #333; color: #EEFF41; border: 1px solid #555; border-radius: 4px; cursor: pointer;">Y</button>
-        <button class="gate-btn" data-gate="Z" style="padding: 0.5rem; background: #333; color: #EEFF41; border: 1px solid #555; border-radius: 4px; cursor: pointer;">Z</button>
-        <button class="gate-btn" data-gate="H" style="padding: 0.5rem; background: #333; color: #EEFF41; border: 1px solid #555; border-radius: 4px; cursor: pointer;">H</button>
-        <button class="gate-btn" data-gate="S" style="padding: 0.5rem; background: #333; color: #EEFF41; border: 1px solid #555; border-radius: 4px; cursor: pointer;">S</button>
-        <button class="gate-btn" data-gate="T" style="padding: 0.5rem; background: #333; color: #EEFF41; border: 1px solid #555; border-radius: 4px; cursor: pointer;">T</button>
-        <button class="gate-btn" data-gate="reset" style="padding: 0.5rem; background: #222; color: #aaa; border: 1px solid #555; border-radius: 4px; cursor: pointer; grid-column: span 2;">Reset to |0⟩</button>
+        <button class="gate-btn" data-gate="X" style="min-height: 44px; padding: 0.5rem; background: #333; color: #EEFF41; border: 1px solid #555; border-radius: 4px; cursor: pointer; font-size: 1rem;">X</button>
+        <button class="gate-btn" data-gate="Y" style="min-height: 44px; padding: 0.5rem; background: #333; color: #EEFF41; border: 1px solid #555; border-radius: 4px; cursor: pointer; font-size: 1rem;">Y</button>
+        <button class="gate-btn" data-gate="Z" style="min-height: 44px; padding: 0.5rem; background: #333; color: #EEFF41; border: 1px solid #555; border-radius: 4px; cursor: pointer; font-size: 1rem;">Z</button>
+        <button class="gate-btn" data-gate="H" style="min-height: 44px; padding: 0.5rem; background: #333; color: #EEFF41; border: 1px solid #555; border-radius: 4px; cursor: pointer; font-size: 1rem;">H</button>
+        <button class="gate-btn" data-gate="S" style="min-height: 44px; padding: 0.5rem; background: #333; color: #EEFF41; border: 1px solid #555; border-radius: 4px; cursor: pointer; font-size: 1rem;">S</button>
+        <button class="gate-btn" data-gate="T" style="min-height: 44px; padding: 0.5rem; background: #333; color: #EEFF41; border: 1px solid #555; border-radius: 4px; cursor: pointer; font-size: 1rem;">T</button>
+        <button class="gate-btn" data-gate="reset" style="min-height: 44px; padding: 0.5rem; background: #222; color: #aaa; border: 1px solid #555; border-radius: 4px; cursor: pointer; grid-column: span 2; font-size: 1rem;">Reset to |0⟩</button>
       </div>
-      <div class="lab-output" style="margin-top: 1rem; font-family: 'Courier New', monospace; font-size: 0.9rem;">
+      <div class="lab-output" style="margin-top: 1rem; font-family: 'Courier New', monospace; font-size: 0.9rem; word-break: break-all;">
         <div>|ψ⟩ = <span id="bloch-state">|0⟩</span></div>
         <div>Bloch: (<span id="bloch-x">0.00</span>, <span id="bloch-y">0.00</span>, <span id="bloch-z">1.00</span>)</div>
       </div>
@@ -34,13 +128,26 @@ export function mountBlochLab(container) {
   // Three.js setup
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(45, canvas.clientWidth / canvas.clientHeight, 0.1, 1000);
-  camera.position.set(3, 3, 3);
+  // Camera on -z side (looking down +z axis), so physics +y maps to three.js -z (toward camera)
+  camera.position.set(3, 3, -5);
   camera.lookAt(0, 0, 0);
 
   const renderer = new THREE.WebGLRenderer({ antialias: true });
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  renderer.setPixelRatio(dpr);
   renderer.setSize(canvas.clientWidth, canvas.clientHeight);
   renderer.setClearColor(0x111111);
   canvas.appendChild(renderer.domElement);
+  
+  // Handle resize
+  const resizeObserver = new ResizeObserver(() => {
+    const width = canvas.clientWidth;
+    const height = canvas.clientHeight;
+    camera.aspect = width / height;
+    camera.updateProjectionMatrix();
+    renderer.setSize(width, height);
+  });
+  resizeObserver.observe(canvas);
 
   // Bloch sphere
   const sphereGeometry = new THREE.SphereGeometry(1, 32, 32);
@@ -48,11 +155,14 @@ export function mountBlochLab(container) {
   const sphere = new THREE.Mesh(sphereGeometry, sphereMaterial);
   scene.add(sphere);
 
-  // Axes (white/grey for neutral reference frame)
+  // Axes in three.js coords using physics-to-three mapping
   const axisLength = 1.3;
-  const xAxis = new THREE.ArrowHelper(new THREE.Vector3(1, 0, 0), new THREE.Vector3(0, 0, 0), axisLength, 0x666666, 0.1, 0.1);
-  const yAxis = new THREE.ArrowHelper(new THREE.Vector3(0, 1, 0), new THREE.Vector3(0, 0, 0), axisLength, 0x666666, 0.1, 0.1);
-  const zAxis = new THREE.ArrowHelper(new THREE.Vector3(0, 0, 1), new THREE.Vector3(0, 0, 0), axisLength, 0x666666, 0.1, 0.1);
+  const physXDir = physicsToThreeCoords(1, 0, 0);
+  const physYDir = physicsToThreeCoords(0, 1, 0);
+  const physZDir = physicsToThreeCoords(0, 0, 1);
+  const xAxis = new THREE.ArrowHelper(new THREE.Vector3(physXDir.x, physXDir.y, physXDir.z), new THREE.Vector3(0, 0, 0), axisLength, 0x666666, 0.1, 0.1);
+  const yAxis = new THREE.ArrowHelper(new THREE.Vector3(physYDir.x, physYDir.y, physYDir.z), new THREE.Vector3(0, 0, 0), axisLength, 0x666666, 0.1, 0.1);
+  const zAxis = new THREE.ArrowHelper(new THREE.Vector3(physZDir.x, physZDir.y, physZDir.z), new THREE.Vector3(0, 0, 0), axisLength, 0x666666, 0.1, 0.1);
   scene.add(xAxis);
   scene.add(yAxis);
   scene.add(zAxis);
@@ -78,11 +188,23 @@ export function mountBlochLab(container) {
     return sprite;
   };
   
-  scene.add(createTextSprite('|0⟩', new THREE.Vector3(0, 0, 1.5)));
-  scene.add(createTextSprite('|1⟩', new THREE.Vector3(0, 0, -1.5)));
+  // Label all 6 basis states using physics-to-three mapping
+  const labelDist = 1.5;
+  const pos0 = physicsToThreeCoords(0, 0, 1);    // |0⟩ at physics +z (top)
+  const pos1 = physicsToThreeCoords(0, 0, -1);   // |1⟩ at physics -z (bottom)
+  const posPlus = physicsToThreeCoords(1, 0, 0); // |+⟩ at physics +x (right)
+  const posMinus = physicsToThreeCoords(-1, 0, 0); // |-⟩ at physics -x (left)
+  const posPlusI = physicsToThreeCoords(0, 1, 0); // |+i⟩ at physics +y (toward camera)
+  const posMinusI = physicsToThreeCoords(0, -1, 0); // |-i⟩ at physics -y (away from camera)
+  scene.add(createTextSprite('|0⟩', new THREE.Vector3(pos0.x * labelDist, pos0.y * labelDist, pos0.z * labelDist)));
+  scene.add(createTextSprite('|1⟩', new THREE.Vector3(pos1.x * labelDist, pos1.y * labelDist, pos1.z * labelDist)));
+  scene.add(createTextSprite('|+⟩', new THREE.Vector3(posPlus.x * labelDist, posPlus.y * labelDist, posPlus.z * labelDist)));
+  scene.add(createTextSprite('|-⟩', new THREE.Vector3(posMinus.x * labelDist, posMinus.y * labelDist, posMinus.z * labelDist)));
+  scene.add(createTextSprite('|+i⟩', new THREE.Vector3(posPlusI.x * labelDist, posPlusI.y * labelDist, posPlusI.z * labelDist)));
+  scene.add(createTextSprite('|-i⟩', new THREE.Vector3(posMinusI.x * labelDist, posMinusI.y * labelDist, posMinusI.z * labelDist)));
 
-  // State vector arrow
-  let stateVector = new THREE.Vector3(0, 0, 1); // |0⟩
+  // State vector arrow (physics +z maps to three.js +y)
+  let stateVector = new THREE.Vector3(0, 1, 0); // |0⟩ in three.js coords
   const stateArrow = new THREE.ArrowHelper(stateVector, new THREE.Vector3(0, 0, 0), 1, 0xEEFF41, 0.3, 0.2);
   scene.add(stateArrow);
 
@@ -111,7 +233,9 @@ export function mountBlochLab(container) {
     // ⟨Z⟩ = |α|² - |β|²
     const nz = cnorm(alpha) - cnorm(beta);
     
-    stateVector.set(nx, ny, nz);
+    // Map physics (nx, ny, nz) to three.js using physicsToThreeCoords
+    const threeCoords = physicsToThreeCoords(nx, ny, nz);
+    stateVector.set(threeCoords.x, threeCoords.y, threeCoords.z);
     const len = Math.sqrt(nx*nx + ny*ny + nz*nz);
     if (len > 0.01) {
       stateArrow.setDirection(stateVector.clone().normalize());
@@ -266,15 +390,59 @@ export function mountBlochLab(container) {
   }
   animate();
   
-  // Handle resize
-  const resizeObserver = new ResizeObserver(() => {
-    const width = canvas.clientWidth;
-    const height = canvas.clientHeight;
-    renderer.setSize(width, height);
-    camera.aspect = width / height;
-    camera.updateProjectionMatrix();
-  });
-  resizeObserver.observe(canvas);
+  // Expose state for testing
+  container._blochLabState = {
+    getPhysicsVector: () => {
+      const [alpha, beta] = psi;
+      const alphaStar = cconj(alpha);
+      const alphaStarBeta = cmul(alphaStar, beta);
+      return {
+        x: 2 * alphaStarBeta.re,
+        y: 2 * alphaStarBeta.im,
+        z: cnorm(alpha) - cnorm(beta)
+      };
+    },
+    getScreenDirection: () => {
+      // Project arrow origin and tip to screen space
+      const origin = new THREE.Vector3(0, 0, 0);
+      // Use stateVector (normalized three.js coordinates) for the tip
+      const tip = stateVector.clone();
+      
+      origin.project(camera);
+      tip.project(camera);
+      
+      // Map physics basis vectors through physics-to-three mapping: (x,y,z) → (x, z, -y)
+      const physXMapped = new THREE.Vector3(1, 0, 0);   // physics (1,0,0) → three (1,0,0)
+      const physYMapped = new THREE.Vector3(0, 0, -1);  // physics (0,1,0) → three (0,0,-1)
+      const physZMapped = new THREE.Vector3(0, 1, 0);   // physics (0,0,1) → three (0,1,0)
+      
+      // Get world-space positions for determinant calculation
+      const worldX = { x: physXMapped.x, y: physXMapped.y, z: physXMapped.z };
+      const worldY = { x: physYMapped.x, y: physYMapped.y, z: physYMapped.z };
+      const worldZ = { x: physZMapped.x, y: physZMapped.y, z: physZMapped.z };
+      
+      // Get view-space z before projection (distance from camera)
+      const originViewZ = origin.clone().applyMatrix4(camera.matrixWorldInverse).z;
+      const yTipViewZ = physYMapped.clone().applyMatrix4(camera.matrixWorldInverse).z;
+      
+      // Project to screen
+      physXMapped.project(camera);
+      physYMapped.project(camera);
+      physZMapped.project(camera);
+      
+      return {
+        originZ: origin.z,
+        tipZ: tip.z,
+        worldBasis: { x: worldX, y: worldY, z: worldZ },
+        viewZOrigin: originViewZ,
+        viewZYTip: yTipViewZ,
+        screenX: { x: physXMapped.x, y: physXMapped.y },
+        screenY: { x: physYMapped.x, y: physYMapped.y },
+        screenZ: { x: physZMapped.x, y: physZMapped.y }
+      };
+    },
+    applyGate: (gate) => applyGate(gate)
+  };
   
   return () => {
     resizeObserver.disconnect();
