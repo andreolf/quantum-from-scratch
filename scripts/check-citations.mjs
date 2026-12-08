@@ -9,7 +9,7 @@ const __dirname = path.dirname(__filename);
 
 // Citation patterns
 const ARXIV_PATTERN = /arXiv:(\d{4}\.\d{4,5}|[a-z\-]+\/\d{7})/gi;
-const DOI_PATTERN = /doi:(10\.\d{4,}\/[^\s\)]+)/gi;
+const DOI_PATTERN = /doi:(10\.\d{4,}\/[^\s\)\]]+)/gi;
 const TITLE_PATTERN = /"([^"]+)"/g;
 
 let matched = 0;
@@ -17,9 +17,29 @@ let mismatched = 0;
 let unchecked = 0;
 let errors = 0;
 
+async function sleep(ms) {
+  return new Promise(resolve => setTimeout(resolve, ms));
+}
+
+async function fetchWithRetry(url, maxRetries = 3) {
+  for (let attempt = 1; attempt <= maxRetries; attempt++) {
+    try {
+      const response = await fetch(url);
+      if (!response.ok && attempt < maxRetries) {
+        await sleep(3000);
+        continue;
+      }
+      return response;
+    } catch (err) {
+      if (attempt === maxRetries) throw err;
+      await sleep(3000);
+    }
+  }
+}
+
 async function checkArxiv(arxivId, context) {
   try {
-    const response = await fetch(`https://export.arxiv.org/api/query?id_list=${arxivId}`);
+    const response = await fetchWithRetry(`https://export.arxiv.org/api/query?id_list=${arxivId}`);
     const xml = await response.text();
     
     const titleMatch = xml.match(/<title[^>]*>([^<]+)<\/title>/);
@@ -44,7 +64,7 @@ async function checkArxiv(arxivId, context) {
 
 async function checkDoi(doi, context) {
   try {
-    const response = await fetch(`https://api.crossref.org/works/${doi}`);
+    const response = await fetchWithRetry(`https://api.crossref.org/works/${doi}`);
     const data = await response.json();
     
     if (!data.message) {
@@ -139,8 +159,8 @@ async function checkFile(filepath) {
       matched++;
     }
     
-    // Rate limiting
-    await new Promise(resolve => setTimeout(resolve, 300));
+    // Rate limiting: 3s delay
+    await sleep(3000);
   }
   
   // Check DOI citations
@@ -177,8 +197,8 @@ async function checkFile(filepath) {
       matched++;
     }
     
-    // Rate limiting
-    await new Promise(resolve => setTimeout(resolve, 300));
+    // Rate limiting: 3s delay
+    await sleep(3000);
   }
 }
 
