@@ -332,7 +332,7 @@ test.describe('All labs render at 360px', () => {
 });
 
 test.describe('Course page (#/course)', () => {
-  test('Shows all 10 phases and 120 lesson links with correct titles', async ({ page }) => {
+  test('Shows all phases and lesson links with correct titles', async ({ page }) => {
     let requestCount = 0;
     page.on('request', request => {
       const url = request.url();
@@ -375,7 +375,7 @@ test.describe('Course page (#/course)', () => {
     
     // Check that phase test links exist
     const testLinks = page.locator('a[href^="#/test/p"]');
-    await expect(testLinks).toHaveCount(10);
+    await expect(testLinks).toHaveCount(expectedPhases);
     
     // Verify lesson titles match the JSON files
     // (courseIndex already loaded above)
