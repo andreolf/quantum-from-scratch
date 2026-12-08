@@ -91,7 +91,7 @@ export function renderQuiz(container, questions, lessonId) {
       });
       
       const score = answers.filter((a, idx) => a === questions[idx].correct).length;
-      const passed = score >= Math.ceil(questions.length * 0.7);
+      const passed = score >= Math.ceil(questions.length * 0.8);
       const points = passed ? 10 : 0;
       
       const attempts = store.get('quizAttempts') || {};
