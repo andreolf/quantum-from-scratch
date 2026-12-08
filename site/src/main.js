@@ -43,7 +43,7 @@ async function route() {
   } else if (path === '/course') {
     homeView.hidden = true;
     pageView.hidden = false;
-    renderCourse(pageView);
+    await renderCourse(pageView);
   } else if (path === '/roadmap') {
     homeView.hidden = true;
     pageView.hidden = false;

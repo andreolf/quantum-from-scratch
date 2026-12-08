@@ -330,3 +330,51 @@ test.describe('All labs render at 360px', () => {
     });
   }
 });
+
+test.describe('Course page (#/course)', () => {
+  test('Shows all 10 phases and 120 lesson links', async ({ page }) => {
+    await page.goto('#/course');
+    await page.waitForLoadState('networkidle');
+    await page.waitForTimeout(1000);
+    
+    // Check for 10 phases
+    const phases = page.locator('.course-phase');
+    await expect(phases).toHaveCount(10);
+    
+    // Expand all phases to see lessons
+    const toggleButtons = page.locator('.course-phase-toggle');
+    const count = await toggleButtons.count();
+    for (let i = 0; i < count; i++) {
+      await toggleButtons.nth(i).click();
+      await page.waitForTimeout(100);
+    }
+    
+    // Check for 120 lesson links
+    const lessonLinks = page.locator('.course-lesson a');
+    await expect(lessonLinks).toHaveCount(120);
+    
+    // Verify all lesson links resolve (check a sample)
+    const sampleIndices = [0, 30, 60, 90, 119]; // Sample across all phases
+    for (const idx of sampleIndices) {
+      const href = await lessonLinks.nth(idx).getAttribute('href');
+      expect(href).toMatch(/^#\/learn\/p\d{2}-l\d{2}$/);
+    }
+    
+    // Check that phase test links exist
+    const testLinks = page.locator('a[href^="#/test/p"]');
+    await expect(testLinks).toHaveCount(10);
+  });
+});
+
+test.describe('Course page responsive', () => {
+  test.use({ viewport: { width: 360, height: 640 } });
+  
+  test('Course page has no horizontal overflow at 360px', async ({ page }) => {
+    await page.goto('#/course');
+    await page.waitForLoadState('networkidle');
+    await page.waitForTimeout(1000);
+    
+    const docWidth = await page.evaluate(() => document.documentElement.scrollWidth);
+    expect(docWidth).toBeLessThanOrEqual(360);
+  });
+});
