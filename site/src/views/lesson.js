@@ -27,14 +27,14 @@ function preprocessMath(markdown) {
   
   // Replace display math $$...$$ (must come before inline to avoid conflicts)
   markdown = markdown.replace(/\$\$([^\$]+?)\$\$/g, (match, tex) => {
-    const id = `__MATH_DISPLAY_${mathId++}__`;
+    const id = `\u0000QFSMATHDSP${mathId++}\u0000`;
     mathStore.set(id, { tex, displayMode: true });
     return id;
   });
   
   // Replace inline math $...$
   markdown = markdown.replace(/\$([^\$\n]+?)\$/g, (match, tex) => {
-    const id = `__MATH_INLINE_${mathId++}__`;
+    const id = `\u0000QFSMATHINL${mathId++}\u0000`;
     mathStore.set(id, { tex, displayMode: false });
     return id;
   });
@@ -43,7 +43,7 @@ function preprocessMath(markdown) {
 }
 
 function restoreMath(html) {
-  return html.replace(/__MATH_(DISPLAY|INLINE)_(\d+)__/g, (match) => {
+  return html.replace(/\u0000QFSMATH(DSP|INL)(\d+)\u0000/g, (match) => {
     const entry = mathStore.get(match);
     if (!entry) return match;
     try {
