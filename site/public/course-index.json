@@ -1,0 +1,564 @@
+{
+  "phases": [
+    {
+      "id": 0,
+      "title": "Orientation",
+      "desc": "What quantum computers are, how the course works, the roadmap",
+      "lessonCount": 7,
+      "lessons": [
+        {
+          "id": "p00-l01",
+          "title": "What a quantum computer is (and isn't)"
+        },
+        {
+          "id": "p00-l02",
+          "title": "Bits, probabilities and why \"both 0 and 1\" is misleading"
+        },
+        {
+          "id": "p00-l03",
+          "title": "How this course works"
+        },
+        {
+          "id": "p00-l04",
+          "title": "The hype filter: reading a quantum headline"
+        },
+        {
+          "id": "p00-l05",
+          "title": "Is quantum relevant to me as a software developer?"
+        },
+        {
+          "id": "p00-l06",
+          "title": "Your toolkit: the in-page simulator, Quirk, optional Python"
+        },
+        {
+          "id": "p00-l07",
+          "title": "The roadmap: what to learn, in what order"
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "title": "Complex numbers",
+      "desc": "Polar form, Euler's formula, phases and the unit circle",
+      "lessonCount": 11,
+      "lessons": [
+        {
+          "id": "p01-l01",
+          "title": "Can I skip this? Complex numbers self-check"
+        },
+        {
+          "id": "p01-l02",
+          "title": "Why we need √−1"
+        },
+        {
+          "id": "p01-l03",
+          "title": "The complex plane"
+        },
+        {
+          "id": "p01-l04",
+          "title": "Adding and multiplying"
+        },
+        {
+          "id": "p01-l05",
+          "title": "Magnitude and conjugate"
+        },
+        {
+          "id": "p01-l06",
+          "title": "Polar form"
+        },
+        {
+          "id": "p01-l07",
+          "title": "Euler's formula without fear"
+        },
+        {
+          "id": "p01-l08",
+          "title": "Multiplying = rotating"
+        },
+        {
+          "id": "p01-l09",
+          "title": "Phases and the unit circle"
+        },
+        {
+          "id": "p01-l10",
+          "title": "Roots of unity (setup for the QFT)"
+        },
+        {
+          "id": "p01-l11",
+          "title": "Practice set"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Linear algebra",
+      "desc": "Vectors, matrices, unitaries, Hermitians, tensor products, bra-ket",
+      "lessonCount": 15,
+      "lessons": [
+        {
+          "id": "p02-l01",
+          "title": "Can I skip this? Linear algebra self-check"
+        },
+        {
+          "id": "p02-l02",
+          "title": "Vectors as arrows and lists"
+        },
+        {
+          "id": "p02-l03",
+          "title": "Complex vectors"
+        },
+        {
+          "id": "p02-l04",
+          "title": "Inner products and length"
+        },
+        {
+          "id": "p02-l05",
+          "title": "Orthogonality and bases"
+        },
+        {
+          "id": "p02-l06",
+          "title": "Matrices as machines"
+        },
+        {
+          "id": "p02-l07",
+          "title": "Matrix × vector"
+        },
+        {
+          "id": "p02-l08",
+          "title": "Matrix × matrix (order matters)"
+        },
+        {
+          "id": "p02-l09",
+          "title": "Unitary matrices: rotations that keep length"
+        },
+        {
+          "id": "p02-l10",
+          "title": "Hermitian matrices and observables"
+        },
+        {
+          "id": "p02-l11",
+          "title": "Eigenvalues and eigenvectors"
+        },
+        {
+          "id": "p02-l12",
+          "title": "Dirac notation (bra-ket)"
+        },
+        {
+          "id": "p02-l13",
+          "title": "Tensor products"
+        },
+        {
+          "id": "p02-l14",
+          "title": "Outer products and projectors"
+        },
+        {
+          "id": "p02-l15",
+          "title": "Practice set: Linear algebra"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "One qubit",
+      "desc": "Amplitudes, superposition, measurement, the Bloch sphere",
+      "lessonCount": 14,
+      "lessons": [
+        {
+          "id": "p03-l01",
+          "title": "The qubit as a unit vector"
+        },
+        {
+          "id": "p03-l02",
+          "title": "Amplitudes vs probabilities"
+        },
+        {
+          "id": "p03-l03",
+          "title": "Common misconceptions: superposition"
+        },
+        {
+          "id": "p03-l04",
+          "title": "The Born rule"
+        },
+        {
+          "id": "p03-l05",
+          "title": "Measurement collapses the state"
+        },
+        {
+          "id": "p03-l06",
+          "title": "Measuring in other bases"
+        },
+        {
+          "id": "p03-l07",
+          "title": "Common misconceptions: measurement"
+        },
+        {
+          "id": "p03-l08",
+          "title": "Global vs relative phase"
+        },
+        {
+          "id": "p03-l09",
+          "title": "The Bloch sphere"
+        },
+        {
+          "id": "p03-l10",
+          "title": "Poles, equator and the |+⟩/|−⟩ states"
+        },
+        {
+          "id": "p03-l11",
+          "title": "Why you can't read amplitudes directly"
+        },
+        {
+          "id": "p03-l12",
+          "title": "Sampling and shots"
+        },
+        {
+          "id": "p03-l13",
+          "title": "Classical randomness vs superposition"
+        },
+        {
+          "id": "p03-l14",
+          "title": "Practice set"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Single-qubit gates",
+      "desc": "X, Z, Y, Hadamard, S, T, rotations",
+      "lessonCount": 12,
+      "lessons": [
+        {
+          "id": "p04-l01",
+          "title": "Gates are unitaries"
+        },
+        {
+          "id": "p04-l02",
+          "title": "X (the quantum NOT)"
+        },
+        {
+          "id": "p04-l03",
+          "title": "Z and phase flips"
+        },
+        {
+          "id": "p04-l04",
+          "title": "Y"
+        },
+        {
+          "id": "p04-l05",
+          "title": "Hadamard"
+        },
+        {
+          "id": "p04-l06",
+          "title": "S and T"
+        },
+        {
+          "id": "p04-l07",
+          "title": "Rotation gates Rx, Ry, Rz"
+        },
+        {
+          "id": "p04-l08",
+          "title": "Gates as rotations on the Bloch sphere"
+        },
+        {
+          "id": "p04-l09",
+          "title": "Composing gates"
+        },
+        {
+          "id": "p04-l10",
+          "title": "HZH = X and other identities"
+        },
+        {
+          "id": "p04-l11",
+          "title": "Any single-qubit gate from rotations"
+        },
+        {
+          "id": "p04-l12",
+          "title": "Practice set"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Many qubits and circuits",
+      "desc": "CNOT, controlled gates, universal sets, circuit depth",
+      "lessonCount": 12,
+      "lessons": [
+        {
+          "id": "p05-l01",
+          "title": "Two qubits, four amplitudes"
+        },
+        {
+          "id": "p05-l02",
+          "title": "Reading a circuit diagram"
+        },
+        {
+          "id": "p05-l03",
+          "title": "CNOT"
+        },
+        {
+          "id": "p05-l04",
+          "title": "CZ and controlled gates"
+        },
+        {
+          "id": "p05-l05",
+          "title": "SWAP"
+        },
+        {
+          "id": "p05-l06",
+          "title": "Toffoli and reversible classical logic"
+        },
+        {
+          "id": "p05-l07",
+          "title": "Measuring part of a system"
+        },
+        {
+          "id": "p05-l08",
+          "title": "Universal gate sets"
+        },
+        {
+          "id": "p05-l09",
+          "title": "Circuit depth and width"
+        },
+        {
+          "id": "p05-l10",
+          "title": "Why simulating n qubits needs 2ⁿ numbers"
+        },
+        {
+          "id": "p05-l11",
+          "title": "Building your first circuit inline"
+        },
+        {
+          "id": "p05-l12",
+          "title": "Practice set"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "title": "Entanglement",
+      "desc": "Bell states, no-cloning, the CHSH game, teleportation, QKD",
+      "lessonCount": 13,
+      "lessons": [
+        {
+          "id": "p06-l01",
+          "title": "Product vs entangled states"
+        },
+        {
+          "id": "p06-l02",
+          "title": "Bell states"
+        },
+        {
+          "id": "p06-l03",
+          "title": "Correlations that aren't signals"
+        },
+        {
+          "id": "p06-l04",
+          "title": "Common misconceptions: entanglement"
+        },
+        {
+          "id": "p06-l05",
+          "title": "No-cloning"
+        },
+        {
+          "id": "p06-l06",
+          "title": "The CHSH game"
+        },
+        {
+          "id": "p06-l07",
+          "title": "Bell tests in the lab (2022 Nobel)"
+        },
+        {
+          "id": "p06-l08",
+          "title": "ETH Zurich's 30-metre superconducting Bell test (2023)"
+        },
+        {
+          "id": "p06-l09",
+          "title": "Superdense coding"
+        },
+        {
+          "id": "p06-l10",
+          "title": "Teleportation, step by step"
+        },
+        {
+          "id": "p06-l11",
+          "title": "Entanglement as a resource"
+        },
+        {
+          "id": "p06-l12",
+          "title": "Quantum key distribution, the intuition (BB84)"
+        },
+        {
+          "id": "p06-l13",
+          "title": "Practice set"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "title": "Interference and first algorithms",
+      "desc": "Oracles, phase kickback, Deutsch-Jozsa, Bernstein-Vazirani, Simon",
+      "lessonCount": 10,
+      "lessons": [
+        {
+          "id": "p07-l01",
+          "title": "Interference: amplitudes add, probabilities don't"
+        },
+        {
+          "id": "p07-l02",
+          "title": "The Mach-Zehnder picture"
+        },
+        {
+          "id": "p07-l03",
+          "title": "Oracles and phase kickback"
+        },
+        {
+          "id": "p07-l04",
+          "title": "Deutsch's problem"
+        },
+        {
+          "id": "p07-l05",
+          "title": "Deutsch-Jozsa"
+        },
+        {
+          "id": "p07-l06",
+          "title": "Bernstein-Vazirani"
+        },
+        {
+          "id": "p07-l07",
+          "title": "Simon's problem"
+        },
+        {
+          "id": "p07-l08",
+          "title": "Query complexity in plain words"
+        },
+        {
+          "id": "p07-l09",
+          "title": "What \"speedup\" means (and doesn't)"
+        },
+        {
+          "id": "p07-l10",
+          "title": "Practice set"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "title": "Grover's search",
+      "desc": "Unstructured search, inversion about the mean, √N speedup",
+      "lessonCount": 11,
+      "lessons": [
+        {
+          "id": "p08-l01",
+          "title": "Unstructured search"
+        },
+        {
+          "id": "p08-l02",
+          "title": "The oracle marks the answer"
+        },
+        {
+          "id": "p08-l03",
+          "title": "Inversion about the mean"
+        },
+        {
+          "id": "p08-l04",
+          "title": "The geometry of Grover (a rotation)"
+        },
+        {
+          "id": "p08-l05",
+          "title": "How many iterations"
+        },
+        {
+          "id": "p08-l06",
+          "title": "Overshooting"
+        },
+        {
+          "id": "p08-l07",
+          "title": "Common misconceptions: Grover"
+        },
+        {
+          "id": "p08-l08",
+          "title": "Multiple solutions"
+        },
+        {
+          "id": "p08-l09",
+          "title": "√N is optimal"
+        },
+        {
+          "id": "p08-l10",
+          "title": "What Grover means for keys and hashes"
+        },
+        {
+          "id": "p08-l11",
+          "title": "Practice set: Grover's algorithm"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "title": "QFT, phase estimation and Shor",
+      "desc": "The quantum Fourier transform, factoring, discrete logs",
+      "lessonCount": 15,
+      "lessons": [
+        {
+          "id": "p09-l01",
+          "title": "Periodicity everywhere"
+        },
+        {
+          "id": "p09-l02",
+          "title": "The discrete Fourier transform, gently"
+        },
+        {
+          "id": "p09-l03",
+          "title": "The quantum Fourier transform"
+        },
+        {
+          "id": "p09-l04",
+          "title": "The QFT circuit"
+        },
+        {
+          "id": "p09-l05",
+          "title": "Phase estimation"
+        },
+        {
+          "id": "p09-l06",
+          "title": "Modular arithmetic refresher"
+        },
+        {
+          "id": "p09-l07",
+          "title": "Factoring → period finding"
+        },
+        {
+          "id": "p09-l08",
+          "title": "Shor's algorithm end to end"
+        },
+        {
+          "id": "p09-l09",
+          "title": "Common misconceptions: Shor"
+        },
+        {
+          "id": "p09-l10",
+          "title": "Continued fractions (just enough)"
+        },
+        {
+          "id": "p09-l11",
+          "title": "Factoring 15 in 2001 with 7 nuclear spins"
+        },
+        {
+          "id": "p09-l12",
+          "title": "Discrete logarithms: the other problem Shor solves"
+        },
+        {
+          "id": "p09-l13",
+          "title": "Resource estimates: from 20 million to under a million qubits"
+        },
+        {
+          "id": "p09-l14",
+          "title": "What Shor does *not* break"
+        },
+        {
+          "id": "p09-l15",
+          "title": "Practice set: QFT and Shor"
+        }
+      ]
+    }
+  ]
+}
