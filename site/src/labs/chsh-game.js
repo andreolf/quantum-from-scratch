@@ -61,19 +61,27 @@ export function mountCHSHLab(container, options = {}) {
       const x = Math.random() < 0.5 ? 0 : 1;
       const y = Math.random() < 0.5 ? 0 : 1;
       
-      // Quantum strategy with entanglement
+      // Optimal quantum strategy angles
+      // Alice: 0 for x=0, π/4 for x=1
+      // Bob: π/8 for y=0, -π/8 for y=1
       const theta_a = x === 0 ? 0 : Math.PI / 4;
       const theta_b = y === 0 ? Math.PI / 8 : -Math.PI / 8;
       
+      // For Bell state |Φ⁺⟩ = (|00⟩ + |11⟩)/√2
+      // P(same outcome) = cos²((θ_A - θ_B)/2)
+      const angleDiff = theta_a - theta_b;
+      const pSame = Math.pow(Math.cos(angleDiff / 2), 2);
+      
+      // Sample correlated outcomes from the Bell state
       const r = Math.random();
-      const a = r < Math.pow(Math.cos((theta_a - theta_b) / 2), 2) ? 0 : 1;
-      const b = Math.random() < 0.5 ? 0 : 1;
+      const sameOutcome = r < pSame;
+      const a = Math.random() < 0.5 ? 0 : 1; // Alice's random measurement
+      const b = sameOutcome ? a : (1 - a); // Bob's outcome correlated via entanglement
       
       const target = x & y;
       const result = a ^ b;
       
-      // Approximate quantum advantage
-      if (result === target || Math.random() < 0.1) quantumWins++;
+      if (result === target) quantumWins++;
       quantumGames++;
     }
     
