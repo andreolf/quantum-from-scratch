@@ -90,7 +90,7 @@ export function mountDilutionFridgeLab(container) {
   // Orbit controls (mouse/touch)
   let isDragging = false;
   let lastX = 0, lastY = 0;
-  let rotationY = 0, rotationX = 0.3;
+  let rotationY = 0, rotationX = 1.2; // Start at a more side-on angle (was 0.3)
 
   canvas.addEventListener('mousedown', e => {
     isDragging = true;
