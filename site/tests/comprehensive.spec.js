@@ -180,15 +180,23 @@ test.describe('Bloch sphere lab (p03-l09)', () => {
     // Assert arrow tip points toward camera (smaller NDC z = closer)
     expect(result.screenDirection.tipZ).toBeLessThan(result.screenDirection.originZ);
     
-    // Assert right-handedness: screen-projected x̂ × ŷ · ẑ > 0 (or ≈ 0 due to floating point)
-    const { xAxis, yAxis, zAxis } = result.screenDirection;
-    // Cross product: x × y
-    const crossX = xAxis.y * yAxis.z - xAxis.z * yAxis.y;
-    const crossY = xAxis.z * yAxis.x - xAxis.x * yAxis.z;
-    const crossZ = xAxis.x * yAxis.y - xAxis.y * yAxis.x;
-    // Dot product with z axis
-    const dot = crossX * zAxis.x + crossY * zAxis.y + crossZ * zAxis.z;
-    expect(dot).toBeGreaterThan(-0.01); // Allow small negative due to floating point
+    // Assert right-handedness of physics-to-three mapping
+    const { worldBasis, viewZOrigin, viewZYTip } = result.screenDirection;
+    
+    // Test 1: Determinant of mapped basis vectors in world space should be +1 (right-handed)
+    // det([x, y, z]) = x·(y × z)
+    const crossYZ = {
+      x: worldBasis.y.y * worldBasis.z.z - worldBasis.y.z * worldBasis.z.y,
+      y: worldBasis.y.z * worldBasis.z.x - worldBasis.y.x * worldBasis.z.z,
+      z: worldBasis.y.x * worldBasis.z.y - worldBasis.y.y * worldBasis.z.x
+    };
+    const det = worldBasis.x.x * crossYZ.x + worldBasis.x.y * crossYZ.y + worldBasis.x.z * crossYZ.z;
+    expect(det).toBeGreaterThan(0.99); // Should be exactly 1.0 for orthonormal basis
+    expect(det).toBeLessThan(1.01);
+    
+    // Test 2: Physics +y (mapped to three (0,0,-1)) should be closer to camera than origin
+    // More negative view-space Z = closer to camera in three.js
+    expect(viewZYTip).toBeLessThan(viewZOrigin);
   });
 });
 

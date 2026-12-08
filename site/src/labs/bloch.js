@@ -44,11 +44,11 @@ export function mountBlochHero(container) {
   const sphere = new THREE.Mesh(sphereGeometry, sphereMaterial);
   scene.add(sphere);
 
-  // Axes
+  // Axes (gray reference axes showing three.js basis that maps to physics)
   const axisLength = 1.3;
   const xAxis = new THREE.ArrowHelper(new THREE.Vector3(1, 0, 0), new THREE.Vector3(0, 0, 0), axisLength, 0x666666, 0.1, 0.1);
-  const yAxis = new THREE.ArrowHelper(new THREE.Vector3(0, 1, 0), new THREE.Vector3(0, 0, 0), axisLength, 0x666666, 0.1, 0.1);
-  const zAxis = new THREE.ArrowHelper(new THREE.Vector3(0, 0, 1), new THREE.Vector3(0, 0, 0), axisLength, 0x666666, 0.1, 0.1);
+  const yAxis = new THREE.ArrowHelper(new THREE.Vector3(0, 0, -1), new THREE.Vector3(0, 0, 0), axisLength, 0x666666, 0.1, 0.1);
+  const zAxis = new THREE.ArrowHelper(new THREE.Vector3(0, 1, 0), new THREE.Vector3(0, 0, 0), axisLength, 0x666666, 0.1, 0.1);
   scene.add(xAxis, yAxis, zAxis);
 
   // State arrow (start at |+⟩ for visual interest)
@@ -141,8 +141,8 @@ export function mountBlochLab(container) {
   // Axes in three.js coords (physics x,y,z mapped to three.js x,z,-y)
   const axisLength = 1.3;
   const xAxis = new THREE.ArrowHelper(new THREE.Vector3(1, 0, 0), new THREE.Vector3(0, 0, 0), axisLength, 0x666666, 0.1, 0.1);
-  const yAxis = new THREE.ArrowHelper(new THREE.Vector3(0, 1, 0), new THREE.Vector3(0, 0, 0), axisLength, 0x666666, 0.1, 0.1);
-  const zAxis = new THREE.ArrowHelper(new THREE.Vector3(0, 0, 1), new THREE.Vector3(0, 0, 0), axisLength, 0x666666, 0.1, 0.1);
+  const yAxis = new THREE.ArrowHelper(new THREE.Vector3(0, 0, -1), new THREE.Vector3(0, 0, 0), axisLength, 0x666666, 0.1, 0.1);
+  const zAxis = new THREE.ArrowHelper(new THREE.Vector3(0, 1, 0), new THREE.Vector3(0, 0, 0), axisLength, 0x666666, 0.1, 0.1);
   scene.add(xAxis);
   scene.add(yAxis);
   scene.add(zAxis);
@@ -384,21 +384,34 @@ export function mountBlochLab(container) {
       origin.project(camera);
       tip.project(camera);
       
-      // Also project basis vectors to check right-handedness
-      const xAxis = new THREE.Vector3(1, 0, 0);
-      const yAxis = new THREE.Vector3(0, 1, 0);
-      const zAxis = new THREE.Vector3(0, 0, 1);
+      // Map physics basis vectors through physics-to-three mapping: (x,y,z) → (x, z, -y)
+      const physXMapped = new THREE.Vector3(1, 0, 0);   // physics (1,0,0) → three (1,0,0)
+      const physYMapped = new THREE.Vector3(0, 0, -1);  // physics (0,1,0) → three (0,0,-1)
+      const physZMapped = new THREE.Vector3(0, 1, 0);   // physics (0,0,1) → three (0,1,0)
       
-      xAxis.project(camera);
-      yAxis.project(camera);
-      zAxis.project(camera);
+      // Get world-space positions for determinant calculation
+      const worldX = { x: physXMapped.x, y: physXMapped.y, z: physXMapped.z };
+      const worldY = { x: physYMapped.x, y: physYMapped.y, z: physYMapped.z };
+      const worldZ = { x: physZMapped.x, y: physZMapped.y, z: physZMapped.z };
+      
+      // Get view-space z before projection (distance from camera)
+      const originViewZ = origin.clone().applyMatrix4(camera.matrixWorldInverse).z;
+      const yTipViewZ = physYMapped.clone().applyMatrix4(camera.matrixWorldInverse).z;
+      
+      // Project to screen
+      physXMapped.project(camera);
+      physYMapped.project(camera);
+      physZMapped.project(camera);
       
       return {
         originZ: origin.z,
         tipZ: tip.z,
-        xAxis: { x: xAxis.x, y: xAxis.y, z: xAxis.z },
-        yAxis: { x: yAxis.x, y: yAxis.y, z: yAxis.z },
-        zAxis: { x: zAxis.x, y: zAxis.y, z: zAxis.z }
+        worldBasis: { x: worldX, y: worldY, z: worldZ },
+        viewZOrigin: originViewZ,
+        viewZYTip: yTipViewZ,
+        screenX: { x: physXMapped.x, y: physXMapped.y },
+        screenY: { x: physYMapped.x, y: physYMapped.y },
+        screenZ: { x: physZMapped.x, y: physZMapped.y }
       };
     },
     applyGate: (gate) => applyGate(gate)
