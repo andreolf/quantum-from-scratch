@@ -377,11 +377,8 @@ test.describe('Course page (#/course)', () => {
     const testLinks = page.locator('a[href^="#/test/p"]');
     await expect(testLinks).toHaveCount(10);
     
-    // Verify ALL 120 lesson titles match the JSON files
-    const courseIndex = await page.evaluate(async () => {
-      const response = await fetch('course-index.json');
-      return await response.json();
-    });
+    // Verify lesson titles match the JSON files
+    // (courseIndex already loaded above)
     
     for (const phase of courseIndex.phases) {
       for (const lesson of phase.lessons) {
