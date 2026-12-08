@@ -293,7 +293,10 @@ export function mountCircuitBuilder(container) {
 
   // Update histogram
   function updateHistogram() {
-    histCtx.clearRect(0, 0, histCanvas.width, histCanvas.height);
+    const logicalWidth = parseInt(histCanvas.style.width);
+    const logicalHeight = parseInt(histCanvas.style.height);
+    
+    histCtx.clearRect(0, 0, logicalWidth, logicalHeight);
     
     const entries = Object.entries(measurements).sort((a, b) => 
       parseInt(a[0], 2) - parseInt(b[0], 2)
@@ -302,12 +305,12 @@ export function mountCircuitBuilder(container) {
     if (entries.length === 0) return;
     
     const maxCount = Math.max(...entries.map(([_, count]) => count));
-    const barWidth = histCanvas.width / entries.length;
+    const barWidth = logicalWidth / entries.length;
     
     entries.forEach(([bitstring, count], idx) => {
-      const height = (count / maxCount) * (histCanvas.height - 40);
+      const height = (count / maxCount) * (logicalHeight - 40);
       const x = idx * barWidth;
-      const y = histCanvas.height - height - 20;
+      const y = logicalHeight - height - 20;
       
       // Bar
       histCtx.fillStyle = HIGHLIGHTER;
@@ -317,7 +320,7 @@ export function mountCircuitBuilder(container) {
       histCtx.fillStyle = BLACK;
       histCtx.font = '12px Archivo, sans-serif';
       histCtx.textAlign = 'center';
-      histCtx.fillText(bitstring, x + barWidth/2, histCanvas.height - 5);
+      histCtx.fillText(bitstring, x + barWidth/2, logicalHeight - 5);
       histCtx.fillText(count.toString(), x + barWidth/2, y - 5);
     });
   }
@@ -485,6 +488,7 @@ export function mountCircuitBuilder(container) {
       stateVector = new Array(Math.pow(2, numQubits)).fill(0);
       stateVector[0] = 1;
       measurements = {};
+      resizeCanvas();
       drawCircuit();
       updateAmplitudes();
       histCtx.clearRect(0, 0, histCanvas.width, histCanvas.height);
