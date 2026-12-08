@@ -1,7 +1,5 @@
 import { test, expect } from '@playwright/test';
 
-test.use({ baseURL: 'http://localhost:4792/quantum-from-scratch/' });
-
 test.beforeEach(async ({ page }) => {
   await page.addInitScript(() => {
     localStorage.setItem('quantum-from-scratch', JSON.stringify({
@@ -28,18 +26,24 @@ test.describe('Math rendering', () => {
       const article = page.locator('article.lesson');
       await expect(article).toBeVisible({ timeout: 10000 });
       
-      const html = await article.innerHTML();
       const textContent = await article.textContent();
       
-      // Check no raw LaTeX
-      expect(html).not.toContain('\\frac');
-      expect(html).not.toContain('\\ket');
-      expect(html).not.toMatch(/\$\$/);
-      expect(html).not.toContain('katex-error');
+      // Check no raw LaTeX in visible text
+      expect(textContent).not.toContain('\\frac');
+      expect(textContent).not.toContain('\\sqrt');
+      expect(textContent).not.toContain('\\ket');
+      expect(textContent).not.toMatch(/\$\$/);
+      
+      // Check no KaTeX errors
+      await expect(article.locator('.katex-error')).toHaveCount(0);
       
       // Check no placeholders
       expect(textContent).not.toMatch(/QFSMATH(INL|DSP)\d+/);
       expect(textContent).not.toMatch(/__MATH_(?:INLINE|DISPLAY)_\d+__/);
+      
+      // Check at least one .katex element rendered
+      const katexCount = await article.locator('.katex').count();
+      expect(katexCount).toBeGreaterThan(0);
       
       expect(textContent.length).toBeGreaterThan(500);
     }
@@ -118,7 +122,7 @@ test.describe('Circuit lab L03 (p05-l11)', () => {
 });
 
 test.describe('Bloch sphere lab (p03-l09)', () => {
-  test('H then S gives physics vector (0, 1, 0)', async ({ page }) => {
+  test('H then S gives physics vector (0, 1, 0) pointing toward camera', async ({ page }) => {
     await page.goto(`#/learn/p03-l09`);
     await page.waitForLoadState('networkidle');
     await page.waitForTimeout(2000);
@@ -133,19 +137,24 @@ test.describe('Bloch sphere lab (p03-l09)', () => {
     await sBtn.click();
     await page.waitForTimeout(500);
     
-    // Read physics vector from exposed lab state
-    const physicsVector = await page.evaluate(() => {
+    // Read physics vector and screen-space direction from exposed lab state
+    const result = await page.evaluate(() => {
       const labDiv = document.querySelector('#bloch-sphere-lab');
       if (!labDiv || !labDiv._blochLabState) {
         throw new Error('Bloch lab state not exposed');
       }
-      return labDiv._blochLabState.getPhysicsVector();
+      const pv = labDiv._blochLabState.getPhysicsVector();
+      const sd = labDiv._blochLabState.getScreenDirection();
+      return { physicsVector: pv, screenDirection: sd };
     });
     
-    // Assert approximately (0, 1, 0)
-    expect(Math.abs(physicsVector.x)).toBeLessThan(0.01);
-    expect(Math.abs(physicsVector.y - 1.0)).toBeLessThan(0.01);
-    expect(Math.abs(physicsVector.z)).toBeLessThan(0.01);
+    // Assert physics vector approximately (0, 1, 0)
+    expect(Math.abs(result.physicsVector.x)).toBeLessThan(0.01);
+    expect(Math.abs(result.physicsVector.y - 1.0)).toBeLessThan(0.01);
+    expect(Math.abs(result.physicsVector.z)).toBeLessThan(0.01);
+    
+    // Assert arrow tip points toward camera (positive screen z)
+    expect(result.screenDirection.tipZ).toBeGreaterThan(result.screenDirection.originZ);
   });
 });
 

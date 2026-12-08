@@ -50,7 +50,7 @@ export function mountQFTClockLab(container) {
         <strong style="color: #EEFF41;">How to use:</strong>
         <ul style="margin: 0.5rem 0 0 1.5rem; color: #ccc; font-size: 0.9rem;">
           <li>Each circle is one qubit after QFT</li>
-          <li>The arrow shows the phase: e^(2πijk/N) reduced mod 2π</li>
+          <li>The arrow shows the phase: 2π·j·2^k/N reduced mod 2π</li>
           <li>Different inputs → different rotation patterns</li>
           <li>Try j=0 (all stationary) vs j=2 (alternating phases)</li>
         </ul>
@@ -89,10 +89,12 @@ export function mountQFTClockLab(container) {
     const width = canvas.clientWidth;
     const height = canvas.clientHeight;
     const aspect = width / height;
-    camera.left = -3 * aspect;
-    camera.right = 3 * aspect;
-    camera.top = 2;
-    camera.bottom = -2;
+    // Keep vertical bounds fixed, adjust horizontal for aspect ratio
+    const verticalSize = 2;
+    camera.left = -verticalSize * aspect;
+    camera.right = verticalSize * aspect;
+    camera.top = verticalSize;
+    camera.bottom = -verticalSize;
     camera.updateProjectionMatrix();
     renderer.setSize(width, height);
   });
@@ -156,12 +158,12 @@ export function mountQFTClockLab(container) {
       const arrow = new THREE.Line(arrowGeom, arrowMat);
       group.add(arrow);
 
-      // Arrowhead
+      // Arrowhead (position will be updated in animate loop)
       const headGeom = new THREE.ConeGeometry(0.1, 0.2, 8);
       const headMat = new THREE.MeshBasicMaterial({ color: 0xEEFF41 });
       const head = new THREE.Mesh(headGeom, headMat);
-      head.position.y = 0.6;
-      head.rotation.z = Math.PI;
+      head.position.y = 0.6; // Initial position
+      head.rotation.z = Math.PI; // Initial rotation
       group.add(head);
 
       // Label
@@ -222,7 +224,12 @@ export function mountQFTClockLab(container) {
       
       const clock = clocks[k];
       clock.arrow.rotation.z = -phase; // Rotate arrow
-      clock.head.rotation.z = -phase; // Rotate arrowhead to match arrow direction
+      
+      // Position arrowhead at the rotated arrow tip
+      const arrowLength = 0.6;
+      clock.head.position.x = arrowLength * Math.sin(phase);
+      clock.head.position.y = arrowLength * Math.cos(phase);
+      clock.head.rotation.z = Math.PI - phase; // Point outward from center
     }
   }
 
