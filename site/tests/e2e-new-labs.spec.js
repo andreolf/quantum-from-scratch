@@ -5,7 +5,7 @@ test.describe('New Labs (Release 2) at 360px', () => {
   test.use({ viewport: { width: 360, height: 640 } });
 
   test('L10 Decoherence lab mounts and responds to controls', async ({ page }) => {
-    await page.goto('/#/learn/p10-l02');
+    await page.goto('/#/learn/p10-l03');
     await page.waitForLoadState('networkidle');
     await page.waitForTimeout(2000);
 
@@ -100,7 +100,7 @@ test.describe('New Labs (Release 2) at 360px', () => {
   });
 
   test('L13 Ion trap lab renders 3D and toggles modes', async ({ page }) => {
-    await page.goto('/#/learn/p10-l02');
+    await page.goto('/#/learn/p12-l06');
     await page.waitForLoadState('networkidle');
     await page.waitForTimeout(2000);
 
