@@ -2,6 +2,7 @@ import { store } from '../store.js';
 import { marked } from 'marked';
 import katex from 'katex';
 import { renderQuiz } from '../quiz.js';
+import { scrollBehavior } from '../main.js';
 
 // Lab registry: maps div IDs to dynamic import paths (code-split for performance)
 // Add new labs here for automatic mounting (parallel PRs merge cleanly)
@@ -87,7 +88,14 @@ function buildLessonRail(lessonId, lesson, container) {
     const headings = lessonBody.querySelectorAll('h2, h3');
     headings.forEach((h, idx) => {
       const level = h.tagName.toLowerCase();
-      const text = h.textContent;
+      
+      // Strip KaTeX from TOC labels: get the text content without math annotations
+      let text = h.textContent;
+      const clone = h.cloneNode(true);
+      // Remove all KaTeX elements
+      clone.querySelectorAll('.katex').forEach(el => el.remove());
+      text = clone.textContent.trim() || h.textContent;
+      
       const id = h.id || `heading-${idx}`;
       if (!h.id) h.id = id;
       toc.push({ level, text, id });
@@ -104,21 +112,23 @@ function buildLessonRail(lessonId, lesson, container) {
   const totalInPhase = phaseLessonCounts[phaseNum] || 10;
   const points = store.get('totalPoints') || 0;
   
-  // Build TOC HTML
+  // Build TOC HTML (wrapped in card)
   const tocHtml = toc.length > 0 ? `
-    <h3>On this page</h3>
-    <nav>
-      <ul class="lesson-toc">
-        ${toc.map(h => `
-          <li>
-            <a href="#${h.id}" class="toc-${h.level}" data-toc-id="${h.id}">${h.text}</a>
-          </li>
-        `).join('')}
-      </ul>
-    </nav>
+    <div class="lesson-toc-card">
+      <h3>On this page</h3>
+      <nav>
+        <ul class="lesson-toc">
+          ${toc.map(h => `
+            <li>
+              <a href="#${h.id}" class="toc-${h.level}" data-toc-id="${h.id}">${h.text}</a>
+            </li>
+          `).join('')}
+        </ul>
+      </nav>
+    </div>
   ` : '';
   
-  // Progress HTML
+  // Progress HTML (wrapped in card)
   const progressHtml = `
     <div class="lesson-progress">
       <h3>Progress</h3>
@@ -127,7 +137,7 @@ function buildLessonRail(lessonId, lesson, container) {
     </div>
   `;
   
-  // Key terms (placeholder - would need to be in lesson JSON)
+  // Key terms (wrapped in card)
   const keyTermsHtml = lesson.keyTerms && lesson.keyTerms.length > 0 ? `
     <div class="lesson-key-terms">
       <h3>Key terms</h3>
@@ -139,9 +149,11 @@ function buildLessonRail(lessonId, lesson, container) {
     </div>
   ` : '';
   
-  // Next lesson link
+  // Next lesson link (wrapped in card)
   const nextLessonHtml = lesson.next ? `
-    <a href="#/learn/${lesson.next}" class="lesson-next-link">Next lesson →</a>
+    <div class="lesson-next-card">
+      <a href="#/learn/${lesson.next}" class="lesson-next-link">Next lesson →</a>
+    </div>
   ` : '';
   
   return tocHtml + progressHtml + keyTermsHtml + nextLessonHtml;
@@ -172,7 +184,8 @@ function setupLessonRail(container, lessonId) {
         const depthSwitcher = document.querySelector('.depth-switcher');
         const offset = depthSwitcher ? depthSwitcher.offsetHeight : 60;
         const targetTop = targetEl.getBoundingClientRect().top + window.scrollY - offset - 8;
-        window.scrollTo({ top: targetTop, behavior: 'smooth' });
+        const behavior = scrollBehavior();
+        window.scrollTo({ top: targetTop, behavior });
       }
     }, { signal: lessonAbortController.signal });
   });
@@ -356,8 +369,18 @@ export async function renderLesson(lessonId, container) {
         // Scroll to lesson body after depth switch
         requestAnimationFrame(() => {
           const lessonBody = container.querySelector('.lesson-body');
-          if (lessonBody) {
-            lessonBody.scrollIntoView({ block: 'start', behavior: 'smooth' });
+          const depthSwitcher = document.querySelector('.depth-switcher');
+          if (lessonBody && depthSwitcher) {
+            const switcherHeight = depthSwitcher.offsetHeight;
+            const behavior = scrollBehavior();
+            lessonBody.scrollIntoView({ block: 'start', behavior: 'auto' });
+            window.scrollBy(0, -switcherHeight - 8);
+            
+            // Apply smooth scroll if preferred
+            if (behavior === 'smooth') {
+              lessonBody.scrollIntoView({ block: 'start', behavior: 'smooth' });
+              window.scrollBy({ top: -switcherHeight - 8, behavior: 'smooth' });
+            }
           }
         });
       }, { signal: lessonAbortController.signal });

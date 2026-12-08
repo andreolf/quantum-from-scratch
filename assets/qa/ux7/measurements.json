@@ -1,0 +1,134 @@
+[
+  {
+    "testCase": "p01-l01-go-deeper",
+    "viewport": "1280x800",
+    "error": "locator.click: Timeout 5000ms exceeded.\nCall log:\n  - waiting for locator('[data-depth=\"deeper\"]')\n    - locator resolved to <button class=\"\" data-depth=\"deeper\">Go deeper</button>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is inert\n    - retrying click action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and stable\n      - element is inert\n    - retrying click action\n      - waiting 100ms\n    9 × waiting for element to be visible, enabled and stable\n      - element is inert\n    - retrying click action\n      - waiting 500ms\n    - waiting for element to be visible, enabled and stable\n",
+    "passed": false
+  },
+  {
+    "testCase": "p01-l01-go-deeper",
+    "viewport": "1440x900",
+    "error": "locator.click: Timeout 5000ms exceeded.\nCall log:\n  - waiting for locator('[data-depth=\"deeper\"]')\n    - locator resolved to <button class=\"\" data-depth=\"deeper\">Go deeper</button>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is inert\n    - retrying click action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and stable\n      - element is inert\n    - retrying click action\n      - waiting 100ms\n    10 × waiting for element to be visible, enabled and stable\n       - element is inert\n     - retrying click action\n       - waiting 500ms\n",
+    "passed": false
+  },
+  {
+    "testCase": "p01-l01-go-deeper",
+    "viewport": "1920x1080",
+    "error": "locator.click: Timeout 5000ms exceeded.\nCall log:\n  - waiting for locator('[data-depth=\"deeper\"]')\n    - locator resolved to <button class=\"\" data-depth=\"deeper\">Go deeper</button>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is inert\n    - retrying click action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and stable\n      - element is inert\n    - retrying click action\n      - waiting 100ms\n    9 × waiting for element to be visible, enabled and stable\n      - element is inert\n    - retrying click action\n      - waiting 500ms\n    - waiting for element to be visible, enabled and stable\n",
+    "passed": false
+  },
+  {
+    "testCase": "p01-l01-go-deeper",
+    "viewport": "1024x768",
+    "error": "locator.click: Timeout 5000ms exceeded.\nCall log:\n  - waiting for locator('[data-depth=\"deeper\"]')\n    - locator resolved to <button class=\"\" data-depth=\"deeper\">Go deeper</button>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is inert\n    - retrying click action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and stable\n      - element is inert\n    - retrying click action\n      - waiting 100ms\n    10 × waiting for element to be visible, enabled and stable\n       - element is inert\n     - retrying click action\n       - waiting 500ms\n",
+    "passed": false
+  },
+  {
+    "testCase": "p03-l09-standard",
+    "viewport": "1280x800",
+    "measurements": {
+      "viewportWidth": 1280,
+      "wrapLeft": 60,
+      "wrapRight": 1220,
+      "bodyLeft": 112,
+      "bodyRight": 832,
+      "bodyWidth": 720,
+      "leftMargin": 112,
+      "rightMargin": 448,
+      "marginDiff": 336,
+      "railGap": 56,
+      "railVisible": true,
+      "railLeft": 888,
+      "railWidth": 280
+    },
+    "checks": {
+      "leftMarginGte32": true,
+      "railGap56": true,
+      "centeredWithin8px": false,
+      "noEdgeTouching": true
+    },
+    "passed": false,
+    "screenshot": "/agent/repos/quantum-from-scratch/assets/qa/ux7/p03-l09-standard-1280w.png"
+  },
+  {
+    "testCase": "p03-l09-standard",
+    "viewport": "1440x900",
+    "measurements": {
+      "viewportWidth": 1440,
+      "wrapLeft": 140,
+      "wrapRight": 1300,
+      "bodyLeft": 192,
+      "bodyRight": 912,
+      "bodyWidth": 720,
+      "leftMargin": 192,
+      "rightMargin": 528,
+      "marginDiff": 336,
+      "railGap": 56,
+      "railVisible": true,
+      "railLeft": 968,
+      "railWidth": 280
+    },
+    "checks": {
+      "leftMarginGte32": true,
+      "railGap56": true,
+      "centeredWithin8px": false,
+      "noEdgeTouching": true
+    },
+    "passed": false,
+    "screenshot": "/agent/repos/quantum-from-scratch/assets/qa/ux7/p03-l09-standard-1440w.png"
+  },
+  {
+    "testCase": "p03-l09-standard",
+    "viewport": "1920x1080",
+    "measurements": {
+      "viewportWidth": 1920,
+      "wrapLeft": 380,
+      "wrapRight": 1540,
+      "bodyLeft": 432,
+      "bodyRight": 1152,
+      "bodyWidth": 720,
+      "leftMargin": 432,
+      "rightMargin": 768,
+      "marginDiff": 336,
+      "railGap": 56,
+      "railVisible": true,
+      "railLeft": 1208,
+      "railWidth": 280
+    },
+    "checks": {
+      "leftMarginGte32": true,
+      "railGap56": true,
+      "centeredWithin8px": false,
+      "noEdgeTouching": true
+    },
+    "passed": false,
+    "screenshot": "/agent/repos/quantum-from-scratch/assets/qa/ux7/p03-l09-standard-1920w.png"
+  },
+  {
+    "testCase": "p03-l09-standard",
+    "viewport": "1024x768",
+    "measurements": {
+      "viewportWidth": 1024,
+      "wrapLeft": 0,
+      "wrapRight": 1024,
+      "bodyLeft": 152,
+      "bodyRight": 872,
+      "bodyWidth": 720,
+      "leftMargin": 152,
+      "rightMargin": 152,
+      "marginDiff": 0,
+      "railGap": -872,
+      "railVisible": true,
+      "railLeft": 0,
+      "railWidth": 0
+    },
+    "checks": {
+      "leftMarginGte32": true,
+      "railGap56": false,
+      "centeredWithin8px": true,
+      "noEdgeTouching": true
+    },
+    "passed": false,
+    "screenshot": "/agent/repos/quantum-from-scratch/assets/qa/ux7/p03-l09-standard-1024w.png"
+  }
+]

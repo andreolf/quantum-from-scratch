@@ -2702,17 +2702,43 @@ input[type="range"]::-moz-range-thumb {
   border: none;
 }
 
-/* Lesson desktop right rail (Feature C) */
+/* Lesson layout: Francesco's spec */
+.lesson > .wrap {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding-inline: clamp(20px, 4vw, 48px);
+}
+
 .lesson-rail {
   display: none;
 }
 
+/* Under 900px: standard mobile layout */
+@media (max-width: 899px) {
+  .lesson > .wrap {
+    padding-inline: 20px;
+  }
+}
+
+/* 900px to 1199px: single 720px column centered, rail hidden */
+@media (min-width: 900px) and (max-width: 1199px) {
+  .lesson-body-wrapper {
+    max-width: 720px;
+    margin: 0 auto;
+  }
+}
+
+/* ≥1200px: grid layout with 720px content + 280px rail */
 @media (min-width: 1200px) {
   .lesson > .wrap {
     display: grid;
-    grid-template-columns: 1fr 280px;
-    gap: 2rem;
-    max-width: 1400px;
+    grid-template-columns: minmax(0, 720px) 280px;
+    column-gap: 56px;
+    justify-content: center;
+  }
+  
+  .depth-switcher {
+    grid-column: 1 / 2;
   }
   
   .lesson-body-wrapper {
@@ -2723,13 +2749,29 @@ input[type="range"]::-moz-range-thumb {
     display: block;
     grid-column: 2 / 3;
     position: sticky;
+    top: calc(var(--switcher-h, 60px) + 24px);
     align-self: start;
-    padding: 1.5rem;
+    max-height: calc(100vh - var(--switcher-h, 60px) - 48px);
+    overflow-y: auto;
+  }
+  
+  /* Rail cards: individual card styling */
+  .lesson-toc-card,
+  .lesson-progress,
+  .lesson-key-terms,
+  .lesson-next-card {
+    padding: 20px;
     background: var(--gray-1);
     border-radius: 0.5rem;
     border: 1px solid var(--gray-2);
-    max-height: calc(100vh - var(--switcher-h, 60px) - 32px);
-    overflow-y: auto;
+    margin-bottom: 16px;
+  }
+  
+  .lesson-toc-card:last-child,
+  .lesson-progress:last-child,
+  .lesson-key-terms:last-child,
+  .lesson-next-card:last-child {
+    margin-bottom: 0;
   }
   
   .lesson-rail h3 {
@@ -2741,7 +2783,7 @@ input[type="range"]::-moz-range-thumb {
   .lesson-toc {
     list-style: none;
     padding: 0;
-    margin: 0 0 2rem 0;
+    margin: 0;
   }
   
   .lesson-toc li {
@@ -2776,19 +2818,11 @@ input[type="range"]::-moz-range-thumb {
   }
   
   .lesson-progress {
-    margin-bottom: 2rem;
-    padding: 1rem;
-    background: var(--gray-2);
-    border-radius: 0.5rem;
     font-size: 0.9rem;
   }
   
   .lesson-progress p {
     margin: 0.25rem 0;
-  }
-  
-  .lesson-key-terms {
-    margin-bottom: 2rem;
   }
   
   .lesson-key-terms ul {
@@ -2815,7 +2849,7 @@ input[type="range"]::-moz-range-thumb {
     display: block;
     padding: 0.75rem 1rem;
     background: var(--highlight);
-    color: var(--black);
+    color: #000;
     text-align: center;
     border-radius: 0.5rem;
     text-decoration: none;
@@ -2824,14 +2858,7 @@ input[type="range"]::-moz-range-thumb {
   }
   
   .lesson-next-link:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(238, 255, 65, 0.3);
-  }
-}
-
-@media (min-width: 900px) and (max-width: 1199px) {
-  .lesson-body {
-    max-width: 800px;
-    margin: 0 auto;
+    background: var(--white);
+    color: #000;
   }
 }
