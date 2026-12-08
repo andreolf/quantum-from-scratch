@@ -1,9 +1,18 @@
 import { test, expect } from '@playwright/test';
 
 test.describe('Math rendering', () => {
-  test('No raw dollar signs in rendered lesson HTML', async ({ page }) => {
-    // Test a few lessons that have math
-    const lessonsToTest = ['p01-l02', 'p03-l01', 'p04-l01'];
+  test('No raw dollar signs in rendered lesson HTML (all 120 lessons)', async ({ page }) => {
+    test.setTimeout(300000); // 5 minutes for 120 lessons
+    
+    // Generate all 120 lesson IDs (p00-l01 through p09-l14, varies by phase)
+    const phaseLessonCounts = [7, 13, 10, 11, 11, 11, 11, 10, 11, 14]; // actual counts per phase
+    const lessonsToTest = [];
+    for (let p = 0; p < 10; p++) {
+      for (let l = 1; l <= phaseLessonCounts[p]; l++) {
+        const lessonId = `p${p.toString().padStart(2, '0')}-l${l.toString().padStart(2, '0')}`;
+        lessonsToTest.push(lessonId);
+      }
+    }
     
     for (const lessonId of lessonsToTest) {
       await page.goto(`/#/learn/${lessonId}`);
