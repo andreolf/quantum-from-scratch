@@ -14,8 +14,8 @@ export function mountQFTClockLab(container) {
       </p>
       
       <div class="lab-controls" style="margin-bottom: 1rem;">
-        <label style="display: block; margin-bottom: 0.5rem;">Number of qubits:
-          <select id="qft-n-qubits" style="margin-left: 0.5rem; padding: 0.25rem; background: #222; color: #EEFF41; border: 1px solid #444; border-radius: 4px; font-size: 1rem;">
+        <label style="display: block; margin-bottom: 0.5rem; font-size: 0.9rem;">Number of qubits:
+          <select id="qft-n-qubits" style="margin-left: 0.5rem; padding: 0.5rem; min-height: 44px; background: #222; color: #EEFF41; border: 1px solid #444; border-radius: 4px; font-size: 1rem; max-width: 100%;">
             <option value="1">1 qubit (N=2)</option>
             <option value="2" selected>2 qubits (N=4)</option>
             <option value="3">3 qubits (N=8)</option>
@@ -23,8 +23,8 @@ export function mountQFTClockLab(container) {
           </select>
         </label>
         
-        <label style="display: block; margin-bottom: 0.5rem;">Input basis state |j⟩:
-          <select id="qft-input-state" style="margin-left: 0.5rem; padding: 0.25rem; background: #222; color: #EEFF41; border: 1px solid #444; border-radius: 4px; font-size: 1rem;">
+        <label style="display: block; margin-bottom: 0.5rem; font-size: 0.9rem;">Input basis state |j⟩:
+          <select id="qft-input-state" style="margin-left: 0.5rem; padding: 0.5rem; min-height: 44px; background: #222; color: #EEFF41; border: 1px solid #444; border-radius: 4px; font-size: 1rem; max-width: 100%;">
             <option value="0">|00⟩ (j=0)</option>
             <option value="1">|01⟩ (j=1)</option>
             <option value="2" selected>|10⟩ (j=2)</option>
@@ -33,12 +33,12 @@ export function mountQFTClockLab(container) {
         </label>
         
         <div style="margin-top: 1rem;">
-          <button id="qft-play-pause" style="padding: 0.5rem 1rem; background: #EEFF41; color: #000; border: none; border-radius: 4px; font-weight: bold; cursor: pointer; font-size: 1rem; margin-right: 0.5rem;">▶ Play</button>
-          <button id="qft-reset" style="padding: 0.5rem 1rem; background: #333; color: #EEFF41; border: 1px solid #666; border-radius: 4px; cursor: pointer; font-size: 1rem;">Reset</button>
+          <button id="qft-play-pause" style="min-height: 44px; padding: 0.5rem 1rem; background: #EEFF41; color: #000; border: none; border-radius: 4px; font-weight: bold; cursor: pointer; font-size: 1rem; margin-right: 0.5rem;">▶ Play</button>
+          <button id="qft-reset" style="min-height: 44px; padding: 0.5rem 1rem; background: #333; color: #EEFF41; border: 1px solid #666; border-radius: 4px; cursor: pointer; font-size: 1rem;">Reset</button>
         </div>
       </div>
       
-      <div id="qft-canvas" style="width: 100%; height: 400px; background: #111; border-radius: 8px; position: relative;"></div>
+      <div id="qft-canvas" style="width: 100%; aspect-ratio: 3/2; max-height: 400px; background: #111; border-radius: 8px; position: relative;"></div>
       
       <div class="lab-output" style="margin-top: 1rem; font-family: 'Courier New', monospace; font-size: 0.9rem;">
         <div>Input: |j⟩ = <span id="qft-input-display">|10⟩ (j=2)</span></div>
@@ -78,9 +78,25 @@ export function mountQFTClockLab(container) {
   camera.position.z = 5;
 
   const renderer = new THREE.WebGLRenderer({ antialias: true });
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  renderer.setPixelRatio(dpr);
   renderer.setSize(canvas.clientWidth, canvas.clientHeight);
   renderer.setClearColor(0x111111);
   canvas.appendChild(renderer.domElement);
+  
+  // Handle resize
+  const resizeObserver = new ResizeObserver(() => {
+    const width = canvas.clientWidth;
+    const height = canvas.clientHeight;
+    const aspect = width / height;
+    camera.left = -3 * aspect;
+    camera.right = 3 * aspect;
+    camera.top = 2;
+    camera.bottom = -2;
+    camera.updateProjectionMatrix();
+    renderer.setSize(width, height);
+  });
+  resizeObserver.observe(canvas);
 
   const clocks = [];
 
@@ -239,22 +255,6 @@ export function mountQFTClockLab(container) {
     renderer.render(scene, camera);
   }
   animate();
-
-  // Handle resize
-  const resizeObserver = new ResizeObserver(() => {
-    const width = canvas.clientWidth;
-    const height = canvas.clientHeight;
-    renderer.setSize(width, height);
-    
-    const aspect = width / height;
-    const frustumHeight = 4;
-    camera.top = frustumHeight / 2;
-    camera.bottom = -frustumHeight / 2;
-    camera.left = -(frustumHeight * aspect) / 2;
-    camera.right = (frustumHeight * aspect) / 2;
-    camera.updateProjectionMatrix();
-  });
-  resizeObserver.observe(canvas);
 
   return () => {
     resizeObserver.disconnect();

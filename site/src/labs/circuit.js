@@ -38,9 +38,9 @@ export function mountCircuitBuilder(container) {
         </div>
       </div>
 
-      <div class="circuit-canvas-wrapper">
-        <canvas class="circuit-canvas" width="800" height="400"></canvas>
-        <div class="circuit-hint">Tap a gate, then tap a wire to place it</div>
+      <div class="circuit-canvas-wrapper" style="position: relative; width: 100%; max-width: 800px; margin: 0 auto;">
+        <canvas class="circuit-canvas" style="width: 100%; height: auto; max-width: 800px;"></canvas>
+        <div class="circuit-hint" style="text-align: center; margin-top: 0.5rem; font-size: 0.9rem;">Tap a gate, then tap a wire to place it</div>
       </div>
 
       <div class="circuit-controls">
@@ -80,6 +80,33 @@ export function mountCircuitBuilder(container) {
   const ctx = canvas.getContext('2d');
   const histCanvas = container.querySelector('.histogram-canvas');
   const histCtx = histCanvas.getContext('2d');
+  
+  // Responsive canvas sizing
+  function resizeCanvas() {
+    const wrapper = canvas.parentElement;
+    const width = Math.min(wrapper.clientWidth, 800);
+    const height = width / 2;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    
+    canvas.width = width * dpr;
+    canvas.height = height * dpr;
+    canvas.style.width = `${width}px`;
+    canvas.style.height = `${height}px`;
+    ctx.scale(dpr, dpr);
+    
+    const histWidth = Math.min(wrapper.clientWidth, 400);
+    const histHeight = histWidth / 2;
+    histCanvas.width = histWidth * dpr;
+    histCanvas.height = histHeight * dpr;
+    histCanvas.style.width = `${histWidth}px`;
+    histCanvas.style.height = `${histHeight}px`;
+    histCtx.scale(dpr, dpr);
+    
+    renderCircuit();
+  }
+  
+  const resizeObserver = new ResizeObserver(resizeCanvas);
+  resizeObserver.observe(canvas.parentElement);
 
   // Colors (Signal brand)
   const BLACK = '#000';

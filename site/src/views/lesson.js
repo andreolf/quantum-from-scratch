@@ -125,8 +125,8 @@ export async function renderLesson(lessonId, container) {
     
     // Add phase test button for last lesson of each phase
     const phaseLastLessons = {
-      'p00-l07': 0, 'p01-l13': 1, 'p02-l10': 2, 'p03-l11': 3, 'p04-l11': 4,
-      'p05-l11': 5, 'p06-l11': 6, 'p07-l10': 7, 'p08-l11': 8, 'p09-l14': 9
+      'p00-l07': 0, 'p01-l11': 1, 'p02-l15': 2, 'p03-l14': 3, 'p04-l12': 4,
+      'p05-l12': 5, 'p06-l13': 6, 'p07-l10': 7, 'p08-l11': 8, 'p09-l15': 9
     };
     
     if (phaseLastLessons[lessonId] !== undefined) {

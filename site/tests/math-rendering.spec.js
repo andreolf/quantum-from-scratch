@@ -4,8 +4,8 @@ test.describe('Math rendering', () => {
   test('No raw dollar signs in rendered lesson HTML (all 120 lessons)', async ({ page }) => {
     test.setTimeout(300000); // 5 minutes for 120 lessons
     
-    // Generate all 120 lesson IDs (p00-l01 through p09-l14, varies by phase)
-    const phaseLessonCounts = [7, 13, 10, 11, 11, 11, 11, 10, 11, 14]; // actual counts per phase
+    // Generate all 120 lesson IDs (p00-l01 through p09-l15, varies by phase)
+    const phaseLessonCounts = [7, 11, 15, 14, 12, 12, 13, 10, 11, 15]; // actual counts per phase
     const lessonsToTest = [];
     for (let p = 0; p < 10; p++) {
       for (let l = 1; l <= phaseLessonCounts[p]; l++) {

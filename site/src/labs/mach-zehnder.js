@@ -24,14 +24,25 @@ export function mountMachZehnderLab(container, options = {}) {
   const canvas = container.querySelector('#mz-canvas');
   const ctx = canvas.getContext('2d');
   
-  const dpr = window.devicePixelRatio || 1;
-  const width = presentMode ? 600 : 500;
-  const height = presentMode ? 400 : 300;
-  canvas.width = width * dpr;
-  canvas.height = height * dpr;
-  canvas.style.width = `${width}px`;
-  canvas.style.height = `${height}px`;
-  ctx.scale(dpr, dpr);
+  let width, height;
+  
+  function resizeCanvas() {
+    const containerWidth = canvas.parentElement.clientWidth;
+    width = Math.min(containerWidth, presentMode ? 600 : 500);
+    height = width * (presentMode ? 2/3 : 3/5);
+    
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = width * dpr;
+    canvas.height = height * dpr;
+    canvas.style.width = `${width}px`;
+    canvas.style.height = `${height}px`;
+    ctx.scale(dpr, dpr);
+    
+    draw();
+  }
+  
+  const resizeObserver = new ResizeObserver(resizeCanvas);
+  resizeObserver.observe(canvas.parentElement);
   
   let phase = 0;
   

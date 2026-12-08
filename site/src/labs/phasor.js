@@ -8,13 +8,16 @@ export function mountPhasorLab(container) {
   container.innerHTML = `
     <div class="lab-container" style="max-width: 600px; margin: 2rem auto;">
       <h3>Lab L01: Phasor Playground</h3>
-      <div id="phasor-canvas" style="width: 100%; height: 400px; background: #111; border-radius: 8px; position: relative;"></div>
+      <div id="phasor-canvas" style="width: 100%; aspect-ratio: 1; max-height: 400px; background: #111; border-radius: 8px; position: relative;"></div>
       <div class="lab-controls" style="margin-top: 1rem;">
-        <label>Angle θ: <input type="range" id="phasor-angle" min="0" max="6.28" step="0.01" value="0.785" style="width: 200px;"></label>
-        <span id="phasor-angle-display">0.79</span> rad
-        <br>
-        <label>Magnitude r: <input type="range" id="phasor-mag" min="0.1" max="2" step="0.1" value="1" style="width: 200px; margin-top: 0.5rem;"></label>
-        <span id="phasor-mag-display">1.0</span>
+        <label style="display: block;">Angle θ: 
+          <input type="range" id="phasor-angle" min="0" max="6.28" step="0.01" value="0.785" style="width: 100%; max-width: 300px;">
+          <span id="phasor-angle-display">0.79</span> rad
+        </label>
+        <label style="display: block; margin-top: 0.5rem;">Magnitude r: 
+          <input type="range" id="phasor-mag" min="0.1" max="2" step="0.1" value="1" style="width: 100%; max-width: 300px;">
+          <span id="phasor-mag-display">1.0</span>
+        </label>
       </div>
       <div class="lab-output" style="margin-top: 1rem; font-family: 'Courier New', monospace;">
         <div>z = <span id="phasor-cartesian">0.71 + 0.71i</span></div>
@@ -37,6 +40,8 @@ export function mountPhasorLab(container) {
   camera.position.z = 5;
 
   const renderer = new THREE.WebGLRenderer({ antialias: true });
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  renderer.setPixelRatio(dpr);
   renderer.setSize(canvas.clientWidth, canvas.clientHeight);
   renderer.setClearColor(0x111111);
   canvas.appendChild(renderer.domElement);

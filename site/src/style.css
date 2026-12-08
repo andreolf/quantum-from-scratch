@@ -2112,8 +2112,16 @@ body {
 
 /* Mobile overflow fixes (360px-390px) */
 @media (max-width: 450px) {
+  /* Prevent any horizontal scroll */
+  body, #app, #view-page, .lesson, .wrap {
+    max-width: 100vw !important;
+    overflow-x: hidden !important;
+  }
+  
   .site-head {
     padding: 1rem;
+    max-width: 100vw;
+    box-sizing: border-box;
   }
   
   .site-nav {
@@ -2131,6 +2139,44 @@ body {
   
   .lesson-body {
     padding: 1rem !important;
+    max-width: 100vw !important;
+    box-sizing: border-box !important;
+  }
+  
+  /* Ensure tap targets are at least 44px */
+  .btn, button, select, input[type="button"], input[type="submit"] {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  
+  /* Lab containers must not overflow */
+  .lab-container, .lab, .grover-lab, .chsh-lab, .teleport-lab, .mz-lab, .phasor-playground, .bloch-controls, .circuit-builder {
+    max-width: 100vw !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    padding-left: 0.5rem !important;
+    padding-right: 0.5rem !important;
+    box-sizing: border-box !important;
+    overflow-x: hidden !important;
+  }
+  
+  /* Force all direct children to respect viewport */
+  .lab-container > *, .lab > *, .lesson-body > * {
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  
+  /* Responsive canvases and their wrappers */
+  canvas, .circuit-canvas-wrapper, #bloch-canvas, #phasor-canvas, #qft-canvas, #mz-canvas {
+    max-width: 100% !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  
+  /* Ensure controls wrap */
+  .lab-controls, .grover-controls, .control-row {
+    flex-wrap: wrap !important;
+    max-width: 100% !important;
   }
 }
 

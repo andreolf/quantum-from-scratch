@@ -8,17 +8,17 @@ export function mountBlochLab(container) {
   container.innerHTML = `
     <div class="lab-container" style="max-width: 600px; margin: 2rem auto;">
       <h3>Lab L02: Bloch Sphere</h3>
-      <div id="bloch-canvas" style="width: 100%; height: 400px; background: #111; border-radius: 8px; position: relative; touch-action: none;"></div>
+      <div id="bloch-canvas" style="width: 100%; aspect-ratio: 1; background: #111; border-radius: 8px; position: relative; touch-action: none; max-height: 400px;"></div>
       <div class="lab-controls" style="margin-top: 1rem; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem;">
-        <button class="gate-btn" data-gate="X" style="padding: 0.5rem; background: #333; color: #EEFF41; border: 1px solid #555; border-radius: 4px; cursor: pointer;">X</button>
-        <button class="gate-btn" data-gate="Y" style="padding: 0.5rem; background: #333; color: #EEFF41; border: 1px solid #555; border-radius: 4px; cursor: pointer;">Y</button>
-        <button class="gate-btn" data-gate="Z" style="padding: 0.5rem; background: #333; color: #EEFF41; border: 1px solid #555; border-radius: 4px; cursor: pointer;">Z</button>
-        <button class="gate-btn" data-gate="H" style="padding: 0.5rem; background: #333; color: #EEFF41; border: 1px solid #555; border-radius: 4px; cursor: pointer;">H</button>
-        <button class="gate-btn" data-gate="S" style="padding: 0.5rem; background: #333; color: #EEFF41; border: 1px solid #555; border-radius: 4px; cursor: pointer;">S</button>
-        <button class="gate-btn" data-gate="T" style="padding: 0.5rem; background: #333; color: #EEFF41; border: 1px solid #555; border-radius: 4px; cursor: pointer;">T</button>
-        <button class="gate-btn" data-gate="reset" style="padding: 0.5rem; background: #222; color: #aaa; border: 1px solid #555; border-radius: 4px; cursor: pointer; grid-column: span 2;">Reset to |0⟩</button>
+        <button class="gate-btn" data-gate="X" style="min-height: 44px; padding: 0.5rem; background: #333; color: #EEFF41; border: 1px solid #555; border-radius: 4px; cursor: pointer; font-size: 1rem;">X</button>
+        <button class="gate-btn" data-gate="Y" style="min-height: 44px; padding: 0.5rem; background: #333; color: #EEFF41; border: 1px solid #555; border-radius: 4px; cursor: pointer; font-size: 1rem;">Y</button>
+        <button class="gate-btn" data-gate="Z" style="min-height: 44px; padding: 0.5rem; background: #333; color: #EEFF41; border: 1px solid #555; border-radius: 4px; cursor: pointer; font-size: 1rem;">Z</button>
+        <button class="gate-btn" data-gate="H" style="min-height: 44px; padding: 0.5rem; background: #333; color: #EEFF41; border: 1px solid #555; border-radius: 4px; cursor: pointer; font-size: 1rem;">H</button>
+        <button class="gate-btn" data-gate="S" style="min-height: 44px; padding: 0.5rem; background: #333; color: #EEFF41; border: 1px solid #555; border-radius: 4px; cursor: pointer; font-size: 1rem;">S</button>
+        <button class="gate-btn" data-gate="T" style="min-height: 44px; padding: 0.5rem; background: #333; color: #EEFF41; border: 1px solid #555; border-radius: 4px; cursor: pointer; font-size: 1rem;">T</button>
+        <button class="gate-btn" data-gate="reset" style="min-height: 44px; padding: 0.5rem; background: #222; color: #aaa; border: 1px solid #555; border-radius: 4px; cursor: pointer; grid-column: span 2; font-size: 1rem;">Reset to |0⟩</button>
       </div>
-      <div class="lab-output" style="margin-top: 1rem; font-family: 'Courier New', monospace; font-size: 0.9rem;">
+      <div class="lab-output" style="margin-top: 1rem; font-family: 'Courier New', monospace; font-size: 0.9rem; word-break: break-all;">
         <div>|ψ⟩ = <span id="bloch-state">|0⟩</span></div>
         <div>Bloch: (<span id="bloch-x">0.00</span>, <span id="bloch-y">0.00</span>, <span id="bloch-z">1.00</span>)</div>
       </div>
@@ -38,9 +38,21 @@ export function mountBlochLab(container) {
   camera.lookAt(0, 0, 0);
 
   const renderer = new THREE.WebGLRenderer({ antialias: true });
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  renderer.setPixelRatio(dpr);
   renderer.setSize(canvas.clientWidth, canvas.clientHeight);
   renderer.setClearColor(0x111111);
   canvas.appendChild(renderer.domElement);
+  
+  // Handle resize
+  const resizeObserver = new ResizeObserver(() => {
+    const width = canvas.clientWidth;
+    const height = canvas.clientHeight;
+    camera.aspect = width / height;
+    camera.updateProjectionMatrix();
+    renderer.setSize(width, height);
+  });
+  resizeObserver.observe(canvas);
 
   // Bloch sphere
   const sphereGeometry = new THREE.SphereGeometry(1, 32, 32);
@@ -265,16 +277,6 @@ export function mountBlochLab(container) {
     renderer.render(scene, camera);
   }
   animate();
-  
-  // Handle resize
-  const resizeObserver = new ResizeObserver(() => {
-    const width = canvas.clientWidth;
-    const height = canvas.clientHeight;
-    renderer.setSize(width, height);
-    camera.aspect = width / height;
-    camera.updateProjectionMatrix();
-  });
-  resizeObserver.observe(canvas);
   
   return () => {
     resizeObserver.disconnect();
