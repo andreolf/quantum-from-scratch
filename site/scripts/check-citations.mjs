@@ -16,6 +16,15 @@ const LESSONS_DIR = new URL('../../lessons', import.meta.url).pathname;
 // Delay between API calls (ms) to avoid rate limits
 const API_DELAY = 300;
 
+// Allowlist for standards and RFCs that use abbreviated citation styles
+// Key: DOI or arXiv ID, Value: official title
+const TITLE_ALLOWLIST = {
+  '10.6028/NIST.FIPS.203': 'Module-lattice-based key-encapsulation mechanism standard',
+  '10.6028/NIST.FIPS.204': 'Module-lattice-based digital signature standard',
+  '10.6028/NIST.FIPS.205': 'Stateless hash-based digital signature standard',
+  '10.6028/NIST.IR.8547.ipd': 'Transition to Post-Quantum Cryptography Standards',
+};
+
 function sleep(ms) {
   return new Promise(resolve => setTimeout(resolve, ms));
 }
@@ -47,30 +56,54 @@ function similarity(s1, s2) {
 }
 
 // Extract cited title from context (text between quotes or after paper title patterns)
-// Context is ~100 chars before link + 150 chars after, so title is typically in first half
-function extractCitedTitle(context) {
-  // Split at common delimiters to find the part most likely containing the title
-  // The pattern is usually: Author, "Title" (journal link) or [Title](link)
+// Context is ~200 chars before link + 100 chars after
+// linkPosition tells us where the URL starts (inside the markdown link)
+function extractCitedTitle(context, linkPosition) {
+  // linkPosition points to the URL (https://...), but we need to find the opening paren or bracket
+  // In markdown: [text](URL) or just (URL)
+  // We want everything before the opening '(' of '(URL)'
   
-  // First priority: text in matching quotes (straight or curly)
-  // Match opening quote, then everything up to matching closing quote
-  const quotePatterns = [
-    /"([^"]{10,})"/,           // Straight quotes
-    /[""]([^""]{10,})[""]/,    // Curly quotes
-  ];
-  
-  for (const pattern of quotePatterns) {
-    const match = context.match(pattern);
-    if (match && match[1]) {
-      const title = match[1].trim();
-      if (title.length >= 10) return title;
+  let beforeLink = context;
+  if (linkPosition) {
+    // Find the '(' that opens the URL part - search backwards from linkPosition
+    const openParenPos = context.lastIndexOf('(', linkPosition);
+    if (openParenPos >= 0) {
+      beforeLink = context.substring(0, openParenPos);
+    } else {
+      // Fallback: just use linkPosition
+      beforeLink = context.substring(0, linkPosition);
     }
   }
   
-  // Second priority: markdown link text [Title](...)
-  const bracketMatch = context.match(/\[([^\]]{10,})\]\(/);
-  if (bracketMatch) {
-    const title = bracketMatch[1].trim();
+  // In multi-citation lists: ...A (link1) - B, "Title B" (link2)
+  // Split on markdown list markers to isolate this citation
+  // Pattern: newlines were replaced with spaces, so " - " at word boundaries is a list marker
+  let workingContext = beforeLink;
+  const segments = beforeLink.split(/\s+-\s+/);
+  if (segments.length > 1) {
+    // Take the last segment (this citation)
+    workingContext = segments[segments.length - 1];
+  }
+  
+  // Now find quoted text in this isolated segment
+  
+  // First priority: Find quoted text (straight or curly quotes)
+  const straightQuotes = [...workingContext.matchAll(/"([^"]{10,})"/g)];
+  const curlyQuotes = [...workingContext.matchAll(/[""]([^""]{10,})[""]/g)];
+  
+  const allQuotes = [...straightQuotes, ...curlyQuotes];
+  if (allQuotes.length > 0) {
+    // Take the last quote in this segment
+    const lastQuote = allQuotes[allQuotes.length - 1];
+    const title = lastQuote[1].trim();
+    if (title.length >= 10) return title;
+  }
+  
+  // Second priority: markdown link text [Title]( 
+  const allBrackets = [...workingContext.matchAll(/\[([^\]]{10,})\]\s*\(/g)];
+  if (allBrackets.length > 0) {
+    const lastBracket = allBrackets[allBrackets.length - 1];
+    const title = lastBracket[1].trim();
     // Skip if it looks like a journal/conf abbreviation, DOI, or just numbers
     if (!/^(doi:|arXiv:|https?:|10\.\d)/i.test(title) && !/^[A-Z]{2,}\s+\d/.test(title)) {
       return title;
@@ -80,7 +113,7 @@ function extractCitedTitle(context) {
   return null;
 }
 
-async function checkDOI(doi, context) {
+async function checkDOI(doi, context, linkPosition) {
   const url = `https://api.crossref.org/works/${doi}`;
   try {
     const response = await fetch(url);
@@ -101,6 +134,7 @@ async function checkDOI(doi, context) {
       year,
       firstAuthor,
       context,
+      linkPosition,
       ok: true
     };
   } catch (error) {
@@ -108,7 +142,7 @@ async function checkDOI(doi, context) {
   }
 }
 
-async function checkArxiv(arxivId, context) {
+async function checkArxiv(arxivId, context, linkPosition) {
   const url = `http://export.arxiv.org/api/query?id_list=${arxivId}`;
   try {
     const response = await fetch(url);
@@ -139,6 +173,7 @@ async function checkArxiv(arxivId, context) {
       year,
       firstAuthor,
       context,
+      linkPosition,
       ok: true
     };
   } catch (error) {
@@ -160,8 +195,10 @@ function extractCitations(content, filename) {
     const start = Math.max(0, match.index - 200);
     const end = Math.min(content.length, match.index + 100);
     const context = content.substring(start, end).replace(/\n/g, ' ');
+    // linkPosition is where the link starts within the context window (always at index 200 if we have enough text before)
+    const linkPosition = match.index - start;
     
-    citations.push({ type: 'doi', value: doi, context, file: filename });
+    citations.push({ type: 'doi', value: doi, context, linkPosition, file: filename });
   }
   
   // arXiv pattern: arXiv:1234.5678 or arxiv.org/abs/1234.5678
@@ -172,8 +209,9 @@ function extractCitations(content, filename) {
     const start = Math.max(0, match.index - 200);
     const end = Math.min(content.length, match.index + 100);
     const context = content.substring(start, end).replace(/\n/g, ' ');
+    const linkPosition = match.index - start;
     
-    citations.push({ type: 'arxiv', value: arxivId, context, file: filename });
+    citations.push({ type: 'arxiv', value: arxivId, context, linkPosition, file: filename });
   }
   
   return citations;
@@ -220,12 +258,12 @@ async function main() {
   for (const citation of allCitations) {
     if (citation.type === 'doi') {
       console.log(`Checking DOI ${citation.value} in ${citation.file}...`);
-      const result = await checkDOI(citation.value, citation.context);
+      const result = await checkDOI(citation.value, citation.context, citation.linkPosition);
       results.push({ ...result, file: citation.file });
       await sleep(API_DELAY);
     } else if (citation.type === 'arxiv') {
       console.log(`Checking arXiv ${citation.value} in ${citation.file}...`);
-      const result = await checkArxiv(citation.value, citation.context);
+      const result = await checkArxiv(citation.value, citation.context, citation.linkPosition);
       results.push({ ...result, file: citation.file });
       await sleep(API_DELAY);
     }
@@ -243,7 +281,21 @@ async function main() {
   // Check title mismatches
   const mismatches = [];
   for (const result of valid) {
-    const citedTitle = extractCitedTitle(result.context);
+    // Check if this DOI/arXiv is in the allowlist
+    const id = result.doi || result.arxivId;
+    const allowlistTitle = TITLE_ALLOWLIST[id];
+    
+    // If allowlisted, compare against allowlist title instead
+    if (allowlistTitle && result.title) {
+      const sim = similarity(allowlistTitle, result.title);
+      if (sim < 0.6) {
+        mismatches.push({ ...result, citedTitle: `[Allowlist: ${allowlistTitle}]`, sim });
+      }
+      continue;
+    }
+    
+    // Otherwise, extract and compare cited title
+    const citedTitle = extractCitedTitle(result.context, result.linkPosition);
     if (citedTitle && result.title) {
       const sim = similarity(citedTitle, result.title);
       if (sim < 0.6) {
