@@ -117,7 +117,8 @@ export async function renderLesson(lessonId, container) {
 
 async function fetchLesson(lessonId) {
   try {
-    const response = await fetch(`/lessons/${lessonId}.json`);
+    const base = import.meta.env.BASE_URL || '/';
+    const response = await fetch(`${base}lessons/${lessonId}.json`);
     if (!response.ok) return null;
     return await response.json();
   } catch {
