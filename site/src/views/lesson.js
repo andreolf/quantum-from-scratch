@@ -254,25 +254,39 @@ export async function renderLesson(lessonId, container) {
     const depthLevel = store.getDepthLevel();
     let content = lesson[depthLevel] || lesson.standard;
     
-    // Extract all labs from all three depths (so labs always render regardless of depth)
+    // Extract labs from all depths to ensure they're available at every depth
     const allDepths = [lesson.standard, lesson.like5, lesson.deeper].filter(Boolean);
-    const labDivs = [];
-    const labIds = new Set();
+    const labMap = new Map(); // id -> html
     for (const depthContent of allDepths) {
-      const labMatches = depthContent.matchAll(/<div[^>]*id="([^"]*-lab)"[^>]*>[\s\S]*?<\/div>/g);
+      const labMatches = depthContent.matchAll(/<div[^>]*class="lab-embed"[^>]*id="([^"]+)"[^>]*>[\s\S]*?<\/div>/g);
       for (const match of labMatches) {
         const labId = match[1];
-        if (!labIds.has(labId)) {
-          labIds.add(labId);
-          labDivs.push({ id: labId, html: match[0] });
+        if (!labMap.has(labId)) {
+          labMap.set(labId, match[0]);
         }
       }
     }
-    const labsHtml = labDivs.map(d => d.html).join('\n');
     
-    // Remove lab divs from content to avoid duplicates
-    for (const labId of labIds) {
-      content = content.replace(new RegExp(`<div[^>]*id="${labId}"[^>]*>[\\s\\S]*?<\\/div>`, 'g'), '');
+    // Inject labs into current depth content if they don't already exist there
+    // Find lab placeholders in current content and ensure each extracted lab appears there
+    for (const [labId, labHtml] of labMap) {
+      const hasLabInCurrentDepth = content.includes(`id="${labId}"`);
+      if (!hasLabInCurrentDepth) {
+        // Find similar heading or section to place lab
+        // Simple heuristic: look for "Lab L" headings and insert before next h2/h3
+        const labNumMatch = labHtml.match(/Lab L(\d+):/);
+        if (labNumMatch) {
+          // Try to insert after a "### " heading that contains "lab" or "interactive"
+          const labHeadingPattern = /###\s+(?:Interactive lab|Lab)[^\n]*/gi;
+          const matches = [...content.matchAll(labHeadingPattern)];
+          if (matches.length > 0) {
+            // Insert after the last lab heading
+            const lastMatch = matches[matches.length - 1];
+            const insertPos = lastMatch.index + lastMatch[0].length;
+            content = content.slice(0, insertPos) + '\n\n' + labHtml + '\n\n' + content.slice(insertPos);
+          }
+        }
+      }
     }
     
     const html = `
@@ -294,7 +308,6 @@ export async function renderLesson(lessonId, container) {
             <div class="lesson-body">
               ${restoreMath(marked.parse(preprocessMath(content)))}
             </div>
-            ${labsHtml ? `<div class="lesson-labs">${labsHtml}</div>` : ''}
             <div class="lesson-quiz-container"></div>
             <div class="lesson-nav">
               ${lesson.prev ? `<a href="#/learn/${lesson.prev}" class="btn btn-quiet">← Previous</a>` : '<span></span>'}

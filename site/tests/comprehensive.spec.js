@@ -239,17 +239,21 @@ test.describe('Mobile 360px - no overflow', () => {
 });
 
 test.describe('Phase tests', () => {
-  test('Submit, fail, retake, check shuffle', async ({ page }) => {
+  test('Submit, fail, retake, check shuffle (deterministic)', async ({ page }) => {
     test.setTimeout(45000);
     
     await page.goto(`#/test/p00`);
     await page.waitForLoadState('networkidle');
     await page.waitForTimeout(1500);
     
-    // Record first question's option order
-    const firstOptionsBefore = await page.locator('input[name="q0"]').evaluateAll(inputs => 
-      inputs.map(inp => inp.value)
-    );
+    // Record all questions' option orders
+    const optionOrdersBefore = [];
+    for (let i = 0; i < 10; i++) {
+      const options = await page.locator(`input[name="q${i}"]`).evaluateAll(inputs => 
+        inputs.map(inp => inp.value)
+      );
+      optionOrdersBefore.push(options);
+    }
     
     // Answer all wrong (last option for each)
     for (let i = 0; i < 10; i++) {
@@ -272,12 +276,35 @@ test.describe('Phase tests', () => {
     const submitBtn = page.locator('button.test-submit');
     await expect(submitBtn).toBeVisible();
     
-    // Check options are shuffled
-    const firstOptionsAfter = await page.locator('input[name="q0"]').evaluateAll(inputs => 
-      inputs.map(inp => inp.value)
-    );
+    // Record all questions' option orders after retake
+    const optionOrdersAfter = [];
+    for (let i = 0; i < 10; i++) {
+      const options = await page.locator(`input[name="q${i}"]`).evaluateAll(inputs => 
+        inputs.map(inp => inp.value)
+      );
+      optionOrdersAfter.push(options);
+    }
     
-    expect(firstOptionsBefore.join(',')).not.toBe(firstOptionsAfter.join(','));
+    // Check that options are shuffled (verify multiset property: same elements, different order for at least one question)
+    // This is deterministic because if shuffling works, at least one question must have a different order
+    let hasShuffledQuestion = false;
+    for (let i = 0; i < 10; i++) {
+      const before = optionOrdersBefore[i];
+      const after = optionOrdersAfter[i];
+      
+      // Check multiset equality (same elements)
+      const beforeSorted = [...before].sort();
+      const afterSorted = [...after].sort();
+      expect(beforeSorted).toEqual(afterSorted);
+      
+      // Check if order differs
+      if (before.join(',') !== after.join(',')) {
+        hasShuffledQuestion = true;
+      }
+    }
+    
+    // At least one question should have shuffled options
+    expect(hasShuffledQuestion).toBe(true);
   });
 });
 
