@@ -1,141 +1,103 @@
-export function createPhasorLab(container, options = {}) {
-  const presentMode = new URLSearchParams(location.search).get('present') === '1';
-  
+/**
+ * L01: Phasor playground
+ * Spin a complex number on the plane and see that multiplying = rotating + scaling
+ */
+import * as THREE from 'three';
+
+export function mountPhasorLab(container) {
   container.innerHTML = `
-    <div class="lab phasor-lab ${presentMode ? 'present-mode' : ''}">
-      ${presentMode ? '<div class="present-title">Complex Number Phasor</div>' : ''}
-      <div class="lab-canvas-wrap">
-        <canvas id="phasor-canvas"></canvas>
+    <div class="lab-container" style="max-width: 600px; margin: 2rem auto;">
+      <h3>Lab L01: Phasor Playground</h3>
+      <div id="phasor-canvas" style="width: 100%; height: 400px; background: #111; border-radius: 8px; position: relative;"></div>
+      <div class="lab-controls" style="margin-top: 1rem;">
+        <label>Angle θ: <input type="range" id="phasor-angle" min="0" max="6.28" step="0.01" value="0.785" style="width: 200px;"></label>
+        <span id="phasor-angle-display">0.79</span> rad
+        <br>
+        <label>Magnitude r: <input type="range" id="phasor-mag" min="0.1" max="2" step="0.1" value="1" style="width: 200px; margin-top: 0.5rem;"></label>
+        <span id="phasor-mag-display">1.0</span>
       </div>
-      <div class="lab-controls">
-        <div class="control-row">
-          <label>Magnitude: <span id="phasor-mag">1.00</span></label>
-          <input type="range" id="phasor-mag-slider" min="0" max="2" step="0.01" value="1" />
-        </div>
-        <div class="control-row">
-          <label>Phase (°): <span id="phasor-phase">0</span></label>
-          <input type="range" id="phasor-phase-slider" min="0" max="360" step="1" value="0" />
-        </div>
-        <div class="lab-readout">
-          <div>Cartesian: <span id="phasor-cart">1 + 0i</span></div>
-          <div>Polar: <span id="phasor-polar">1∠0°</span></div>
-        </div>
-        ${!presentMode ? '<button class="btn btn-small btn-quiet" id="phasor-present">Present Mode</button>' : ''}
+      <div class="lab-output" style="margin-top: 1rem; font-family: 'Courier New', monospace;">
+        <div>z = <span id="phasor-cartesian">0.71 + 0.71i</span></div>
+        <div>z = <span id="phasor-polar">1.0 · e^(i·0.79)</span></div>
       </div>
     </div>
   `;
-  
+
   const canvas = container.querySelector('#phasor-canvas');
-  const ctx = canvas.getContext('2d');
-  
-  const dpr = window.devicePixelRatio || 1;
-  const width = presentMode ? 500 : 400;
-  const height = presentMode ? 500 : 400;
-  canvas.width = width * dpr;
-  canvas.height = height * dpr;
-  canvas.style.width = `${width}px`;
-  canvas.style.height = `${height}px`;
-  ctx.scale(dpr, dpr);
-  
-  let magnitude = 1.0;
-  let phase = 0;
-  
-  function draw() {
-    ctx.clearRect(0, 0, width, height);
+  const angleSlider = container.querySelector('#phasor-angle');
+  const angleDisplay = container.querySelector('#phasor-angle-display');
+  const magSlider = container.querySelector('#phasor-mag');
+  const magDisplay = container.querySelector('#phasor-mag-display');
+  const cartesianDisplay = container.querySelector('#phasor-cartesian');
+  const polarDisplay = container.querySelector('#phasor-polar');
+
+  // Three.js setup
+  const scene = new THREE.Scene();
+  const camera = new THREE.OrthographicCamera(-2.5, 2.5, 2.5, -2.5, 0.1, 1000);
+  camera.position.z = 5;
+
+  const renderer = new THREE.WebGLRenderer({ antialias: true });
+  renderer.setSize(canvas.clientWidth, canvas.clientHeight);
+  renderer.setClearColor(0x111111);
+  canvas.appendChild(renderer.domElement);
+
+  // Grid
+  const gridHelper = new THREE.GridHelper(5, 10, 0x444444, 0x222222);
+  gridHelper.rotation.x = Math.PI / 2;
+  scene.add(gridHelper);
+
+  // Axes
+  const axesHelper = new THREE.AxesHelper(2.5);
+  scene.add(axesHelper);
+
+  // Phasor arrow
+  const arrowGroup = new THREE.Group();
+  scene.add(arrowGroup);
+
+  function updatePhasor() {
+    const theta = parseFloat(angleSlider.value);
+    const r = parseFloat(magSlider.value);
     
-    const cx = width / 2;
-    const cy = height / 2;
-    const scale = 100;
+    angleDisplay.textContent = theta.toFixed(2);
+    magDisplay.textContent = r.toFixed(1);
     
-    // Axes
-    ctx.strokeStyle = '#3a3a3a';
-    ctx.lineWidth = 1;
-    ctx.beginPath();
-    ctx.moveTo(0, cy);
-    ctx.lineTo(width, cy);
-    ctx.moveTo(cx, 0);
-    ctx.lineTo(cx, height);
-    ctx.stroke();
+    const x = r * Math.cos(theta);
+    const y = r * Math.sin(theta);
     
-    // Unit circle
-    ctx.strokeStyle = '#3a3a3a';
-    ctx.setLineDash([2, 2]);
-    ctx.beginPath();
-    ctx.arc(cx, cy, scale, 0, Math.PI * 2);
-    ctx.stroke();
-    ctx.setLineDash([]);
+    cartesianDisplay.textContent = `${x.toFixed(2)} + ${y.toFixed(2)}i`;
+    polarDisplay.textContent = `${r.toFixed(1)} · e^(i·${theta.toFixed(2)})`;
     
-    // Phasor
-    const angleRad = (phase * Math.PI) / 180;
-    const ex = cx + magnitude * scale * Math.cos(angleRad);
-    const ey = cy - magnitude * scale * Math.sin(angleRad);
-    
-    ctx.strokeStyle = '#EEFF41';
-    ctx.fillStyle = '#EEFF41';
-    ctx.lineWidth = 3;
-    ctx.beginPath();
-    ctx.moveTo(cx, cy);
-    ctx.lineTo(ex, ey);
-    ctx.stroke();
-    
-    ctx.beginPath();
-    ctx.arc(ex, ey, 5, 0, Math.PI * 2);
-    ctx.fill();
-    
-    // Components
-    ctx.strokeStyle = '#FF6B81';
-    ctx.lineWidth = 1.5;
-    ctx.setLineDash([5, 3]);
-    // Real component
-    ctx.beginPath();
-    ctx.moveTo(cx, cy);
-    ctx.lineTo(ex, cy);
-    ctx.stroke();
-    // Imaginary component
-    ctx.beginPath();
-    ctx.moveTo(ex, cy);
-    ctx.lineTo(ex, ey);
-    ctx.stroke();
-    ctx.setLineDash([]);
-    
-    // Labels
-    ctx.fillStyle = '#fff';
-    ctx.font = '14px Archivo';
-    ctx.textAlign = 'center';
-    ctx.fillText('Re', width - 20, cy - 10);
-    ctx.fillText('Im', cx + 10, 20);
+    // Update arrow
+    arrowGroup.clear();
+    const origin = new THREE.Vector3(0, 0, 0);
+    const dir = new THREE.Vector3(x, y, 0).normalize();
+    const arrow = new THREE.ArrowHelper(dir, origin, r, 0xEEFF41, 0.3, 0.2);
+    arrowGroup.add(arrow);
   }
+
+  angleSlider.addEventListener('input', updatePhasor);
+  magSlider.addEventListener('input', updatePhasor);
   
-  function update() {
-    const magSlider = container.querySelector('#phasor-mag-slider');
-    const phaseSlider = container.querySelector('#phasor-phase-slider');
-    
-    magnitude = parseFloat(magSlider.value);
-    phase = parseFloat(phaseSlider.value);
-    
-    const angleRad = (phase * Math.PI) / 180;
-    const real = magnitude * Math.cos(angleRad);
-    const imag = magnitude * Math.sin(angleRad);
-    
-    container.querySelector('#phasor-mag').textContent = magnitude.toFixed(2);
-    container.querySelector('#phasor-phase').textContent = phase.toFixed(0);
-    container.querySelector('#phasor-cart').textContent = 
-      `${real.toFixed(2)} ${imag >= 0 ? '+' : ''} ${imag.toFixed(2)}i`;
-    container.querySelector('#phasor-polar').textContent = 
-      `${magnitude.toFixed(2)}∠${phase.toFixed(0)}°`;
-    
-    draw();
+  updatePhasor();
+  
+  function animate() {
+    requestAnimationFrame(animate);
+    renderer.render(scene, camera);
   }
+  animate();
   
-  container.querySelector('#phasor-mag-slider').addEventListener('input', update);
-  container.querySelector('#phasor-phase-slider').addEventListener('input', update);
+  // Handle resize
+  const resizeObserver = new ResizeObserver(() => {
+    const width = canvas.clientWidth;
+    const height = canvas.clientHeight;
+    renderer.setSize(width, height);
+    camera.aspect = width / height;
+    camera.updateProjectionMatrix();
+  });
+  resizeObserver.observe(canvas);
   
-  const presentBtn = container.querySelector('#phasor-present');
-  if (presentBtn) {
-    presentBtn.addEventListener('click', () => {
-      window.open(`${location.pathname}${location.hash}?present=1`, '_blank');
-    });
-  }
-  
-  draw();
+  return () => {
+    resizeObserver.disconnect();
+    renderer.dispose();
+  };
 }

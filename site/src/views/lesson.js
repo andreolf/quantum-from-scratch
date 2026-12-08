@@ -2,6 +2,8 @@ import { store } from '../store.js';
 import { marked } from 'marked';
 import katex from 'katex';
 import { renderQuiz } from '../quiz.js';
+import { mountPhasorLab } from '../labs/phasor.js';
+import { mountBlochLab } from '../labs/bloch.js';
 
 marked.use({
   renderer: {
@@ -49,6 +51,26 @@ export async function renderLesson(lessonId, container) {
     `;
     
     container.innerHTML = html;
+    
+    // Make external links open in new tab with rel="noopener"
+    container.querySelectorAll('.lesson-body a').forEach(link => {
+      const href = link.getAttribute('href');
+      if (href && !href.startsWith('#') && !href.startsWith('/')) {
+        link.setAttribute('target', '_blank');
+        link.setAttribute('rel', 'noopener');
+      }
+    });
+    
+    // Mount labs if present
+    const phasorLab = container.querySelector('#phasor-playground-lab');
+    if (phasorLab) {
+      mountPhasorLab(phasorLab);
+    }
+    
+    const blochLab = container.querySelector('#bloch-sphere-lab');
+    if (blochLab) {
+      mountBlochLab(blochLab);
+    }
     
     // Render quiz if present
     if (lesson.quiz && lesson.quiz.length > 0) {
