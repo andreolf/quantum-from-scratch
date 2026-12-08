@@ -4,6 +4,16 @@
  */
 import * as THREE from 'three';
 
+/**
+ * Export the physics-to-three.js coordinate mapping.
+ * Physics convention: (x, y, z) where +z is |0⟩ (top), +y toward viewer, +x right.
+ * Three.js: (x, y, z) where +y is up, +z toward viewer, +x right.
+ * Mapping: physics (nx, ny, nz) → three.js (nx, nz, -ny)
+ */
+export function physicsToThreeCoords(nx, ny, nz) {
+  return { x: nx, y: nz, z: -ny };
+}
+
 export function mountBlochHero(container) {
   // Clean hero version: just the rotating sphere, no controls
   container.innerHTML = `
@@ -14,7 +24,7 @@ export function mountBlochHero(container) {
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(45, container.clientWidth / container.clientHeight, 0.1, 1000);
   // Start camera on -z side for consistency with lab
-  camera.position.set(3, 3, -5);
+  camera.position.set(2.2, 2.2, -3.8);
   camera.lookAt(0, 0, 0);
 
   const renderer = new THREE.WebGLRenderer({ antialias: true });

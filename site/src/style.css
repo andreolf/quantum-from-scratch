@@ -853,6 +853,7 @@ body {
   color: var(--highlight);
   font-size: 1.5rem;
   letter-spacing: 0.1em;
+  white-space: nowrap;
 }
 
 .cert-footer {
@@ -2192,6 +2193,10 @@ body {
   
   .lesson-body {
     padding: 1rem;
+  }
+  
+  .cert-code strong {
+    font-size: 1.125rem;
   }
   
   /* Ensure tap targets are at least 44px */
