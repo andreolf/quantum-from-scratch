@@ -1,0 +1,60 @@
+{
+  "title": "Final exam (25 questions across all phases, 80% pass)",
+  "like5": "Your final exam: 25 multiple-choice questions covering Phases 1–15. You need 20/25 (80%) to pass and unlock the certificate.\n\n## Exam format\n\n- **25 questions** (5 from each major topic: math foundations, gates & circuits, algorithms, hardware, software stack)\n- **Multiple choice** (4 options each, 1 correct answer)\n- **80% pass threshold** (20/25 correct answers)\n- **Unlimited attempts** (but you should try to pass on the first attempt)\n- **60 minutes** (you can pause and resume)\n\n## Topics covered\n\n**Topic 1: Math foundations (5 questions)**\n- Complex numbers, vector spaces, linear algebra\n- Bloch sphere, density matrices, partial traces\n- Inner products, outer products, tensor products\n- Eigenvalues, eigenvectors, spectral decomposition\n\n**Topic 2: Gates and circuits (5 questions)**\n- Single-qubit gates (Pauli, Hadamard, rotations)\n- Multi-qubit gates (CNOT, SWAP, Toffoli)\n- Universal gate sets, gate decomposition\n- Circuit identities (H·H = I, X·Z = -Z·X)\n\n**Topic 3: Algorithms (5 questions)**\n- Deutsch-Jozsa, Bernstein-Vazirani, Simon's algorithm\n- Grover's algorithm (oracle, diffusion, optimal iterations)\n- Shor's algorithm (period finding, factoring)\n- VQE, QAOA (hybrid algorithms, barren plateaus)\n\n**Topic 4: Hardware (5 questions)**\n- Superconducting qubits (transmons, gate fidelity, coherence times)\n- Ion traps (connectivity, gate speed, $T_1$/$T_2$)\n- Topological qubits (Majorana fermions, error protection)\n- Error correction (surface codes, distance-3, threshold)\n\n**Topic 5: Software stack (5 questions)**\n- Qiskit (primitives, transpilation, backends)\n- Cirq, PennyLane, Q# (when to use each)\n- Compilation (layout, routing, optimization, synthesis)\n- Running on real hardware (queues, shots, costs)\n\n## Example questions\n\n**Question 1 (Math):** What is the eigenvalue of the Pauli-Z gate for the eigenstate $|0\\rangle$?\n- A) +1\n- B) -1\n- C) 0\n- D) $i$\n\n**Answer:** A (+1). $Z|0\\rangle = |0\\rangle$, so the eigenvalue is +1.\n\n**Question 2 (Gates):** How many CNOT gates does a Toffoli (CCX) decompose into?\n- A) 1\n- B) 3\n- C) 6\n- D) 9\n\n**Answer:** C (6). Barenco decomposition: 6 CNOTs + single-qubit gates.\n\n**Question 3 (Algorithms):** What is Grover's optimal number of iterations for N=16 items?\n- A) 2\n- B) 3\n- C) 4\n- D) 8\n\n**Answer:** B (3). $\\lfloor \\frac{\\pi}{4}\\sqrt{16} \\rfloor = \\lfloor \\pi \\rfloor = 3$.\n\n**Question 4 (Hardware):** What is the two-qubit gate fidelity of IBM Heron (2023)?\n- A) 99.0%\n- B) 99.5%\n- C) 99.9%\n- D) 99.99%\n\n**Answer:** C (99.9%). Heron is IBM's highest-fidelity chip (2023).\n\n**Question 5 (Software):** What is the difference between Sampler and Estimator?\n- A) Sampler measures bitstrings, Estimator computes $\\langle H \\rangle$\n- B) Sampler is faster\n- C) No difference\n- D) Estimator measures bitstrings\n\n**Answer:** A. Sampler: measure qubits (Grover, QAOA). Estimator: compute expectation values (VQE, quantum chemistry).\n\n## How to prepare\n\n1. **Review all 15 phases** (lessons + quizzes).\n2. **Re-take phase quizzes** (Phases 1–13). Make sure you get 80%+ on each.\n3. **Do the practice exercises** (Phase 13 Lesson 15, Phase 15 Lessons 1–3).\n4. **Test yourself** (write a Bell state from memory, explain Grover's algorithm, estimate transpilation cost).\n\n**Expected study time:** 2–4 hours (if you've completed all phases). If you've skipped lessons, go back and read them first.\n\n## Passing the exam\n\n**What happens if you pass:**\n- You unlock the **certificate** (Phase 15 Lesson 6).\n- You can download a PDF certificate with your name and completion date.\n- You join the alumni network (optional: Slack, Discord, LinkedIn group).\n\n**What happens if you fail:**\n- You can retake the exam (unlimited attempts).\n- Review the questions you got wrong (explanations are shown after submission).\n- Study the relevant lessons, then retake.\n\n**Tips:**\n- Read questions carefully (some have tricky wording).\n- Eliminate obviously wrong answers first.\n- If unsure, skip and come back later (you have 60 minutes).\n- Don't overthink (most questions are straightforward if you've studied).\n\n**Further reading:** Review all Phase quizzes (Phases 1–15); Nielsen & Chuang (reference for math and algorithms); Qiskit documentation (for software stack).\n\n---\n\n\nThe final exam is your **graduation test** (like finishing school). Answer 20 out of 25 questions correctly, and you get a certificate (proof you learned quantum computing).\n\nIf you don't pass, you can try again (unlimited retries). Study the questions you got wrong, then retake.\n\n---",
+  "standard": "",
+  "deeper": "**Why 80%?** Industry certifications (AWS, Google Cloud, CompTIA) typically require 70–80% to pass. 80% ensures you've mastered the core concepts (while allowing for 1–2 mistakes on tricky questions).\n\n**What if I fail multiple times?** Review the lessons for the topics you're weak on. Example: if you get all math questions wrong, re-read Phases 1–2 (complex numbers, linear algebra, Bloch sphere). If you get all hardware questions wrong, re-read Phases 10–11 (superconducting qubits, ion traps, error correction).\n\n**Are the questions harder than phase quizzes?** No. The final exam questions are **similar** to phase quiz questions (same difficulty). If you passed all phase quizzes, you'll pass the final exam.\n\n**Is the exam proctored?** No. It's honor-system (you can use notes, but that defeats the purpose). The certificate is for your own learning, not for employers (employers care about projects and code, not certificates).",
+  "quiz": [
+    {
+      "question": "How many questions are on the final exam?",
+      "options": [
+        "25",
+        "50",
+        "100"
+      ],
+      "correct": 0,
+      "explanation": "25 questions (5 per topic: math, gates, algorithms, hardware, software). 80% pass threshold (20/25 correct)."
+    },
+    {
+      "question": "What is the pass threshold?",
+      "options": [
+        "80% (20 out of 25 correct answers)",
+        "70%",
+        "90%"
+      ],
+      "correct": 0,
+      "explanation": "80% (20/25). Industry standard for certifications (AWS, Google Cloud) is 70–80%. This ensures you've mastered core concepts."
+    },
+    {
+      "question": "Can you retake the exam if you fail?",
+      "options": [
+        "Yes (unlimited attempts)",
+        "No",
+        "Once (1 retake allowed)"
+      ],
+      "correct": 0,
+      "explanation": "Yes, unlimited attempts. Review the questions you got wrong (explanations shown after submission), study, then retake."
+    },
+    {
+      "question": "What happens if you pass?",
+      "options": [
+        "You unlock the certificate (Phase 15 Lesson 6, downloadable PDF)",
+        "Nothing",
+        "You get a job"
+      ],
+      "correct": 0,
+      "explanation": "Passing unlocks the certificate (PDF with your name and completion date). You can share it on LinkedIn, add it to your resume, or frame it."
+    },
+    {
+      "question": "True or false: The final exam is proctored.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "correct": 1,
+      "explanation": "False. It's honor-system (no proctoring). You can use notes (but that defeats the learning purpose). The certificate is for your own learning, not for employers."
+    }
+  ],
+  "prev": "p15-l03",
+  "next": "p15-l05",
+  "id": "p15-l04"
+}

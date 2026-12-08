@@ -1,0 +1,106 @@
+{
+  "phase": 10,
+  "title": "Phase 10 Test: Superconducting and Ion Qubits",
+  "passingScore": 8,
+  "questions": [
+    {
+      "question": "What is a transmon qubit?",
+      "options": [
+        "A superconducting qubit (Josephson junction + capacitor, anharmonic oscillator)",
+        "An ion trap qubit",
+        "A topological qubit"
+      ],
+      "correct": 0,
+      "explanation": "Transmon: superconducting qubit. Josephson junction (nonlinear inductor) + capacitor = anharmonic oscillator. Frequencies: ω₀₁ ≈ 5 GHz, ω₁₂ ≈ 4.7 GHz (anharmonicity prevents leakage to |2⟩)."
+    },
+    {
+      "question": "What is the typical T₁ time for superconducting qubits (2024)?",
+      "options": [
+        "1 μs",
+        "100 μs",
+        "10 seconds"
+      ],
+      "correct": 1,
+      "explanation": "T₁ ≈ 100 μs for state-of-the-art superconducting qubits (IBM Heron, Google Willow). This is amplitude damping (|1⟩ → |0⟩). T₂ ≈ 50–100 μs (phase damping)."
+    },
+    {
+      "question": "What is the native two-qubit gate for ion traps?",
+      "options": [
+        "CNOT",
+        "XX(θ) = exp(-iθ XX/2) (Mølmer-Sørensen gate)",
+        "CZ"
+      ],
+      "correct": 1,
+      "explanation": "Ion traps use XX(θ) = exp(-iθ XX/2), the Mølmer-Sørensen gate. It couples two ions via shared motional modes (all-to-all connectivity). Gate time: ~100 μs."
+    },
+    {
+      "question": "What is the main advantage of ion traps over superconducting qubits?",
+      "options": [
+        "Faster gates (200 ns vs 100 μs)",
+        "All-to-all connectivity (zero SWAPs) and long T₂ (seconds)",
+        "Cheaper fabrication"
+      ],
+      "correct": 1,
+      "explanation": "Ion traps: all-to-all connectivity (any ion pair can interact via motional modes, zero SWAPs) and T₂ ≈ seconds (1000× longer than superconducting). Trade-off: 500× slower gates."
+    },
+    {
+      "question": "What is the two-qubit gate fidelity of IBM Heron (2023)?",
+      "options": [
+        "99.0%",
+        "99.5%",
+        "99.9%"
+      ],
+      "correct": 2,
+      "explanation": "IBM Heron (2023): 99.9% two-qubit fidelity (ECR gate). This is IBM's highest-fidelity chip. Typical superconducting: 99.5%. Ion traps: 99.9%."
+    },
+    {
+      "question": "How do you read out a superconducting qubit?",
+      "options": [
+        "Dispersive readout (readout pulse shifts resonator frequency, measure transmitted signal)",
+        "Measure fluorescence",
+        "Direct voltage measurement"
+      ],
+      "correct": 0,
+      "explanation": "Dispersive readout: qubit's state (|0⟩ or |1⟩) shifts the resonator frequency. Send a readout pulse at the resonator frequency, measure the transmitted signal (phase shift tells you the state)."
+    },
+    {
+      "question": "What causes T₁ decay?",
+      "options": [
+        "Amplitude damping (|1⟩ → |0⟩, energy loss to environment)",
+        "Phase damping (|+⟩ → |0⟩, no energy loss)",
+        "Measurement errors"
+      ],
+      "correct": 0,
+      "explanation": "T₁: amplitude damping (energy relaxation, |1⟩ → |0⟩). The qubit loses energy to the environment (phonons, photons). T₂: phase damping (dephasing, loses coherence but not energy)."
+    },
+    {
+      "question": "What is a dilution refrigerator for?",
+      "options": [
+        "Cooling superconducting qubits to 10 mK (reduces thermal noise)",
+        "Cooling ion traps",
+        "Cooling room-temperature qubits"
+      ],
+      "correct": 0,
+      "explanation": "Dilution fridge: cools superconducting qubits to ~10 mK (mixing chamber). At 10 mK, thermal noise k_B T ≈ 1 μeV << ℏω ≈ 20 μeV (qubit energy). This prevents thermal excitation."
+    },
+    {
+      "question": "True or false: Ion traps need dilution refrigerators.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "correct": 1,
+      "explanation": "False. Ion traps operate at room temperature or in vacuum chambers (no cryogenics). The ions are laser-cooled (Doppler cooling to ~1 mK motional temperature). Superconducting qubits need dilution fridges."
+    },
+    {
+      "question": "What is the main bottleneck for superconducting qubit fidelity?",
+      "options": [
+        "Two-qubit gates (~0.5% error, vs ~0.05% for single-qubit gates)",
+        "Single-qubit gates",
+        "Measurement"
+      ],
+      "correct": 0,
+      "explanation": "Two-qubit gates (CNOT, ECR) have ~0.5% error (99.5% fidelity). Single-qubit gates: ~0.05% error (99.95%). Measurement: ~1–2% error. Two-qubit gates are the bottleneck."
+    }
+  ]
+}

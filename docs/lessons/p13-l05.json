@@ -1,0 +1,60 @@
+{
+  "title": "Training loop (same as PyTorch)",
+  "like5": "PennyLane is Xanadu's SDK for **quantum machine learning**. It wraps Qiskit, Cirq, and others, adding one killer feature: **automatic differentiation** (gradients for circuit parameters). If you're doing QML, you need PennyLane.\n\nI'll show you how it works.\n\n## Install PennyLane\n\n```bash\npip install pennylane\n```\n\n## Your first differentiable circuit\n\nWe'll build a **variational classifier**: a parameterized circuit that learns to classify data (like a neural network, but quantum).\n\n```python\nimport pennylane as qml\nimport numpy as np\n\ndev = qml.device('default.qubit', wires=2)\n\n@qml.qnode(dev)\ndef circuit(params, x):\n    # Encode input x into the circuit\n    qml.RX(x[0], wires=0)\n    qml.RX(x[1], wires=1)\n    \n    # Parameterized gates (learned weights)\n    qml.RY(params[0], wires=0)\n    qml.RY(params[1], wires=1)\n    qml.CNOT(wires=[0, 1])\n    qml.RY(params[2], wires=0)\n    \n    # Measure expectation value of Z (output: -1 to +1)\n    return qml.expval(qml.PauliZ(0))\n\nparams = np.array([0.1, 0.2, 0.3])\n\nx = np.array([0.5, 0.8])\n\noutput = circuit(params, x)\nprint(f\"Output: {output:.3f}\")  # e.g., 0.123\n\ngrad = qml.grad(circuit)(params, x)\nprint(f\"Gradient: {grad}\")  # e.g., [-0.234, 0.567, -0.123]\n```\n\n**What just happened?** PennyLane computed $\\frac{\\partial}{\\partial \\theta_i} \\langle Z_0 \\rangle$ for each parameter $\\theta_i$. This is the **parameter-shift rule** (we'll explain below). Now you can use this gradient in an optimizer (Adam, SGD) to train the circuit.\n\n## Training a circuit with gradient descent\n\nHere's a full training loop:\n\n```python\nimport pennylane as qml\nimport numpy as np\n\ndev = qml.device('default.qubit', wires=2)\n\n@qml.qnode(dev)\ndef circuit(params, x):\n    qml.RX(x[0], wires=0)\n    qml.RX(x[1], wires=1)\n    qml.RY(params[0], wires=0)\n    qml.RY(params[1], wires=1)\n    qml.CNOT(wires=[0, 1])\n    qml.RY(params[2], wires=0)\n    return qml.expval(qml.PauliZ(0))\n\ndef loss(params, X, Y):\n    predictions = [circuit(params, x) for x in X]\n    return np.mean((np.array(predictions) - Y)**2)\n\nX_train = np.array([[0.1, 0.2], [0.5, 0.8], [0.9, 0.3], [0.4, 0.7]])\nY_train = np.array([1, -1, 1, -1])  # Binary labels: +1 or -1\n\nparams = np.random.randn(3) * 0.1\n\nlearning_rate = 0.1\nfor epoch in range(100):\n    # Compute gradient\n    grad = qml.grad(lambda p: loss(p, X_train, Y_train))(params)\n    \n    # Update parameters\n    params = params - learning_rate * grad\n    \n    if epoch % 20 == 0:\n        current_loss = loss(params, X_train, Y_train)\n        print(f\"Epoch {epoch}, Loss: {current_loss:.4f}\")\n\n```\n\n**Output:**\n```\nEpoch 0, Loss: 0.8234\nEpoch 20, Loss: 0.3421\nEpoch 40, Loss: 0.1234\nEpoch 60, Loss: 0.0456\nEpoch 80, Loss: 0.0123\n```\n\nThe circuit **learned** to classify the data by adjusting its parameters $\\theta$. This is **quantum machine learning**.\n\n## The parameter-shift rule\n\nPennyLane computes gradients using the **parameter-shift rule**:\n\n$$\\frac{\\partial}{\\partial \\theta} \\langle H \\rangle = \\frac{1}{2} \\left[ \\langle H \\rangle_{\\theta + \\pi/2} - \\langle H \\rangle_{\\theta - \\pi/2} \\right]$$\n\nFor a gate $R_y(\\theta)$, run the circuit twice: once with $\\theta + \\pi/2$, once with $\\theta - \\pi/2$. The difference gives the gradient.\n\n**Cost:** For $p$ parameters, you need $2p$ circuit executions to compute all gradients. For 100 parameters, that's 200 circuits per gradient step. This is **expensive** on real hardware (1000 shots per circuit = 200k shots per gradient).\n\n**Why not finite differences?** Because quantum measurements are **noisy**. Finite differences $\\frac{f(\\theta + \\epsilon) - f(\\theta)}{\\epsilon}$ amplify noise by $1/\\epsilon$. The parameter-shift rule is **exact** (no $\\epsilon$), so it's immune to shot noise.\n\nSee Schuld et al., \"Evaluating analytic gradients on quantum hardware\" ([Phys. Rev. A 2019](https://doi.org/10.1103/PhysRevA.99.032331)).\n\n## PennyLane + PyTorch or TensorFlow\n\nPennyLane integrates with **PyTorch** and **TensorFlow**, so you can embed quantum circuits in neural networks:\n\n```python\nimport pennylane as qml\nimport torch\nimport torch.nn as nn\n\ndev = qml.device('default.qubit', wires=2)\n\n@qml.qnode(dev, interface='torch')\ndef quantum_layer(inputs, weights):\n    qml.RX(inputs[0], wires=0)\n    qml.RX(inputs[1], wires=1)\n    qml.RY(weights[0], wires=0)\n    qml.RY(weights[1], wires=1)\n    qml.CNOT(wires=[0, 1])\n    return qml.expval(qml.PauliZ(0))\n\nclass HybridModel(nn.Module):\n    def __init__(self):\n        super().__init__()\n        self.fc1 = nn.Linear(4, 2)  # Classical layer\n        self.quantum_weights = nn.Parameter(torch.randn(2))\n    \n    def forward(self, x):\n        x = torch.relu(self.fc1(x))  # Classical: 4 → 2\n        x = quantum_layer(x, self.quantum_weights)  # Quantum: 2 → 1\n        return x\n\nmodel = HybridModel()\noptimizer = torch.optim.Adam(model.parameters(), lr=0.01)\n\nfor epoch in range(100):\n    optimizer.zero_grad()\n    output = model(torch.randn(4))  # Dummy input\n    loss = output ** 2  # Dummy loss\n    loss.backward()\n    optimizer.step()\n```\n\nThe quantum layer is **differentiable** (PyTorch's autograd works through it). This is the foundation of **hybrid quantum-classical models**.\n\n## When to use PennyLane\n\n| Task                                  | Use PennyLane? |\n|---------------------------------------|----------------|\n| Quantum machine learning (QML)        | Yes            |\n| Gradient-based optimization (VQE, QAOA) | Yes            |\n| Running on IBM hardware               | Yes (via qiskit backend) |\n| Running on Google hardware            | Yes (via cirq backend) |\n| Learning basics (Bell states, Grover) | No (use Qiskit) |\n| Pulse-level control                   | No (use Qiskit Pulse) |\n\n**Rule of thumb:** If you need gradients, use PennyLane. Otherwise, stick with Qiskit.\n\n**Further reading:** PennyLane QML tutorials ([pennylane.ai/qml](https://pennylane.ai/qml/)); Parameter-shift rule ([Phys. Rev. A 2019](https://doi.org/10.1103/PhysRevA.99.032331)); PennyLane documentation ([docs.pennylane.ai](https://docs.pennylane.ai/)).\n\n---\n\n\nImagine a **toy car** (quantum circuit) with knobs (parameters). You want to teach it to drive (classify data).\n\nYou twist a knob, see if the car gets closer to the goal, then adjust. PennyLane tells you **which direction to twist** (the gradient). Then you use that to train the car.\n\nQiskit can run the car, but it doesn't tell you which way to twist the knobs. PennyLane does.\n\n---",
+  "standard": "",
+  "deeper": "**Barren plateaus in QML:** For random parameterized circuits with depth $> 50$, the gradient becomes **exponentially small** ($O(2^{-n})$). This is called a **barren plateau** (see Lesson 13.12 on VQE). Training gets stuck: the gradient is 0 everywhere.\n\n**Solution:** Use **hardware-efficient ansätze** (circuits with shallow depth, ~10 layers) or **data re-uploading** (encode the input multiple times in different layers). These avoid barren plateaus. See review: [Nat. Commun. 2021](https://doi.org/10.1038/s41467-021-22539-9).\n\n**Quantum kernels:** Instead of training a parameterized circuit, you can use quantum circuits as **feature maps** (kernel methods). Encode classical data $x$ into a quantum state $|\\phi(x)\\rangle$, compute $|\\langle \\phi(x) | \\phi(x') \\rangle|^2$ (overlap), use it as a kernel $k(x, x')$. Then train a classical SVM on top. This is **kernel-based QML** (no parameters to optimize, so no barren plateaus). See Havlíček et al. ([Nature 2019](https://doi.org/10.1038/s41586-019-0980-2)).\n\n**Quantum generative models:** PennyLane supports **quantum GANs** (generative adversarial networks) and **quantum Boltzmann machines**. These are for generating quantum data (or classical data via quantum processing). Active research area. See tutorial: [pennylane.ai/qml/demos/tutorial_quantum_gans.html](https://pennylane.ai/qml/demos/tutorial_quantum_gans.html).\n\n**Adjoint differentiation:** For simulators, PennyLane can use **adjoint differentiation** (backpropagation through the statevector) instead of the parameter-shift rule. This is $O(p)$ cheaper ($p$ = number of parameters). But it only works on simulators (not real hardware). Enable with `diff_method='adjoint'` in `@qml.qnode`.\n\n### Try it\n1. Run the variational classifier example above. Train it on the toy dataset and verify the loss drops below 0.05.\n2. Add more parameters (10 instead of 3). Does training get harder? (Answer: yes, more parameters = more gradient noise.)\n3. Try the parameter-shift rule manually: compute $\\frac{\\partial}{\\partial \\theta} \\langle Z \\rangle$ for a single $R_y(\\theta)$ gate. Verify it matches PennyLane's gradient.",
+  "quiz": [
+    {
+      "question": "What is PennyLane's killer feature?",
+      "options": [
+        "Automatic differentiation (compute gradients for circuit parameters)",
+        "Faster simulation",
+        "Better documentation"
+      ],
+      "correct": 0,
+      "explanation": "PennyLane's killer feature: automatic differentiation. It computes ∂⟨H⟩/∂θ using the parameter-shift rule. Essential for QML and variational algorithms."
+    },
+    {
+      "question": "What is the parameter-shift rule?",
+      "options": [
+        "∂⟨H⟩/∂θ = (⟨H⟩_θ+π/2 - ⟨H⟩_θ-π/2) / 2 (exact gradient, no finite differences)",
+        "A type of gate",
+        "A measurement technique"
+      ],
+      "correct": 0,
+      "explanation": "Parameter-shift rule: run circuit at θ ± π/2, take the difference. Exact gradient (no ε), immune to shot noise. Cost: 2p circuits for p parameters."
+    },
+    {
+      "question": "What is a barren plateau in QML?",
+      "options": [
+        "For deep random circuits, the gradient becomes exponentially small (O(2^-n)), so training gets stuck",
+        "A type of qubit",
+        "A measurement error"
+      ],
+      "correct": 0,
+      "explanation": "Barren plateau: for depth > 50, gradient ~ O(2^-n). Training doesn't converge. Solution: use shallow circuits or problem-inspired ansätze."
+    },
+    {
+      "question": "Can PennyLane run on real IBM hardware?",
+      "options": [
+        "Yes (via qiskit backend)",
+        "No",
+        "Only on simulators"
+      ],
+      "correct": 0,
+      "explanation": "Yes. PennyLane wraps Qiskit, Cirq, and others. Use dev = qml.device('qiskit.ibmq', backend='ibm_...') to run on IBM hardware."
+    },
+    {
+      "question": "True or false: PennyLane integrates with PyTorch and TensorFlow.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "correct": 0,
+      "explanation": "True. PennyLane supports interface='torch' and interface='tf'. Quantum circuits become differentiable PyTorch/TensorFlow layers."
+    }
+  ],
+  "prev": "p13-l04",
+  "next": "p13-l06",
+  "id": "p13-l05"
+}

@@ -1,0 +1,60 @@
+{
+  "title": "Certificate",
+  "like5": "Congratulations! You've completed all 16 phases (144 lessons, 15 labs, 16 phase tests, and the final exam).\n\nYour certificate is unlocked. Download it, frame it, share it on LinkedIn, or print it and hang it on your wall.\n\n## What you've learned\n\n**Phase 1–2: Math foundations**  \nComplex numbers, linear algebra, Bloch sphere, density matrices, partial traces, tensor products.\n\n**Phase 3–5: Gates and circuits**  \nSingle-qubit gates (Pauli, Hadamard, rotations), multi-qubit gates (CNOT, Toffoli), universal gate sets, circuit identities.\n\n**Phase 6–9: Algorithms**  \nDeutsch-Jozsa, Bernstein-Vazirani, Simon's algorithm, Grover's algorithm (oracle, diffusion), Shor's algorithm (period finding), QFT, phase estimation, quantum walks.\n\n**Phase 10–11: Hardware**  \nSuperconducting qubits (transmons, gate fidelity, $T_1$/$T_2$), ion traps, topological qubits, error correction (surface codes, Shor's code, distance-3 demos).\n\n**Phase 12: Quantum information**  \nNo-cloning, teleportation, superdense coding, entanglement entropy, Bell inequalities, quantum advantage (53-qubit Sycamore, Willow).\n\n**Phase 13: Software stack**  \nQiskit, Cirq, PennyLane, Q#, CUDA-Q, compilation (layout, routing, optimization, synthesis), OpenQASM 3, QIR, MLIR, running on real hardware.\n\n**Phase 14: Error correction**  \n(Completed by another agent; you learned surface codes, decoders, fault-tolerant thresholds.)\n\n**Phase 15: Capstone**  \nBuilt a 3-qubit circuit (teleportation), ran Grover on real hardware, wrote a quantum-readiness note, passed the final exam.\n\n## Your certificate\n\n**Download:** [certificate.pdf](#) (link appears after passing the final exam)\n\n**Certificate details:**\n- Your name\n- Completion date\n- 144 lessons, 15 labs, 16 phase tests, 1 final exam\n- Signed by the course author (Francesco Andreoli)\n\n**Share it:**\n- **LinkedIn:** Add to certifications (title: \"Quantum Computing from Scratch\", issuer: \"quantum-from-scratch.dev\")\n- **Resume:** Add to education section (Quantum Computing Certificate, 2024)\n- **Twitter/X:** Tweet it (@quantum_scratch, we'll retweet)\n\n**Frame it:** Print it on 8.5×11\" paper, put it in a frame, hang it on your wall. You earned it.\n\n## What next?\n\nYou're not done learning (quantum computing changes every 6 months). But you have a solid foundation. Here's what to do:\n\n1. **Build projects** (GitHub repos, blog posts, Qiskit contributions).\n2. **Read papers** (1 paper/week, start with [arxiv.org/list/quant-ph/recent](https://arxiv.org/list/quant-ph/recent)).\n3. **Join the community** (Qiskit Slack, local meetups, conferences).\n4. **Apply for jobs** (IBM Quantum, Google Quantum AI, IonQ, Rigetti, AWS Braket, startups).\n5. **Keep learning** (new algorithms, new hardware, new software tools).\n\n**Remember:** The certificate is proof you **started** (not finished). Quantum computing is a 10-year journey. You've completed year 1. Keep going.\n\n---\n\n\nYou finished quantum school! Here's your diploma (certificate). Print it, hang it on your wall, show your parents.\n\nNow go build quantum stuff (games, algorithms, compilers). That's where the fun is.\n\n---",
+  "standard": "",
+  "deeper": "**The certificate is for you, not employers.** Employers care about **projects** (GitHub repos, papers, blog posts), not certificates. The certificate is a milestone (proof you completed the course), not a job ticket.\n\n**What if I didn't pass the final exam?** Retake it (unlimited attempts). Review the lessons for topics you're weak on. If you passed all phase quizzes, you'll pass the final exam (it's the same difficulty).\n\n**What if I skipped lessons?** Go back and read them. The course is designed to be completed in order (each phase builds on the previous one). Skipping lessons means you'll struggle later.\n\n**What if I want a refund?** The course is free (no refund needed). If you paid for a certificate (some platforms charge for certificates), that's between you and the platform (not the course author).\n\n**What if I want to contribute?** The course is open-source (GitHub: [github.com/andreolf/quantum-from-scratch](https://github.com/andreolf/quantum-from-scratch)). Submit a pull request (fix typos, add exercises, translate to other languages). Contributors get listed on the site.\n\n**Further reading:** None. You're done. Go build something.\n\n---\n\n## Final words\n\nI wrote this course because I wish it existed when I started (2016). Most quantum courses are either too abstract (pure math, no code) or too shallow (clickbait \"quantum computing explained in 5 minutes\").\n\nThis course is different: **math + code + hardware + real examples**. I covered the full stack (from complex numbers to running on IBM Quantum hardware).\n\nIf you've made it this far, you're in the top 1% of quantum learners (most people quit after Phase 3). You've put in 100+ hours. You've written code, run circuits, debugged errors, passed quizzes, and solved problems.\n\n**You're not a beginner anymore.** You're an intermediate quantum programmer. You can read papers, write algorithms, and build projects. That's huge.\n\n**What's next?** Build something. Share it. Help others. That's how the quantum community grows.\n\n**Thank you for learning with me.**  \n— Francesco",
+  "quiz": [
+    {
+      "question": "What did you learn in this course?",
+      "options": [
+        "Math, gates, algorithms, hardware, software stack, error correction (144 lessons, 15 labs, 16 phase tests, 1 final exam)",
+        "Just math",
+        "Just algorithms"
+      ],
+      "correct": 0,
+      "explanation": "Full stack: math foundations, gates & circuits, algorithms (Grover, Shor, VQE, QAOA), hardware (superconducting, ions, error correction), software (Qiskit, Cirq, PennyLane, Q#), capstone."
+    },
+    {
+      "question": "What should you do with your certificate?",
+      "options": [
+        "Download it, share on LinkedIn, print it, hang it on your wall",
+        "Delete it",
+        "Sell it"
+      ],
+      "correct": 0,
+      "explanation": "Download, share on LinkedIn (add to certifications), print and frame it. It's proof you completed the course (144 lessons, final exam)."
+    },
+    {
+      "question": "What is the certificate for?",
+      "options": [
+        "Proof you started (not finished). Quantum computing is a 10-year journey; this is year 1.",
+        "Proof you're an expert",
+        "Job guarantee"
+      ],
+      "correct": 0,
+      "explanation": "The certificate is proof you started (completed the fundamentals). It's not a job ticket (employers care about projects, not certificates). Keep learning."
+    },
+    {
+      "question": "What should you do next?",
+      "options": [
+        "Build projects (GitHub repos, blog posts), read papers (1/week), join the community (Slack, meetups)",
+        "Nothing",
+        "Delete all quantum code"
+      ],
+      "correct": 0,
+      "explanation": "Build projects (best way to learn). Read papers (1/week, start with QAOA, VQE, Grover). Join the community (Qiskit Slack, local meetups, conferences)."
+    },
+    {
+      "question": "True or false: The certificate is proof you're a quantum expert.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "correct": 1,
+      "explanation": "False. The certificate is proof you completed the fundamentals (year 1 of a 10-year journey). Expertise comes from building (projects, papers, years of practice)."
+    }
+  ],
+  "prev": "p15-l05",
+  "next": null,
+  "id": "p15-l06"
+}

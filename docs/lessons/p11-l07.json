@@ -1,0 +1,60 @@
+{
+  "title": "Logical vs physical qubits",
+  "like5": "A physical qubit is like a single lightbulb. It flickers (error rate ~0.1%).\n\nA logical qubit is like **a thousand lightbulbs working together** with error correction. If one flickers, the others keep the signal strong. The logical error rate is 10⁻¹² (one error every trillion operations).\n\nRight now (2024), we have ~100 physical qubits per logical qubit (barely working). To run Shor's algorithm, we need millions of physical qubits.",
+  "standard": "A **physical qubit** is what hardware gives you: a superconducting transmon, a trapped ion, a photon. It has errors (gate fidelity ~99%, T₁ ~100 μs).\n\nA **logical qubit** is an error-corrected qubit: information encoded in multiple physical qubits using an error-correcting code. It has much lower error rates (target: 10⁻¹² or better).\n\n**The overhead:** To get one useful logical qubit, you need **hundreds to millions** of physical qubits (depending on the code distance and physical error rate).\n\n### Example: Surface code\n\nThe **distance-$d$ surface code** uses $\\sim 2d^2$ physical qubits to encode one logical qubit. The logical error rate is roughly:\n\n$$p_L \\approx c \\left(\\frac{p_{\\text{phys}}}{p_{\\text{th}}}\\right)^{(d+1)/2}$$\n\nwhere $p_{\\text{phys}}$ is the physical error rate, $p_{\\text{th}} \\approx 0.001$ (0.1%) is the **threshold**, and $c$ is a constant (~0.1).\n\n**Distance-3 surface code:** $d = 3$, $\\sim 18$ physical qubits (9 data, 8 ancilla, plus measurement qubits). If $p_{\\text{phys}} = 0.001$ (at threshold), then $p_L \\approx 0.1 \\times (1)^2 = 0.1$ (10% logical error rate). Not useful yet.\n\n**Distance-21 surface code:** $d = 21$, $\\sim 2 \\times 21^2 \\approx 882$ physical qubits. If $p_{\\text{phys}} = 0.0001$ (10× below threshold), then $p_L \\approx 0.1 \\times (0.1)^{11} \\approx 10^{-12}$ (10⁻¹² logical error rate). **This is useful.**\n\n### Why we need millions of qubits\n\n**Shor's algorithm for RSA-2048:** Needs ~4000 logical qubits ([Gidney & Ekerå 2019](https://arxiv.org/abs/1905.09749)). With distance-21 surface code, that's $4000 \\times 882 \\approx 3.5$ million physical qubits. And you need to run for ~8 hours, so you need **even more** qubits for error correction over time (distillation, routing, etc.). Total estimate: **10–20 million physical qubits**.\n\n**Useful chemistry simulation:** VQE on a 50-electron molecule needs ~100 logical qubits. With distance-21, that's $100 \\times 882 \\approx 88,000$ physical qubits. This might be achievable in the 2030s.\n\n### Current progress (2024)\n\n| System | Physical qubits | Logical qubits | Error rate | Note |\n|---|---|---|---|---|\n| **Google Willow** | 105 | ~1 (demo) | Below threshold (Dec 2024) | First below-threshold logical qubit |\n| **IBM Condor** | 1121 | 0 | Above threshold | No error correction yet (NISQ) |\n| **ETH Zurich** | 17 | 1 (distance-3) | Below threshold (2022) | Trapped-ion surface code |\n| **IonQ / Quantinuum** | 32–56 | 0 | Above threshold | NISQ, testing error correction |\n\n**The roadmap:**\n\n- **2024–2025:** Demonstrate below-threshold logical qubits (distance-3 to distance-7). Google Willow is here.\n- **2025–2030:** Scale to 100–1000 logical qubits (distance-7 to distance-15). Useful chemistry simulation.\n- **2030–2035:** Scale to 1000–10,000 logical qubits (distance-15 to distance-21). Shor's algorithm on RSA-2048.",
+  "deeper": "**Fault-tolerant threshold theorem:** If the physical error rate is below the **threshold** $p_{\\text{th}}$ (roughly 0.1% to 1%, depending on the code), then you can suppress the logical error rate **arbitrarily** by increasing the code distance. The logical error rate scales as:\n\n$$p_L \\approx \\left(\\frac{p}{p_{\\text{th}}}\\right)^{d/2}$$\n\n(For the surface code, the exponent is $(d+1)/2$.) Below threshold, increasing $d$ makes $p_L$ drop **exponentially**. Above threshold, error correction **makes things worse** (the extra gates add more errors than they correct).\n\n**Why the surface code?** Most practical codes have thresholds around 10⁻⁴ (0.01%) and require long-range connectivity. The **surface code** has the highest known threshold (~0.1%) and only **nearest-neighbor** connectivity (each qubit couples to 4 neighbors on a 2D grid). This makes it the leading candidate for superconducting and trapped-ion architectures.\n\n**Qubit count estimates:** Factoring RSA-2048 with the surface code requires:\n\n- **Gidney & Ekerå (2019):** 20 million qubits, 8 hours ([arXiv:1905.09749](https://arxiv.org/abs/1905.09749))\n- **Gidney et al. (2025):** Under 1 million qubits, 1 hour (improved compilation + better circuit layout) (pre-print expected early 2025)\n\nThe estimate keeps dropping as algorithms improve. But even 1 million qubits is **far** beyond 2024 hardware (~100 qubits).\n\n**Magic state distillation:** Some logical gates (like the $T$ gate) are expensive. They require **magic states** (special resource states that are distilled from many copies). Distillation costs ~15× overhead in qubits (for every $T$ gate, you need ~15 extra qubits to distill the magic state). This dominates the qubit count for Shor's algorithm.\n\n**Further reading:** Nielsen & Chuang §10.6 (fault tolerance); Preskill §8 ([arXiv:quant-ph/9712048](https://arxiv.org/abs/quant-ph/9712048)); Fowler et al., \"Surface codes: Towards practical large-scale quantum computation\" ([Phys. Rev. A 2012](https://doi.org/10.1103/PhysRevA.86.032324)); Gidney & Ekerå resource estimate ([arXiv:1905.09749](https://arxiv.org/abs/1905.09749)); Google Willow blog (Dec 2024).\n\n### Try it\n\n1. How many physical qubits does a distance-21 surface code use? (Answer: ~$2 \\times 21^2 \\approx 882$.)\n2. If physical error rate is 0.0001 (10× below threshold), what is the logical error rate for distance-21? (Answer: $p_L \\approx 0.1 \\times (0.1)^{11} \\approx 10^{-12}$.)\n3. How many physical qubits are needed to factor RSA-2048? (Answer: 10–20 million (2019 estimate), under 1 million (2025 estimate).)",
+  "quiz": [
+    {
+      "question": "What is a logical qubit?",
+      "options": [
+        "An error-corrected qubit encoded in multiple physical qubits",
+        "A qubit with no errors",
+        "A qubit in a logical gate"
+      ],
+      "correct": 0,
+      "explanation": "A logical qubit is encoded in many physical qubits using an error-correcting code (like the surface code). It has much lower error rates than physical qubits."
+    },
+    {
+      "question": "How many physical qubits does a distance-3 surface code use?",
+      "options": [
+        "9",
+        "~18",
+        "3"
+      ],
+      "correct": 1,
+      "explanation": "Distance-3 surface code: ~2d² = 2×9 ≈ 18 physical qubits (9 data, 8–9 ancilla/measurement)."
+    },
+    {
+      "question": "What is the threshold?",
+      "options": [
+        "The physical error rate below which error correction works (errors decrease with increasing distance)",
+        "The number of qubits",
+        "The energy of the system"
+      ],
+      "correct": 0,
+      "explanation": "The threshold (p_th ≈ 0.1% for surface code) is the physical error rate below which logical errors decrease exponentially with distance d."
+    },
+    {
+      "question": "How many physical qubits are needed to factor RSA-2048 (2019 estimate)?",
+      "options": [
+        "1,000",
+        "100,000",
+        "10–20 million"
+      ],
+      "correct": 2,
+      "explanation": "2019 estimate (Gidney & Ekerå): 20 million qubits. 2025 estimate (improved): under 1 million. Still far beyond 2024 hardware."
+    },
+    {
+      "question": "True or false: One logical qubit requires hundreds to thousands of physical qubits.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "correct": 0,
+      "explanation": "True. Distance-21 surface code: ~882 physical qubits per logical qubit. Distance-3: ~18. The overhead is large."
+    }
+  ],
+  "prev": "p11-l06",
+  "next": "p11-l08",
+  "id": "p11-l07"
+}
