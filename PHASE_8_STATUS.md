@@ -36,8 +36,15 @@ Phase 8 · Grover's search (11 lessons):
 - [x] 8.11 Practice set
 
 ### Labs
-Per LAB_AUDIT.md, L07 (Grover amplitude bars) already exists at site/src/labs/grover.js.
-- [x] L07: Grover amplitude bars (already built, referenced in lessons 8.3 and 8.6)
+Per LAB_AUDIT.md, L07 existed as a stub. Built the real L07:
+- [x] L07: Grover amplitude bars + 2D rotation view
+  - Adjustable N (4, 8, 16, 32, 64) and marked item
+  - Step-by-step oracle/diffusion buttons
+  - Optimal iteration counter with overshoot warning
+  - 2D rotation visualization showing state vector
+  - Mobile-first (390px), Signal brand
+  - Registered in LAB_REGISTRY as 'grover-lab'
+  - Embedded in lessons 8.3 and 8.6
 
 ### Verification
 - [x] site/scripts/verify-phase8-math.py created and passing (all checks ✅)
@@ -52,19 +59,42 @@ No edits to shared build files or workflows planned. If lab mounting is needed, 
 - Created PHASE_8_STATUS.md
 - Starting lesson writing...
 
-### 2026-12-08 Completed
+### 2026-12-08 Completed (Phase 1)
 - ✅ All 11 lessons written (p08-l01.md through p08-l11.md)
 - ✅ Verification script created (site/scripts/verify-phase8-math.py) - all checks passing
-- ✅ Ready for PR
+- ✅ PR #3 opened
 
-**Summary:**
-- 11 lessons: 10 standard lessons + 1 misconception lesson (8.7)
-- 1 lab: L07 (Grover amplitude bars) already built, integrated in lessons 8.3 and 8.6
-- Verification: All numerical examples verified with numpy
+### 2026-12-08 Lab Implementation (Phase 2)
+- ✅ Merged latest cursor/release-1-quantum-site-c072 (Phase 5 + LAB_REGISTRY)
+- ✅ Built real L07 Grover lab (site/src/labs/grover.js):
+  - Full amplitude visualization with bars
+  - 2D rotation view showing geometric picture
+  - Adjustable parameters (N, marked item)
+  - Step-by-step oracle and diffusion
+  - Optimal iteration counter with overshoot warning
+  - Mobile-first (390px), touch-friendly
+  - Signal brand colors
+- ✅ Registered in LAB_REGISTRY (site/src/views/lesson.js)
+- ✅ CSS added (site/src/style.css)
+- ✅ Embedded in lessons 8.3 and 8.6
+- ✅ Tests passing:
+  - npm run build ✅
+  - npm run check-links ✅
+  - verify-consistency.sh ✅
+  - Grover lab screenshot test ✅
+- ✅ Screenshot: screenshots-review/p08-l03-grover-lab-390px.png (33KB)
+- ✅ Fixed p08-l11.md depth level order
+- ✅ All changes pushed to PR #3
+
+**Final Summary:**
+- 11 lessons: 10 standard + 1 misconception (8.7)
+- 1 real working lab: L07 (Grover amplitude bars + 2D rotation)
+- Verification: All math checked with numpy
 - Voice: Human, concrete, Francesco's style
 - Citations: All verified (Grover 1996, BBBV 1997, 3Blue1Brown, etc.)
-- Internal links: Used throughout
-- No MetaMask or crypto-token references
+- Internal links: #/learn/pNN-lMM format
+- No MetaMask or crypto references
+- Shared files: Only additive (1 import + 1 LAB_REGISTRY entry)
 
 ---
 Last updated: 2026-12-08
