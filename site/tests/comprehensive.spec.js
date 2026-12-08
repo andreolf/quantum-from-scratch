@@ -92,8 +92,12 @@ test.describe('Circuit lab L03 (p05-l11)', () => {
     expect(ampText).toContain('|11⟩');
     
     // Check amplitude bar widths are > 0 (not broken by Grover CSS)
-    // Wait a bit for bars to render with correct dimensions
-    await page.waitForTimeout(500);
+    // Wait for at least one bar-bg to have non-zero offsetWidth
+    await page.waitForFunction(() => {
+      const barBgs = document.querySelectorAll('.amplitude-bars .bar-bg');
+      return barBgs.length > 0 && Array.from(barBgs).some(bg => bg.offsetWidth > 0);
+    }, {}, { timeout: 5000 });
+    
     const barFills = page.locator('.amplitude-bars .bar-fill');
     const barCount = await barFills.count();
     expect(barCount).toBeGreaterThan(0);
