@@ -138,7 +138,7 @@ export function renderPhaseTest(container, phaseId, questions) {
   
   let html = `<div class="phase-test">
     <h2>Phase ${phaseId} Test</h2>
-    <p class="lede">Pass with 70% or better to unlock the certificate for this phase.</p>`;
+    <p class="lede">Pass with 80% or better to unlock the certificate for this phase.</p>`;
   
   if (attempt && attempt.submitted) {
     const pct = Math.round((attempt.score / questions.length) * 100);
@@ -195,7 +195,7 @@ export function renderPhaseTest(container, phaseId, questions) {
       });
       
       const score = answers.filter((a, idx) => a === questions[idx].correct).length;
-      const passed = score >= Math.ceil(questions.length * 0.7);
+      const passed = score >= Math.ceil(questions.length * 0.8);
       const points = passed ? 50 : 0;
       
       const tests = store.get('phaseTests') || {};
