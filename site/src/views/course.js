@@ -70,21 +70,46 @@ export async function renderCourse(container) {
     
     courseList.innerHTML = html;
     
+    // Restore expanded phases from sessionStorage
+    const expandedPhases = JSON.parse(sessionStorage.getItem('course-expanded-phases') || '[]');
+    expandedPhases.forEach(phaseId => {
+      const btn = container.querySelector(`.course-phase-header[data-phase="${phaseId}"]`);
+      if (btn) {
+        const targetId = btn.getAttribute('aria-controls');
+        const target = container.querySelector(`#${targetId}`);
+        const toggleText = btn.querySelector('.toggle-text');
+        btn.setAttribute('aria-expanded', 'true');
+        target.hidden = false;
+        toggleText.textContent = 'Hide lessons';
+      }
+    });
+    
     container.querySelectorAll('.course-phase-header').forEach(btn => {
       btn.addEventListener('click', () => {
         const expanded = btn.getAttribute('aria-expanded') === 'true';
         const targetId = btn.getAttribute('aria-controls');
         const target = container.querySelector(`#${targetId}`);
         const toggleText = btn.querySelector('.toggle-text');
+        const phaseId = btn.getAttribute('data-phase');
         
         if (expanded) {
           btn.setAttribute('aria-expanded', 'false');
           target.hidden = true;
           toggleText.textContent = 'Show lessons';
+          // Remove from expanded list
+          const expandedPhases = JSON.parse(sessionStorage.getItem('course-expanded-phases') || '[]');
+          const filtered = expandedPhases.filter(id => id !== phaseId);
+          sessionStorage.setItem('course-expanded-phases', JSON.stringify(filtered));
         } else {
           btn.setAttribute('aria-expanded', 'true');
           target.hidden = false;
           toggleText.textContent = 'Hide lessons';
+          // Add to expanded list
+          const expandedPhases = JSON.parse(sessionStorage.getItem('course-expanded-phases') || '[]');
+          if (!expandedPhases.includes(phaseId)) {
+            expandedPhases.push(phaseId);
+            sessionStorage.setItem('course-expanded-phases', JSON.stringify(expandedPhases));
+          }
         }
       });
       

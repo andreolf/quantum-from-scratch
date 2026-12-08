@@ -61,11 +61,26 @@ export function verifyCertificate(code) {
   return certs.find(c => c.code === code);
 }
 
+function findNextIncompleteLesson() {
+  const completedLessons = store.get('completedLessons') || {};
+  // Check all lessons from p00-l01 to p09-l15
+  for (let phase = 0; phase <= 9; phase++) {
+    const lessonCounts = [7, 11, 15, 14, 12, 12, 13, 10, 11, 15];
+    for (let lesson = 1; lesson <= lessonCounts[phase]; lesson++) {
+      const lessonId = `p${phase.toString().padStart(2, '0')}-l${lesson.toString().padStart(2, '0')}`;
+      if (!completedLessons[lessonId]) {
+        return lessonId;
+      }
+    }
+  }
+  return 'p00-l01'; // Fallback
+}
+
 export async function renderCertificate(container) {
   if (!canUnlockCertificate()) {
     const progress = store.getProgress();
     const passedTests = Object.values(store.get('phaseTests') || {}).filter(t => t.passed).length;
-    const nextLesson = progress.completed < 120 ? `p00-l01` : null; // Could be smarter about finding next incomplete lesson
+    const nextLesson = findNextIncompleteLesson();
     
     container.innerHTML = `
       <div class="wrap page-wrap">

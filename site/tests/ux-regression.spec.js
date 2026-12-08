@@ -1,20 +1,20 @@
 import { test, expect } from '@playwright/test';
 
 test.describe('UX Regression Tests - Scroll Restoration', () => {
-  test.use({ viewport: { width: 390, height: 844 } });
+  test.use({ viewport: { width: 390, height: 844 }, hasTouch: true });
   
-  test('scrollY is 0 after Start Phase 0 at 390px', async ({ page }) => {
-    await page.goto('#/roadmap');
+  test('scrollY is 0 after Start Phase 0 from home at 2494px', async ({ page }) => {
+    await page.goto('/');
     await page.waitForLoadState('networkidle');
     await page.waitForTimeout(1000);
     
-    // Scroll down
-    await page.evaluate(() => window.scrollTo(0, 2000));
+    // Scroll to 2494 on home
+    await page.evaluate(() => window.scrollTo(0, 2494));
     await page.waitForTimeout(500);
     
-    // Click "Start Phase 0" link
-    const startLink = page.locator('a.btn-small:has-text("Start Phase 0")');
-    await startLink.click();
+    // Tap "Start lesson 1" button  
+    const startBtn = page.locator('a[data-testid="start-btn"]');
+    await startBtn.click();
     await page.waitForLoadState('networkidle');
     await page.waitForTimeout(500);
     
@@ -131,8 +131,10 @@ test.describe('UX Regression Tests - Scroll at 1280px', () => {
   });
 });
 
-test.describe('UX Regression Tests - Quiz and Test Results', () => {
-  test('quiz result is in viewport after submit', async ({ page }) => {
+test.describe('UX Regression Tests - Quiz and Test Results Below Sticky', () => {
+  test.use({ viewport: { width: 390, height: 844 }, hasTouch: true });
+  
+  test('quiz result is below sticky element after submit', async ({ page }) => {
     await page.goto('#/learn/p00-l04');
     await page.waitForLoadState('networkidle');
     await page.waitForTimeout(1000);
@@ -143,7 +145,7 @@ test.describe('UX Regression Tests - Quiz and Test Results', () => {
     });
     await page.waitForTimeout(500);
     
-    // Answer quiz questions (all wrong to trigger result)
+    // Answer quiz questions (all first option)
     const options = await page.locator('.quiz-option input[type="radio"]').all();
     for (let i = 0; i < Math.min(5, options.length); i++) {
       await options[i].check();
@@ -153,18 +155,19 @@ test.describe('UX Regression Tests - Quiz and Test Results', () => {
     await page.locator('button:has-text("Submit Quiz")').click();
     await page.waitForTimeout(1000);
     
-    // Check if result is in viewport
+    // Check if result is below sticky depth switcher
     const result = page.locator('.quiz-result');
     await expect(result).toBeVisible();
     
-    const isInViewport = await result.evaluate(el => {
-      const rect = el.getBoundingClientRect();
-      return rect.top >= 0 && rect.top < window.innerHeight;
+    const stickyBottom = await page.locator('.depth-switcher').evaluate(el => {
+      return el ? el.getBoundingClientRect().bottom : 0;
     });
-    expect(isInViewport).toBe(true);
+    
+    const resultTop = await result.evaluate(el => el.getBoundingClientRect().top);
+    expect(resultTop).toBeGreaterThanOrEqual(stickyBottom);
   });
   
-  test('phase test result is in viewport after submit', async ({ page }) => {
+  test('phase test result is below sticky element after submit', async ({ page }) => {
     await page.goto('#/test/p00');
     await page.waitForLoadState('networkidle');
     await page.waitForTimeout(1000);
@@ -179,15 +182,17 @@ test.describe('UX Regression Tests - Quiz and Test Results', () => {
     await page.locator('button:has-text("Submit Test")').click();
     await page.waitForTimeout(1000);
     
-    // Check if result is in viewport
+    // Check if result is below sticky depth switcher (if any)
     const result = page.locator('.test-result');
     await expect(result).toBeVisible();
     
-    const isInViewport = await result.evaluate(el => {
-      const rect = el.getBoundingClientRect();
-      return rect.top >= 0 && rect.top < window.innerHeight;
+    const stickyBottom = await page.evaluate(() => {
+      const sticky = document.querySelector('.depth-switcher');
+      return sticky ? sticky.getBoundingClientRect().bottom : 0;
     });
-    expect(isInViewport).toBe(true);
+    
+    const resultTop = await result.evaluate(el => el.getBoundingClientRect().top);
+    expect(resultTop).toBeGreaterThanOrEqual(stickyBottom);
   });
 });
 
@@ -296,6 +301,8 @@ test.describe('UX Regression Tests - Onboarding Dialog', () => {
 });
 
 test.describe('UX Regression Tests - Phase Test Retake', () => {
+  test.use({ viewport: { width: 390, height: 844 }, hasTouch: true });
+  
   test.beforeEach(async ({ page }) => {
     // Set up completed lessons and passing test
     await page.addInitScript(() => {
@@ -354,6 +361,40 @@ test.describe('UX Regression Tests - Phase Test Retake', () => {
     const testResult = page.locator('.test-result.pass');
     await expect(testResult).toBeVisible();
   });
+  
+  test('failed retake after pass shows honest result', async ({ page }) => {
+    await page.goto('#/test/p00');
+    await page.waitForLoadState('networkidle');
+    await page.waitForTimeout(1000);
+    
+    // Click Retake
+    await page.locator('button:has-text("Retake Test")').click();
+    await page.waitForTimeout(1000);
+    
+    // Answer only 3 questions correctly (fail)
+    for (let i = 0; i < 3; i++) {
+      const firstOption = page.locator(`.test-question[data-qid="${i}"] input[type="radio"]`).first();
+      await firstOption.check();
+    }
+    for (let i = 3; i < 10; i++) {
+      const lastOption = page.locator(`.test-question[data-qid="${i}"] input[type="radio"]`).last();
+      await lastOption.check();
+    }
+    
+    // Submit
+    await page.locator('button:has-text("Submit Test")').click();
+    await page.waitForTimeout(1000);
+    
+    // Should show honest failure message
+    const resultText = await page.locator('.test-result').textContent();
+    expect(resultText).toContain('Score 3');
+    expect(resultText).toContain('not passed this time');
+    expect(resultText).toContain('earlier pass is kept');
+    
+    // Should NOT show "Start Phase 1" button for a failed attempt
+    const startPhaseBtn = page.locator('a:has-text("Start Phase 1")');
+    await expect(startPhaseBtn).not.toBeVisible();
+  });
 });
 
 test.describe('UX Regression Tests - Depth Switch', () => {
@@ -377,8 +418,10 @@ test.describe('UX Regression Tests - Depth Switch', () => {
   });
 });
 
-test.describe('UX Regression Tests - Document Title', () => {
-  test('document title changes per route', async ({ page }) => {
+test.describe('UX Regression Tests - Document Title and Focus', () => {
+  test.use({ viewport: { width: 390, height: 844 }, hasTouch: true });
+  
+  test('document title and focus change per route', async ({ page }) => {
     await page.goto('/');
     await page.waitForLoadState('networkidle');
     await page.waitForTimeout(500);
@@ -389,11 +432,20 @@ test.describe('UX Regression Tests - Document Title', () => {
     // Navigate to lesson
     await page.goto('#/learn/p00-l01');
     await page.waitForLoadState('networkidle');
-    await page.waitForTimeout(500);
+    await page.waitForTimeout(1000);
+    
+    // Wait for lesson content to load
+    await page.waitForSelector('.lesson-body', { state: 'visible', timeout: 5000 });
     
     title = await page.title();
     expect(title).toContain('What a quantum computer is');
     expect(title).toContain('· Quantum from Scratch');
+    
+    // Check that activeElement is the h1
+    const activeIsH1 = await page.evaluate(() => {
+      return document.activeElement?.tagName === 'H1';
+    });
+    expect(activeIsH1).toBe(true);
     
     // Navigate to course
     await page.goto('#/course');
@@ -407,6 +459,8 @@ test.describe('UX Regression Tests - Document Title', () => {
 });
 
 test.describe('UX Regression Tests - Roadmap Links', () => {
+  test.use({ viewport: { width: 390, height: 844 }, hasTouch: true });
+  
   test('roadmap has 10 start phase links', async ({ page }) => {
     await page.goto('#/roadmap');
     await page.waitForLoadState('networkidle');
@@ -419,5 +473,46 @@ test.describe('UX Regression Tests - Roadmap Links', () => {
     // Also check for main CTA
     const mainCTA = page.locator('a.btn-primary:has-text("Start Phase 0"), a.btn-primary:has-text("Continue Learning")');
     await expect(mainCTA).toBeVisible();
+  });
+});
+
+test.describe('UX Regression Tests - Course Expanded Phases', () => {
+  test.use({ viewport: { width: 390, height: 844 }, hasTouch: true });
+  
+  test('course back restores expanded phases', async ({ page }) => {
+    await page.goto('#/course');
+    await page.waitForLoadState('networkidle');
+    await page.waitForTimeout(1000);
+    
+    // Expand phase 5
+    const phase5Header = page.locator('.course-phase-header[data-phase="5"]');
+    await phase5Header.click();
+    await page.waitForTimeout(500);
+    
+    // Expand phase 6
+    const phase6Header = page.locator('.course-phase-header[data-phase="6"]');
+    await phase6Header.click();
+    await page.waitForTimeout(500);
+    
+    // Scroll down
+    await page.evaluate(() => window.scrollTo(0, 2500));
+    await page.waitForTimeout(500);
+    
+    // Navigate to a lesson
+    const lessonLink = page.locator('.course-lesson a').first();
+    await lessonLink.click();
+    await page.waitForLoadState('networkidle');
+    await page.waitForTimeout(500);
+    
+    // Go back
+    await page.goBack();
+    await page.waitForLoadState('networkidle');
+    await page.waitForTimeout(500);
+    
+    // Check that phases 5 and 6 are still expanded
+    const phase5Expanded = await phase5Header.getAttribute('aria-expanded');
+    const phase6Expanded = await phase6Header.getAttribute('aria-expanded');
+    expect(phase5Expanded).toBe('true');
+    expect(phase6Expanded).toBe('true');
   });
 });

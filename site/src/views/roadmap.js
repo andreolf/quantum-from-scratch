@@ -1,10 +1,23 @@
 import { store } from '../store.js';
 
-export function renderRoadmap(container) {
-  // Find first incomplete lesson
+function findNextIncompleteLesson() {
   const completedLessons = store.get('completedLessons') || {};
+  // Check all lessons from p00-l01 to p09-l15
+  for (let phase = 0; phase <= 9; phase++) {
+    const lessonCounts = [7, 11, 15, 14, 12, 12, 13, 10, 11, 15];
+    for (let lesson = 1; lesson <= lessonCounts[phase]; lesson++) {
+      const lessonId = `p${phase.toString().padStart(2, '0')}-l${lesson.toString().padStart(2, '0')}`;
+      if (!completedLessons[lessonId]) {
+        return lessonId;
+      }
+    }
+  }
+  return 'p00-l01'; // Fallback
+}
+
+export function renderRoadmap(container) {
   const progress = store.getProgress();
-  const startLesson = progress.completed === 0 ? 'p00-l01' : 'p00-l01'; // Could be smarter
+  const startLesson = findNextIncompleteLesson();
   const ctaText = progress.completed === 0 ? 'Start Phase 0' : 'Continue Learning';
   
   container.innerHTML = `

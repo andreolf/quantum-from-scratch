@@ -125,7 +125,7 @@ export function renderQuiz(container, questions, lessonId) {
         const pill = document.getElementById('pts-pill');
         if (pill) {
           const totalPts = store.get('totalPoints') || 0;
-          pill.textContent = `${totalPts} pts`;
+          pill.textContent = `${totalPts} points`;
         }
       }
       
@@ -192,6 +192,8 @@ export function renderPhaseTest(container, phaseId, questions, title = null, des
   
   if (attempt && attempt.submitted) {
     const pct = Math.round((attempt.score / questions.length) * 100);
+    const currentAttemptPassed = attempt.score >= 7;
+    const everPassed = attempt.passed; // This is the stored "ever passed" flag
     const tests = store.get('phaseTests') || {};
     const passedCount = Object.values(tests).filter(t => t.passed).length;
     const canUnlock = canUnlockCertificate();
@@ -199,25 +201,32 @@ export function renderPhaseTest(container, phaseId, questions, title = null, des
     const hasNextPhase = nextPhaseId <= 9;
     const nextPhaseLesson = hasNextPhase ? `p${nextPhaseId.toString().padStart(2, '0')}-l01` : null;
     
-    const statusMsg = attempt.passed 
-      ? (canUnlock ? '✓ Passed! Certificate unlocked.' : `✓ Passed! (${passedCount}/10 phase tests complete)`)
-      : '✗ Not quite. Review the lessons and try again.';
-    
-    let nextSteps = '';
-    if (attempt.passed) {
-      if (canUnlock) {
-        nextSteps = '<div style="margin-top: 1rem;"><a href="#/certificate" class="btn btn-primary">Get Your Certificate</a></div>';
-      } else if (nextPhaseLesson) {
-        nextSteps = `<div style="margin-top: 1rem;"><a href="#/learn/${nextPhaseLesson}" class="btn btn-primary">Start Phase ${nextPhaseId}</a></div>`;
-      }
+    let statusMsg = '';
+    if (currentAttemptPassed) {
+      statusMsg = canUnlock ? '✓ Passed! Certificate unlocked.' : `✓ Passed! (${passedCount}/10 phase tests complete)`;
+    } else if (everPassed) {
+      statusMsg = `Score ${attempt.score}/${questions.length}, not passed this time. Your earlier pass is kept.`;
     } else {
-      const reviewLesson = `p${phaseId.toString().padStart(2, '0')}-l01`;
-      nextSteps = `<div style="margin-top: 1rem;"><a href="#/learn/${reviewLesson}" class="btn btn-quiet">Review Phase ${phaseId} Lessons</a></div>`;
+      statusMsg = '✗ Not quite. Review the lessons and try again.';
     }
     
-    html += `<div class="test-result ${attempt.passed ? 'pass' : 'fail'}" role="status" tabindex="-1">
+    let nextSteps = '';
+    // Only show Start Phase CTA if either this attempt passed OR they ever passed and unlocked the next phase
+    if (currentAttemptPassed || (everPassed && canUnlock)) {
+      if (canUnlock) {
+        nextSteps = '<div style="margin-top: 1rem;"><a href="#/certificate" class="btn btn-primary">Get Your Certificate</a></div>';
+      } else if (nextPhaseLesson && everPassed) {
+        nextSteps = `<div style="margin-top: 1rem;"><a href="#/learn/${nextPhaseLesson}" class="btn btn-primary">Start Phase ${nextPhaseId}</a></div>`;
+      }
+    }
+    if (!nextSteps || !currentAttemptPassed) {
+      const reviewLesson = `p${phaseId.toString().padStart(2, '0')}-l01`;
+      nextSteps += `<div style="margin-top: ${nextSteps ? '0.5' : '1'}rem;"><a href="#/learn/${reviewLesson}" class="btn btn-quiet">Review Phase ${phaseId} Lessons</a></div>`;
+    }
+    
+    html += `<div class="test-result ${everPassed ? 'pass' : 'fail'}" role="status" tabindex="-1">
       <div class="test-score">Score: ${attempt.score}/${questions.length} (${pct}%)</div>
-      <div class="${attempt.passed ? 'test-pass' : 'test-fail'}">${statusMsg}</div>
+      <div class="${currentAttemptPassed ? 'test-pass' : 'test-fail'}">${statusMsg}</div>
       ${nextSteps}
     </div>`;
   }

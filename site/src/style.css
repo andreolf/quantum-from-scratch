@@ -45,6 +45,9 @@ body {
   background: var(--highlight);
   color: var(--black);
   padding: 1rem 2rem;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
 }
 
 .site-head {
@@ -61,6 +64,7 @@ body {
   gap: 0.75rem;
   color: var(--white);
   text-decoration: none;
+  min-height: 44px;
   font-weight: 700;
   font-size: 1.125rem;
 }
@@ -358,12 +362,9 @@ body {
 
 .lesson-head {
   background: var(--gray-1);
-  padding: 2rem 0;
+  padding: 2rem 0 0;
   border-bottom: 2px solid var(--highlight);
   margin-bottom: 2rem;
-  position: sticky;
-  top: 0;
-  z-index: 100;
 }
 
 .lesson-head h1 {
@@ -377,6 +378,10 @@ body {
   background: var(--gray-2);
   padding: 0.5rem;
   border-radius: 0.5rem;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  margin-bottom: 2rem;
   width: fit-content;
 }
 
@@ -400,6 +405,7 @@ body {
 .lesson-body {
   font-size: 1.125rem;
   line-height: 1.8;
+  scroll-margin-top: 60px;
 }
 
 .lesson-body h2 {
@@ -998,6 +1004,7 @@ body {
   margin-bottom: 2rem;
   padding: 1.5rem;
   background: var(--gray-2);
+  scroll-margin-top: 60px;
   border-radius: 0.5rem;
   text-align: center;
 }
@@ -1022,6 +1029,7 @@ body {
   padding: 2rem;
   background: var(--gray-1);
   border-radius: 0.5rem;
+  scroll-margin-top: 60px;
   text-align: center;
   margin: 2rem 0;
 }
