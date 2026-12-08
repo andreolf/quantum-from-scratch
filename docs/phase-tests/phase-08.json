@@ -1,0 +1,97 @@
+{
+  "title": "Phase 8 Test: Quantum Algorithms",
+  "description": "10 questions from Phase 8 lessons. Pass mark: 80% (8/10).",
+  "passThreshold": 0.8,
+  "questions": [
+    {
+      "question": "What problem does Grover's algorithm solve?",
+      "options": [
+        "Unstructured search in O(√N) time",
+        "Factoring integers",
+        "Sorting numbers"
+      ],
+      "correct": 0
+    },
+    {
+      "question": "What is the speedup of Grover's algorithm?",
+      "options": [
+        "Quadratic (√N vs N)",
+        "Exponential",
+        "Linear"
+      ],
+      "correct": 0
+    },
+    {
+      "question": "What are the two main steps in each Grover iteration?",
+      "options": [
+        "Oracle + Diffusion",
+        "Hadamard + Measurement",
+        "CNOT + Phase"
+      ],
+      "correct": 0
+    },
+    {
+      "question": "What does the Grover oracle do?",
+      "options": [
+        "Marks the target state with a negative phase",
+        "Measures the qubits",
+        "Creates entanglement"
+      ],
+      "correct": 0
+    },
+    {
+      "question": "What is amplitude amplification?",
+      "options": [
+        "Increasing the amplitude of the target state through interference",
+        "Adding more qubits",
+        "Repeating measurements"
+      ],
+      "correct": 0
+    },
+    {
+      "question": "How many Grover iterations are needed for N items?",
+      "options": [
+        "About π√N/4",
+        "N",
+        "log N"
+      ],
+      "correct": 0
+    },
+    {
+      "question": "What is the Deutsch-Jozsa algorithm?",
+      "options": [
+        "Determines if a function is constant or balanced in one query",
+        "Searches a database",
+        "Factors numbers"
+      ],
+      "correct": 0
+    },
+    {
+      "question": "What does the oracle in Deutsch-Jozsa compute?",
+      "options": [
+        "f(x) for all x in superposition",
+        "One specific f(x)",
+        "The factorization"
+      ],
+      "correct": 0
+    },
+    {
+      "question": "What is quantum parallelism?",
+      "options": [
+        "Evaluating f(x) on all x simultaneously via superposition",
+        "Using multiple quantum computers",
+        "Running gates in parallel"
+      ],
+      "correct": 0
+    },
+    {
+      "question": "Is Grover's speedup optimal for unstructured search?",
+      "options": [
+        "Yes, proven by the Zalka-Bennett bound",
+        "No, exponential is possible",
+        "Unknown"
+      ],
+      "correct": 0
+    }
+  ]
+}

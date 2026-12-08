@@ -1,0 +1,97 @@
+{
+  "title": "Phase 1 Test: Complex Numbers",
+  "description": "10 questions from Phase 1 lessons. Pass mark: 80% (8/10).",
+  "passThreshold": 0.8,
+  "questions": [
+    {
+      "question": "What is i?",
+      "options": [
+        "A variable",
+        "The square root of −1",
+        "The imaginary number 0.5"
+      ],
+      "correct": 1
+    },
+    {
+      "question": "What is 3 + 4i in polar form?",
+      "options": [
+        "r = 5, θ ≈ 53.1°",
+        "r = 7, θ = 45°",
+        "r = 5, θ = 90°"
+      ],
+      "correct": 0
+    },
+    {
+      "question": "What is e^(iπ) equal to (Euler's formula)?",
+      "options": [
+        "1",
+        "i",
+        "−1"
+      ],
+      "correct": 2
+    },
+    {
+      "question": "In polar form, what does multiplying two complex numbers do to their angles?",
+      "options": [
+        "Adds the angles",
+        "Multiplies the angles",
+        "Subtracts the angles"
+      ],
+      "correct": 0
+    },
+    {
+      "question": "What is the magnitude of 3 + 4i?",
+      "options": [
+        "7",
+        "5",
+        "12"
+      ],
+      "correct": 1
+    },
+    {
+      "question": "What are the 4th roots of unity?",
+      "options": [
+        "1, i, −1, −i",
+        "1, −1",
+        "1, i"
+      ],
+      "correct": 0
+    },
+    {
+      "question": "In Euler's formula e^(iθ) = cos(θ) + i·sin(θ), what is e^(iπ/2)?",
+      "options": [
+        "1",
+        "i",
+        "−1"
+      ],
+      "correct": 1
+    },
+    {
+      "question": "What is the complex conjugate of 2 + 3i?",
+      "options": [
+        "2 − 3i",
+        "−2 + 3i",
+        "−2 − 3i"
+      ],
+      "correct": 0
+    },
+    {
+      "question": "In quantum computing, why do we use complex numbers?",
+      "options": [
+        "They allow interference patterns in amplitudes",
+        "They make calculations faster",
+        "They are easier to understand"
+      ],
+      "correct": 0
+    },
+    {
+      "question": "What is |i|² (the probability from amplitude i)?",
+      "options": [
+        "0",
+        "1",
+        "i"
+      ],
+      "correct": 1
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "title": "Phase 2 Test: Linear Algebra",
+  "description": "10 questions from Phase 2 lessons. Pass mark: 80% (8/10).",
+  "passThreshold": 0.8,
+  "questions": [
+    {
+      "question": "What is a vector?",
+      "options": [
+        "An ordered list of numbers",
+        "A single number",
+        "A matrix operation"
+      ],
+      "correct": 0
+    },
+    {
+      "question": "What is the dot product of [1, 0] and [0, 1]?",
+      "options": [
+        "1",
+        "0",
+        "[1, 1]"
+      ],
+      "correct": 1
+    },
+    {
+      "question": "What does it mean for two vectors to be orthogonal?",
+      "options": [
+        "They have the same length",
+        "Their dot product is zero",
+        "They point in the same direction"
+      ],
+      "correct": 1
+    },
+    {
+      "question": "What is a unitary matrix?",
+      "options": [
+        "A matrix where U†U = I",
+        "A matrix with all 1s",
+        "A diagonal matrix"
+      ],
+      "correct": 0
+    },
+    {
+      "question": "In quantum mechanics, what do matrices represent?",
+      "options": [
+        "Measurements only",
+        "Operations (gates) that transform quantum states",
+        "Classical bits"
+      ],
+      "correct": 1
+    },
+    {
+      "question": "What is the dimension of the state space for n qubits?",
+      "options": [
+        "n",
+        "2n",
+        "2^n"
+      ],
+      "correct": 2
+    },
+    {
+      "question": "What is a Hermitian matrix?",
+      "options": [
+        "A matrix equal to its conjugate transpose",
+        "A matrix with real entries only",
+        "An invertible matrix"
+      ],
+      "correct": 0
+    },
+    {
+      "question": "What property must quantum gates have?",
+      "options": [
+        "They must be invertible",
+        "They must be diagonal",
+        "They must have real entries"
+      ],
+      "correct": 0
+    },
+    {
+      "question": "What is an eigenvalue?",
+      "options": [
+        "The result of matrix multiplication",
+        "A scalar λ where Av = λv for some vector v",
+        "The determinant of a matrix"
+      ],
+      "correct": 1
+    },
+    {
+      "question": "In Dirac notation, what is ⟨ψ|φ⟩?",
+      "options": [
+        "The inner product of |ψ⟩ and |φ⟩",
+        "The tensor product",
+        "The outer product"
+      ],
+      "correct": 0
+    }
+  ]
+}

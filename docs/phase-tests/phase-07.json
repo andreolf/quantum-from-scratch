@@ -1,0 +1,97 @@
+{
+  "title": "Phase 7 Test: Interference & Superposition",
+  "description": "10 questions from Phase 7 lessons. Pass mark: 80% (8/10).",
+  "passThreshold": 0.8,
+  "questions": [
+    {
+      "question": "What is a Mach-Zehnder interferometer?",
+      "options": [
+        "A device showing wave interference with beam splitters",
+        "A quantum computer",
+        "A measurement device"
+      ],
+      "correct": 0
+    },
+    {
+      "question": "What does a 50/50 beam splitter do to a photon?",
+      "options": [
+        "Puts it in superposition of both paths",
+        "Always transmits it",
+        "Destroys it"
+      ],
+      "correct": 0
+    },
+    {
+      "question": "What is constructive interference?",
+      "options": [
+        "Amplitudes add to increase probability",
+        "Amplitudes cancel",
+        "Random outcomes"
+      ],
+      "correct": 0
+    },
+    {
+      "question": "What is destructive interference?",
+      "options": [
+        "Amplitudes cancel to reduce probability",
+        "Amplitudes add",
+        "Measurement noise"
+      ],
+      "correct": 0
+    },
+    {
+      "question": "In the double-slit experiment, what happens if you measure which slit?",
+      "options": [
+        "The interference pattern disappears",
+        "The pattern gets stronger",
+        "Nothing changes"
+      ],
+      "correct": 0
+    },
+    {
+      "question": "What is a phase shifter?",
+      "options": [
+        "A device that adds a relative phase to a path",
+        "A beam splitter",
+        "A detector"
+      ],
+      "correct": 0
+    },
+    {
+      "question": "What does it mean for paths to be indistinguishable?",
+      "options": [
+        "You cannot determine which path was taken, enabling interference",
+        "Both paths are blocked",
+        "The photon is absorbed"
+      ],
+      "correct": 0
+    },
+    {
+      "question": "What is the key to quantum interference?",
+      "options": [
+        "Multiple paths leading to the same outcome with different phases",
+        "High energy photons",
+        "Classical randomness"
+      ],
+      "correct": 0
+    },
+    {
+      "question": "What happens if you add a π phase shift to one arm of an interferometer?",
+      "options": [
+        "Outputs swap (constructive ↔ destructive)",
+        "Nothing changes",
+        "The photon is lost"
+      ],
+      "correct": 0
+    },
+    {
+      "question": "What is which-way information?",
+      "options": [
+        "Knowledge of which path was taken, destroying interference",
+        "The phase of the photon",
+        "The detector efficiency"
+      ],
+      "correct": 0
+    }
+  ]
+}

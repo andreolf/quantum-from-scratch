@@ -1,0 +1,97 @@
+{
+  "title": "Phase 6 Test: Entanglement & Protocols",
+  "description": "10 questions from Phase 6 lessons. Pass mark: 80% (8/10).",
+  "passThreshold": 0.8,
+  "questions": [
+    {
+      "question": "What is quantum entanglement?",
+      "options": [
+        "Correlations stronger than classical physics allows",
+        "Two qubits touching each other",
+        "A measurement error"
+      ],
+      "correct": 0
+    },
+    {
+      "question": "What did Bell's theorem prove?",
+      "options": [
+        "Quantum mechanics cannot be explained by local hidden variables",
+        "Quantum computers are impossible",
+        "Entanglement doesn't exist"
+      ],
+      "correct": 0
+    },
+    {
+      "question": "What is the CHSH inequality?",
+      "options": [
+        "A test for quantum vs classical correlations",
+        "A quantum gate",
+        "An error correction code"
+      ],
+      "correct": 0
+    },
+    {
+      "question": "What is the Tsirelson bound?",
+      "options": [
+        "The maximum CHSH value quantum mechanics allows (~0.85)",
+        "The speed of light",
+        "The error rate threshold"
+      ],
+      "correct": 0
+    },
+    {
+      "question": "What is quantum teleportation?",
+      "options": [
+        "Sending a quantum state using entanglement and classical bits",
+        "Moving matter faster than light",
+        "Cloning a quantum state"
+      ],
+      "correct": 0
+    },
+    {
+      "question": "In teleportation, what must be shared beforehand?",
+      "options": [
+        "An entangled pair",
+        "The state to be teleported",
+        "A quantum computer"
+      ],
+      "correct": 0
+    },
+    {
+      "question": "How many classical bits are sent in teleportation?",
+      "options": [
+        "0",
+        "2",
+        "Infinite"
+      ],
+      "correct": 1
+    },
+    {
+      "question": "What is superdense coding?",
+      "options": [
+        "Sending 2 classical bits using 1 qubit and entanglement",
+        "Compressing data",
+        "Error correction"
+      ],
+      "correct": 0
+    },
+    {
+      "question": "Does teleportation violate causality (faster-than-light)?",
+      "options": [
+        "No, classical bits must still be sent",
+        "Yes",
+        "Only in theory"
+      ],
+      "correct": 0
+    },
+    {
+      "question": "What is a GHZ state?",
+      "options": [
+        "A 3-qubit entangled state",
+        "A Bell state",
+        "A measurement basis"
+      ],
+      "correct": 0
+    }
+  ]
+}

@@ -10,6 +10,7 @@ import { renderVerify } from './views/verify.js';
 import { renderResources } from './views/resources.js';
 import { renderCertificate } from './certificate.js';
 import { showOnboarding } from './onboarding.js';
+import { renderPhaseTestView } from './views/phase-test.js';
 
 function updateNav() {
   const path = location.hash.slice(1) || '/';
@@ -64,6 +65,11 @@ async function route() {
     pageView.hidden = false;
     const phaseId = parseInt(path.split('/')[2]);
     renderResources(pageView, phaseId);
+  } else if (path.startsWith('/test/')) {
+    homeView.hidden = true;
+    pageView.hidden = false;
+    const phaseNum = path.split('/')[2].replace('p', '');
+    await renderPhaseTestView(pageView, parseInt(phaseNum));
   } else {
     homeView.hidden = false;
     pageView.hidden = true;

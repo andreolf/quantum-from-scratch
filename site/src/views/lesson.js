@@ -123,6 +123,25 @@ export async function renderLesson(lessonId, container) {
       renderQuiz(quizContainer, lesson.quiz, lessonId);
     }
     
+    // Add phase test button for last lesson of each phase
+    const phaseLastLessons = {
+      'p00-l07': 0, 'p01-l13': 1, 'p02-l10': 2, 'p03-l11': 3, 'p04-l11': 4,
+      'p05-l11': 5, 'p06-l11': 6, 'p07-l10': 7, 'p08-l11': 8, 'p09-l14': 9
+    };
+    
+    if (phaseLastLessons[lessonId] !== undefined) {
+      const phaseNum = phaseLastLessons[lessonId];
+      const navContainer = container.querySelector('.lesson-nav');
+      const testButton = document.createElement('div');
+      testButton.style.cssText = 'margin-top: 2rem; padding: 1rem; background: #222; border: 2px solid #EEFF41; border-radius: 8px; text-align: center; max-width: 100%; box-sizing: border-box;';
+      testButton.innerHTML = `
+        <h3 style="margin: 0 0 0.5rem 0; color: #EEFF41; font-size: 1.1rem;">Phase ${phaseNum} Complete!</h3>
+        <p style="margin: 0 0 1rem 0; opacity: 0.9; font-size: 0.9rem;">Test your knowledge with 10 questions.</p>
+        <a href="#/test/p${phaseNum.toString().padStart(2, '0')}" class="btn btn-primary" style="display: inline-block; max-width: 100%; word-wrap: break-word;">Take Phase ${phaseNum} Test</a>
+      `;
+      navContainer.parentElement.insertBefore(testButton, navContainer);
+    }
+    
     container.querySelectorAll('[data-depth]').forEach(btn => {
       btn.addEventListener('click', () => {
         const newDepth = btn.getAttribute('data-depth');

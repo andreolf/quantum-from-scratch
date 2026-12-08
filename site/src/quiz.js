@@ -131,14 +131,18 @@ export function renderQuiz(container, questions, lessonId) {
   }
 }
 
-export function renderPhaseTest(container, phaseId, questions) {
+export function renderPhaseTest(container, phaseId, questions, title = null, description = null, passThreshold = 0.8) {
   const testId = `phase-test-${phaseId}`;
   const saved = store.get('phaseTests') || {};
   const attempt = saved[testId];
   
-  let html = `<div class="phase-test">
-    <h2>Phase ${phaseId} Test</h2>
-    <p class="lede">Pass with 70% or better to unlock the certificate for this phase.</p>`;
+  const displayTitle = title || `Phase ${phaseId} Test`;
+  const displayDesc = description || `Pass with ${Math.round(passThreshold * 100)}% or better.`;
+  
+  let html = `<div class="wrap"><article class="lesson">
+    <div class="lesson-head"><div class="wrap"><h1>${displayTitle}</h1></div></div>
+    <div class="lesson-body wrap">
+    <p class="lede">${displayDesc}</p>`;
   
   if (attempt && attempt.submitted) {
     const pct = Math.round((attempt.score / questions.length) * 100);
@@ -183,7 +187,7 @@ export function renderPhaseTest(container, phaseId, questions) {
     html += `<button class="btn btn-primary test-submit" data-test="${testId}">Submit Test</button>`;
   }
   
-  html += '</div>';
+  html += '</div></article></div>';
   container.innerHTML = html;
   
   const submitBtn = container.querySelector('.test-submit');
@@ -195,7 +199,7 @@ export function renderPhaseTest(container, phaseId, questions) {
       });
       
       const score = answers.filter((a, idx) => a === questions[idx].correct).length;
-      const passed = score >= Math.ceil(questions.length * 0.7);
+      const passed = score >= Math.ceil(questions.length * passThreshold);
       const points = passed ? 50 : 0;
       
       const tests = store.get('phaseTests') || {};
@@ -208,7 +212,7 @@ export function renderPhaseTest(container, phaseId, questions) {
         store.save();
       }
       
-      renderPhaseTest(container, phaseId, questions);
+      renderPhaseTest(container, phaseId, questions, title, description, passThreshold);
     });
   }
 }
