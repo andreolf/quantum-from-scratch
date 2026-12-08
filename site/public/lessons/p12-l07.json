@@ -1,0 +1,60 @@
+{
+  "title": "Zurich angle: ETH Trapped Ion Quantum Information group",
+  "like5": "ETH's ion trap group works on the **same goal** as the superconducting group (building a quantum computer), but with a **different tool** (ions instead of circuits).\n\nIons are slower but more accurate. The group figured out how to do error correction on ions (the 2022 surface code experiment) and how to link ions to other systems (hybrid quantum computing).",
+  "standard": "ETH Zurich's **Trapped Ion Quantum Information** group (led by Jonathan Home) complements the Quantum Device Lab (superconducting). They work on ion traps, error correction, and hybrid systems.\n\n**Location:** ETH Hönggerberg campus, same building as the Quantum Device Lab.\n\n**Key contributions:**\n\n1. **Real-time error correction with ions:** ETH demonstrated the first **fault-tolerant surface code** on trapped ions (distance-3, 17 ions) in collaboration with Quantinuum (2021–2022). See Ryan-Anderson et al. ([Nature 2022](https://doi.org/10.1038/s41586-022-04721-1)).\n\n2. **Fast high-fidelity gates:** Developed techniques to push two-qubit gate fidelity above 99.9% while keeping gate time under 100 μs. This is at the threshold for fault tolerance. See Srinivas et al. ([Nature 2021](https://doi.org/10.1038/s41586-021-03809-4)).\n\n3. **Hybrid systems:** Coupling trapped ions to superconducting circuits (via microwave photons) or to optical photons (for quantum networks). The goal: combine the high fidelity of ions with the speed of superconducting qubits. See Hann et al. ([Phys. Rev. Lett. 2018](https://doi.org/10.1103/PhysRevLett.121.090502)).\n\n4. **Modular architectures:** Shuttling ions between trap zones (quantum charge-coupled device, QCCD). This allows scaling beyond ~50 ions in one trap. See Pino et al. ([Nature 2021](https://doi.org/10.1038/s41586-021-03318-4)).\n\n**Current research (2024):** Scaling to 50+ ion systems, optimizing error correction codes for ion traps, and developing ion-photon interfaces for distributed quantum computing.\n\n**Industry connections:** ETH collaborates with Quantinuum (formerly Honeywell Quantum Solutions) and Alpine Quantum Technologies (AQT, Austria).",
+  "deeper": "**Fault-tolerant surface code on ions (2022):** ETH (with Quantinuum) demonstrated a distance-3 surface code on 17 ions with below-threshold performance (logical error rate < physical error rate). The key: real-time syndrome decoding using an FPGA (<100 μs latency). This was the first experimental proof that fault-tolerant QEC works on real hardware. See Ryan-Anderson et al. ([Nature 2022](https://doi.org/10.1038/s41586-022-04721-1)) and [Lesson 11.10](#/learn/p11-l10).\n\n**High-fidelity gates:** Srinivas et al. (2021) demonstrated a two-qubit MS gate with 99.9% fidelity (0.1% error) on $^{40}\\text{Ca}^+$ ions. The key: optimized laser pulse shaping (using DRAG-like corrections) and active stabilization of the trap RF voltage. See Srinivas et al. ([Nature 2021](https://doi.org/10.1038/s41586-021-03809-4)).\n\n**Ion-photon interface:** Hann et al. (2018) coupled a trapped ion to an optical cavity (Purcell-enhanced emission). The ion emits a photon, which is collected and sent to another ion (or a fiber network). This is the building block for distributed quantum computing (ions at different locations linked by photons). See Hann et al. ([Phys. Rev. Lett. 2018](https://doi.org/10.1103/PhysRevLett.121.090502)).\n\n**QCCD architecture:** Pino et al. (2021) demonstrated a 32-ion QCCD system (Quantinuum H1). Ions are shuttled between zones: a **loading zone** (ionize new atoms), **storage zone** (hold idle qubits), and **entangling zone** (apply two-qubit gates). Shuttling takes ~100 μs. This architecture scales to 100+ ions. See Pino et al. ([Nature 2021](https://doi.org/10.1038/s41586-021-03318-4)).\n\n**Further reading:** Home group website ([tiqi.ethz.ch](https://tiqi.ethz.ch/)); Ryan-Anderson et al., fault-tolerant QEC ([Nature 2022](https://doi.org/10.1038/s41586-022-04721-1)); Srinivas et al., high-fidelity gates ([Nature 2021](https://doi.org/10.1038/s41586-021-03809-4)); Bruzewicz et al., trapped-ion review ([Appl. Phys. Rev. 2019](https://doi.org/10.1063/1.5088164)).\n\n### Try it\n\n1. What did ETH demonstrate in 2022? (Answer: The first fault-tolerant surface code on trapped ions (distance-3, 17 ions, below threshold).)\n2. What is a QCCD architecture? (Answer: Quantum charge-coupled device: shuttle ions between zones (loading, storage, entangling) to scale beyond ~50 ions.)\n3. What is the goal of hybrid systems? (Answer: Combine the high fidelity of ions with the speed of superconducting qubits or link ions via photons for distributed QC.)",
+  "quiz": [
+    {
+      "question": "What is ETH's Trapped Ion Quantum Information group known for?",
+      "options": [
+        "Real-time QEC on ions, high-fidelity gates, hybrid systems, and QCCD architectures",
+        "Superconducting qubits",
+        "Photonic qubits"
+      ],
+      "correct": 0,
+      "explanation": "ETH's ion group (Home lab) pioneered fault-tolerant surface codes on ions (2022), 99.9% fidelity gates, and ion-photon interfaces."
+    },
+    {
+      "question": "What did ETH demonstrate in 2022?",
+      "options": [
+        "The first fault-tolerant surface code on trapped ions (distance-3, 17 ions, below threshold)",
+        "A 1000-qubit ion trap",
+        "Shor's algorithm on RSA-2048"
+      ],
+      "correct": 0,
+      "explanation": "ETH (with Quantinuum) demonstrated a distance-3 surface code with below-threshold performance: logical error < physical error. See Lesson 11.10."
+    },
+    {
+      "question": "What is a QCCD architecture?",
+      "options": [
+        "Quantum charge-coupled device: shuttle ions between zones (loading, storage, entangling)",
+        "A type of superconducting qubit",
+        "A quantum algorithm"
+      ],
+      "correct": 0,
+      "explanation": "QCCD: ions are shuttled between zones. This scales beyond ~50 ions (the limit for a single linear trap). Demonstrated by Quantinuum H1 (2021)."
+    },
+    {
+      "question": "What is the goal of hybrid ion-superconducting systems?",
+      "options": [
+        "Combine the high fidelity of ions with the speed of superconducting qubits",
+        "Replace ions with superconducting qubits",
+        "Build a classical computer"
+      ],
+      "correct": 0,
+      "explanation": "Hybrid systems: couple ions (high fidelity, slow) to superconducting qubits (fast) to get the best of both. Active research at ETH."
+    },
+    {
+      "question": "True or false: ETH's ion group collaborates with Quantinuum.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "correct": 0,
+      "explanation": "True. The 2022 surface code experiment was a collaboration between ETH and Quantinuum (formerly Honeywell)."
+    }
+  ],
+  "prev": "p12-l06",
+  "next": "p12-l08",
+  "id": "p12-l07"
+}

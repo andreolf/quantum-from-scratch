@@ -1,0 +1,60 @@
+{
+  "title": "Gate decomposition",
+  "like5": "",
+  "standard": "",
+  "deeper": "Every quantum gate you write decomposes into **native gates** (the only gates the hardware can actually execute). I'll show you how.\n\n## Single-qubit gates: Euler decomposition\n\nAny single-qubit gate $U$ can be written as:\n\n$$U = e^{i\\alpha} R_z(\\beta) R_y(\\gamma) R_z(\\delta)$$\n\nwhere $\\alpha, \\beta, \\gamma, \\delta$ are real numbers. This is the **ZYZ decomposition**. Hardware with $R_z$ and $R_y$ (or equivalently $R_z$ and $X_{\\pi/2}$) can implement any single-qubit gate with 3 rotations.\n\n**Example:** Hadamard gate $H$.\n\n$$H = \\frac{1}{\\sqrt{2}}(X + Z) = e^{i\\pi/4} R_z(\\pi/2) R_y(\\pi/2) R_z(0)$$\n\n(The $e^{i\\pi/4}$ global phase is ignored.)\n\nFor IBM hardware ($R_z + X_{\\pi/2}$), use $H = R_z(\\pi/2) X_{\\pi/2} R_z(\\pi/2)$ (see Qiskit docs for the exact sequence).\n\n**Why three rotations?** A qubit lives on the Bloch sphere ($S^2$, three degrees of freedom: $\\theta, \\phi$, plus global phase). Three Euler angles are enough to reach any point. Fewer won't work (you'd miss some gates).\n\n## Two-qubit gates: controlled-NOT\n\nThe standard decomposition is:\n\n$$CX = (I \\otimes H) \\cdot CZ \\cdot (I \\otimes H)$$\n\nwhere $CZ$ is the controlled-Z gate. If your hardware has native $CZ$ (superconducting qubits often do), you're done: 1 $CZ$ + 2 $H$ gates.\n\nIf your hardware has $XX(\\theta)$ (ion traps, neutral atoms), decompose $CX$ into $XX(\\pi/4)$ + single-qubit rotations. The decomposition needs 1 native two-qubit gate + ~6 single-qubit gates (Vatan-Williams, [Phys. Rev. A 2004](https://doi.org/10.1103/PhysRevA.69.032315)).\n\n**IBM's ECR gate:** IBM uses the **echoed cross-resonance** gate (ECR), which is similar to $CX$ but with extra phases. The decomposition is:\n\n$$CX = R_z(\\pi/2) \\cdot \\text{ECR} \\cdot R_x(\\pi/2) \\cdot R_z(\\text{angles...})$$\n\n(Exact angles depend on calibration. Qiskit handles this.)\n\n## Three-qubit gates: Toffoli\n\nThe Toffoli gate ($CCX$, controlled-controlled-NOT) is **not** in any native gate set. It decomposes into 6 $CX$ gates + single-qubit gates (Barenco decomposition, [Phys. Rev. A 1995](https://doi.org/10.1103/PhysRevA.52.3457)).\n\nEach $CX$ costs ~20 ns (superconducting) or ~100 μs (ions). So Toffoli costs 6× as much. For algorithms that need many Toffolis (Grover, Shor), this is expensive.\n\n**Better decomposition:** If you're willing to use ancilla qubits, you can do Toffoli with 3 $CX$ gates (see temporary computation, [arXiv:quant-ph/9503016](https://arxiv.org/abs/quant-ph/9503016)). Trade space (ancilla) for time (fewer gates).\n\n**Further reading:** Nielsen & Chuang §4.5 (gate decomposition); Vatan-Williams ([Phys. Rev. A 2004](https://doi.org/10.1103/PhysRevA.69.032315)); Barenco et al. ([Phys. Rev. A 1995](https://doi.org/10.1103/PhysRevA.52.3457)).\n\n---\n\nFor the **five-year-old**: The hardware only knows a few simple moves (turn left, turn right, spin). You teach it complex tricks (backflip, cartwheel) by breaking them into those simple moves.\n\n---\n\n\n**KAK decomposition:** Any two-qubit gate $U$ can be written as:\n\n$$U = (A \\otimes B) \\cdot e^{i(a X \\otimes X + b Y \\otimes Y + c Z \\otimes Z)} \\cdot (C \\otimes D)$$\n\nwhere $A, B, C, D$ are single-qubit gates and $a, b, c$ are real numbers. The middle term is the **entangling part** (it generates entanglement). For superconducting qubits, this becomes $CZ$ or $iSWAP$. For ions, it's $XX(\\theta)$.\n\nThe KAK decomposition is **optimal**: 1 two-qubit gate + 6 single-qubit gates (or fewer if the gate has special structure). See Vatan-Williams ([Phys. Rev. A 2004](https://doi.org/10.1103/PhysRevA.69.032315)) for the full proof.\n\n**Pulse-level decomposition:** At the lowest level, gates are pulses: Gaussian envelopes at the qubit frequency (~5 GHz for superconducting). Example: $X_{\\pi/2}$ gate = Gaussian pulse, duration 20 ns, amplitude calibrated to rotate the Bloch vector by 90°. The transpiler can merge adjacent single-qubit gates into one shaped pulse (DRAG corrections, optimal control). This is **pulse-level optimization**, available in Qiskit Pulse.",
+  "quiz": [
+    {
+      "question": "How many rotations does it take to decompose any single-qubit gate?",
+      "options": [
+        "3 (Euler angles: Rz(β) Ry(γ) Rz(δ))",
+        "1",
+        "5"
+      ],
+      "correct": 0,
+      "explanation": "3 rotations (Euler angles). Any single-qubit gate: U = exp(iα) Rz(β) Ry(γ) Rz(δ). Three degrees of freedom on the Bloch sphere."
+    },
+    {
+      "question": "How many CNOT gates does a Toffoli (CCX) decompose into?",
+      "options": [
+        "1",
+        "3",
+        "6"
+      ],
+      "correct": 2,
+      "explanation": "6 CNOT gates (Barenco decomposition). Or 3 CNOTs if you use an ancilla qubit (temporary computation)."
+    },
+    {
+      "question": "What is the KAK decomposition?",
+      "options": [
+        "Any two-qubit gate = (A⊗B) · exp(i θ interaction) · (C⊗D), where the middle term is native",
+        "A type of qubit",
+        "A measurement technique"
+      ],
+      "correct": 0,
+      "explanation": "KAK: any two-qubit gate decomposes into 1 native two-qubit gate (the entangling part) + 6 single-qubit gates. Optimal decomposition."
+    },
+    {
+      "question": "What is IBM's native two-qubit gate?",
+      "options": [
+        "CNOT",
+        "ECR (echoed cross-resonance)",
+        "Toffoli"
+      ],
+      "correct": 1,
+      "explanation": "IBM uses ECR (echoed cross-resonance). CNOT decomposes into ECR + single-qubit rotations. ECR is similar to CX but with extra phases."
+    },
+    {
+      "question": "True or false: Every gate decomposes into native gates.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "correct": 0,
+      "explanation": "True. Any single-qubit gate: 3 rotations. Any two-qubit gate: 1 native two-qubit gate + 6 single-qubit gates (KAK decomposition)."
+    }
+  ],
+  "prev": "p13-l03",
+  "next": "p13-l05",
+  "id": "p13-l04"
+}

@@ -19,6 +19,8 @@ const LAB_REGISTRY = {
   'surface-code-lab': () => import('../labs/surface-code.js').then(m => m.mountSurfaceCodeLab),
   'dilution-fridge-lab': () => import('../labs/dilution-fridge.js').then(m => m.mountDilutionFridgeLab),
   'ion-trap-lab': () => import('../labs/ion-trap.js').then(m => m.mountIonTrapLab),
+  'crypto-toy-rsa-ecc-lab': () => import('../labs/crypto-toy-rsa-ecc.js').then(m => m.mountRSAECCLab),
+  'crypto-lattice-lamport-lab': () => import('../labs/crypto-lattice-lamport.js').then(m => m.mountLatticeLamportLab),
   // Add future labs here as needed
 };
 
