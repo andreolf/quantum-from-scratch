@@ -19,6 +19,12 @@ const phases = [
   { id: 7, title: 'Interference and first algorithms', desc: 'Oracles, phase kickback, Deutsch-Jozsa, Bernstein-Vazirani, Simon' },
   { id: 8, title: "Grover's search", desc: 'Unstructured search, inversion about the mean, √N speedup' },
   { id: 9, title: 'QFT, phase estimation and Shor', desc: 'The quantum Fourier transform, factoring, discrete logs' },
+  { id: 10, title: 'Quantum hardware: qubits', desc: 'Superconducting and ion qubits, coherence times, dilution fridges' },
+  { id: 11, title: 'Error correction', desc: 'Surface codes, syndrome measurement, decoders, Google Willow' },
+  { id: 12, title: 'Quantum information', desc: 'No-cloning, teleportation, Bell inequalities, entropy, quantum vs classical' },
+  { id: 13, title: 'The quantum software stack', desc: 'Qiskit, PennyLane, Cirq, Q#, transpilation, simulators' },
+  { id: 14, title: 'Quantum-safe cryptography', desc: "Post-quantum crypto, NIST standards, Shor's threat timeline" },
+  { id: 15, title: 'Capstone', desc: 'Build Grover, final exam, quantum readiness, resources, certificate' },
 ];
 
 function getLessonTitle(lessonPath) {
