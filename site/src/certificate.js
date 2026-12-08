@@ -61,7 +61,6 @@ export function renderCertificate(container) {
           <div>Lessons: ${store.getProgress().completed} / 120</div>
           <div>Phase tests passed: ${Object.values(store.get('phaseTests') || {}).filter(t => t.passed).length} / 10</div>
         </div>
-        <p class="cert-note"><small>Note: Phase tests are not yet implemented in this preview.</small></p>
       </div>
     `;
     return;
@@ -113,7 +112,7 @@ export function renderCertificate(container) {
             <p>This certifies that ${cert.learnerName} has successfully completed:</p>
             <ul>
               <li>120 lessons across 10 phases</li>
-              <li>10 phase tests (passed with ≥70%)</li>
+              <li>10 phase tests (passed with ≥80%)</li>
               <li>Earned ${cert.totalPoints} points</li>
             </ul>
             <p class="cert-date">Completed on ${date}</p>

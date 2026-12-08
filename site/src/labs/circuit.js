@@ -85,7 +85,9 @@ export function mountCircuitBuilder(container) {
   function resizeCanvas() {
     const wrapper = canvas.parentElement;
     const width = Math.min(wrapper.clientWidth, 800);
-    const height = width / 2;
+    // Height needs to accommodate all qubits: 50 (top margin) + numQubits * 60 + 50 (bottom margin)
+    const minHeight = 50 + numQubits * 60 + 50;
+    const height = Math.max(minHeight, width / 2);
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     
     canvas.width = width * dpr;
@@ -102,7 +104,7 @@ export function mountCircuitBuilder(container) {
     histCanvas.style.height = `${histHeight}px`;
     histCtx.scale(dpr, dpr);
     
-    renderCircuit();
+    drawCircuit();
   }
   
   const resizeObserver = new ResizeObserver(resizeCanvas);
@@ -169,15 +171,11 @@ export function mountCircuitBuilder(container) {
         const b = ensureComplex(state[i1]);
         const g00 = ensureComplex(gate[0][0]);
         const g01 = ensureComplex(gate[0][1]);
-        
-        newState[i0] = complexAdd(complexMul(g00, a), complexMul(g01, b));
-      } else {
-        const a = ensureComplex(state[i0 - qubitSize]);
-        const b = ensureComplex(state[i0]);
         const g10 = ensureComplex(gate[1][0]);
         const g11 = ensureComplex(gate[1][1]);
         
-        newState[i0] = complexAdd(complexMul(g10, a), complexMul(g11, b));
+        newState[i0] = complexAdd(complexMul(g00, a), complexMul(g01, b));
+        newState[i1] = complexAdd(complexMul(g10, a), complexMul(g11, b));
       }
     }
     

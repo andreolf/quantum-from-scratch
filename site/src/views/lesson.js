@@ -17,34 +17,57 @@ const LAB_REGISTRY = {
   // Add future labs here as needed
 };
 
-// Process $ and $$ delimiters for KaTeX
+// Process $ and $$ delimiters for KaTeX using placeholders
+const mathStore = new Map();
+let mathId = 0;
+
 function preprocessMath(markdown) {
+  mathStore.clear();
+  mathId = 0;
+  
   // Replace display math $$...$$ (must come before inline to avoid conflicts)
-  markdown = markdown.replace(/\$\$([^\$]+)\$\$/g, (match, tex) => {
-    try {
-      return katex.renderToString(tex, { displayMode: true, throwOnError: false });
-    } catch {
-      return match;
-    }
+  markdown = markdown.replace(/\$\$([^\$]+?)\$\$/g, (match, tex) => {
+    const id = `__MATH_DISPLAY_${mathId++}__`;
+    mathStore.set(id, { tex, displayMode: true });
+    return id;
   });
   
   // Replace inline math $...$
-  markdown = markdown.replace(/\$([^\$\n]+)\$/g, (match, tex) => {
-    try {
-      return katex.renderToString(tex, { displayMode: false, throwOnError: false });
-    } catch {
-      return match;
-    }
+  markdown = markdown.replace(/\$([^\$\n]+?)\$/g, (match, tex) => {
+    const id = `__MATH_INLINE_${mathId++}__`;
+    mathStore.set(id, { tex, displayMode: false });
+    return id;
   });
   
   return markdown;
 }
 
+function restoreMath(html) {
+  return html.replace(/__MATH_(DISPLAY|INLINE)_(\d+)__/g, (match) => {
+    const entry = mathStore.get(match);
+    if (!entry) return match;
+    try {
+      return katex.renderToString(entry.tex, { 
+        displayMode: entry.displayMode, 
+        throwOnError: false 
+      });
+    } catch {
+      return match;
+    }
+  });
+}
+
 marked.use({
   renderer: {
-    code(code, lang) {
+    code(token) {
+      const code = token.text;
+      const lang = token.lang || '';
       if (lang === 'math') {
-        return katex.renderToString(code, { displayMode: true, throwOnError: false });
+        try {
+          return katex.renderToString(code, { displayMode: true, throwOnError: false });
+        } catch {
+          return `<pre><code>${code}</code></pre>`;
+        }
       }
       return `<pre><code>${code}</code></pre>`;
     }
@@ -75,7 +98,7 @@ export async function renderLesson(lessonId, container) {
           </div>
         </div>
         <div class="lesson-body wrap">
-          ${marked.parse(preprocessMath(content))}
+          ${restoreMath(marked.parse(preprocessMath(content)))}
         </div>
         <div class="lesson-quiz-container wrap"></div>
         <div class="lesson-nav wrap">

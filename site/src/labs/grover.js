@@ -197,7 +197,7 @@ export function mountGroverLab(container) {
     const presentBtn = container.querySelector('#grover-present');
     if (presentBtn) {
       presentBtn.addEventListener('click', () => {
-        window.open(`${location.pathname}${location.hash}?present=1`, '_blank');
+        window.open(`${location.pathname}?present=1${location.hash}`, '_blank');
       });
     }
   }

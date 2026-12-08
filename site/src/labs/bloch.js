@@ -90,8 +90,13 @@ export function mountBlochLab(container) {
     return sprite;
   };
   
-  scene.add(createTextSprite('|0⟩', new THREE.Vector3(0, 0, 1.5)));
-  scene.add(createTextSprite('|1⟩', new THREE.Vector3(0, 0, -1.5)));
+  // Label all 6 basis states
+  scene.add(createTextSprite('|0⟩', new THREE.Vector3(0, 0, 1.5)));     // +z (top)
+  scene.add(createTextSprite('|1⟩', new THREE.Vector3(0, 0, -1.5)));    // -z (bottom)
+  scene.add(createTextSprite('|+⟩', new THREE.Vector3(1.5, 0, 0)));     // +x (right/viewer)
+  scene.add(createTextSprite('|-⟩', new THREE.Vector3(-1.5, 0, 0)));    // -x (left/away)
+  scene.add(createTextSprite('|+i⟩', new THREE.Vector3(0, 1.5, 0)));    // +y
+  scene.add(createTextSprite('|-i⟩', new THREE.Vector3(0, -1.5, 0)));   // -y
 
   // State vector arrow
   let stateVector = new THREE.Vector3(0, 0, 1); // |0⟩
