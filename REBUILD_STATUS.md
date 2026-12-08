@@ -1,31 +1,35 @@
 # Rebuild Status
 
 ## Completed
+- ✅ Fixed quiz rendering: structured JSON format, no bolded answers
+- ✅ Updated build script to parse ---QUIZ--- blocks
+- ✅ Updated lesson renderer to inject quiz component
 - ✅ Committed specs to /spec/ (curriculum.md, voice.md, resources-research.md)
-- ✅ Deleted 62 incorrectly structured lessons (Phases 1-5)
-- ✅ Identified Phase 0 has 10 lessons (should be 7 per spec)
+- ✅ Deleted 65 incorrectly structured lessons (old Phases 0-5)
+- ✅ **Phase 0: Orientation (7/7 lessons) COMPLETE**
+- ✅ **Phase 1: Complex numbers, gently (11/11 lessons) COMPLETE**
 
-## Phase 0 Status
-Current lessons (10):
-- p00-l01.md ✓ (matches spec: "What a quantum computer is")
-- p00-l02.md ✓ (matches spec: "Bits, probabilities")
-- p00-l03.md → need to verify/rewrite
-- p00-l04.md → need to verify/rewrite  
-- p00-l05.md → need to verify/rewrite
-- p00-l06.md → need to verify/rewrite
-- p00-l07.md → need to verify/rewrite
-- p00-l08.md → DELETE (extra)
-- p00-l09.md → DELETE (extra)
-- p00-l10.md → DELETE (extra)
+## Phase 0: Orientation ✅ COMPLETE (7/7)
+1. ✅ What a quantum computer is (and isn't)
+2. ✅ Bits, probabilities and why "both 0 and 1" is misleading
+3. ✅ How this course works (depth levels, points, labs, certificate)
+4. ✅ The hype filter: reading a quantum headline
+5. ✅ Is quantum relevant to me as a software developer?
+6. ✅ Your toolkit: the in-page simulator, Quirk, optional Python
+7. ✅ The roadmap: what to learn, in what order
 
-Target per spec (7 lessons):
-1. What a quantum computer is (and isn't) ✓
-2. Bits, probabilities and why "both 0 and 1" is misleading ✓
-3. How this course works (depth levels, points, labs, certificate)
-4. The hype filter: reading a quantum headline
-5. **Is quantum relevant to me as a software developer?**
-6. Your toolkit: the in-page simulator, Quirk, optional Python
-7. **The roadmap: what to learn, in what order**
+## Phase 1: Complex numbers, gently ✅ COMPLETE (11/11)
+1. ✅ Can I skip this? (self-check: 8 questions, 75% pass → skip to Phase 2)
+2. ✅ Why we need √−1
+3. ✅ The complex plane (with phasor lab integration)
+4. ✅ Adding and multiplying
+5. ✅ Magnitude and conjugate
+6. ✅ Polar form
+7. ✅ Euler's formula without fear
+8. ✅ Multiplying = rotating
+9. ✅ Phases and the unit circle
+10. ✅ Roots of unity (setup for the QFT)
+11. ✅ Practice set
 
 ## Remaining Work (120 lessons total for Release 1)
 
