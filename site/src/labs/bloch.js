@@ -48,83 +48,152 @@ export function mountBlochLab(container) {
   const sphere = new THREE.Mesh(sphereGeometry, sphereMaterial);
   scene.add(sphere);
 
-  // Axes
+  // Axes (using brand colors: coral #FF6B81)
   const axisLength = 1.3;
-  const xAxis = new THREE.ArrowHelper(new THREE.Vector3(1, 0, 0), new THREE.Vector3(0, 0, 0), axisLength, 0xff0000, 0.1, 0.1);
-  const yAxis = new THREE.ArrowHelper(new THREE.Vector3(0, 1, 0), new THREE.Vector3(0, 0, 0), axisLength, 0x00ff00, 0.1, 0.1);
-  const zAxis = new THREE.ArrowHelper(new THREE.Vector3(0, 0, 1), new THREE.Vector3(0, 0, 0), axisLength, 0x0000ff, 0.1, 0.1);
+  const xAxis = new THREE.ArrowHelper(new THREE.Vector3(1, 0, 0), new THREE.Vector3(0, 0, 0), axisLength, 0xFF6B81, 0.1, 0.1);
+  const yAxis = new THREE.ArrowHelper(new THREE.Vector3(0, 1, 0), new THREE.Vector3(0, 0, 0), axisLength, 0xFF6B81, 0.1, 0.1);
+  const zAxis = new THREE.ArrowHelper(new THREE.Vector3(0, 0, 1), new THREE.Vector3(0, 0, 0), axisLength, 0xFF6B81, 0.1, 0.1);
   scene.add(xAxis);
   scene.add(yAxis);
   scene.add(zAxis);
+  
+  // Labels for |0⟩ and |1⟩ using CSS2DRenderer would be ideal, but for simplicity use sprites
+  // Create text sprites for |0⟩ at z=1.5 and |1⟩ at z=-1.5
+  const createTextSprite = (text, position) => {
+    const canvas = document.createElement('canvas');
+    const ctx = canvas.getContext('2d');
+    canvas.width = 128;
+    canvas.height = 64;
+    ctx.fillStyle = '#EEFF41';
+    ctx.font = 'bold 48px Arial';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(text, 64, 32);
+    
+    const texture = new THREE.CanvasTexture(canvas);
+    const spriteMaterial = new THREE.SpriteMaterial({ map: texture });
+    const sprite = new THREE.Sprite(spriteMaterial);
+    sprite.position.copy(position);
+    sprite.scale.set(0.5, 0.25, 1);
+    return sprite;
+  };
+  
+  scene.add(createTextSprite('|0⟩', new THREE.Vector3(0, 0, 1.5)));
+  scene.add(createTextSprite('|1⟩', new THREE.Vector3(0, 0, -1.5)));
 
   // State vector arrow
   let stateVector = new THREE.Vector3(0, 0, 1); // |0⟩
   const stateArrow = new THREE.ArrowHelper(stateVector, new THREE.Vector3(0, 0, 0), 1, 0xEEFF41, 0.3, 0.2);
   scene.add(stateArrow);
 
-  // Quantum state: [alpha, beta]
-  let psi = { alpha: 1, beta: 0 }; // |0⟩
+  // Quantum state: complex amplitudes [alpha, beta] where alpha, beta are {re, im}
+  let psi = [{ re: 1, im: 0 }, { re: 0, im: 0 }]; // |0⟩
+
+  // Complex number helpers
+  const cmul = (a, b) => ({ re: a.re * b.re - a.im * b.im, im: a.re * b.im + a.im * b.re });
+  const cadd = (a, b) => ({ re: a.re + b.re, im: a.im + b.im });
+  const cconj = (a) => ({ re: a.re, im: -a.im });
+  const cabs = (a) => Math.sqrt(a.re * a.re + a.im * a.im);
+  const cnorm = (a) => a.re * a.re + a.im * a.im;
 
   function updateDisplay() {
-    // Bloch vector from quantum state
-    const X = [[0, 1], [1, 0]];
-    const Y = [[0, -1], [1, 0]]; // Using -i → -1 for simplicity
-    const Z = [[1, 0], [0, -1]];
+    const [alpha, beta] = psi;
     
-    const { alpha, beta } = psi;
-    const nx = 2 * (alpha * beta).toFixed(2); // Re(α*β̄)
-    const ny = 0; // Simplified
-    const nz = (Math.abs(alpha)**2 - Math.abs(beta)**2).toFixed(2);
+    // Bloch vector from ⟨X⟩, ⟨Y⟩, ⟨Z⟩
+    // ⟨X⟩ = 2 Re(α* β)
+    const alphaStar = cconj(alpha);
+    const alphaStarBeta = cmul(alphaStar, beta);
+    const nx = 2 * alphaStarBeta.re;
     
-    stateVector.set(parseFloat(nx), parseFloat(ny), parseFloat(nz));
-    stateArrow.setDirection(stateVector.normalize());
+    // ⟨Y⟩ = 2 Im(α* β)
+    const ny = 2 * alphaStarBeta.im;
     
-    blochX.textContent = nx;
-    blochY.textContent = ny;
-    blochZ.textContent = nz;
+    // ⟨Z⟩ = |α|² - |β|²
+    const nz = cnorm(alpha) - cnorm(beta);
+    
+    stateVector.set(nx, ny, nz);
+    const len = Math.sqrt(nx*nx + ny*ny + nz*nz);
+    if (len > 0.01) {
+      stateArrow.setDirection(stateVector.clone().normalize());
+      stateArrow.setLength(len);
+    }
+    
+    blochX.textContent = nx.toFixed(2);
+    blochY.textContent = ny.toFixed(2);
+    blochZ.textContent = nz.toFixed(2);
     
     // Display state
-    if (Math.abs(alpha - 1) < 0.01 && Math.abs(beta) < 0.01) {
+    const alphaMag = cabs(alpha);
+    const betaMag = cabs(beta);
+    
+    if (alphaMag > 0.99 && betaMag < 0.01) {
       stateDisplay.textContent = '|0⟩';
-    } else if (Math.abs(alpha) < 0.01 && Math.abs(beta - 1) < 0.01) {
+    } else if (alphaMag < 0.01 && betaMag > 0.99) {
       stateDisplay.textContent = '|1⟩';
     } else {
-      const aStr = alpha.toFixed(2);
-      const bStr = beta.toFixed(2);
-      stateDisplay.textContent = `${aStr}|0⟩ + ${bStr}|1⟩`;
+      const formatC = (c) => {
+        if (Math.abs(c.im) < 0.01) return c.re.toFixed(2);
+        if (Math.abs(c.re) < 0.01) return `${c.im.toFixed(2)}i`;
+        const sign = c.im >= 0 ? '+' : '';
+        return `${c.re.toFixed(2)}${sign}${c.im.toFixed(2)}i`;
+      };
+      stateDisplay.textContent = `${formatC(alpha)}|0⟩ + ${formatC(beta)}|1⟩`;
     }
   }
 
-  // Gate operations
+  // Gate operations (exact complex matrices)
   function applyGate(gate) {
-    const { alpha, beta } = psi;
+    const [alpha, beta] = psi;
+    const sqrt2 = 1 / Math.sqrt(2);
+    
     switch (gate) {
-      case 'X': // Pauli X
-        psi = { alpha: beta, beta: alpha };
+      case 'X': // Pauli X: [[0, 1], [1, 0]]
+        psi = [beta, alpha];
         break;
-      case 'Y': // Pauli Y (simplified)
-        psi = { alpha: -beta, beta: alpha };
+        
+      case 'Y': // Pauli Y: [[0, -i], [i, 0]]
+        psi = [
+          { re: beta.im, im: -beta.re }, // -i * beta
+          { re: -alpha.im, im: alpha.re }  // i * alpha
+        ];
         break;
-      case 'Z': // Pauli Z
-        psi = { alpha: alpha, beta: -beta };
+        
+      case 'Z': // Pauli Z: [[1, 0], [0, -1]]
+        psi = [alpha, { re: -beta.re, im: -beta.im }];
         break;
-      case 'H': // Hadamard
-        const sqrt2 = Math.sqrt(2);
-        psi = { 
-          alpha: (alpha + beta) / sqrt2, 
-          beta: (alpha - beta) / sqrt2 
-        };
+        
+      case 'H': // Hadamard: 1/√2 [[1, 1], [1, -1]]
+        psi = [
+          { re: sqrt2 * (alpha.re + beta.re), im: sqrt2 * (alpha.im + beta.im) },
+          { re: sqrt2 * (alpha.re - beta.re), im: sqrt2 * (alpha.im - beta.im) }
+        ];
         break;
-      case 'S': // Phase gate
-        psi = { alpha: alpha, beta: beta * 1 }; // Should be *i, simplified to *1
+        
+      case 'S': // S gate: [[1, 0], [0, i]]
+        psi = [
+          alpha,
+          { re: -beta.im, im: beta.re } // i * beta
+        ];
         break;
-      case 'T': // T gate
-        psi = { alpha: alpha, beta: beta * 0.9239 }; // e^(iπ/4) ≈ 0.707+0.707i, simplified
+        
+      case 'T': // T gate: [[1, 0], [0, e^(iπ/4)]]
+        const t = Math.sqrt(0.5); // cos(π/4) = sin(π/4) = 1/√2
+        psi = [
+          alpha,
+          { re: t * (beta.re - beta.im), im: t * (beta.re + beta.im) }
+        ];
         break;
+        
       case 'reset':
-        psi = { alpha: 1, beta: 0 };
+        psi = [{ re: 1, im: 0 }, { re: 0, im: 0 }];
         break;
     }
+    
+    // Renormalize (handle numerical errors)
+    const norm = Math.sqrt(cnorm(psi[0]) + cnorm(psi[1]));
+    psi[0] = { re: psi[0].re / norm, im: psi[0].im / norm };
+    psi[1] = { re: psi[1].re / norm, im: psi[1].im / norm };
+    
     updateDisplay();
   }
 
