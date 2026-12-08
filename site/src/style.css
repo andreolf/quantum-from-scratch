@@ -623,6 +623,12 @@ body {
   box-sizing: border-box;
 }
 
+.course-phase-heading {
+  margin: 0;
+  font-size: 1.75rem;
+  font-weight: inherit;
+}
+
 .course-phase-header {
   width: 100%;
   padding: 2rem;
@@ -633,6 +639,7 @@ body {
   text-align: left;
   cursor: pointer;
   transition: background 0.2s;
+  display: block;
 }
 
 .course-phase-header:hover {
@@ -644,14 +651,12 @@ body {
   outline-offset: -2px;
 }
 
-.course-phase-header-content {
+.course-phase-title {
   display: block;
-}
-
-.course-phase-header h2 {
   font-size: 1.75rem;
   margin: 0 0 0.5rem 0;
   color: var(--highlight);
+  font-weight: 700;
 }
 
 .course-phase-desc {
@@ -741,9 +746,9 @@ body {
 }
 
 .error-message {
-  color: var(--coral);
+  color: var(--error);
   padding: 2rem;
-  border: 2px solid var(--coral);
+  border: 2px solid var(--error);
   border-radius: 0.5rem;
   background: rgba(255, 107, 129, 0.05);
 }
@@ -753,7 +758,7 @@ body {
     padding: 1.5rem;
   }
   
-  .course-phase-header h2 {
+  .course-phase-title {
     font-size: 1.5rem;
     word-wrap: break-word;
     overflow-wrap: break-word;
@@ -788,7 +793,7 @@ body {
     padding: 1rem;
   }
   
-  .course-phase-header h2 {
+  .course-phase-title {
     font-size: 1.25rem;
   }
   

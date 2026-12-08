@@ -2,6 +2,7 @@
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import { globSync } from 'glob';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const lessonsDir = path.resolve(__dirname, '../../lessons');
@@ -20,39 +21,41 @@ const phases = [
   { id: 9, title: 'QFT, phase estimation and Shor', desc: 'The quantum Fourier transform, factoring, discrete logs' },
 ];
 
-function getLessonTitle(phaseId, lessonNum) {
-  const phaseIdStr = String(phaseId).padStart(2, '0');
-  const lessonNumStr = String(lessonNum).padStart(2, '0');
-  const lessonId = `p${phaseIdStr}-l${lessonNumStr}`;
-  const mdPath = path.join(lessonsDir, `${lessonId}.md`);
-  
+function getLessonTitle(lessonPath) {
   try {
-    const content = fs.readFileSync(mdPath, 'utf8');
+    const content = fs.readFileSync(lessonPath, 'utf8');
     const titleMatch = content.match(/^# (.+)$/m);
     if (!titleMatch) {
-      console.error(`No title found in ${lessonId}.md`);
+      console.error(`No title found in ${path.basename(lessonPath)}`);
       return null;
     }
-    return { id: lessonId, title: titleMatch[1].trim() };
+    return titleMatch[1].trim();
   } catch (e) {
-    if (e.code !== 'ENOENT') {
-      console.error(`Failed to read ${lessonId}.md:`, e.message);
-    }
+    console.error(`Failed to read ${path.basename(lessonPath)}:`, e.message);
     return null;
   }
 }
 
 const courseIndex = {
   phases: phases.map(phase => {
-    const lessons = [];
-    let lessonNum = 1;
+    const phaseIdStr = String(phase.id).padStart(2, '0');
+    const pattern = path.join(lessonsDir, `p${phaseIdStr}-l*.md`);
+    const lessonFiles = globSync(pattern).sort();
     
-    while (true) {
-      const lesson = getLessonTitle(phase.id, lessonNum);
-      if (!lesson) break;
-      lessons.push(lesson);
-      lessonNum++;
+    if (lessonFiles.length === 0) {
+      console.error(`ERROR: Phase ${phase.id} has no lessons!`);
+      process.exit(1);
     }
+    
+    const lessons = lessonFiles.map(filePath => {
+      const basename = path.basename(filePath, '.md');
+      const title = getLessonTitle(filePath);
+      if (!title) {
+        console.error(`ERROR: Failed to get title for ${basename}`);
+        process.exit(1);
+      }
+      return { id: basename, title };
+    });
     
     return {
       id: phase.id,

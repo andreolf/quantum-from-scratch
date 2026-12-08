@@ -3,6 +3,7 @@ site/node_modules/
 .DS_Store
 *.log
 site/src/generated/
+site/public/course-index.json
 playwright-report/
 test-results/
 .env
