@@ -132,11 +132,31 @@ export function renderQuiz(container, questions, lessonId) {
       
       renderQuiz(container, questions, lessonId);
       
-      // Scroll result into view and focus it
+      // Scroll result into view and focus it (accounting for sticky switcher)
       requestAnimationFrame(() => {
         const result = container.querySelector('.quiz-result');
+        const switcher = document.querySelector('.depth-switcher');
+        
         if (result) {
-          result.scrollIntoView({ block: 'start', behavior: scrollBehavior() });
+          // Update switcher height CSS var
+          if (switcher) {
+            const height = switcher.offsetHeight;
+            document.documentElement.style.setProperty('--switcher-h', `${height}px`);
+            
+            // Scroll result into view, then adjust for switcher height
+            result.scrollIntoView({ block: 'start', behavior: 'auto' });
+            const switcherHeight = switcher.getBoundingClientRect().height;
+            window.scrollBy(0, -switcherHeight - 8); // 8px extra padding
+            
+            // Now apply smooth scroll to final position if preferred
+            if (scrollBehavior() === 'smooth') {
+              result.scrollIntoView({ block: 'start', behavior: 'smooth' });
+              window.scrollBy({ top: -switcherHeight - 8, behavior: 'smooth' });
+            }
+          } else {
+            result.scrollIntoView({ block: 'start', behavior: scrollBehavior() });
+          }
+          
           result.focus({ preventScroll: true });
         }
       });
@@ -315,11 +335,31 @@ export function renderPhaseTest(container, phaseId, questions, title = null, des
       
       renderPhaseTest(container, phaseId, questions, title, description, passThreshold);
       
-      // Scroll result into view and focus it
+      // Scroll result into view and focus it (accounting for sticky switcher)
       requestAnimationFrame(() => {
         const result = container.querySelector('.test-result');
+        const switcher = document.querySelector('.depth-switcher');
+        
         if (result) {
-          result.scrollIntoView({ block: 'start', behavior: scrollBehavior() });
+          // Update switcher height CSS var
+          if (switcher) {
+            const height = switcher.offsetHeight;
+            document.documentElement.style.setProperty('--switcher-h', `${height}px`);
+            
+            // Scroll result into view, then adjust for switcher height
+            result.scrollIntoView({ block: 'start', behavior: 'auto' });
+            const switcherHeight = switcher.getBoundingClientRect().height;
+            window.scrollBy(0, -switcherHeight - 8); // 8px extra padding
+            
+            // Now apply smooth scroll to final position if preferred
+            if (scrollBehavior() === 'smooth') {
+              result.scrollIntoView({ block: 'start', behavior: 'smooth' });
+              window.scrollBy({ top: -switcherHeight - 8, behavior: 'smooth' });
+            }
+          } else {
+            result.scrollIntoView({ block: 'start', behavior: scrollBehavior() });
+          }
+          
           result.focus({ preventScroll: true });
         }
       });

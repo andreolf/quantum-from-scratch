@@ -17,19 +17,14 @@ test.describe('Content Leak Prevention', () => {
     { pattern: /this lesson should/i, description: 'this lesson should' }
   ];
   
-  // Sample lessons across all phases to check
-  const lessonsToCheck = [
-    'p00-l03', // How this course works
-    'p00-l06', // Your toolkit
-    'p00-l07', // Roadmap
-    'p01-l01', // Can I skip complex numbers
-    'p02-l01', // Can I skip linear algebra
-    'p03-l05', // Mid-phase lesson
-    'p05-l08', // Later phase
-    'p07-l02', // Mach-Zehnder
-    'p08-l05', // Grover
-    'p09-l10'  // Shor
-  ];
+  // All 120 R1 lessons (phases 0-9)
+  const phaseLessonCounts = [7, 11, 15, 14, 12, 12, 13, 10, 11, 15];
+  const lessonsToCheck = [];
+  for (let p = 0; p <= 9; p++) {
+    for (let l = 1; l <= phaseLessonCounts[p]; l++) {
+      lessonsToCheck.push(`p${String(p).padStart(2, '0')}-l${String(l).padStart(2, '0')}`);
+    }
+  }
   
   for (const lessonId of lessonsToCheck) {
     test(`${lessonId} has no spec leaks in any depth level`, async ({ page }) => {
