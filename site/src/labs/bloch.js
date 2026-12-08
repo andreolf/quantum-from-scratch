@@ -60,7 +60,7 @@ export function mountBlochLab(container) {
   const sphere = new THREE.Mesh(sphereGeometry, sphereMaterial);
   scene.add(sphere);
 
-  // Axes (white/grey for neutral reference frame)
+  // Axes in three.js coords (physics x,y,z mapped to three.js x,z,-y)
   const axisLength = 1.3;
   const xAxis = new THREE.ArrowHelper(new THREE.Vector3(1, 0, 0), new THREE.Vector3(0, 0, 0), axisLength, 0x666666, 0.1, 0.1);
   const yAxis = new THREE.ArrowHelper(new THREE.Vector3(0, 1, 0), new THREE.Vector3(0, 0, 0), axisLength, 0x666666, 0.1, 0.1);
@@ -90,16 +90,17 @@ export function mountBlochLab(container) {
     return sprite;
   };
   
-  // Label all 6 basis states
-  scene.add(createTextSprite('|0⟩', new THREE.Vector3(0, 0, 1.5)));     // +z (top)
-  scene.add(createTextSprite('|1⟩', new THREE.Vector3(0, 0, -1.5)));    // -z (bottom)
-  scene.add(createTextSprite('|+⟩', new THREE.Vector3(1.5, 0, 0)));     // +x (right/viewer)
-  scene.add(createTextSprite('|-⟩', new THREE.Vector3(-1.5, 0, 0)));    // -x (left/away)
-  scene.add(createTextSprite('|+i⟩', new THREE.Vector3(0, 1.5, 0)));    // +y
-  scene.add(createTextSprite('|-i⟩', new THREE.Vector3(0, -1.5, 0)));   // -y
+  // Label all 6 basis states (physics convention mapped to three.js)
+  // Physics (x,y,z) -> three.js (x, z, -y) so physics +z is screen up
+  scene.add(createTextSprite('|0⟩', new THREE.Vector3(0, 1.5, 0)));     // physics +z -> three.js +y (top)
+  scene.add(createTextSprite('|1⟩', new THREE.Vector3(0, -1.5, 0)));    // physics -z -> three.js -y (bottom)
+  scene.add(createTextSprite('|+⟩', new THREE.Vector3(1.5, 0, 0)));     // physics +x -> three.js +x (right)
+  scene.add(createTextSprite('|-⟩', new THREE.Vector3(-1.5, 0, 0)));    // physics -x -> three.js -x (left)
+  scene.add(createTextSprite('|+i⟩', new THREE.Vector3(0, 0, -1.5)));   // physics +y -> three.js -z (toward camera)
+  scene.add(createTextSprite('|-i⟩', new THREE.Vector3(0, 0, 1.5)));    // physics -y -> three.js +z (away)
 
-  // State vector arrow
-  let stateVector = new THREE.Vector3(0, 0, 1); // |0⟩
+  // State vector arrow (physics +z maps to three.js +y)
+  let stateVector = new THREE.Vector3(0, 1, 0); // |0⟩ in three.js coords
   const stateArrow = new THREE.ArrowHelper(stateVector, new THREE.Vector3(0, 0, 0), 1, 0xEEFF41, 0.3, 0.2);
   scene.add(stateArrow);
 
@@ -128,7 +129,8 @@ export function mountBlochLab(container) {
     // ⟨Z⟩ = |α|² - |β|²
     const nz = cnorm(alpha) - cnorm(beta);
     
-    stateVector.set(nx, ny, nz);
+    // Map physics (nx, ny, nz) to three.js (nx, nz, -ny) so physics +z points up
+    stateVector.set(nx, nz, -ny);
     const len = Math.sqrt(nx*nx + ny*ny + nz*nz);
     if (len > 0.01) {
       stateArrow.setDirection(stateVector.clone().normalize());
@@ -282,6 +284,21 @@ export function mountBlochLab(container) {
     renderer.render(scene, camera);
   }
   animate();
+  
+  // Expose state for testing
+  container._blochLabState = {
+    getPhysicsVector: () => {
+      const [alpha, beta] = psi;
+      const alphaStar = cconj(alpha);
+      const alphaStarBeta = cmul(alphaStar, beta);
+      return {
+        x: 2 * alphaStarBeta.re,
+        y: 2 * alphaStarBeta.im,
+        z: cnorm(alpha) - cnorm(beta)
+      };
+    },
+    applyGate: (gate) => applyGate(gate)
+  };
   
   return () => {
     resizeObserver.disconnect();
