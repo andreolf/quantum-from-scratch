@@ -245,8 +245,8 @@ export function mountCircuitBuilder(container) {
 
   // Update amplitude bars
   function updateAmplitudes() {
-    const container = container.querySelector('.amplitude-bars');
-    container.innerHTML = '';
+    const ampContainer = container.querySelector('.amplitude-bars');
+    ampContainer.innerHTML = '';
     
     for (let i = 0; i < stateVector.length; i++) {
       const amp = stateVector[i];
@@ -262,7 +262,7 @@ export function mountCircuitBuilder(container) {
         </div>
         <span class="prob-label">${(prob * 100).toFixed(1)}%</span>
       `;
-      container.appendChild(bar);
+      ampContainer.appendChild(bar);
     }
   }
 
