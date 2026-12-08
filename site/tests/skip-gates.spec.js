@@ -24,13 +24,13 @@ test.describe('Skip Gates', () => {
     await page.waitForSelector('.quiz');
     
     // Correct answers for p01-l01: 1,0,0,0,1,1,1,1
-    // Select 6 correct: 1,0,0,0,1,1,1,0 (skip last)
+    // Select 6 correct: 1,0,0,0,1,1,?,? - answer exactly 6/8
     const correctAnswers = [1, 0, 0, 0, 1, 1, 1, 1];
     for (let i = 0; i < 6; i++) {
       await page.locator(`input[name="q${i}"][value="${correctAnswers[i]}"]`).check();
     }
-    // Answer last 2 (one correct, one wrong)
-    await page.locator(`input[name="q6"][value="1"]`).check();
+    // Answer last 2 incorrectly to get exactly 6/8
+    await page.locator(`input[name="q6"][value="0"]`).check(); // wrong
     await page.locator(`input[name="q7"][value="0"]`).check(); // wrong
     
     await page.click('.quiz-submit');
@@ -163,15 +163,15 @@ test.describe('Skip Gates', () => {
     await page.waitForSelector('.quiz');
     
     // Correct answers for p02-l01: 0,0,1,1,0,0,1,1,1,0
-    // Select 7 correct: 0,0,1,1,0,0,1,1,1,0
+    // Answer exactly 7/10 correctly
     const correctAnswers = [0, 0, 1, 1, 0, 0, 1, 1, 1, 0];
     for (let i = 0; i < 7; i++) {
       await page.locator(`input[name="q${i}"][value="${correctAnswers[i]}"]`).check();
     }
-    // Last 3: get 2 wrong
+    // Last 3: get 3 wrong to have exactly 7/10
     await page.locator(`input[name="q7"][value="0"]`).check(); // wrong
     await page.locator(`input[name="q8"][value="0"]`).check(); // wrong  
-    await page.locator(`input[name="q9"][value="0"]`).check(); // correct
+    await page.locator(`input[name="q9"][value="1"]`).check(); // wrong
     
     await page.click('.quiz-submit');
     await page.waitForSelector('.quiz-result');

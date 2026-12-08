@@ -23,18 +23,16 @@ export function canUnlockCertificate() {
   const { completed } = store.getProgress();
   const tests = store.get('phaseTests') || {};
   
-  // Count passed tests: phases 00-15 + final exam
+  // Count passed tests: only phases 00-15
   const phaseTestsPassed = Object.entries(tests)
-    .filter(([id, t]) => id !== 'final-exam' && t.passed)
+    .filter(([id, t]) => id.startsWith('phase-') && t.passed)
     .length;
-  const finalExamPassed = tests['final-exam']?.passed || false;
   
   const totalLessonsRequired = store.data.manifest?.lessons?.length || 195;
   
-  // Require all lessons + all 16 phase tests (00-15) + final exam
+  // Require all lessons + all 16 phase tests (00-15)
   return completed >= totalLessonsRequired && 
-         phaseTestsPassed >= 16 && 
-         finalExamPassed;
+         phaseTestsPassed >= 16;
 }
 
 export function getCertificate() {
@@ -98,9 +96,8 @@ export async function renderCertificate(container) {
     const progress = store.getProgress();
     const tests = store.get('phaseTests') || {};
     const phaseTestsPassed = Object.entries(tests)
-      .filter(([id, t]) => id !== 'final-exam' && t.passed)
+      .filter(([id, t]) => id.startsWith('phase-') && t.passed)
       .length;
-    const finalExamPassed = tests['final-exam']?.passed || false;
     const totalLessons = store.data.manifest?.lessons?.length || 195;
     const nextLesson = findNextIncompleteLesson();
     
@@ -112,7 +109,6 @@ export async function renderCertificate(container) {
           <div class="cert-progress">
             <div>Lessons: ${progress.completed} / ${totalLessons}</div>
             <div>Phase tests (00-15): ${phaseTestsPassed} / 16 (80% required)</div>
-            <div>Final exam: ${finalExamPassed ? '✓ Passed' : '✗ Not passed'}</div>
           </div>
           <div style="margin-top: 2rem; display: flex; gap: 0.5rem; flex-wrap: wrap;">
             <a href="#/progress" class="btn btn-primary">View Your Progress</a>
@@ -178,7 +174,7 @@ export async function renderCertificate(container) {
             <p>This certifies that ${escapeName(cert.learnerName)} has successfully completed:</p>
             <ul>
               <li>${cert.lessonsCompleted} lessons across 16 phases</li>
-              <li>16 phase tests + final exam (passed with ≥80%)</li>
+              <li>16 phase tests (passed with ≥80%)</li>
               <li>Earned ${cert.totalPoints} points</li>
             </ul>
             <p class="cert-date">Completed on ${date}</p>
