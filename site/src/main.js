@@ -7,6 +7,9 @@ import { renderCourse } from './views/course.js';
 import { renderRoadmap } from './views/roadmap.js';
 import { renderProgress } from './views/progress.js';
 import { renderVerify } from './views/verify.js';
+import { renderResources } from './views/resources.js';
+import { renderCertificate } from './certificate.js';
+import { showOnboarding } from './onboarding.js';
 
 function updateNav() {
   const path = location.hash.slice(1) || '/';
@@ -52,6 +55,15 @@ async function route() {
     homeView.hidden = true;
     pageView.hidden = false;
     renderVerify(pageView);
+  } else if (path === '/certificate') {
+    homeView.hidden = true;
+    pageView.hidden = false;
+    renderCertificate(pageView);
+  } else if (path.startsWith('/resources/')) {
+    homeView.hidden = true;
+    pageView.hidden = false;
+    const phaseId = parseInt(path.split('/')[2]);
+    renderResources(pageView, phaseId);
   } else {
     homeView.hidden = false;
     pageView.hidden = true;
@@ -62,4 +74,7 @@ async function route() {
 }
 
 window.addEventListener('hashchange', route);
-window.addEventListener('load', route);
+window.addEventListener('load', () => {
+  route();
+  showOnboarding();
+});
