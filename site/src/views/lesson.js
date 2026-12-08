@@ -9,6 +9,7 @@ import { mountMachZehnderLab } from '../labs/mach-zehnder.js';
 import { mountCHSHLab } from '../labs/chsh-game.js';
 import { mountTeleportationLab } from '../labs/teleportation.js';
 import { mountGroverLab } from '../labs/grover.js';
+import { mountQFTClockLab } from '../labs/qft-clock.js';
 
 // Lab registry: maps div IDs to mount functions
 // Add new labs here for automatic mounting (parallel PRs merge cleanly)
@@ -20,10 +21,8 @@ const LAB_REGISTRY = {
   'chsh-game-lab': mountCHSHLab,
   'teleportation-lab': mountTeleportationLab,
   'grover-lab': mountGroverLab,
-  // Add future labs here:
-  // 'chsh-game-lab': mountCHSHLab,
-  // etc.
->>>>>>> origin/cursor/phase-8-grover-c3bd
+  'qft-clock-lab': mountQFTClockLab,
+  // Add future labs here as needed
 };
 
 marked.use({
