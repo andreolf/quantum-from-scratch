@@ -1113,3 +1113,535 @@ body {
     transition: none !important;
   }
 }
+
+/* Lab Styles */
+.lab {
+  position: relative;
+  padding: 2rem;
+  background: var(--gray-1);
+  border-radius: 0.5rem;
+  margin: 2rem 0;
+}
+
+.lab.present-mode {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 10000;
+  margin: 0;
+  border-radius: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.present-title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--highlight);
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+.lab-canvas-wrap {
+  display: flex;
+  justify-content: center;
+  margin: 2rem 0;
+}
+
+.lab-canvas-wrap canvas {
+  border: 2px solid var(--gray-2);
+  border-radius: 0.5rem;
+}
+
+.lab-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.control-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.control-row label {
+  font-size: 0.9rem;
+  opacity: 0.9;
+}
+
+.control-row input[type="range"] {
+  width: 100%;
+  min-height: 44px;
+}
+
+.lab-readout {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1rem;
+  background: var(--black);
+  border-radius: 0.5rem;
+  font-family: 'Courier New', monospace;
+  font-size: 0.9rem;
+}
+
+/* Circuit Builder Lab */
+.circuit-lab {
+  max-width: 1200px;
+  margin: 2rem auto;
+}
+
+.circuit-editor {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.circuit-controls {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+.gate-palette {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.gate-btn {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0.5rem 1rem;
+  background: var(--gray-2);
+  border: 2px solid var(--gray-3);
+  border-radius: 0.5rem;
+  color: var(--white);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.gate-btn:hover {
+  background: var(--gray-3);
+  border-color: var(--highlight);
+}
+
+.gate-btn.selected {
+  background: var(--highlight);
+  color: var(--black);
+  border-color: var(--highlight);
+}
+
+.circuit-grid {
+  margin: 2rem 0;
+}
+
+.circuit-wires {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.wire {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-height: 44px;
+  cursor: pointer;
+  padding: 0.5rem;
+  border-radius: 0.5rem;
+  transition: background 0.2s;
+}
+
+.wire:hover {
+  background: var(--gray-2);
+}
+
+.wire-label {
+  font-size: 0.9rem;
+  min-width: 60px;
+}
+
+.wire-line {
+  flex: 1;
+  height: 2px;
+  background: var(--gray-3);
+}
+
+.circuit-results {
+  margin-top: 2rem;
+}
+
+.amplitude-bars, .measurement-hist {
+  margin-bottom: 2rem;
+}
+
+.amp-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.amp-label {
+  font-family: 'Courier New', monospace;
+  font-size: 0.9rem;
+  min-width: 60px;
+}
+
+.amp-track {
+  flex: 1;
+  height: 24px;
+  background: var(--gray-2);
+  border-radius: 0.25rem;
+  overflow: hidden;
+}
+
+.amp-fill {
+  height: 100%;
+  background: var(--highlight);
+  transition: width 0.3s;
+}
+
+.amp-value {
+  font-size: 0.9rem;
+  min-width: 50px;
+  text-align: right;
+}
+
+.hist-title {
+  font-size: 0.9rem;
+  opacity: 0.9;
+  margin-bottom: 1rem;
+}
+
+.hist-bars {
+  display: flex;
+  gap: 0.5rem;
+  align-items: flex-end;
+  height: 150px;
+}
+
+.hist-bar {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.hist-fill {
+  width: 100%;
+  background: var(--highlight);
+  min-height: 2px;
+  transition: height 0.3s;
+}
+
+.hist-label, .hist-count {
+  font-size: 0.75rem;
+  opacity: 0.8;
+}
+
+/* CHSH Game Lab */
+.chsh-explanation {
+  margin-bottom: 2rem;
+  padding: 1rem;
+  background: var(--gray-2);
+  border-radius: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.chsh-strategies {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+}
+
+.strategy-card {
+  padding: 1.5rem;
+  background: var(--gray-2);
+  border-radius: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.strategy-card h3 {
+  color: var(--highlight);
+  margin: 0;
+}
+
+.strategy-card p {
+  margin: 0;
+  opacity: 0.9;
+}
+
+.strategy-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  font-family: 'Courier New', monospace;
+  font-size: 0.9rem;
+}
+
+/* Teleportation Lab */
+.teleport-stepper {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.step-display {
+  text-align: center;
+}
+
+.step-number {
+  font-size: 0.9rem;
+  opacity: 0.7;
+  margin-bottom: 0.5rem;
+}
+
+.step-display h3 {
+  color: var(--highlight);
+  margin-bottom: 1rem;
+}
+
+.step-visual {
+  min-height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.teleport-diagram {
+  display: flex;
+  gap: 2rem;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.qubit-box {
+  padding: 2rem;
+  background: var(--gray-2);
+  border: 2px solid var(--gray-3);
+  border-radius: 0.5rem;
+  min-width: 150px;
+  text-align: center;
+}
+
+.qubit-box.alice {
+  border-color: #FF6B81;
+}
+
+.qubit-box.bob {
+  border-color: #4ECDC4;
+}
+
+.qubit-label {
+  font-size: 0.9rem;
+  opacity: 0.7;
+  margin-bottom: 0.5rem;
+}
+
+.qubit-state {
+  font-size: 1.5rem;
+  font-family: 'Courier New', monospace;
+  color: var(--highlight);
+}
+
+.qubit-state.success {
+  color: #4ECDC4;
+}
+
+.entanglement-line {
+  width: 60px;
+  height: 2px;
+  background: var(--highlight);
+  position: relative;
+}
+
+.entanglement-line::before {
+  content: '⟷';
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--highlight);
+}
+
+.classical-channel {
+  padding: 1rem;
+  background: var(--gray-2);
+  border-radius: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.step-controls {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+}
+
+.step-progress {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
+}
+
+.step-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--gray-3);
+  transition: all 0.3s;
+}
+
+.step-dot.active {
+  background: var(--highlight);
+  transform: scale(1.3);
+}
+
+.step-dot.done {
+  background: var(--gray-4);
+}
+
+/* Grover Lab */
+.grover-explanation {
+  margin-bottom: 2rem;
+  padding: 1rem;
+  background: var(--gray-2);
+  border-radius: 0.5rem;
+}
+
+.amplitude-display {
+  display: flex;
+  gap: 0.5rem;
+  align-items: flex-end;
+  height: 250px;
+  padding: 1rem;
+  background: var(--gray-2);
+  border-radius: 0.5rem;
+  margin-bottom: 2rem;
+}
+
+.grover-bar {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  position: relative;
+}
+
+.grover-bar-fill {
+  width: 100%;
+  background: var(--highlight);
+  min-height: 2px;
+  transition: height 0.3s;
+}
+
+.grover-bar.marked .grover-bar-fill {
+  background: #FF6B81;
+}
+
+.grover-bar-label, .grover-bar-value {
+  font-size: 0.75rem;
+  opacity: 0.8;
+}
+
+/* QFT Lab */
+.qft-explanation {
+  margin-bottom: 2rem;
+  padding: 1rem;
+  background: var(--gray-2);
+  border-radius: 0.5rem;
+}
+
+/* Shor Lab */
+.shor-explanation {
+  margin-bottom: 2rem;
+  padding: 1rem;
+  background: var(--gray-2);
+  border-radius: 0.5rem;
+}
+
+.shor-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.shor-step {
+  padding: 1.5rem;
+  background: var(--gray-2);
+  border-radius: 0.5rem;
+}
+
+.shor-step h4 {
+  color: var(--highlight);
+  margin-bottom: 1rem;
+}
+
+.result-box {
+  margin-top: 1rem;
+  padding: 1rem;
+  background: var(--black);
+  border-radius: 0.5rem;
+}
+
+.result-box.success {
+  border: 2px solid #4ECDC4;
+}
+
+.result-box.error {
+  border: 2px solid var(--error);
+  color: var(--error);
+}
+
+.success-title {
+  color: #4ECDC4;
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+.result-detail, .factor-calc {
+  font-family: 'Courier New', monospace;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+@media (max-width: 768px) {
+  .lab {
+    padding: 1rem;
+  }
+  
+  .gate-palette {
+    justify-content: center;
+  }
+  
+  .chsh-strategies {
+    grid-template-columns: 1fr;
+  }
+  
+  .teleport-diagram {
+    flex-direction: column;
+  }
+  
+  .entanglement-line {
+    width: 2px;
+    height: 60px;
+  }
+  
+  .entanglement-line::before {
+    transform: rotate(90deg);
+    left: -4px;
+  }
+}
