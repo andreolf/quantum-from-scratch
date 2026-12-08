@@ -92,11 +92,11 @@ export function mountGroverLab(container) {
             <line x1="-90" y1="0" x2="90" y2="0" stroke="#333" stroke-width="1" opacity="0.3"/>
             <line x1="0" y1="-90" x2="0" y2="90" stroke="#333" stroke-width="1" opacity="0.3"/>
             
-            <!-- |s'⟩ axis (horizontal) -->
-            <text x="85" y="-5" font-size="10" fill="#666">|s'⟩</text>
+            <!-- |s⟩ axis (horizontal, equal superposition) -->
+            <text x="85" y="-5" font-size="10" fill="#666">|s⟩</text>
             
-            <!-- |ψ⟩ axis (vertical) -->
-            <text x="5" y="-85" font-size="10" fill="#666">|ψ⟩</text>
+            <!-- |w⟩ axis (vertical, marked state) -->
+            <text x="5" y="-85" font-size="10" fill="#666">|w⟩</text>
             
             <!-- Arc showing rotation -->
             <path d="M 0,-80 A 80,80 0 0,1 ${x},${y}" stroke="#EEFF41" stroke-width="2" fill="none" opacity="0.5"/>

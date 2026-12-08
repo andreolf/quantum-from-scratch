@@ -2114,6 +2114,8 @@ body {
 @media (max-width: 450px) {
   .site-head {
     padding: 1rem;
+    padding-left: 1rem;
+    padding-right: 1rem;
   }
   
   .site-nav {
@@ -2129,7 +2131,17 @@ body {
     display: none;
   }
   
-  .wrap, .lesson-head {
+  /* Show Progress link on mobile */
+  .nav-label {
+    display: inline;
+  }
+  
+  .wrap {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+  
+  .lesson-head .wrap {
     padding-left: 1rem;
     padding-right: 1rem;
   }

@@ -50,7 +50,7 @@ export function mountQFTClockLab(container) {
         <strong style="color: #EEFF41;">How to use:</strong>
         <ul style="margin: 0.5rem 0 0 1.5rem; color: #ccc; font-size: 0.9rem;">
           <li>Each circle is one qubit after QFT</li>
-          <li>The arrow shows the phase: e^(2πijk/N)</li>
+          <li>The arrow shows the phase: e^(2πijk/N) reduced mod 2π</li>
           <li>Different inputs → different rotation patterns</li>
           <li>Try j=0 (all stationary) vs j=2 (alternating phases)</li>
         </ul>
@@ -193,8 +193,18 @@ export function mountQFTClockLab(container) {
     // Show phases for each qubit (standard QFT convention: 2π·j·2^k/N)
     let phasesText = '';
     for (let k = 0; k < n; k++) {
-      const phase = (2 * Math.PI * j * Math.pow(2, k)) / N;
-      phasesText += `q${k}: e^(i·${(phase / Math.PI).toFixed(2)}π) `;
+      let phase = (2 * Math.PI * j * Math.pow(2, k)) / N;
+      // Reduce mod 2π
+      phase = phase % (2 * Math.PI);
+      // Format as π fraction
+      const piMultiple = phase / Math.PI;
+      let phaseStr;
+      if (Math.abs(piMultiple) < 0.01) phaseStr = '0';
+      else if (Math.abs(piMultiple - 1) < 0.01) phaseStr = 'π';
+      else if (Math.abs(piMultiple - 0.5) < 0.01) phaseStr = 'π/2';
+      else if (Math.abs(piMultiple - 1.5) < 0.01) phaseStr = '3π/2';
+      else phaseStr = piMultiple.toFixed(2) + 'π';
+      phasesText += `q${k}: e^(i·${phaseStr}) `;
     }
     phasesDisplay.textContent = phasesText;
   }
