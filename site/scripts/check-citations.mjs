@@ -20,6 +20,45 @@ function sleep(ms) {
   return new Promise(resolve => setTimeout(resolve, ms));
 }
 
+// Simple fuzzy string similarity (Dice coefficient)
+function similarity(s1, s2) {
+  if (!s1 || !s2) return 0;
+  s1 = s1.toLowerCase().replace(/[^a-z0-9\s]/g, '');
+  s2 = s2.toLowerCase().replace(/[^a-z0-9\s]/g, '');
+  if (s1 === s2) return 1;
+  if (s1.length < 2 || s2.length < 2) return 0;
+  
+  const bigrams1 = new Set();
+  for (let i = 0; i < s1.length - 1; i++) {
+    bigrams1.add(s1.substring(i, i + 2));
+  }
+  
+  const bigrams2 = new Set();
+  for (let i = 0; i < s2.length - 1; i++) {
+    bigrams2.add(s2.substring(i, i + 2));
+  }
+  
+  let intersection = 0;
+  for (const bg of bigrams1) {
+    if (bigrams2.has(bg)) intersection++;
+  }
+  
+  return (2 * intersection) / (bigrams1.size + bigrams2.size);
+}
+
+// Extract cited title from context (text between quotes or after paper title patterns)
+function extractCitedTitle(context) {
+  // Try to find text in quotes
+  const quotedMatch = context.match(/[""]([^"""]+)[""]/) || context.match(/"([^"]+)"/);
+  if (quotedMatch) return quotedMatch[1].trim();
+  
+  // Try patterns like "Title" (arXiv:...)
+  const titleBeforeArxiv = context.match(/([A-Z][^.([]+?)\s*\(\s*(?:arXiv|DOI)/);
+  if (titleBeforeArxiv) return titleBeforeArxiv[1].trim();
+  
+  return null;
+}
+
 async function checkDOI(doi, context) {
   const url = `https://api.crossref.org/works/${doi}`;
   try {
@@ -57,12 +96,18 @@ async function checkArxiv(arxivId, context) {
     }
     const text = await response.text();
     
-    // Parse XML (simple regex since we only need title and author)
-    const titleMatch = text.match(/<title>([^<]+)<\/title>/);
-    const authorMatch = text.match(/<name>([^<]+)<\/name>/);
-    const publishedMatch = text.match(/<published>(\d{4})-/);
+    // Parse XML - get the entry title (not feed title)
+    const entryMatch = text.match(/<entry>([\s\S]*?)<\/entry>/);
+    if (!entryMatch) {
+      return { arxivId, error: 'No entry found in arXiv response' };
+    }
+    const entry = entryMatch[1];
     
-    const title = titleMatch?.[1]?.trim() || '';
+    const titleMatch = entry.match(/<title>([^<]+)<\/title>/);
+    const authorMatch = entry.match(/<name>([^<]+)<\/name>/);
+    const publishedMatch = entry.match(/<published>(\d{4})-/);
+    
+    const title = titleMatch?.[1]?.replace(/\s+/g, ' ').trim() || '';
     const firstAuthor = authorMatch?.[1]?.split(' ').pop() || ''; // Last name
     const year = publishedMatch?.[1] || '';
     
@@ -172,7 +217,19 @@ async function main() {
   console.log();
   
   const errors = results.filter(r => r.error || r.status !== 200);
-  const warnings = results.filter(r => r.ok && !r.error);
+  const valid = results.filter(r => r.ok && !r.error);
+  
+  // Check title mismatches
+  const mismatches = [];
+  for (const result of valid) {
+    const citedTitle = extractCitedTitle(result.context);
+    if (citedTitle && result.title) {
+      const sim = similarity(citedTitle, result.title);
+      if (sim < 0.6) {
+        mismatches.push({ ...result, citedTitle, sim });
+      }
+    }
+  }
   
   if (errors.length > 0) {
     console.log(`❌ ERRORS (${errors.length}):`);
@@ -185,10 +242,28 @@ async function main() {
     }
   }
   
-  if (warnings.length > 0) {
-    console.log(`✓ Valid citations (${warnings.length}):`);
+  if (mismatches.length > 0) {
+    console.log(`⚠ TITLE MISMATCHES (${mismatches.length}):`);
     console.log();
-    for (const w of warnings) {
+    for (const m of mismatches) {
+      console.log(`File: ${m.file}`);
+      if (m.doi) {
+        console.log(`DOI: ${m.doi}`);
+      } else {
+        console.log(`arXiv: ${m.arxivId}`);
+      }
+      console.log(`Cited title: "${m.citedTitle}"`);
+      console.log(`API title: "${m.title}"`);
+      console.log(`Similarity: ${(m.sim * 100).toFixed(0)}% (threshold: 60%)`);
+      console.log(`Context: ...${m.context}...`);
+      console.log();
+    }
+  }
+  
+  if (valid.length > 0 && mismatches.length === 0) {
+    console.log(`✓ Valid citations (${valid.length}):`);
+    console.log();
+    for (const w of valid) {
       console.log(`File: ${w.file}`);
       if (w.doi) {
         console.log(`DOI: ${w.doi}`);
@@ -205,10 +280,11 @@ async function main() {
   console.log('='.repeat(80));
   console.log(`Total: ${results.length} citations`);
   console.log(`Errors: ${errors.length}`);
-  console.log(`Valid: ${warnings.length}`);
+  console.log(`Title mismatches: ${mismatches.length}`);
+  console.log(`Valid: ${valid.length - mismatches.length}`);
   console.log('='.repeat(80));
   
-  if (errors.length > 0) {
+  if (errors.length > 0 || mismatches.length > 0) {
     process.exit(1);
   }
 }

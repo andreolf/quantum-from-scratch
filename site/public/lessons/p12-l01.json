@@ -1,0 +1,60 @@
+{
+  "title": "What every platform must do (a DiVincenzo-style checklist)",
+  "like5": "To build a quantum computer, you need:\n\n1. **Qubits** (like LEGO bricks that can be 0, 1, or both)\n2. **Reset** (put them back to 0 before you start)\n3. **Wait** (they must stay stable long enough to build your circuit)\n4. **Gates** (flip them, rotate them, entangle them)\n5. **Measure** (read the answer at the end)\n\nEvery platform (superconducting, ions, photons) does these differently, but they all need to do them well.",
+  "standard": "David DiVincenzo (2000) proposed five criteria that any physical system must meet to be a useful quantum computer. Here's a modern version (updated for 2024):\n\n### 1. Scalable physical qubits with well-defined states\n\n**Need:** A two-level system (or higher) where $|0\\rangle$ and $|1\\rangle$ are distinguishable and long-lived.\n\n**Examples:**\n- Superconducting transmon: energy levels in a Josephson junction\n- Trapped ion: hyperfine levels of an atom ($^{171}\\text{Yb}^+$, $^{40}\\text{Ca}^+$)\n- Photon: polarization (H/V) or path (left/right arm)\n- Neutral atom: ground and Rydberg states\n\n**Scalable** means you can build 100, 1000, 10,000+ of them without each qubit interfering with the others.\n\n### 2. Initialization to a known state\n\n**Need:** Prepare $|0\\rangle$ (or some fixed pure state) with high fidelity (>99.9%).\n\n**How:**\n- Superconducting: wait for thermal relaxation ($T_1 \\sim 100\\ \\mu\\text{s}$), or actively reset with a measurement+feedback pulse (~100 ns)\n- Trapped ion: optical pumping (laser drives population to $|0\\rangle$)\n- Photon: heralded single-photon source (measure a trigger photon to prepare the qubit photon)\n\n**Current fidelity:** >99.9% for superconducting and ions.\n\n### 3. Long coherence times ($T_2 \\gg t_{\\text{gate}}$)\n\n**Need:** Qubits must stay coherent long enough to run ~10,000 gates (coherence ratio $r = T_2 / t_{\\text{gate}} \\gtrsim 10^4$).\n\n**Current (2024):**\n- Superconducting: $T_2 \\approx 70\\ \\mu\\text{s}$, $t_{\\text{gate}} \\approx 20\\ \\text{ns}$, $r \\approx 3500$\n- Trapped ion: $T_2 \\approx 1\\ \\text{s}$, $t_{\\text{gate}} \\approx 100\\ \\mu\\text{s}$, $r \\approx 10^4$\n- Photon: $T_2 = \\infty$ (photons don't decohere in flight), but hard to store\n\n### 4. Universal set of quantum gates\n\n**Need:** Single-qubit rotations (any $U \\in SU(2)$) + at least one entangling two-qubit gate (CNOT, CZ, or iSWAP).\n\n**How:**\n- Superconducting: microwave pulses for single-qubit, capacitive coupling for CNOT/CZ\n- Trapped ion: laser pulses for single-qubit, Mølmer-Sørensen gate (collective motion) for two-qubit\n- Photon: beam splitters + phase shifters for linear optics; measurement-induced entanglement for universal gates\n\n**Gate fidelity (2024):**\n- Superconducting: single-qubit 99.95%, two-qubit 99.5–99.8%\n- Trapped ion: single-qubit 99.95%, two-qubit 99.7–99.9%\n\n### 5. Qubit-specific measurement\n\n**Need:** Measure each qubit in the computational basis with >99% fidelity, without disturbing other qubits.\n\n**How:**\n- Superconducting: dispersive readout (couple qubit to resonator, measure transmitted microwave signal)\n- Trapped ion: fluorescence detection (laser excites $|1\\rangle$, collect photons)\n- Photon: single-photon detector (avalanche photodiode or superconducting nanowire)\n\n**Readout fidelity (2024):**\n- Superconducting: 98–99.5%\n- Trapped ion: 99.5–99.9%\n\n### Two additional criteria (for fault tolerance)\n\n**6. Mid-circuit measurement and reset**\n\n**Need:** Measure ancilla qubits during the circuit (for syndrome extraction), reset them, and reuse them. This is essential for surface-code error correction.\n\n**Status (2024):** Superconducting (yes, implemented on IBM, Google, Rigetti). Trapped ions (yes, implemented on Quantinuum, IonQ).\n\n**7. Low cross-talk**\n\n**Need:** Operating on qubit A must not disturb qubit B (neighbor). Cross-talk error <0.1%.\n\n**Status (2024):** Superconducting chips have ~0.1% cross-talk (improving with better shielding). Trapped ions have lower cross-talk (ions are farther apart).",
+  "deeper": "**DiVincenzo's original criteria (2000):** See his paper \"The Physical Implementation of Quantum Computation\" ([Fortschr. Phys. 2000](https://doi.org/10.1002/1521-3978(200009)48:9/11<771::AID-PROP771>3.0.CO;2-E)). The five criteria were: (1) scalable qubits, (2) initialization, (3) long $T_2$, (4) universal gates, (5) measurement. These are still the foundation.\n\n**Updated for fault tolerance:** Modern quantum computers also need (6) mid-circuit measurement and (7) low cross-talk. These weren't emphasized in 2000 because error correction wasn't the focus yet.\n\n**Why $T_2 \\gg t_{\\text{gate}}$?** You need to run ~10,000 gates to do anything useful (Grover, VQE, etc.). If $T_2 = 1000 \\times t_{\\text{gate}}$, you can run 1000 gates before decoherence dominates. For error correction, you need even longer $T_2$ (or faster gates).\n\n**Trade-offs:** Superconducting qubits are fast ($t_{\\text{gate}} \\sim 20\\ \\text{ns}$) but have short $T_2$ (~100 μs). Trapped ions are slow ($t_{\\text{gate}} \\sim 100\\ \\mu\\text{s}$) but have long $T_2$ (>1 s). Both achieve $r \\approx 10^3$ to $10^4$ (enough for NISQ and early error correction).\n\n**Further reading:** DiVincenzo's criteria ([Fortschr. Phys. 2000](https://doi.org/10.1002/1521-3978(200009)48:9/11<771::AID-PROP771>3.0.CO;2-E)); Nielsen & Chuang §7.6 (physical implementations); Bruzewicz et al., \"Trapped-ion quantum computing\" ([Appl. Phys. Rev. 2019](https://doi.org/10.1063/1.5088164)); Blais et al., \"Circuit quantum electrodynamics\" ([Rev. Mod. Phys. 2021](https://doi.org/10.1103/RevModPhys.93.025005)).\n\n### Try it\n\n1. What are the five DiVincenzo criteria? (Answer: (1) scalable qubits, (2) initialization, (3) long $T_2$, (4) universal gates, (5) measurement.)\n2. What is a coherence ratio? (Answer: $r = T_2 / t_{\\text{gate}}$. You need $r \\gtrsim 10^4$ for useful computation.)\n3. Which platform has longer $T_2$: superconducting or trapped ions? (Answer: Trapped ions ($T_2 \\sim 1\\ \\text{s}$ vs ~100 μs for superconducting).)",
+  "quiz": [
+    {
+      "question": "What are the five DiVincenzo criteria?",
+      "options": [
+        "(1) scalable qubits, (2) initialization, (3) long T₂, (4) universal gates, (5) measurement",
+        "(1) fast gates, (2) low cost, (3) room temperature, (4) small size, (5) low power",
+        "(1) qubits, (2) gates, (3) algorithms"
+      ],
+      "correct": 0,
+      "explanation": "DiVincenzo (2000) proposed five criteria that any quantum computer must meet. These are still the foundation today."
+    },
+    {
+      "question": "What is initialization?",
+      "options": [
+        "Prepare the qubit in a known state (e.g., |0⟩) with high fidelity",
+        "Turn on the quantum computer",
+        "Measure the qubit"
+      ],
+      "correct": 0,
+      "explanation": "Initialization: prepare |0⟩ (or some fixed pure state) with >99.9% fidelity. This is the starting point for every quantum circuit."
+    },
+    {
+      "question": "What is the coherence ratio?",
+      "options": [
+        "r = T₂ / t_gate (number of gates you can run before decoherence dominates)",
+        "The ratio of |0⟩ to |1⟩",
+        "The fidelity of the qubit"
+      ],
+      "correct": 0,
+      "explanation": "Coherence ratio r = T₂ / t_gate. You need r ≳ 10⁴ for useful computation. Superconducting: r ≈ 3500. Trapped ions: r ≈ 10⁴."
+    },
+    {
+      "question": "Which platform has the longest T₂?",
+      "options": [
+        "Superconducting qubits",
+        "Trapped ions",
+        "Photons"
+      ],
+      "correct": 1,
+      "explanation": "Trapped ions: T₂ ~ 1 s. Superconducting: T₂ ~ 100 μs. Photons: T₂ = ∞ (in flight), but hard to store."
+    },
+    {
+      "question": "True or false: Mid-circuit measurement is required for fault-tolerant error correction.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "correct": 0,
+      "explanation": "True. Surface-code error correction requires mid-circuit syndrome measurements on ancilla qubits, which are then reset and reused."
+    }
+  ],
+  "prev": "p11-l12",
+  "next": "p12-l02",
+  "id": "p12-l01"
+}
