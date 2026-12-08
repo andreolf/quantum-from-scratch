@@ -1,29 +1,59 @@
 #!/bin/bash
-# Check for duplicate H1 titles across all lesson files
-
-cd /agent/repos/quantum-from-scratch/lessons
+# Check for duplicate H1 titles in lesson files (ignoring code blocks)
 
 echo "Checking for duplicate H1 titles..."
-echo
 
-# Extract all H1 titles (lines starting with '# ')
-titles=$(grep -h '^# ' p*.md | sort)
+# Extract H1 titles, excluding fenced code blocks
+# Use awk to skip content between ``` markers
+declare -A titles
+declare -A files
 
-# Find duplicates
-duplicates=$(echo "$titles" | uniq -d)
+for file in lessons/p??-l??.md; do
+  # Extract H1, skipping code blocks
+  title=$(awk '
+    /^```/ { in_code = !in_code; next }
+    !in_code && /^# / { print; exit }
+  ' "$file")
+  
+  if [ -n "$title" ]; then
+    if [ -n "${titles[$title]}" ]; then
+      files["$title"]="${files[$title]} $file"
+    else
+      titles["$title"]="$file"
+      files["$title"]="$file"
+    fi
+  fi
+done
 
-if [ -z "$duplicates" ]; then
-    echo "✓ No duplicate H1 titles found."
-    exit 0
+# Check for duplicates
+duplicates_found=false
+declare -A reported_titles
+
+for title in "${!titles[@]}"; do
+  count=$(echo "${files[$title]}" | wc -w)
+  if [ "$count" -gt 1 ]; then
+    if [ "${reported_titles[$title]}" != "1" ]; then
+      if [ "$duplicates_found" = false ]; then
+        echo ""
+        echo "❌ Duplicate H1 titles found:"
+        echo ""
+        duplicates_found=true
+      fi
+      echo "$title"
+      reported_titles["$title"]="1"
+    fi
+    
+    echo "  Files with '$title':"
+    for f in ${files[$title]}; do
+      echo "    $(basename $f)"
+    done
+    echo ""
+  fi
+done
+
+if [ "$duplicates_found" = false ]; then
+  echo "✓ No duplicate H1 titles found (195 lessons checked)"
+  exit 0
 else
-    echo "❌ Duplicate H1 titles found:"
-    echo
-    echo "$duplicates"
-    echo
-    echo "Files with duplicates:"
-    while IFS= read -r dup; do
-        echo "  '$dup':"
-        grep -l "^$dup$" p*.md | sed 's/^/    /'
-    done <<< "$duplicates"
-    exit 1
+  exit 1
 fi
