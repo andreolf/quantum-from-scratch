@@ -77,14 +77,14 @@ async function route() {
     homeView.hidden = true;
     pageView.hidden = false;
     renderProgress(pageView);
-  } else if (path === '/verify') {
+  } else if (path.startsWith('/verify')) {
     homeView.hidden = true;
     pageView.hidden = false;
-    renderVerify(pageView);
+    await renderVerify(pageView);
   } else if (path === '/certificate') {
     homeView.hidden = true;
     pageView.hidden = false;
-    renderCertificate(pageView);
+    await renderCertificate(pageView);
   } else if (path.startsWith('/resources/')) {
     homeView.hidden = true;
     pageView.hidden = false;
@@ -106,11 +106,17 @@ async function route() {
   window.scrollTo(0, savedPosition ?? 0);
   
   // Focus h1 and set page title
-  const h1 = document.querySelector('#app h1:not([hidden])');
+  const h1 = document.querySelector('#view-page h1:not([hidden]), #view-home h1');
   if (h1) {
     h1.setAttribute('tabindex', '-1');
     h1.focus({ preventScroll: true });
-    document.title = h1.textContent + ' · Quantum from Scratch';
+    // Handle br tags and normalize whitespace
+    let title = h1.textContent.replace(/\s+/g, ' ').trim();
+    if (title !== 'Quantum from Scratch') {
+      document.title = title + ' · Quantum from Scratch';
+    } else {
+      document.title = 'Quantum from Scratch';
+    }
   } else {
     document.title = 'Quantum from Scratch';
   }

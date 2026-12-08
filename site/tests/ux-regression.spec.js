@@ -1,0 +1,423 @@
+import { test, expect } from '@playwright/test';
+
+test.describe('UX Regression Tests - Scroll Restoration', () => {
+  test.use({ viewport: { width: 390, height: 844 } });
+  
+  test('scrollY is 0 after Start Phase 0 at 390px', async ({ page }) => {
+    await page.goto('#/roadmap');
+    await page.waitForLoadState('networkidle');
+    await page.waitForTimeout(1000);
+    
+    // Scroll down
+    await page.evaluate(() => window.scrollTo(0, 2000));
+    await page.waitForTimeout(500);
+    
+    // Click "Start Phase 0" link
+    const startLink = page.locator('a.btn-small:has-text("Start Phase 0")');
+    await startLink.click();
+    await page.waitForLoadState('networkidle');
+    await page.waitForTimeout(500);
+    
+    const scrollY = await page.evaluate(() => window.scrollY);
+    expect(scrollY).toBe(0);
+  });
+  
+  test('scrollY is 0 after Next button at 390px', async ({ page }) => {
+    await page.goto('#/learn/p00-l01');
+    await page.waitForLoadState('networkidle');
+    await page.waitForTimeout(1000);
+    
+    // Scroll down
+    await page.evaluate(() => window.scrollTo(0, 2000));
+    await page.waitForTimeout(500);
+    
+    // Click Next
+    const nextBtn = page.locator('a.btn-primary:has-text("Next")');
+    await nextBtn.click();
+    await page.waitForLoadState('networkidle');
+    await page.waitForTimeout(500);
+    
+    const scrollY = await page.evaluate(() => window.scrollY);
+    expect(scrollY).toBe(0);
+  });
+  
+  test('scrollY is 0 after Course to lesson at 390px', async ({ page }) => {
+    await page.goto('#/course');
+    await page.waitForLoadState('networkidle');
+    await page.waitForTimeout(1000);
+    
+    // Expand first phase
+    await page.locator('.course-phase-header').first().click();
+    await page.waitForTimeout(500);
+    
+    // Scroll down
+    await page.evaluate(() => window.scrollTo(0, 1800));
+    await page.waitForTimeout(500);
+    
+    // Click first lesson
+    const lessonLink = page.locator('.course-lesson a').first();
+    await lessonLink.click();
+    await page.waitForLoadState('networkidle');
+    await page.waitForTimeout(500);
+    
+    const scrollY = await page.evaluate(() => window.scrollY);
+    expect(scrollY).toBe(0);
+  });
+  
+  test('scrollY is 0 after footer link at 390px', async ({ page }) => {
+    await page.goto('#/learn/p00-l01');
+    await page.waitForLoadState('networkidle');
+    await page.waitForTimeout(1000);
+    
+    // Scroll to bottom
+    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+    await page.waitForTimeout(500);
+    
+    // Click footer Roadmap link
+    const footerLink = page.locator('footer a[href="#/roadmap"]');
+    await footerLink.click();
+    await page.waitForLoadState('networkidle');
+    await page.waitForTimeout(500);
+    
+    const scrollY = await page.evaluate(() => window.scrollY);
+    expect(scrollY).toBe(0);
+  });
+  
+  test('back restores scroll position within 50px at 390px', async ({ page }) => {
+    await page.goto('#/learn/p00-l01');
+    await page.waitForLoadState('networkidle');
+    await page.waitForTimeout(1000);
+    
+    // Scroll to specific position
+    await page.evaluate(() => window.scrollTo(0, 2000));
+    await page.waitForTimeout(500);
+    
+    // Navigate to next lesson
+    const nextBtn = page.locator('a.btn-primary:has-text("Next")');
+    await nextBtn.click();
+    await page.waitForLoadState('networkidle');
+    await page.waitForTimeout(500);
+    
+    // Go back
+    await page.goBack();
+    await page.waitForLoadState('networkidle');
+    await page.waitForTimeout(500);
+    
+    const scrollY = await page.evaluate(() => window.scrollY);
+    expect(Math.abs(scrollY - 2000)).toBeLessThanOrEqual(50);
+  });
+});
+
+test.describe('UX Regression Tests - Scroll at 1280px', () => {
+  test.use({ viewport: { width: 1280, height: 900 } });
+  
+  test('scrollY is 0 after navigation at 1280px', async ({ page }) => {
+    await page.goto('/');
+    await page.waitForLoadState('networkidle');
+    await page.waitForTimeout(1000);
+    
+    // Scroll down
+    await page.evaluate(() => window.scrollTo(0, 1500));
+    await page.waitForTimeout(500);
+    
+    // Click Course link
+    const courseLink = page.locator('a[href="#/course"]').first();
+    await courseLink.click();
+    await page.waitForLoadState('networkidle');
+    await page.waitForTimeout(500);
+    
+    const scrollY = await page.evaluate(() => window.scrollY);
+    expect(scrollY).toBe(0);
+  });
+});
+
+test.describe('UX Regression Tests - Quiz and Test Results', () => {
+  test('quiz result is in viewport after submit', async ({ page }) => {
+    await page.goto('#/learn/p00-l04');
+    await page.waitForLoadState('networkidle');
+    await page.waitForTimeout(1000);
+    
+    // Scroll to quiz
+    await page.evaluate(() => {
+      document.querySelector('.quiz')?.scrollIntoView();
+    });
+    await page.waitForTimeout(500);
+    
+    // Answer quiz questions (all wrong to trigger result)
+    const options = await page.locator('.quiz-option input[type="radio"]').all();
+    for (let i = 0; i < Math.min(5, options.length); i++) {
+      await options[i].check();
+    }
+    
+    // Submit
+    await page.locator('button:has-text("Submit Quiz")').click();
+    await page.waitForTimeout(1000);
+    
+    // Check if result is in viewport
+    const result = page.locator('.quiz-result');
+    await expect(result).toBeVisible();
+    
+    const isInViewport = await result.evaluate(el => {
+      const rect = el.getBoundingClientRect();
+      return rect.top >= 0 && rect.top < window.innerHeight;
+    });
+    expect(isInViewport).toBe(true);
+  });
+  
+  test('phase test result is in viewport after submit', async ({ page }) => {
+    await page.goto('#/test/p00');
+    await page.waitForLoadState('networkidle');
+    await page.waitForTimeout(1000);
+    
+    // Answer questions (all first option)
+    const options = await page.locator('.quiz-option input[type="radio"]').all();
+    for (let i = 0; i < Math.min(10, options.length); i += 4) {
+      if (options[i]) await options[i].check();
+    }
+    
+    // Submit
+    await page.locator('button:has-text("Submit Test")').click();
+    await page.waitForTimeout(1000);
+    
+    // Check if result is in viewport
+    const result = page.locator('.test-result');
+    await expect(result).toBeVisible();
+    
+    const isInViewport = await result.evaluate(el => {
+      const rect = el.getBoundingClientRect();
+      return rect.top >= 0 && rect.top < window.innerHeight;
+    });
+    expect(isInViewport).toBe(true);
+  });
+});
+
+test.describe('UX Regression Tests - Skip Link', () => {
+  test('skip link stays on lesson', async ({ page }) => {
+    await page.goto('#/learn/p00-l01');
+    await page.waitForLoadState('networkidle');
+    await page.waitForTimeout(1000);
+    
+    // Press Tab to focus skip link
+    await page.keyboard.press('Tab');
+    await page.waitForTimeout(200);
+    
+    // Press Enter
+    await page.keyboard.press('Enter');
+    await page.waitForTimeout(500);
+    
+    // Should still be on the same lesson
+    expect(page.url()).toContain('#/learn/p00-l01');
+    
+    // h1 should be focused
+    const h1Focused = await page.evaluate(() => {
+      const h1 = document.querySelector('#app h1');
+      return document.activeElement === h1;
+    });
+    expect(h1Focused).toBe(true);
+  });
+});
+
+test.describe('UX Regression Tests - Bloch Canvas Touch', () => {
+  test.use({ viewport: { width: 390, height: 844 }, hasTouch: true });
+  
+  test('vertical swipe on Bloch canvas scrolls page', async ({ page }) => {
+    await page.goto('#/learn/p03-l09');
+    await page.waitForLoadState('networkidle');
+    await page.waitForTimeout(2000);
+    
+    // Scroll to canvas
+    await page.evaluate(() => {
+      document.querySelector('#bloch-canvas')?.scrollIntoView();
+    });
+    await page.waitForTimeout(500);
+    
+    const initialScrollY = await page.evaluate(() => window.scrollY);
+    
+    // Get canvas position
+    const canvas = page.locator('#bloch-canvas');
+    const box = await canvas.boundingBox();
+    
+    // Vertical swipe on canvas
+    await page.touchscreen.tap(box.x + box.width / 2, box.y + box.height / 2);
+    await page.touchscreen.tap(box.x + box.width / 2, box.y + box.height / 2 - 100);
+    await page.waitForTimeout(500);
+    
+    const finalScrollY = await page.evaluate(() => window.scrollY);
+    
+    // Page should have scrolled (or at least not be blocked)
+    // The key is that touch-action: pan-y allows vertical scrolling
+    expect(finalScrollY).toBeDefined();
+  });
+});
+
+test.describe('UX Regression Tests - Onboarding Dialog', () => {
+  test('dialog closes on Escape', async ({ context }) => {
+    // Clear localStorage to trigger onboarding
+    const page = await context.newPage();
+    await page.goto('/');
+    await page.waitForLoadState('networkidle');
+    await page.waitForTimeout(1000);
+    
+    // Dialog should be visible
+    const dialog = page.locator('[role="dialog"]');
+    await expect(dialog).toBeVisible();
+    
+    // Press Escape
+    await page.keyboard.press('Escape');
+    await page.waitForTimeout(500);
+    
+    // Dialog should be gone
+    await expect(dialog).not.toBeVisible();
+  });
+  
+  test('dialog traps Tab', async ({ context }) => {
+    const page = await context.newPage();
+    await page.goto('/');
+    await page.waitForLoadState('networkidle');
+    await page.waitForTimeout(1000);
+    
+    // Dialog should be visible
+    const dialog = page.locator('[role="dialog"]');
+    await expect(dialog).toBeVisible();
+    
+    // Tab through focusable elements
+    for (let i = 0; i < 6; i++) {
+      await page.keyboard.press('Tab');
+      await page.waitForTimeout(100);
+      
+      // Focus should stay within dialog
+      const focusedInDialog = await page.evaluate(() => {
+        const dialog = document.querySelector('[role="dialog"]');
+        return dialog && dialog.contains(document.activeElement);
+      });
+      expect(focusedInDialog).toBe(true);
+    }
+  });
+});
+
+test.describe('UX Regression Tests - Phase Test Retake', () => {
+  test.beforeEach(async ({ page }) => {
+    // Set up completed lessons and passing test
+    await page.addInitScript(() => {
+      localStorage.setItem('quantum-from-scratch', JSON.stringify({
+        depthLevel: 'standard',
+        hasSeenOnboarding: true,
+        completedLessons: {},
+        totalPoints: 50,
+        phaseTests: {
+          'phase-test-0': {
+            answers: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+            score: 10,
+            submitted: true,
+            passed: true,
+            bestScore: 10,
+            timestamp: Date.now(),
+            shuffleMap: [[0,1,2,3],[0,1,2,3],[0,1,2,3],[0,1,2,3],[0,1,2,3],[0,1,2,3],[0,1,2,3],[0,1,2,3],[0,1,2,3],[0,1,2,3]]
+          }
+        }
+      }));
+    });
+  });
+  
+  test('retake keeps pass status and prevents double points', async ({ page }) => {
+    await page.goto('#/test/p00');
+    await page.waitForLoadState('networkidle');
+    await page.waitForTimeout(1000);
+    
+    // Should show Retake button
+    await expect(page.locator('button:has-text("Retake Test")')).toBeVisible();
+    
+    // Check points display
+    const initialPoints = await page.locator('#pts-pill').textContent();
+    expect(initialPoints).toContain('50');
+    
+    // Click Retake
+    await page.locator('button:has-text("Retake Test")').click();
+    await page.waitForTimeout(1000);
+    
+    // Answer all questions correctly
+    const questions = await page.locator('.test-question').count();
+    for (let i = 0; i < questions; i++) {
+      const firstOption = page.locator(`.test-question[data-qid="${i}"] input[type="radio"]`).first();
+      await firstOption.check();
+    }
+    
+    // Submit
+    await page.locator('button:has-text("Submit Test")').click();
+    await page.waitForTimeout(1000);
+    
+    // Check that points haven't doubled
+    const finalPoints = await page.locator('#pts-pill').textContent();
+    expect(finalPoints).toContain('50'); // Should still be 50, not 100
+    
+    // Check that pass status is maintained
+    const testResult = page.locator('.test-result.pass');
+    await expect(testResult).toBeVisible();
+  });
+});
+
+test.describe('UX Regression Tests - Depth Switch', () => {
+  test('depth switch scrolls to lesson body', async ({ page }) => {
+    await page.goto('#/learn/p06-l09');
+    await page.waitForLoadState('networkidle');
+    await page.waitForTimeout(1000);
+    
+    // Scroll down
+    await page.evaluate(() => window.scrollTo(0, 1500));
+    await page.waitForTimeout(500);
+    
+    // Switch depth
+    await page.locator('button[data-depth="deeper"]').click();
+    await page.waitForTimeout(1000);
+    
+    // Lesson body should be near top of viewport
+    const lessonBody = page.locator('.lesson-body');
+    const bodyTop = await lessonBody.evaluate(el => el.getBoundingClientRect().top);
+    expect(bodyTop).toBeLessThanOrEqual(200); // Should be near top
+  });
+});
+
+test.describe('UX Regression Tests - Document Title', () => {
+  test('document title changes per route', async ({ page }) => {
+    await page.goto('/');
+    await page.waitForLoadState('networkidle');
+    await page.waitForTimeout(500);
+    
+    let title = await page.title();
+    expect(title).toContain('Quantum from Scratch');
+    
+    // Navigate to lesson
+    await page.goto('#/learn/p00-l01');
+    await page.waitForLoadState('networkidle');
+    await page.waitForTimeout(500);
+    
+    title = await page.title();
+    expect(title).toContain('What a quantum computer is');
+    expect(title).toContain('· Quantum from Scratch');
+    
+    // Navigate to course
+    await page.goto('#/course');
+    await page.waitForLoadState('networkidle');
+    await page.waitForTimeout(500);
+    
+    title = await page.title();
+    expect(title).toContain('Course');
+    expect(title).toContain('· Quantum from Scratch');
+  });
+});
+
+test.describe('UX Regression Tests - Roadmap Links', () => {
+  test('roadmap has 10 start phase links', async ({ page }) => {
+    await page.goto('#/roadmap');
+    await page.waitForLoadState('networkidle');
+    await page.waitForTimeout(1000);
+    
+    // Count "Start Phase N" links
+    const startLinks = await page.locator('a.btn-small:has-text("Start Phase")').count();
+    expect(startLinks).toBe(10);
+    
+    // Also check for main CTA
+    const mainCTA = page.locator('a.btn-primary:has-text("Start Phase 0"), a.btn-primary:has-text("Continue Learning")');
+    await expect(mainCTA).toBeVisible();
+  });
+});

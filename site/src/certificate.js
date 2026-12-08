@@ -1,11 +1,20 @@
 import { store } from './store.js';
 
-function generateVerificationCode() {
+async function generateVerificationCode(name, completed, points) {
+  const data = `${name}|${completed}|${points}`;
+  const encoder = new TextEncoder();
+  const dataBuffer = encoder.encode(data);
+  const hashBuffer = await crypto.subtle.digest('SHA-256', dataBuffer);
+  const hashArray = Array.from(new Uint8Array(hashBuffer));
+  const hashHex = hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+  
+  // Convert first 12 hex chars to base32-like code
   const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
   let code = '';
   for (let i = 0; i < 12; i++) {
-    if (i > 0 && i % 4 === 0) code += '-';
-    code += chars[Math.floor(Math.random() * chars.length)];
+    const val = parseInt(hashHex.substr(i * 2, 2), 16);
+    code += chars[val % chars.length];
+    if ((i + 1) % 4 === 0 && i < 11) code += '-';
   }
   return code;
 }
@@ -27,14 +36,15 @@ export function getCertificate() {
   return null;
 }
 
-export function generateCertificate(learnerName) {
-  const code = generateVerificationCode();
+export async function generateCertificate(learnerName) {
+  const totalPoints = store.get('totalPoints');
+  const code = await generateVerificationCode(learnerName, 120, totalPoints);
   const cert = {
     code,
     learnerName,
     courseName: 'Quantum from Scratch - Part 1',
     completedAt: Date.now(),
-    totalPoints: store.get('totalPoints'),
+    totalPoints,
     lessonsCompleted: 120,
     phasesPassed: 10
   };
@@ -51,7 +61,7 @@ export function verifyCertificate(code) {
   return certs.find(c => c.code === code);
 }
 
-export function renderCertificate(container) {
+export async function renderCertificate(container) {
   if (!canUnlockCertificate()) {
     const progress = store.getProgress();
     const passedTests = Object.values(store.get('phaseTests') || {}).filter(t => t.passed).length;
@@ -95,12 +105,12 @@ export function renderCertificate(container) {
       </div>
     `;
     
-    document.getElementById('cert-name-form')?.addEventListener('submit', (e) => {
+    document.getElementById('cert-name-form')?.addEventListener('submit', async (e) => {
       e.preventDefault();
       const name = document.getElementById('learner-name').value.trim();
       if (name) {
-        generateCertificate(name);
-        renderCertificate(container);
+        await generateCertificate(name);
+        await renderCertificate(container);
       }
     });
     return;
@@ -148,22 +158,42 @@ export function renderCertificate(container) {
       <div class="cert-actions">
         <button class="btn btn-primary" id="print-cert">Print Certificate</button>
         <button class="btn btn-quiet" id="copy-code">Copy Verification Code</button>
+        <button class="btn btn-quiet" id="share-cert" style="margin-left: 0.5rem;">Share Verification Link</button>
         <span id="copy-feedback" style="margin-left: 1rem; color: var(--highlight); display: none;"></span>
       </div>
     </div>
   `;
   
   document.getElementById('print-cert')?.addEventListener('click', () => window.print());
+  
   document.getElementById('copy-code')?.addEventListener('click', async () => {
-    const btn = document.getElementById('copy-code');
     const feedback = document.getElementById('copy-feedback');
     try {
       await navigator.clipboard.writeText(cert.code);
       feedback.textContent = 'Copied!';
       feedback.style.display = 'inline';
+      feedback.style.color = 'var(--highlight)';
       setTimeout(() => { feedback.style.display = 'none'; }, 2000);
     } catch (e) {
       feedback.textContent = 'Select and copy: ' + cert.code;
+      feedback.style.display = 'inline';
+      feedback.style.color = 'var(--error)';
+    }
+  });
+  
+  document.getElementById('share-cert')?.addEventListener('click', async () => {
+    const feedback = document.getElementById('copy-feedback');
+    const baseUrl = window.location.origin + window.location.pathname;
+    const shareUrl = `${baseUrl}#/verify?name=${encodeURIComponent(cert.learnerName)}&code=${encodeURIComponent(cert.code)}&completed=${cert.lessonsCompleted}&points=${cert.totalPoints}`;
+    
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      feedback.textContent = 'Share link copied!';
+      feedback.style.display = 'inline';
+      feedback.style.color = 'var(--highlight)';
+      setTimeout(() => { feedback.style.display = 'none'; }, 2000);
+    } catch (e) {
+      feedback.textContent = 'Failed to copy link';
       feedback.style.display = 'inline';
       feedback.style.color = 'var(--error)';
     }
