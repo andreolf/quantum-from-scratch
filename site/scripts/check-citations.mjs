@@ -47,14 +47,35 @@ function similarity(s1, s2) {
 }
 
 // Extract cited title from context (text between quotes or after paper title patterns)
+// Context is ~100 chars before link + 150 chars after, so title is typically in first half
 function extractCitedTitle(context) {
-  // Try to find text in quotes
-  const quotedMatch = context.match(/[""]([^"""]+)[""]/) || context.match(/"([^"]+)"/);
-  if (quotedMatch) return quotedMatch[1].trim();
+  // Split at common delimiters to find the part most likely containing the title
+  // The pattern is usually: Author, "Title" (journal link) or [Title](link)
   
-  // Try patterns like "Title" (arXiv:...)
-  const titleBeforeArxiv = context.match(/([A-Z][^.([]+?)\s*\(\s*(?:arXiv|DOI)/);
-  if (titleBeforeArxiv) return titleBeforeArxiv[1].trim();
+  // First priority: text in matching quotes (straight or curly)
+  // Match opening quote, then everything up to matching closing quote
+  const quotePatterns = [
+    /"([^"]{10,})"/,           // Straight quotes
+    /[""]([^""]{10,})[""]/,    // Curly quotes
+  ];
+  
+  for (const pattern of quotePatterns) {
+    const match = context.match(pattern);
+    if (match && match[1]) {
+      const title = match[1].trim();
+      if (title.length >= 10) return title;
+    }
+  }
+  
+  // Second priority: markdown link text [Title](...)
+  const bracketMatch = context.match(/\[([^\]]{10,})\]\(/);
+  if (bracketMatch) {
+    const title = bracketMatch[1].trim();
+    // Skip if it looks like a journal/conf abbreviation, DOI, or just numbers
+    if (!/^(doi:|arXiv:|https?:|10\.\d)/i.test(title) && !/^[A-Z]{2,}\s+\d/.test(title)) {
+      return title;
+    }
+  }
   
   return null;
 }
