@@ -195,8 +195,8 @@ test.describe('Bloch sphere lab (p03-l09)', () => {
     expect(det).toBeLessThan(1.01);
     
     // Test 2: Physics +y (mapped to three (0,0,-1)) should be closer to camera than origin
-    // More negative view-space Z = closer to camera in three.js
-    expect(viewZYTip).toBeLessThan(viewZOrigin);
+    // Less negative view-space Z = closer to camera in three.js (camera looks down -Z)
+    expect(viewZYTip).toBeGreaterThan(viewZOrigin);
   });
 });
 
