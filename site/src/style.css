@@ -422,12 +422,6 @@ h1[tabindex="-1"]:focus {
   margin-bottom: 2rem;
 }
 
-.lesson-head .wrap {
-  max-width: 1160px;
-  margin: 0 auto;
-  padding-inline: clamp(20px, 4vw, 48px);
-}
-
 .lesson-head h1 {
   font-size: 2.5rem;
   margin-bottom: 1.5rem;
@@ -2710,7 +2704,8 @@ input[type="range"]::-moz-range-thumb {
 }
 
 /* Lesson layout: Francesco's spec */
-.lesson > .wrap {
+.lesson > .wrap,
+.lesson-head .wrap {
   max-width: 1160px;
   margin: 0 auto;
   padding-inline: clamp(20px, 4vw, 48px);
@@ -2722,14 +2717,16 @@ input[type="range"]::-moz-range-thumb {
 
 /* Under 900px: standard mobile layout */
 @media (max-width: 899px) {
-  .lesson > .wrap {
+  .lesson > .wrap,
+  .lesson-head .wrap {
     padding-inline: 20px;
   }
 }
 
 /* 900px to 1199px: single 720px column centered, rail hidden */
 @media (min-width: 900px) and (max-width: 1199px) {
-  .lesson-body-wrapper {
+  .lesson-body-wrapper,
+  .lesson-head h1 {
     max-width: 720px;
     margin: 0 auto;
   }
@@ -2737,11 +2734,16 @@ input[type="range"]::-moz-range-thumb {
 
 /* ≥1200px: grid layout with 720px content + 280px rail */
 @media (min-width: 1200px) {
-  .lesson > .wrap {
+  .lesson > .wrap,
+  .lesson-head .wrap {
     display: grid;
     grid-template-columns: minmax(0, 720px) 280px;
     column-gap: 56px;
     justify-content: center;
+  }
+  
+  .lesson-head h1 {
+    grid-column: 1 / 2;
   }
   
   .depth-switcher {

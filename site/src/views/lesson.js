@@ -133,7 +133,7 @@ function buildLessonRail(lessonId, lesson, container) {
     <div class="lesson-progress">
       <h3>Progress</h3>
       <p><strong>Lesson ${lessonNum} of ${totalInPhase}</strong> in Phase ${phaseNum}</p>
-      <p>${points} points earned</p>
+      <p>Total: ${points} points</p>
     </div>
   `;
   

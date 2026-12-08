@@ -159,9 +159,8 @@ export function renderQuiz(container, questions, lessonId) {
         // Update rail progress if visible
         const railProgress = document.querySelector('.lesson-progress p:last-child');
         if (railProgress) {
-          const completedData = store.get('completedLessons') || {};
-          const lessonPoints = completedData[lessonId]?.points || 0;
-          railProgress.textContent = `${lessonPoints} points earned`;
+          const totalPts = store.get('totalPoints') || 0;
+          railProgress.textContent = `Total: ${totalPts} points`;
         }
       }
       

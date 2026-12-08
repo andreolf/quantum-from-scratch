@@ -68,14 +68,14 @@ function updateNav() {
 }
 
 async function route() {
-  const hash = location.hash;
+  let hash = location.hash;
   
-  // Redirect #/lesson/ to #/learn/
+  // Redirect #/lesson/ to #/learn/ (replace history so Back doesn't bounce)
   if (hash.startsWith('#/lesson/')) {
     const lessonId = hash.replace('#/lesson/', '');
-    location.hash = `#/learn/${lessonId}`;
-    isRouting = false;
-    return;
+    const newHash = `#/learn/${lessonId}`;
+    history.replaceState(history.state, '', newHash);
+    hash = newHash;
   }
   
   // Ignore hashes that don't start with #/ (like skip links)
