@@ -1,13 +1,18 @@
 #!/usr/bin/env python3
 """
-Serve /workspace/docs under /quantum-from-scratch/ path
+Serve docs/ under /quantum-from-scratch/ path
 """
 from http.server import HTTPServer, SimpleHTTPRequestHandler
 import os
+from pathlib import Path
+
+# Get repo root (parent of site/)
+REPO_ROOT = Path(__file__).resolve().parent
+DOCS_DIR = REPO_ROOT / "docs"
 
 class CustomHandler(SimpleHTTPRequestHandler):
     def __init__(self, *args, **kwargs):
-        super().__init__(*args, directory="/workspace/docs", **kwargs)
+        super().__init__(*args, directory=str(DOCS_DIR), **kwargs)
     
     def translate_path(self, path):
         # Remove /quantum-from-scratch/ prefix if present
@@ -22,5 +27,5 @@ class CustomHandler(SimpleHTTPRequestHandler):
 if __name__ == '__main__':
     PORT = 3002
     server = HTTPServer(('127.0.0.1', PORT), CustomHandler)
-    print(f"Serving /workspace/docs at http://127.0.0.1:{PORT}/quantum-from-scratch/")
+    print(f"Serving {DOCS_DIR} at http://127.0.0.1:{PORT}/quantum-from-scratch/")
     server.serve_forever()

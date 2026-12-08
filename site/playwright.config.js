@@ -20,7 +20,7 @@ export default defineConfig({
   ],
 
   webServer: {
-    command: 'python3 /workspace/serve-docs.py',
+    command: 'python3 ../serve-docs.py',
     url: 'http://localhost:3002/quantum-from-scratch/',
     reuseExistingServer: !process.env.CI,
     timeout: 120 * 1000,
