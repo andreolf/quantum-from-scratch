@@ -1,0 +1,12 @@
+node_modules/
+.DS_Store
+*.log
+.vscode/
+.idea/
+site/dist/
+site/playwright-report/
+site/test-results/
+site/.vite/
+.env
+*.swp
+*~

@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Quantum from Scratch: learn quantum computing by building it</title>
+  <meta name="description" content="A free quantum computing course by Francesco Andreoli. Qubits, gates, circuits, Grover, Shor and cryptography, derived by hand and simulated from scratch, with interactive 3D labs." />
+  <meta name="theme-color" content="#000000" />
+  <meta name="color-scheme" content="dark" />
+  <link rel="canonical" href="https://andreolf.github.io/quantum-from-scratch/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://andreolf.github.io/quantum-from-scratch/" />
+  <meta property="og:title" content="Quantum from Scratch" />
+  <meta property="og:description" content="A free quantum computing course: 16 phases, 195 lessons. Qubits, Grover, Shor, post-quantum cryptography, derived by hand and simulated from scratch." />
+  <meta property="og:image" content="https://andreolf.github.io/quantum-from-scratch/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Quantum from Scratch: a rotating Bloch sphere" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@francescoswiss" />
+  <meta name="twitter:creator" content="@francescoswiss" />
+  <meta name="twitter:title" content="Quantum from Scratch" />
+  <meta name="twitter:description" content="Free quantum computing course: 16 phases, 195 lessons, with interactive labs" />
+  <meta name="twitter:image" content="https://andreolf.github.io/quantum-from-scratch/og-image.png" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23000'/%3E%3Ccircle cx='16' cy='16' r='8' stroke='%23EEFF41' stroke-width='2' fill='none'/%3E%3Cline x1='16' y1='8' x2='16' y2='24' stroke='%23EEFF41' stroke-width='2'/%3E%3C/svg%3E" />
+</head>
+<body>
+  <a class="skip" href="#app">Skip to content</a>
+  <header class="site-head" id="site-head">
+    <a class="brand" href="#/" aria-label="Quantum from Scratch, home">
+      <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">
+        <circle cx="16" cy="16" r="8" stroke="currentColor" stroke-width="2" fill="none"/>
+        <line x1="16" y1="8" x2="16" y2="24" stroke="currentColor" stroke-width="2"/>
+      </svg>
+      <span class="brand-name">Quantum <span>from Scratch</span></span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="#/roadmap" data-nav="roadmap">Roadmap</a>
+      <a href="#/course" data-nav="course">Course</a>
+      <a href="#/progress" data-nav="progress" class="nav-progress">
+        <span class="pts-pill" id="pts-pill" aria-label="Your points">0 pts</span>
+        <span class="nav-label">Progress</span>
+      </a>
+    </nav>
+  </header>
+
+  <main id="app" tabindex="-1">
+    <div id="view-home" class="view">
+      <section class="hero" id="top" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <h1 id="hero-title">Quantum<br />from Scratch</h1>
+          <p class="hero-lede">Build a quantum computer in your browser. Qubits, gates, circuits, Grover, Shor and post-quantum cryptography: you derive each idea by hand, simulate it from first principles, then run it on a live Bloch sphere or circuit builder.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#/learn/0.1" data-testid="start-btn">Start lesson 0.1</a>
+            <a class="btn btn-quiet" href="#/roadmap">See the roadmap</a>
+          </div>
+          <dl class="hero-facts" id="stats"></dl>
+        </div>
+        <figure class="hero-stage" aria-label="Interactive 3D Bloch sphere">
+          <div class="hero-canvas" id="hero-canvas" data-testid="hero-canvas"></div>
+          <figcaption class="hero-caption">
+            <span id="hero-readout" class="readout" aria-live="off"></span>
+            <span class="hero-hint" id="hero-hint">Tap a gate: watch the state vector rotate on the Bloch sphere.</span>
+          </figcaption>
+          <button class="icon-btn hero-pause" id="hero-pause" type="button" aria-pressed="false" aria-label="Pause animation">Pause</button>
+        </figure>
+      </section>
+
+      <section class="band method" id="method" aria-labelledby="method-title">
+        <div class="wrap">
+          <h2 id="method-title">Three depth levels in every lesson</h2>
+          <div class="depth-grid">
+            <div class="depth-card">
+              <h3>Like I'm 5</h3>
+              <p>An everyday analogy, no equations, honest about where it breaks.</p>
+            </div>
+            <div class="depth-card">
+              <h3>Standard</h3>
+              <p>Friendly maths, vectors, worked examples. For developers and engineers.</p>
+            </div>
+            <div class="depth-card">
+              <h3>Go deeper</h3>
+              <p>Full derivations, proofs, references to papers and Nielsen & Chuang.</p>
+            </div>
+          </div>
+          <p class="method-note">Switch inline, any time. Quizzes test the same core ideas, so points are equal.</p>
+        </div>
+      </section>
+
+      <section class="band course" id="course" aria-labelledby="map-title">
+        <div class="wrap">
+          <h2 id="map-title">The course, phase by phase</h2>
+          <p class="lede">Release 1 covers Phases 0–9 (120 lessons). Release 2 (Phases 10–15) is coming.</p>
+          <div class="map-tools">
+            <label class="search"><span class="sr">Search lessons</span><input id="search" name="lesson-search" type="search" inputmode="search" placeholder="Search lessons, e.g. bell, grover, shor…" autocomplete="off" spellcheck="false" data-testid="search" /></label>
+            <div class="progress-line" data-testid="progress">
+              <div class="bar" aria-hidden="true"><i id="progress-bar"></i></div>
+              <span id="progress-label" class="tnum">0 of 0 lessons done</span>
+            </div>
+          </div>
+          <p id="search-status" class="search-status" aria-live="polite"></p>
+          <div id="phase-grid" class="phase-list" data-testid="phase-grid"></div>
+          <p class="map-foot">
+            <button class="btn btn-quiet btn-small" id="reset-progress" type="button" data-testid="reset-progress">Reset progress</button>
+          </p>
+        </div>
+      </section>
+    </div>
+
+    <div id="view-page" class="view" hidden></div>
+  </main>
+
+  <footer class="foot" id="colophon" aria-labelledby="foot-h">
+    <div class="wrap">
+      <h2 class="sr" id="foot-h">About this site</h2>
+      <div class="foot-top">
+        <a class="foot-brand" href="#/" aria-label="Quantum from Scratch, home">
+          <svg class="brand-mark" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
+            <circle cx="16" cy="16" r="8" stroke="currentColor" stroke-width="2" fill="none"/>
+            <line x1="16" y1="8" x2="16" y2="24" stroke="currentColor" stroke-width="2"/>
+          </svg>
+          <span translate="no">Quantum from Scratch</span>
+        </a>
+      </div>
+      <div class="foot-grid">
+        <nav class="foot-col" aria-labelledby="foot-course">
+          <h3 class="foot-h" id="foot-course">This course</h3>
+          <ul class="foot-list">
+            <li><a href="#/roadmap">Roadmap</a></li>
+            <li><a href="#/course">All phases and lessons</a></li>
+            <li><a href="#/progress">Your progress</a></li>
+            <li><a href="#/verify">Verify a certificate</a></li>
+            <li><a href="https://github.com/andreolf/quantum-from-scratch">Source on GitHub</a></li>
+          </ul>
+        </nav>
+        <nav class="foot-col" aria-labelledby="foot-more" data-testid="sibling-courses">
+          <h3 class="foot-h" id="foot-more">More from Scratch</h3>
+          <ul class="foot-list foot-list-desc">
+            <li><a href="https://andreolf.github.io/mechanical-engineering-from-scratch/" target="_blank" rel="noopener"><span class="foot-link-t" translate="no">Mechanical Engineering from Scratch</span><span class="foot-link-d">Mechanical engineering, derived by hand and coded from scratch</span></a></li>
+            <li><a href="https://andreolf.github.io/mechatronics-from-scratch/" target="_blank" rel="noopener"><span class="foot-link-t" translate="no">Mechatronics from Scratch</span><span class="foot-link-d">Circuits, motors, control, robotics and ROS 2, with interactive 3D labs</span></a></li>
+            <li><a href="https://andreolf.github.io/ai-safety-from-scratch/" target="_blank" rel="noopener"><span class="foot-link-t" translate="no">AI Safety from Scratch</span><span class="foot-link-d">Hands-on AI security: prompt injection, jailbreaks and AI agents</span></a></li>
+            <li><a href="https://andreolf.github.io/security-from-scratch/" target="_blank" rel="noopener"><span class="foot-link-t" translate="no">Security from Scratch</span><span class="foot-link-d">Phone scams, fake messages and passwords, in calm, big-text lessons</span></a></li>
+          </ul>
+        </nav>
+        <section class="foot-col foot-about" aria-labelledby="foot-about">
+          <h3 class="foot-h" id="foot-about">About</h3>
+          <p>A free course with no paywall, no signup and no tracking. MIT licence: fork it, teach it, translate it. Curated by Francesco Andreoli.</p>
+          <p>Certificates are free certificates of completion, not accredited qualifications. Simulations are educational approximations with illustrative parameters.</p>
+        </section>
+      </div>
+      <div class="foot-bottom">
+        <p>Your progress stays in this browser.</p>
+        <p id="build-info" class="tnum">Release 1 · v1.0</p>
+      </div>
+    </div>
+  </footer>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

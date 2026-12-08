@@ -1,0 +1,7 @@
+<svg width="1200" height="630" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="630" fill="#000000"/>
+  <circle cx="600" cy="315" r="120" stroke="#EEFF41" stroke-width="4" fill="none"/>
+  <line x1="600" y1="195" x2="600" y2="435" stroke="#EEFF41" stroke-width="4"/>
+  <text x="600" y="520" font-family="Arial,sans-serif" font-size="72" font-weight="bold" fill="#EEFF41" text-anchor="middle">Quantum from Scratch</text>
+  <text x="600" y="580" font-family="Arial,sans-serif" font-size="36" fill="#EEFF41" text-anchor="middle">Learn quantum computing by building it</text>
+</svg>
