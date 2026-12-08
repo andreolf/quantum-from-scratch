@@ -31,22 +31,32 @@
 10. ✅ Roots of unity (setup for the QFT)
 11. ✅ Practice set
 
-## Remaining Work (120 lessons total for Release 1)
+## Phase 2: Linear algebra, gently ✅ COMPLETE (15/15)
+1. ✅ Can I skip this? (self-check: 10 questions, 70% pass → skip to Phase 3)
+2. ✅ Vectors as arrows and lists
+3. ✅ Complex vectors
+4. ✅ Inner products and length
+5. ✅ Orthogonality and bases
+6. ✅ Matrices as machines
+7. ✅ Matrix × vector
+8. ✅ Matrix × matrix (order matters)
+9. ✅ Unitary matrices: rotations that keep length
+10. ✅ Hermitian matrices and observables
+11. ✅ Eigenvalues and eigenvectors
+12. ✅ Dirac notation (bra-ket)
+13. ✅ Tensor products
+14. ✅ Outer products and projectors
+15. ✅ Practice set (with embedded 3Blue1Brown video)
 
-### Phase 0: Orientation (7 lessons)
-- Status: 2/7 verified, 5 need rewrite/verify
+## Progress: 33/120 lessons complete (27.5%)
 
-### Phase 1: Complex numbers, gently (11 lessons)
-- 1.1 **Can I skip this?** (self-check: 8 questions)
-- 1.2-1.11 All need writing
-- Must be gentle, with Francesco's voice
-- Opens with self-check that lets learners skip to Phase 2
+✅ **Phase 0:** 7/7 (100%)
+✅ **Phase 1:** 11/11 (100%)
+✅ **Phase 2:** 15/15 (100%)
 
-### Phase 2: Linear algebra, gently (15 lessons)
-- 2.1 **Can I skip this?** (self-check: 10 questions)
-- 2.2-2.15 All need writing
-- Must be gentle, with Francesco's voice  
-- Opens with self-check that lets learners skip to Phase 3
+**Next:** Phase 3: One qubit (14 lessons)
+
+## Remaining Work (87 lessons for Release 1)
 
 ### Phase 3: One qubit (14 lessons)
 - 3.3 **MISCONCEPTION LESSON**: superposition
