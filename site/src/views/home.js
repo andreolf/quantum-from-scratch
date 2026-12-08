@@ -1,5 +1,7 @@
 import { store } from '../store.js';
 
+let heroBlochMounted = false;
+
 export function renderHome() {
   const stats = document.getElementById('stats');
   if (stats) {
@@ -10,6 +12,15 @@ export function renderHome() {
       <div><dt>Points earned</dt><dd>${pts}</dd></div>
       <div><dt>Current streak</dt><dd>${store.get('streak') || 0} days</dd></div>
     `;
+  }
+  
+  // Mount hero Bloch sphere (once)
+  const heroCanvas = document.getElementById('hero-canvas');
+  if (heroCanvas && !heroBlochMounted) {
+    heroBlochMounted = true;
+    import('../labs/bloch.js').then(m => {
+      m.mountBlochLab(heroCanvas);
+    });
   }
   
   const phaseGrid = document.getElementById('phase-grid');
