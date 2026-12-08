@@ -107,7 +107,8 @@ function checkLinks() {
     process.exit(1);
   }
   
-  console.log('✓ All internal links valid (120 lessons)');
+  const lessonCount = [...lessonIds].filter(id => id.match(/^p\d{2}-l\d{2}$/)).length;
+  console.log(`✓ All internal links valid (${lessonCount} lessons)`);
 }
 
 checkLinks();
