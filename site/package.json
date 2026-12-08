@@ -12,7 +12,8 @@
     "test:sim": "node --test tests-unit/*.test.mjs",
     "test:e2e": "playwright test",
     "lessons": "node scripts/build-lessons.mjs",
-    "check-links": "node scripts/check-internal-links.mjs"
+    "check-links": "node scripts/check-internal-links.mjs",
+    "qa": "node ../scripts/qa/all120.mjs"
   },
   "dependencies": {
     "@fontsource/archivo": "^5.1.3",
