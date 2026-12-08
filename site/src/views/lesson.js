@@ -117,7 +117,7 @@ export async function renderLesson(lessonId, container) {
 
 async function fetchLesson(lessonId) {
   try {
-    const response = await fetch(`/src/generated/lessons/${lessonId}.json`);
+    const response = await fetch(`/lessons/${lessonId}.json`);
     if (!response.ok) return null;
     return await response.json();
   } catch {

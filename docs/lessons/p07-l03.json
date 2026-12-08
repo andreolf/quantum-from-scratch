@@ -1,0 +1,60 @@
+{
+  "title": "Oracles and phase kickback",
+  "like5": "An oracle is a magic box that knows a secret function $f(x)$. You give it an input $x$, and it tells you $f(x)$—but it won't tell you *how* it computed it.\n\nA **phase oracle** is a special version: instead of giving you $f(x)$ directly, it flips the sign of $|x\\rangle$ if $f(x) = 1$. This is perfect for quantum algorithms, because flipped signs cause interference.\n\nThe \"phase kickback\" trick is how you convert a normal oracle (which writes $f(x)$ into an extra qubit) into a phase oracle (which just flips the sign). You do this by preparing the extra qubit in a special state $|-\\rangle$, and the phase \"kicks back\" to the main register.\n\n*Where the analogy breaks:* real magic boxes don't exist. Oracles are abstractions—in practice, you'd build $U_f$ from gates.",
+  "standard": "An **oracle** is a black-box function $f: \\{0,1\\}^n \\to \\{0,1\\}^m$ implemented as a unitary gate $U_f$ that you can query but not inspect.\n\nFor quantum algorithms, we need a **phase oracle**: a unitary that flips the sign of states where $f(x) = 1$:\n\n$$U_f|x\\rangle = (-1)^{f(x)}|x\\rangle$$\n\nIf $f(x) = 0$, do nothing. If $f(x) = 1$, flip the phase (multiply by $-1$).\n\n### From standard oracle to phase oracle\n\nThe standard oracle uses an ancilla (extra qubit):\n\n$$U_f|x\\rangle|y\\rangle = |x\\rangle|y \\oplus f(x)\\rangle$$\n\nIf $y = 0$, the ancilla becomes $|f(x)\\rangle$. If $y = 1$, it becomes $|\\overline{f(x)}\\rangle$ (flipped).\n\n**Phase kickback trick:** Prepare the ancilla in $|-\\rangle = \\frac{1}{\\sqrt{2}}(|0\\rangle - |1\\rangle)$:\n\n$$U_f|x\\rangle|-\\rangle = U_f|x\\rangle \\frac{1}{\\sqrt{2}}(|0\\rangle - |1\\rangle)$$\n$$= \\frac{1}{\\sqrt{2}}(|x\\rangle|0 \\oplus f(x)\\rangle - |x\\rangle|1 \\oplus f(x)\\rangle)$$\n\nIf $f(x) = 0$: $= \\frac{1}{\\sqrt{2}}(|x\\rangle|0\\rangle - |x\\rangle|1\\rangle) = |x\\rangle|-\\rangle$\n\nIf $f(x) = 1$: $= \\frac{1}{\\sqrt{2}}(|x\\rangle|1\\rangle - |x\\rangle|0\\rangle) = -|x\\rangle|-\\rangle$\n\nSo $U_f|x\\rangle|-\\rangle = (-1)^{f(x)}|x\\rangle|-\\rangle$. The phase \"kicks back\" to the $|x\\rangle$ register, and the ancilla stays in $|-\\rangle$ (unchanged).\n\nThe result is a phase oracle: $|x\\rangle \\mapsto (-1)^{f(x)}|x\\rangle$ (ignoring the ancilla, which is now disentangled).\n\nWe'll use this in Deutsch ([Lesson 7.4](#/learn/p07-l04)), Deutsch-Jozsa ([Lesson 7.5](#/learn/p07-l05)), Grover (Phase 8), and Shor (Phase 9).",
+  "deeper": "**Detailed phase kickback:**\nThe standard oracle $U_f$ acts as:\n\n$$U_f|x\\rangle|y\\rangle = |x\\rangle|y \\oplus f(x)\\rangle$$\n\nFor $y = 0$: $U_f|x\\rangle|0\\rangle = |x\\rangle|f(x)\\rangle$ (writes $f(x)$ into the ancilla).\n\nFor $y = 1$: $U_f|x\\rangle|1\\rangle = |x\\rangle|\\overline{f(x)}\\rangle$ (writes the NOT of $f(x)$).\n\nFor $|-\\rangle = \\frac{1}{\\sqrt{2}}(|0\\rangle - |1\\rangle)$:\n\n$$U_f|x\\rangle|-\\rangle = \\frac{1}{\\sqrt{2}}(U_f|x\\rangle|0\\rangle - U_f|x\\rangle|1\\rangle)$$\n$$= \\frac{1}{\\sqrt{2}}(|x\\rangle|f(x)\\rangle - |x\\rangle|\\overline{f(x)}\\rangle)$$\n\nIf $f(x) = 0$: $= \\frac{1}{\\sqrt{2}}(|x\\rangle|0\\rangle - |x\\rangle|1\\rangle) = |x\\rangle|-\\rangle$\n\nIf $f(x) = 1$: $= \\frac{1}{\\sqrt{2}}(|x\\rangle|1\\rangle - |x\\rangle|0\\rangle) = -\\frac{1}{\\sqrt{2}}(|x\\rangle|0\\rangle - |x\\rangle|1\\rangle) = -|x\\rangle|-\\rangle$\n\nCombined: $U_f|x\\rangle|-\\rangle = (-1)^{f(x)}|x\\rangle|-\\rangle$.\n\nThe global phase $(-1)^{f(x)}$ is applied to $|x\\rangle$, and the ancilla is left in $|-\\rangle$ (unchanged, disentangled).\n\n**Why $|-\\rangle$ works:** The key is that $|-\\rangle$ is an eigenstate of $X$ (the NOT gate):\n\n$$X|-\\rangle = X\\frac{1}{\\sqrt{2}}(|0\\rangle - |1\\rangle) = \\frac{1}{\\sqrt{2}}(|1\\rangle - |0\\rangle) = -|-\\rangle$$\n\nSo $X$ acting on $|-\\rangle$ gives a global phase $-1$. The oracle $U_f$ conditionally applies $X$ (when $f(x) = 1$), and that phase kicks back to the control register.\n\n**Deutsch-Jozsa uses this:** The algorithm puts $n$ qubits in superposition $\\frac{1}{\\sqrt{2^n}}\\sum_x |x\\rangle$, queries the oracle with an ancilla in $|-\\rangle$, and the phase oracle marks all $x$ where $f(x) = 1$. Interference then distinguishes constant functions ($f(x) = 0$ or $1$ for all $x$) from balanced functions ($f(x) = 0$ for half, $1$ for half).\n\nFor more, see Nielsen & Chuang §1.4.4 (quantum oracles) and §6.2 (Deutsch-Jozsa).\n\n### Try it\n1. What is $X|-\\rangle$? (Answer: $-|-\\rangle$. This is why phase kickback works.)\n2. What is $U_f|x\\rangle|-\\rangle$ if $f(x) = 1$? (Answer: $-|x\\rangle|-\\rangle$.)\n3. After phase kickback, what state is the ancilla in? (Answer: $|-\\rangle$, unchanged and disentangled.)",
+  "quiz": [
+    {
+      "question": "What is an oracle?",
+      "options": [
+        "A black-box function f(x) implemented as a unitary U_f",
+        "A measurement device",
+        "A type of qubit"
+      ],
+      "correct": 0,
+      "explanation": "An oracle is a black-box unitary that implements a function f(x). You can query it but not inspect how it works."
+    },
+    {
+      "question": "What does a phase oracle do?",
+      "options": [
+        "Flips the sign of |x⟩ if f(x) = 1",
+        "Writes f(x) into an ancilla",
+        "Measures x"
+      ],
+      "correct": 0,
+      "explanation": "A phase oracle applies (-1)^f(x) to |x⟩, flipping the sign when f(x) = 1. This is perfect for quantum algorithms using interference."
+    },
+    {
+      "question": "What ancilla state enables phase kickback?",
+      "options": [
+        "|0⟩",
+        "|1⟩",
+        "|−⟩ = (|0⟩ − |1⟩)/√2"
+      ],
+      "correct": 2,
+      "explanation": "|−⟩. It's an eigenstate of X with eigenvalue -1, so a conditional X flips the global phase instead of changing the ancilla."
+    },
+    {
+      "question": "What is X|−⟩?",
+      "options": [
+        "|−⟩",
+        "-|−⟩",
+        "|+⟩"
+      ],
+      "correct": 1,
+      "explanation": "X|−⟩ = -|−⟩. The eigenvalue -1 is what enables phase kickback."
+    },
+    {
+      "question": "True or false: after phase kickback, the ancilla is left unchanged in |−⟩.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "correct": 0,
+      "explanation": "True. The ancilla stays in |−⟩ and is disentangled from the main register. The phase has 'kicked back' to |x⟩."
+    }
+  ],
+  "prev": "p07-l02",
+  "next": "p07-l04",
+  "id": "p07-l03"
+}

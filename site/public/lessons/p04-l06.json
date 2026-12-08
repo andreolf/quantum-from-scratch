@@ -1,0 +1,60 @@
+{
+  "title": "S and T",
+  "like5": "S and T are \"gentle\" phase gates—they add small twists instead of full flips.\n\nS adds a quarter-twist ($i$), T adds an eighth-twist ($e^{i\\pi/4}$). Do S twice and you get Z (half-twist).\n\n*Where the analogy breaks:* twists are mathematical phases, not physical rotations you can see.",
+  "standard": "The **S gate** (phase gate) and **T gate** are fractional Z rotations:\n\n$$S = \\begin{pmatrix} 1 & 0 \\\\ 0 & i \\end{pmatrix}, \\quad T = \\begin{pmatrix} 1 & 0 \\\\ 0 & e^{i\\pi/4} \\end{pmatrix}$$\n\nThey add phase to $|1\\rangle$:\n\n$$S|0\\rangle = |0\\rangle, \\quad S|1\\rangle = i|1\\rangle$$\n$$T|0\\rangle = |0\\rangle, \\quad T|1\\rangle = e^{i\\pi/4}|1\\rangle$$\n\n**Key relations:**\n- $S^2 = Z$ (two S gates equal one Z)\n- $T^2 = S$ (two T gates equal one S)\n- $T^4 = Z$\n\n### On the Bloch sphere\n\n- **S:** $\\pi/2$ rotation around $z$-axis (quarter turn)\n- **T:** $\\pi/4$ rotation around $z$-axis (eighth turn)\n\n**Example:** $S|+\\rangle = \\frac{1}{\\sqrt{2}}(|0\\rangle + i|1\\rangle) = |i\\rangle$ (rotates from $x$-axis to $y$-axis on equator)\n\n### For quantum computing\n\nS and T are crucial for **universal gate sets**. The set $\\{H, S, T, CNOT\\}$ can approximate any unitary to arbitrary precision. T is especially important—it's the \"hard\" gate in fault-tolerant quantum computing (T-factories in surface code).",
+  "deeper": "$S, T \\in U(2)$ are diagonal phase gates:\n\n$$S = \\begin{pmatrix} 1 & 0 \\\\ 0 & i \\end{pmatrix} = e^{i\\pi/4}R_z(\\pi/2)$$\n$$T = \\begin{pmatrix} 1 & 0 \\\\ 0 & e^{i\\pi/4} \\end{pmatrix} = e^{i\\pi/8}R_z(\\pi/4)$$\n\n**Rotation angles:** S rotates $\\pi/2$ radians, T rotates $\\pi/4$ radians around the $z$-axis.\n\n**Clifford group:** $S$ is in the Clifford group (gates that map Paulis to Paulis under conjugation). $T$ is NOT Clifford—it's needed to reach universal computation.\n\n**Solovay-Kitaev theorem:** Any single-qubit gate can be approximated to precision $\\epsilon$ using $O(\\log^c(1/\\epsilon))$ gates from $\\{H, T\\}$ (where $c \\approx 2$). This is why $T$ is fundamental.\n\n**T-count:** In fault-tolerant implementations (surface code), $T$ gates are expensive (need \"T-factories\" with many physical qubits). Minimizing T-count is a major optimization goal.\n\nFor more, see Nielsen & Chuang §4.5 (universal quantum gates), and Dawson & Nielsen ([arXiv:quant-ph/0505030](https://arxiv.org/abs/quant-ph/0505030)) on the Solovay-Kitaev theorem.\n\n### Try it\n1. Verify $S^2 = Z$ by computing $S \\cdot S$.\n2. Compute $S|+\\rangle$ and check it equals $|i\\rangle = (|0\\rangle+i|1\\rangle)/\\sqrt{2}$.",
+  "quiz": [
+    {
+      "question": "What does S|1⟩ equal?",
+      "options": [
+        "|1⟩",
+        "i|1⟩",
+        "e^(iπ/4)|1⟩"
+      ],
+      "correct": 1,
+      "explanation": "S|1⟩ = i|1⟩. S adds a phase i (quarter-twist)."
+    },
+    {
+      "question": "What is S²?",
+      "options": [
+        "S",
+        "Z",
+        "T"
+      ],
+      "correct": 1,
+      "explanation": "S² = Z. Two S gates (quarter-twists) equal one Z (half-twist)."
+    },
+    {
+      "question": "What is T²?",
+      "options": [
+        "S",
+        "Z",
+        "I"
+      ],
+      "correct": 0,
+      "explanation": "T² = S. Two T gates (eighth-twists) equal one S (quarter-twist)."
+    },
+    {
+      "question": "Why is T important for universal computation?",
+      "options": [
+        "It's fast",
+        "It's not in the Clifford group—needed with H for universality",
+        "It's easy to implement"
+      ],
+      "correct": 1,
+      "explanation": "T is non-Clifford. {H, T} is universal (Solovay-Kitaev). Without T, you only get Clifford gates."
+    },
+    {
+      "question": "True or false: S rotates π/2 around the z-axis.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "correct": 0,
+      "explanation": "True. S is a π/2 rotation around z (quarter turn on the Bloch sphere)."
+    }
+  ],
+  "prev": "p04-l05",
+  "next": "p04-l07",
+  "id": "p04-l06"
+}

@@ -1,0 +1,61 @@
+{
+  "title": "Adding and multiplying",
+  "like5": "**Adding:** If you have $3 + 2i$ (walk 3 right, 2 up) and $1 + 4i$ (walk 1 right, 4 up), adding them means walking both paths in a row: $4 + 6i$ (4 right, 6 up total).\n\n**Multiplying:** This one's trickier. Multiplying stretches and spins. If you multiply by $2$, you double the distance from the origin. If you multiply by $i$, you spin 90°. If you multiply by $2i$, you spin 90° *and* double the distance. That's why multiplying is more powerful than adding.\n\n*Where the analogy breaks:* walking is commutative ($A$ then $B$ = $B$ then $A$). Multiplying is too, but *spinning* isn't always obvious. The key: spins (rotations) add up when you multiply.",
+  "standard": "Complex numbers add and multiply. The rules are straightforward, but the geometry is interesting.\n\n### Addition: component-wise\n\n$$(a + bi) + (c + di) = (a+c) + (b+d)i$$\n\nYou add the real parts, add the imaginary parts, done. On the complex plane, this is **vector addition** (tip-to-tail).\n\n**Example:** $(3 + 2i) + (1 + 4i) = 4 + 6i$.\n\n### Multiplication: FOIL and simplify\n\n$$(a + bi)(c + di) = ac + adi + bci + bdi^2 = (ac - bd) + (ad + bc)i$$\n\nRemember $i^2 = -1$, so the $bdi^2$ term becomes $-bd$. \n\n**Example:** $(3 + 2i)(1 + 4i) = 3 + 12i + 2i + 8i^2 = 3 + 14i - 8 = -5 + 14i$.\n\n### Why multiplication is interesting\n\nAddition is boring—it's just vector addition. **Multiplication is rotation + scaling.** If you multiply two complex numbers:\n- Their **magnitudes multiply**: $|z_1 z_2| = |z_1| |z_2|$\n- Their **angles add**: $\\arg(z_1 z_2) = \\arg(z_1) + \\arg(z_2)$\n\nThis is why $e^{i\\theta_1} \\cdot e^{i\\theta_2} = e^{i(\\theta_1 + \\theta_2)}$—multiplying rotations adds angles. We'll prove this in Lesson 1.7 (Euler's formula).\n\n### For quantum computing\n\nQuantum gates multiply amplitudes. When you apply gate $U$ to state $|\\psi\\rangle$, you're multiplying complex numbers. And because multiplication = rotation, gates rotate the qubit on the Bloch sphere. That's why the $Z$ gate changes phase (rotates around the $z$-axis) and the $X$ gate flips (rotates 180° around the $x$-axis).",
+  "deeper": "Multiplication in $\\mathbb{C}$: $(a+bi)(c+di) = (ac-bd) + (ad+bc)i$. Matrix representation:\n\n$$\\begin{pmatrix} a & -b \\\\ b & a \\end{pmatrix} \\begin{pmatrix} c & -d \\\\ d & c \\end{pmatrix} = \\begin{pmatrix} ac-bd & -(ad+bc) \\\\ ad+bc & ac-bd \\end{pmatrix}$$\n\nThis is a rotation-scaling matrix. The magnitude $|z| = \\sqrt{a^2+b^2}$ scales, and the angle $\\theta = \\arg(z) = \\arctan(b/a)$ rotates.\n\nIn polar form, $z_1 = r_1 e^{i\\theta_1}$ and $z_2 = r_2 e^{i\\theta_2}$, so:\n\n$$z_1 z_2 = r_1 r_2 e^{i(\\theta_1 + \\theta_2)}$$\n\nProof: $e^{i\\theta_1} e^{i\\theta_2} = (\\cos\\theta_1 + i\\sin\\theta_1)(\\cos\\theta_2 + i\\sin\\theta_2) = [\\cos\\theta_1\\cos\\theta_2 - \\sin\\theta_1\\sin\\theta_2] + i[\\sin\\theta_1\\cos\\theta_2 + \\cos\\theta_1\\sin\\theta_2] = \\cos(\\theta_1+\\theta_2) + i\\sin(\\theta_1+\\theta_2) = e^{i(\\theta_1+\\theta_2)}$ by angle-addition formulas.\n\nFor quantum gates, unitary $U$ satisfies $U^\\dagger U = I$, which means $U$ preserves inner products: $\\langle U\\psi | U\\phi \\rangle = \\langle \\psi | \\phi \\rangle$. In the single-qubit case, $U \\in SU(2)$ (up to global phase), and $U$ is a rotation of the Bloch sphere. Matrix multiplication of unitaries composes rotations.\n\nFor more, see Churchill & Brown's *Complex Variables and Applications* (classic text on $\\mathbb{C}$ algebra and geometry), and Nielsen & Chuang §4.2 (single-qubit operations).\n\n### Try it\n1. Compute $(1 + i)(1 - i)$. Notice it's real: $1 - i^2 = 1 - (-1) = 2$.\n2. Compute $(2e^{i\\pi/6})(3e^{i\\pi/3})$ in polar form. Answer: $6e^{i\\pi/2} = 6i$.",
+  "quiz": [
+    {
+      "question": "What is (3 + 2i) + (1 + 4i)?",
+      "options": [
+        "4 + 6i",
+        "3 + 8i",
+        "4 + 2i"
+      ],
+      "correct": 0,
+      "explanation": "Add real parts: 3+1=4. Add imaginary parts: 2+4=6. Result: 4 + 6i."
+    },
+    {
+      "question": "What is (1 + i)(1 - i)?",
+      "options": [
+        "0",
+        "2",
+        "1 - i²"
+      ],
+      "correct": 1,
+      "explanation": "(1+i)(1-i) = 1 - i + i - i² = 1 - (-1) = 2."
+    },
+    {
+      "question": "When you multiply two complex numbers, what happens to their magnitudes?",
+      "options": [
+        "They add",
+        "They multiply",
+        "One replaces the other"
+      ],
+      "correct": 1,
+      "explanation": "|z₁z₂| = |z₁| · |z₂|. Magnitudes multiply."
+    },
+    {
+      "question": "When you multiply two complex numbers, what happens to their angles (arguments)?",
+      "options": [
+        "They add",
+        "They multiply",
+        "They stay the same"
+      ],
+      "correct": 0,
+      "explanation": "arg(z₁z₂) = arg(z₁) + arg(z₂). Angles add. That's why multiplying rotates."
+    },
+    {
+      "question": "What is i × i?",
+      "options": [
+        "1",
+        "−1",
+        "0"
+      ],
+      "correct": 1,
+      "explanation": "i² = −1 by definition."
+    }
+  ],
+  "prev": "p01-l03",
+  "next": "p01-l05",
+  "id": "p01-l04"
+}

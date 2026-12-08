@@ -1,0 +1,60 @@
+{
+  "title": "Two qubits, four amplitudes",
+  "like5": "One qubit has 2 amplitudes (how much $|0\\rangle$, how much $|1\\rangle$).\n\nTwo qubits have **4 amplitudes**: how much $|00\\rangle$, $|01\\rangle$, $|10\\rangle$, $|11\\rangle$.\n\nThe 4 probabilities must add to 1 (you get one of the four outcomes).",
+  "standard": "A single qubit lives in a 2D state space (two amplitudes). **Two qubits live in a 4D space** — four amplitudes.\n\n### The state of two qubits\n\nThe computational basis for two qubits:\n\n$$|00\\rangle, |01\\rangle, |10\\rangle, |11\\rangle$$\n\nEach basis state corresponds to a classical bit-string. The general state is:\n\n$$|\\psi\\rangle = \\alpha|00\\rangle + \\beta|01\\rangle + \\gamma|10\\rangle + \\delta|11\\rangle$$\n\nwhere $|\\alpha|^2 + |\\beta|^2 + |\\gamma|^2 + |\\delta|^2 = 1$.\n\n### Born rule for two qubits\n\nMeasuring gives:\n- $|00\\rangle$ with probability $|\\alpha|^2$\n- $|01\\rangle$ with probability $|\\beta|^2$\n- $|10\\rangle$ with probability $|\\gamma|^2$\n- $|11\\rangle$ with probability $|\\delta|^2$\n\n### Example: separable state\n\n$$|\\psi\\rangle = \\frac{1}{2}(|00\\rangle + |01\\rangle + |10\\rangle + |11\\rangle)$$\n\nThis equals $|+\\rangle \\otimes |+\\rangle$ (both qubits in $|+\\rangle$).\n\n### Example: entangled state\n\n$$|\\Phi^+\\rangle = \\frac{1}{\\sqrt{2}}(|00\\rangle + |11\\rangle)$$\n\nThis **cannot** be written as qubit A $\\otimes$ qubit B. It's entangled.",
+  "deeper": "The state space is $\\mathbb{C}^2 \\otimes \\mathbb{C}^2 = \\mathbb{C}^4$. The tensor product builds the composite system.\n\nA **product state** (separable) can be written as $|\\psi_A\\rangle \\otimes |\\psi_B\\rangle$. If not, it's **entangled**.\n\nFor $n$ qubits, the state space is $\\mathbb{C}^{2^n}$ — exponential growth.\n\n**Next:** We'll draw circuits and apply gates to these 4-amplitude states.\n\n### Free resources\n\n[Qiskit Textbook: Multiple Qubits](https://qiskit.org/textbook/ch-gates/multiple-qubits-entangled-states.html) <small>↗</small>",
+  "quiz": [
+    {
+      "question": "How many amplitudes does a 2-qubit state have?",
+      "options": [
+        "2",
+        "4",
+        "8"
+      ],
+      "correct": 1,
+      "explanation": "2 qubits → 2² = 4 basis states, so 4 amplitudes."
+    },
+    {
+      "question": "What are the computational basis states for 2 qubits?",
+      "options": [
+        "|0⟩, |1⟩",
+        "|00⟩, |01⟩, |10⟩, |11⟩",
+        "|+⟩, |−⟩"
+      ],
+      "correct": 1,
+      "explanation": "2 qubits have 4 computational basis states: |00⟩, |01⟩, |10⟩, |11⟩."
+    },
+    {
+      "question": "True or false: (1/√2)(|00⟩ + |11⟩) is a product state.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "correct": 1,
+      "explanation": "False. This state is entangled — it cannot be factored as (qubit A) ⊗ (qubit B)."
+    },
+    {
+      "question": "If a 2-qubit state has amplitude α for |00⟩, what's the probability of measuring |00⟩?",
+      "options": [
+        "α",
+        "|α|",
+        "|α|²"
+      ],
+      "correct": 2,
+      "explanation": "Born rule: probability = |amplitude|²."
+    },
+    {
+      "question": "How many amplitudes does a 3-qubit state have?",
+      "options": [
+        "3",
+        "6",
+        "8"
+      ],
+      "correct": 2,
+      "explanation": "3 qubits → 2³ = 8 basis states, so 8 amplitudes."
+    }
+  ],
+  "prev": "p04-l12",
+  "next": "p05-l02",
+  "id": "p05-l01"
+}

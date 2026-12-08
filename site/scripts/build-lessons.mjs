@@ -5,9 +5,13 @@ import { fileURLToPath } from 'url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const lessonsDir = path.join(__dirname, '../../lessons');
 const outputDir = path.join(__dirname, '../src/generated/lessons');
+const publicDir = path.join(__dirname, '../public/lessons');
 
 if (!fs.existsSync(outputDir)) {
   fs.mkdirSync(outputDir, { recursive: true });
+}
+if (!fs.existsSync(publicDir)) {
+  fs.mkdirSync(publicDir, { recursive: true });
 }
 
 function buildLesson(lessonPath) {
@@ -104,8 +108,15 @@ function getAllLessons() {
 const lessons = getAllLessons();
 
 for (const lesson of lessons) {
+  const jsonContent = JSON.stringify(lesson, null, 2);
+  
+  // Write to src/generated for development
   const outputPath = path.join(outputDir, `${lesson.id}.json`);
-  fs.writeFileSync(outputPath, JSON.stringify(lesson, null, 2));
+  fs.writeFileSync(outputPath, jsonContent);
+  
+  // Write to public for production build
+  const publicPath = path.join(publicDir, `${lesson.id}.json`);
+  fs.writeFileSync(publicPath, jsonContent);
 }
 
 console.log(`Built ${lessons.length} lessons`);

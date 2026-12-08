@@ -1,0 +1,60 @@
+{
+  "title": "Reading a circuit diagram",
+  "like5": "Circuits are like sheet music: read left to right.\n\nEach line is a qubit. Boxes are gates. When a vertical line connects two qubits, they interact (like CNOT).",
+  "standard": "Quantum circuits are read **left to right**, like a timeline. Time flows →.\n\n### Circuit notation\n\n```\nq₀: ─H─────●─────M\n            │\nq₁: ───────X─────M\n```\n\n- **Horizontal lines** are qubits (wires)\n- **Boxes** are gates (H, X, Z, etc.)\n- **Vertical lines** connect multi-qubit gates\n- **●** is a control (for CNOT, CZ, etc.)\n- **⊕** or **X** in a circle is a target (for CNOT)\n- **M** is measurement\n\n### Order matters\n\nGates are applied left-to-right. $U$ then $V$ means the final state is $VU|\\psi\\rangle$ (matrix multiplication order: rightmost first).\n\n### Example circuit\n\n```\nq₀: ─H───────\n            \nq₁: ────H────\n```\n\nBoth qubits start in $|0\\rangle$. After both H gates: $|++\\rangle = |+\\rangle \\otimes |+\\rangle = \\frac{1}{2}(|00\\rangle + |01\\rangle + |10\\rangle + |11\\rangle)$.\n\n### CNOT notation\n\n```\nq₀: ───●─────\n       │\nq₁: ───X─────\n```\n\nControl on q₀, target on q₁. If q₀ is $|1\\rangle$, flip q₁.",
+  "deeper": "Circuit diagrams are a **graphical representation of unitary evolution**. Each gate is a unitary matrix. The circuit applies them in sequence (matrix multiplication).\n\n**Depth** = longest path from input to output (more in [#/learn/p05-l09]).\n\n**Width** = number of qubits.\n\nCircuits compile to sequences of physical gate operations. Real quantum computers use specific **native gate sets** (more in [#/learn/p05-l08]).\n\n### Free resources\n\n[Quirk](https://algassert.com/quirk) <small>↗</small> — interactive circuit simulator  \n[Qiskit: Circuit Library](https://qiskit.org/documentation/apidoc/circuit_library.html) <small>↗</small>",
+  "quiz": [
+    {
+      "question": "In a circuit diagram, time flows:",
+      "options": [
+        "Top to bottom",
+        "Left to right",
+        "Right to left"
+      ],
+      "correct": 1,
+      "explanation": "Circuits are read left to right (like text)."
+    },
+    {
+      "question": "What does ● mean in a circuit?",
+      "options": [
+        "Measurement",
+        "Control qubit",
+        "Hadamard gate"
+      ],
+      "correct": 1,
+      "explanation": "● marks the control qubit for a controlled gate (CNOT, CZ, etc.)."
+    },
+    {
+      "question": "If you apply H then X, the matrix order is:",
+      "options": [
+        "HX",
+        "XH",
+        "They commute, so order doesn't matter"
+      ],
+      "correct": 1,
+      "explanation": "Gates applied left-to-right become matrices right-to-left: XH|ψ⟩ (X acts second)."
+    },
+    {
+      "question": "What's the state after H|0⟩ on a single qubit?",
+      "options": [
+        "|0⟩",
+        "|1⟩",
+        "|+⟩"
+      ],
+      "correct": 2,
+      "explanation": "H|0⟩ = |+⟩ = (1/√2)(|0⟩ + |1⟩)."
+    },
+    {
+      "question": "True or false: measurement is reversible.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "correct": 1,
+      "explanation": "False. Measurement collapses the state and is irreversible."
+    }
+  ],
+  "prev": "p05-l01",
+  "next": "p05-l03",
+  "id": "p05-l02"
+}

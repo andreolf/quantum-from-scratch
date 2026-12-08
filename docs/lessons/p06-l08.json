@@ -1,0 +1,60 @@
+{
+  "title": "ETH Zurich's 30-metre superconducting Bell test (2023)",
+  "like5": "In 2023, a team at ETH Zurich (here in Zurich!) did the same Bell test as Aspect and Zeilinger, but with **superconducting qubits**—the same kind used in quantum computers.\n\nThey put two qubits in separate refrigerators (colder than space) 30 meters apart, connected them with a super-cold cable, and switched the measurement settings super fast. The qubits showed perfect quantum correlations, with no loopholes left.\n\nThis proves that quantum computers can do long-distance entanglement, which is what you need for a quantum internet.\n\n*Where the analogy breaks:* \"colder than space\" is literal. The fridges cool to ~10 millikelvin, colder than the cosmic microwave background (~2.7 K).",
+  "standard": "In May 2023, a team at ETH Zurich closed **all three loopholes** (locality, detection, free-choice) in a single Bell test using superconducting qubits over a 30-meter cryogenic link ([Storz et al., Nature 617, 265 (2023)](https://www.nature.com/articles/s41586-023-05885-0) <small>↗</small>).\n\n### The setup\n\n- **Two superconducting qubits** (transmons) in separate dilution refrigerators, 30 meters apart in the ETH physics building\n- **Entanglement distributed via microwave photons** through a cryogenic waveguide (cooled to ~4 K to reduce noise)\n- **Measurement settings switched in < 100 ns**, faster than the 100 ns light travel time between the two fridges (closing the locality loophole)\n- **Detection efficiency > 80%** (closing the detection loophole)\n- **Random number generators** for settings, with timing ensuring independence (closing the free-choice loophole)\n\n**Result:** $S = 2.59 \\pm 0.03$, violating the classical bound $|S| \\leq 2$ by 20 standard deviations.\n\n### Why superconducting qubits?\n\nPrevious loophole-free tests used photons (Vienna, NIST 2015) or spins in diamond (Delft 2015). Superconducting qubits are the platform for quantum processors (Google, IBM, Rigetti, IQM), so showing loophole-free Bell violations with the same hardware that will scale to hundreds of qubits is a critical step for quantum networks.\n\n**Challenges:**\n1. **Decoherence:** Superconducting qubits have short coherence times (~100 µs for $T_2$). The team completed the Bell test in ~1 µs.\n2. **Cryogenic waveguide:** Microwaves travel at the speed of light in the waveguide, but the waveguide must stay cold (< 1 K at the fridges, ~4 K in between) to avoid thermal noise. The team built a 30-meter coaxial cable with cryogenic amplifiers.\n3. **High-fidelity readout:** Detection efficiency $\\eta > 80\\%$ required optimized Purcell filters and fast readout.\n\n### Why it matters\n\nThis is the first loophole-free Bell test with **solid-state qubits**. It proves that the same qubits used in quantum computers can generate and distribute entanglement with the fidelity needed for quantum networks and quantum key distribution (QKD, [Lesson 6.12](#/learn/p06-l12)).\n\n**Local connection:** This experiment was done at ETH Zurich's Quantum Device Lab (Wallraff group), one of the leading superconducting-qubit labs in Europe. If you're reading this in Zurich, the two fridges are about 500 meters from you (depending on where you sit).",
+  "deeper": "**Experimental details:**\n- **Qubits:** Two superconducting transmons (3D cavities), each with $T_1 \\approx 150$ µs and $T_2 \\approx 100$ µs.\n- **Entanglement generation:** A microwave photon from each qubit is sent into a beamsplitter. Detecting one photon at the beamsplitter heralds the entangled state $|\\Psi^-\\rangle = \\frac{1}{\\sqrt{2}}(|01\\rangle - |10\\rangle)$ for the two qubits.\n- **Waveguide loss:** The 30-meter cryogenic cable has ~6 dB loss (~75% loss), so only ~25% of the photons make it. This is acceptable because the heralding signal (detection at the beamsplitter) tells you when entanglement succeeded.\n- **Measurement settings:** Each qubit is measured in one of two bases (rotation by angle $\\alpha$ or $\\beta$), chosen by a quantum random number generator (QRNG). The settings are switched in ~40 ns, well under the 100 ns light travel time.\n- **CHSH parameter:** Measured over 61,000 trials (successful heralding events), $S = 2.59 \\pm 0.03$, exceeding the classical bound by 20σ.\n\n**Locality loophole:** Closed by ensuring the time between setting Alice's measurement and Bob's measurement outcome is less than the light travel time (30 m / $c$ = 100 ns). The switching time is ~40 ns, so a signal from Alice's setting can't reach Bob before his measurement.\n\n**Detection loophole:** Requires $\\eta > 2/3 \\approx 66.7\\%$ for the specific entangled state used (Eberhard 1993). The team achieved $\\eta \\approx 82\\%$ with optimized Purcell filters and fast dispersive readout.\n\n**Free-choice loophole:** The measurement settings are chosen by a QRNG seeded with timing jitter from photon arrival times, ensuring independence from the qubits' hidden variables (if any existed).\n\n**Comparison to photonic tests:** Photonic Bell tests (Vienna 2015, NIST 2015) have the advantage of long coherence times (photons don't decohere in flight). Superconducting qubits have the advantage of on-chip integration: the qubits, gates, and readout are all on the same chip, making them easier to scale to large quantum processors.\n\nFor more, see the full paper [Storz et al., Nature 617, 265 (2023)](https://www.nature.com/articles/s41586-023-05885-0) <small>↗</small>, and the ETH Quantum Device Lab's website ([qudev.phys.ethz.ch](https://qudev.phys.ethz.ch/) <small>↗</small>).\n\n### Try it\n1. How far apart were the two qubits? (30 meters)\n2. What was the measured CHSH parameter $S$? ($2.59 \\pm 0.03$, violating $|S| \\leq 2$ by 20σ.)\n3. Why is this important for quantum networks? (It proves superconducting qubits can distribute entanglement with the fidelity needed for QKD and quantum repeaters.)",
+  "quiz": [
+    {
+      "question": "What did the ETH Zurich 2023 experiment show?",
+      "options": [
+        "Superconducting qubits can violate Bell inequalities loophole-free",
+        "Photons are better than qubits",
+        "Quantum mechanics is wrong"
+      ],
+      "correct": 0,
+      "explanation": "The experiment closed all loopholes with superconducting qubits over 30 meters, confirming quantum correlations."
+    },
+    {
+      "question": "How far apart were the two qubits?",
+      "options": [
+        "1 meter",
+        "30 meters",
+        "1 kilometer"
+      ],
+      "correct": 1,
+      "explanation": "30 meters, connected by a cryogenic waveguide. This is the longest distance for superconducting-qubit entanglement in a loophole-free test."
+    },
+    {
+      "question": "What was the measured CHSH parameter S?",
+      "options": [
+        "1.5",
+        "2.0",
+        "2.59 ± 0.03"
+      ],
+      "correct": 2,
+      "explanation": "S = 2.59 ± 0.03, violating the classical bound |S| ≤ 2 by 20 standard deviations."
+    },
+    {
+      "question": "Why use superconducting qubits instead of photons?",
+      "options": [
+        "They're the platform for quantum processors, so this proves scalability",
+        "They're cheaper",
+        "They don't decohere"
+      ],
+      "correct": 0,
+      "explanation": "Superconducting qubits are what Google, IBM, etc. use for quantum computers. Showing loophole-free Bell tests with them proves they can scale to quantum networks."
+    },
+    {
+      "question": "True or false: this experiment closed all three loopholes (locality, detection, free-choice).",
+      "options": [
+        "True",
+        "False"
+      ],
+      "correct": 0,
+      "explanation": "True. The ETH 2023 experiment closed locality (fast switching), detection (η > 80%), and free-choice (QRNG settings) simultaneously."
+    }
+  ],
+  "prev": "p06-l07",
+  "next": "p06-l09",
+  "id": "p06-l08"
+}

@@ -1,0 +1,91 @@
+{
+  "title": "Can I skip this? Complex numbers self-check",
+  "like5": "This is a quiz to see if you already know about special numbers called \"complex numbers.\" They're numbers that use $i$, which is $\\sqrt{-1}$ (a number that, when you multiply it by itself, gives you −1).\n\nIf you get most of the questions right, you can skip this whole section and jump ahead. If you don't, that's okay—we'll teach you from the beginning.\n\nThere's no penalty for trying, and you can take it as many times as you want.",
+  "standard": "This phase (Phase 1: Complex numbers, gently) covers complex numbers from scratch. If you already know them, you can skip to Phase 2 (Linear algebra) or even Phase 3 (Qubits).\n\nTake this 8-question self-check. **If you score 6/8 or better (≥75%), you can skip Phase 1.** If not, no problem—Lessons 1.2 through 1.11 will teach you everything you need.\n\nThe questions test:\n- What $i$ means and how complex numbers work\n- Polar form and Euler's formula\n- Multiplying and rotating\n- Roots of unity (setup for the QFT in Phase 9)\n\nNo time limit. You can retry as many times as you want. And skipping doesn't affect your certificate—it just means you already know this material.",
+  "deeper": "This self-check tests whether the learner has prior exposure to $\\mathbb{C}$ sufficient for quantum computing: Cartesian and polar representations, Euler's formula $e^{i\\theta} = \\cos\\theta + i\\sin\\theta$, multiplication as scaling and rotation, and $n$-th roots of unity $\\omega_n = e^{2\\pi i/n}$.\n\nThe passing threshold is 75% (6/8). If passed, the UI renders a \"Skip to Phase 2\" button (`window.location.hash = '#/learn/p02-l01'`), and localStorage records `{selfCheckPassed: {phase1: true}}`. The roadmap page shows \"Phase 1: Skipped (self-check passed)\".\n\nThis is a screening gate, not a comprehensive test. The goal: let learners with Euler's formula + polar form skip ahead, while catching those who need a refresher.",
+  "quiz": [
+    {
+      "question": "What is i?",
+      "options": [
+        "A variable that can be any number",
+        "The square root of −1",
+        "The imaginary number 0.5"
+      ],
+      "correct": 1,
+      "explanation": "i is defined as √(−1), so i² = −1. It's the basis of complex numbers."
+    },
+    {
+      "question": "What is 3 + 4i in polar form (magnitude and angle)?",
+      "options": [
+        "r = 5, θ ≈ 53.1°",
+        "r = 7, θ = 45°",
+        "r = 3, θ = 90°"
+      ],
+      "correct": 0,
+      "explanation": "r = √(3² + 4²) = 5, and θ = arctan(4/3) ≈ 53.13°. Polar form: 5·e^(i·53.1°)."
+    },
+    {
+      "question": "What is Euler's formula?",
+      "options": [
+        "e^(iθ) = cos(θ) + i·sin(θ)",
+        "e^(iπ) = 1",
+        "e^x = 1 + x + x²/2! + ..."
+      ],
+      "correct": 0,
+      "explanation": "Euler's formula: e^(iθ) = cos(θ) + i·sin(θ). This connects exponentials, trig functions, and complex numbers."
+    },
+    {
+      "question": "If z = 2e^(iπ/4), what is z²?",
+      "options": [
+        "4e^(iπ/2)",
+        "2e^(iπ/8)",
+        "4e^(iπ/4)"
+      ],
+      "correct": 0,
+      "explanation": "In polar form, (r·e^(iθ))² = r²·e^(i·2θ). So z² = 4·e^(iπ/2) = 4i."
+    },
+    {
+      "question": "What does multiplying by e^(iθ) do geometrically?",
+      "options": [
+        "Scales by e",
+        "Rotates by angle θ",
+        "Adds θ to the real part"
+      ],
+      "correct": 1,
+      "explanation": "Multiplying by e^(iθ) rotates a complex number by angle θ in the complex plane, without changing its magnitude."
+    },
+    {
+      "question": "What is the complex conjugate of 3 + 4i?",
+      "options": [
+        "−3 − 4i",
+        "3 − 4i",
+        "4 + 3i"
+      ],
+      "correct": 1,
+      "explanation": "The conjugate flips the sign of the imaginary part: conj(3 + 4i) = 3 − 4i."
+    },
+    {
+      "question": "What are the cube roots of unity (solutions to z³ = 1)?",
+      "options": [
+        "1, i, −i",
+        "1, e^(i·2π/3), e^(i·4π/3)",
+        "1, −1, i"
+      ],
+      "correct": 1,
+      "explanation": "z³ = 1 has three solutions: 1, e^(i·2π/3), e^(i·4π/3). These are evenly spaced around the unit circle."
+    },
+    {
+      "question": "What is |3 + 4i|?",
+      "options": [
+        "7",
+        "5",
+        "3.5"
+      ],
+      "correct": 1,
+      "explanation": "|z| = √(Re² + Im²) = √(9 + 16) = 5. This is the distance from the origin in the complex plane."
+    }
+  ],
+  "prev": "p00-l07",
+  "next": "p01-l02",
+  "id": "p01-l01"
+}

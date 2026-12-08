@@ -1,0 +1,60 @@
+{
+  "title": "Matrix × vector",
+  "like5": "Matrix times vector: take each row of the matrix, multiply it with the vector (component by component), add up those products. That gives you one number. Do it for every row, and you get a new vector.\n\nExample: row [1, 2] times vector [5, 6] = 1×5 + 2×6 = 17.",
+  "standard": "**Matrix-vector multiplication** is how gates transform states. Given an $m \\times n$ matrix $A$ and an $n$-dimensional vector $v$, the product $Av$ is an $m$-dimensional vector:\n\n$$(Av)_i = \\sum_{j=1}^n A_{ij} v_j$$\n\nEach entry of the result is the dot product of a row of $A$ with $v$.\n\n### Example\n\n$$A = \\begin{pmatrix} 1 & 2 \\\\ 3 & 4 \\end{pmatrix}, \\quad v = \\begin{pmatrix} 5 \\\\ 6 \\end{pmatrix}$$\n\n$$(Av)_1 = 1 \\cdot 5 + 2 \\cdot 6 = 17$$\n$$(Av)_2 = 3 \\cdot 5 + 4 \\cdot 6 = 39$$\n\n$$Av = \\begin{pmatrix} 17 \\\\ 39 \\end{pmatrix}$$\n\n### Columns view\n\nAlternatively, $Av$ is a **linear combination of the columns of $A$**:\n\n$$Av = v_1 \\cdot (\\text{column 1}) + v_2 \\cdot (\\text{column 2}) + \\cdots$$\n\nFor the example above:\n\n$$Av = 5 \\begin{pmatrix} 1 \\\\ 3 \\end{pmatrix} + 6 \\begin{pmatrix} 2 \\\\ 4 \\end{pmatrix} = \\begin{pmatrix} 5+12 \\\\ 15+24 \\end{pmatrix} = \\begin{pmatrix} 17 \\\\ 39 \\end{pmatrix}$$\n\n### For quantum computing\n\nWhen you apply the Hadamard gate to $|0\\rangle$:\n\n$$H|0\\rangle = \\frac{1}{\\sqrt{2}}\\begin{pmatrix} 1 & 1 \\\\ 1 & -1 \\end{pmatrix} \\begin{pmatrix} 1 \\\\ 0 \\end{pmatrix} = \\frac{1}{\\sqrt{2}} \\begin{pmatrix} 1 \\\\ 1 \\end{pmatrix}$$\n\nThat's $|+\\rangle$, the equal superposition state.",
+  "deeper": "Matrix-vector product $Av$ where $A \\in \\mathbb{C}^{m \\times n}$ and $v \\in \\mathbb{C}^n$:\n\n$$(Av)_i = \\sum_{j=1}^n A_{ij} v_j = \\langle A_i | v \\rangle$$\n\nwhere $A_i$ is the $i$-th row of $A$ (as a vector). Equivalently, using columns $A^{(j)}$:\n\n$$Av = \\sum_{j=1}^n v_j A^{(j)}$$\n\nFor quantum gates, $U|0\\rangle$ picks the first column of $U$, and $U|1\\rangle$ picks the second. So the columns of $U$ are where the basis states $|0\\rangle$ and $|1\\rangle$ go under $U$.\n\nFor more, see Axler §3.2 (matrix of a linear map), and Nielsen & Chuang §2.1.7 (quantum gates as matrices).\n\n### Try it\n1. Compute $\\begin{pmatrix} 1 & 2 \\\\ 3 & 4 \\\\ 5 & 6 \\end{pmatrix} \\begin{pmatrix} 1 \\\\ 0 \\end{pmatrix}$.\n2. Compute $H|1\\rangle$ using $H = \\frac{1}{\\sqrt{2}}\\begin{pmatrix} 1 & 1 \\\\ 1 & -1 \\end{pmatrix}$.",
+  "quiz": [
+    {
+      "question": "What is [[1,2],[3,4]]·[1,0]ᵀ?",
+      "options": [
+        "[1,2]ᵀ",
+        "[1,3]ᵀ",
+        "[3,4]ᵀ"
+      ],
+      "correct": 1,
+      "explanation": "Matrix·vector picks the first column: [1,3]ᵀ."
+    },
+    {
+      "question": "What is the dimension of Av if A is 3×2 and v is 2D?",
+      "options": [
+        "2D",
+        "3D",
+        "6D"
+      ],
+      "correct": 1,
+      "explanation": "3×2 matrix times 2D vector gives 3D vector. Rows of A determine output dimension."
+    },
+    {
+      "question": "What is [[1,0],[0,1]]·[a,b]ᵀ?",
+      "options": [
+        "[0,0]ᵀ",
+        "[a,b]ᵀ",
+        "[b,a]ᵀ"
+      ],
+      "correct": 1,
+      "explanation": "Identity matrix: I·v = v. First row: 1·a+0·b=a. Second row: 0·a+1·b=b."
+    },
+    {
+      "question": "When you apply gate U to |0⟩, which column of U do you get?",
+      "options": [
+        "The first column",
+        "The second column",
+        "The last column"
+      ],
+      "correct": 0,
+      "explanation": "U|0⟩ = U·[1,0]ᵀ picks the first column of U."
+    },
+    {
+      "question": "True or false: Av is a linear combination of A's columns.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "correct": 0,
+      "explanation": "True. Av = v₁·col₁ + v₂·col₂ + ⋯. Each component of v weights a column of A."
+    }
+  ],
+  "prev": "p02-l06",
+  "next": "p02-l08",
+  "id": "p02-l07"
+}

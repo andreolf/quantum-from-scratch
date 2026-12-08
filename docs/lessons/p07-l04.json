@@ -1,0 +1,60 @@
+{
+  "title": "Deutsch's problem",
+  "like5": "You have a magic box with two buttons: 0 and 1. Each button gives you a light: on or off.\n\nQuestion: are the two lights always the same (constant), or always opposite (balanced)?\n\nClassically, you press both buttons (2 queries) and compare.\n\nQuantum: you press \"both buttons at once\" (superposition), look at how the lights interfere, and measure once. The interference tells you if they're the same or opposite. **One query.**\n\n*Where the analogy breaks:* real buttons can't be pressed \"at once.\" Superposition is genuinely different.",
+  "standard": "**Deutsch's problem** (1985) is the first quantum algorithm that's provably faster than any classical deterministic algorithm. It's a toy problem, but it introduces the key ideas: superposition, oracle queries, and interference.\n\n### The problem\n\nYou're given a black-box function $f: \\{0,1\\} \\to \\{0,1\\}$. There are four possibilities:\n\n1. $f(0) = 0, f(1) = 0$ (constant 0)\n2. $f(0) = 1, f(1) = 1$ (constant 1)\n3. $f(0) = 0, f(1) = 1$ (balanced, identity)\n4. $f(0) = 1, f(1) = 0$ (balanced, NOT)\n\n**Task:** Determine if $f$ is **constant** (cases 1-2) or **balanced** (cases 3-4), using as few queries as possible.\n\n**Classical:** You need 2 queries (check $f(0)$ and $f(1)$, then compare). No deterministic classical algorithm can do it in 1 query.\n\n**Quantum (Deutsch's algorithm):** 1 query to a quantum oracle.\n\n### The algorithm\n\n**Setup:**\n- Qubit 1 in $|0\\rangle$\n- Qubit 2 (ancilla) in $|-\\rangle = \\frac{1}{\\sqrt{2}}(|0\\rangle - |1\\rangle)$\n\n**Step 1:** Apply $H$ to qubit 1:\n\n$$|+\\rangle|-\\rangle = \\frac{1}{\\sqrt{2}}(|0\\rangle + |1\\rangle) \\otimes |-\\rangle$$\n\n**Step 2:** Query the oracle $U_f$ (with phase kickback):\n\n$$U_f\\left(\\frac{1}{\\sqrt{2}}(|0\\rangle + |1\\rangle)\\right)|-\\rangle = \\frac{1}{\\sqrt{2}}((-1)^{f(0)}|0\\rangle + (-1)^{f(1)}|1\\rangle)|-\\rangle$$\n\n**Step 3:** Apply $H$ to qubit 1 again:\n\n$$H\\left(\\frac{1}{\\sqrt{2}}((-1)^{f(0)}|0\\rangle + (-1)^{f(1)}|1\\rangle)\\right)$$\n\nIf $f$ is **constant** ($f(0) = f(1)$), the signs are the same:\n\n$$= \\frac{1}{2}[(\\pm 1)(|0\\rangle + |1\\rangle) + (\\pm 1)(|0\\rangle - |1\\rangle)] = (\\pm 1)|0\\rangle$$\n\nIf $f$ is **balanced** ($f(0) \\neq f(1)$), the signs differ:\n\n$$= \\frac{1}{2}[(\\pm 1)|0\\rangle \\pm (\\mp 1)|1\\rangle] = (\\pm 1)|1\\rangle$$\n\n**Step 4:** Measure qubit 1. Result 0 → constant. Result 1 → balanced. **One query.**",
+  "deeper": "**Detailed state evolution:**\nInitial: $|0\\rangle|-\\rangle$\n\nAfter $H \\otimes I$: $|+\\rangle|-\\rangle = \\frac{1}{\\sqrt{2}}(|0\\rangle + |1\\rangle)|-\\rangle$\n\nAfter $U_f$ (phase oracle): $\\frac{1}{\\sqrt{2}}((-1)^{f(0)}|0\\rangle + (-1)^{f(1)}|1\\rangle)|-\\rangle$\n\nAfter $H \\otimes I$:\n\n$$H|0\\rangle = |+\\rangle, \\quad H|1\\rangle = |-\\rangle$$\n\nSo:\n\n$$\\frac{1}{\\sqrt{2}}((-1)^{f(0)}|+\\rangle + (-1)^{f(1)}|-\\rangle)|-\\rangle$$\n$$= \\frac{1}{2}\\left[(-1)^{f(0)}(|0\\rangle + |1\\rangle) + (-1)^{f(1)}(|0\\rangle - |1\\rangle)\\right]|-\\rangle$$\n$$= \\frac{1}{2}\\left[((-1)^{f(0)} + (-1)^{f(1)})|0\\rangle + ((-1)^{f(0)} - (-1)^{f(1)})|1\\rangle\\right]|-\\rangle$$\n\nIf $f(0) = f(1)$ (constant): $(-1)^{f(0)} = (-1)^{f(1)}$, so the $|1\\rangle$ term cancels and we get $|0\\rangle$ (up to global phase).\n\nIf $f(0) \\neq f(1)$ (balanced): $(-1)^{f(0)} = -(-1)^{f(1)}$, so the $|0\\rangle$ term cancels and we get $|1\\rangle$ (up to global phase).\n\n**Historical note:** David Deutsch introduced this problem in 1985 ([Proc. R. Soc. Lond. A 400, 97 (1985)](https://doi.org/10.1098/rspa.1985.0070) <small>↗</small>). It was the first rigorous proof of a quantum speedup. Deutsch and Jozsa generalized it to $n$ bits in 1992 (which we'll see in [Lesson 7.5](#/learn/p07-l05)).\n\nFor more, see Nielsen & Chuang §1.4.4 (Deutsch's algorithm) and Preskill's notes §5.1 ([arXiv:quant-ph/9712048](https://arxiv.org/abs/quant-ph/9712048) <small>↗</small>).\n\n### Try it\n1. How many classical queries are needed? (2, to check $f(0)$ and $f(1)$.)\n2. How many quantum queries? (1, using superposition and interference.)\n3. If $f(0) = 0$ and $f(1) = 1$, what do you measure? (1, meaning balanced.)",
+  "quiz": [
+    {
+      "question": "What is Deutsch's problem?",
+      "options": [
+        "Determine if f: {0,1} → {0,1} is constant or balanced",
+        "Factor a number",
+        "Search a database"
+      ],
+      "correct": 0,
+      "explanation": "Deutsch's problem: given f: {0,1} → {0,1}, decide if f is constant (f(0) = f(1)) or balanced (f(0) ≠ f(1))."
+    },
+    {
+      "question": "How many classical queries are needed (deterministic)?",
+      "options": [
+        "1",
+        "2",
+        "4"
+      ],
+      "correct": 1,
+      "explanation": "2 queries. You must check f(0) and f(1) to determine if they're the same (constant) or different (balanced)."
+    },
+    {
+      "question": "How many quantum queries does Deutsch's algorithm need?",
+      "options": [
+        "1",
+        "2",
+        "4"
+      ],
+      "correct": 0,
+      "explanation": "1 query, using superposition and interference. This was the first proven quantum speedup."
+    },
+    {
+      "question": "What ancilla state enables the phase kickback?",
+      "options": [
+        "|0⟩",
+        "|1⟩",
+        "|−⟩"
+      ],
+      "correct": 2,
+      "explanation": "|−⟩ = (|0⟩ − |1⟩)/√2. It enables phase kickback, converting the standard oracle to a phase oracle."
+    },
+    {
+      "question": "True or false: Deutsch's algorithm proves quantum computers can be faster than classical.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "correct": 0,
+      "explanation": "True. It was the first rigorous proof (1985) that quantum computers can solve a problem faster than any deterministic classical algorithm."
+    }
+  ],
+  "prev": "p07-l03",
+  "next": "p07-l05",
+  "id": "p07-l04"
+}

@@ -1,0 +1,60 @@
+{
+  "title": "Phases and the unit circle",
+  "like5": "Imagine a merry-go-round (a spinning circle). Every horse on the merry-go-round is at some angle: 0°, 45°, 90°, etc.\n\nA \"phase\" is just where you are on that circle. If you're at 0°, your phase is 0. If you're at 90°, your phase is $\\pi/2$.\n\nWhen quantum computers do their thing, they move numbers around this circle without making them bigger or smaller—they just spin them. That's what gates do.\n\n*Where the analogy breaks:* on a merry-go-round, everyone spins together. In quantum computing, different amplitudes can have different phases, and those phases can interfere with each other.",
+  "standard": "The **unit circle** is the set of all complex numbers with magnitude 1:\n\n$$S^1 = \\{z \\in \\mathbb{C} : |z| = 1\\} = \\{e^{i\\theta} : \\theta \\in [0, 2\\pi)\\}$$\n\nEvery point on the unit circle has the form $e^{i\\theta}$ for some angle $\\theta$. This is the circle in the complex plane, centered at the origin, with radius 1.\n\n### Why the unit circle matters\n\nIn quantum computing:\n- **Qubit amplitudes live on (or inside) the unit circle** (after normalization).\n- **Global phases** like $e^{i\\alpha}$ don't affect measurement probabilities, but **relative phases** do.\n- **Quantum gates** preserve magnitude (they're unitary), so they move points around the unit circle without changing $|z|$.\n\n### Global vs relative phase\n\nConsider two states:\n\n$$|\\psi_1\\rangle = \\frac{1}{\\sqrt{2}}(|0\\rangle + |1\\rangle), \\quad |\\psi_2\\rangle = \\frac{1}{\\sqrt{2}}(|0\\rangle + e^{i\\pi/4}|1\\rangle)$$\n\nBoth have $P(0) = P(1) = 1/2$. But they're **not the same state**, because the relative phase $e^{i\\pi/4}$ affects interference. If you apply more gates, $|\\psi_1\\rangle$ and $|\\psi_2\\rangle$ will behave differently.\n\nNow consider:\n\n$$|\\psi_3\\rangle = e^{i\\pi/4} \\cdot \\frac{1}{\\sqrt{2}}(|0\\rangle + |1\\rangle)$$\n\nThis is the same as $|\\psi_1\\rangle$ up to a **global phase** $e^{i\\pi/4}$. Global phases don't affect anything: measurement probabilities, interference, inner products—all identical. So $|\\psi_1\\rangle$ and $|\\psi_3\\rangle$ are physically the same.\n\n**Key rule:** relative phases matter, global phases don't.",
+  "deeper": "The unit circle $S^1 \\cong U(1)$ is a Lie group under multiplication. For $z_1, z_2 \\in S^1$, we have $z_1 z_2 \\in S^1$ (closure), and $|z_1 z_2| = |z_1| |z_2| = 1 \\cdot 1 = 1$. The group operation is angle addition: $e^{i\\theta_1} e^{i\\theta_2} = e^{i(\\theta_1 + \\theta_2)}$.\n\nFor quantum mechanics, the state space is $\\mathbb{CP}^1$ (complex projective line), the quotient of $\\mathbb{C}^2 \\setminus \\{0\\}$ by the equivalence $|\\psi\\rangle \\sim e^{i\\alpha}|\\psi\\rangle$ for $\\alpha \\in \\mathbb{R}$ (global phase). Two states that differ only by a global phase are physically indistinguishable: they give the same measurement probabilities ($|\\langle x | e^{i\\alpha}\\psi \\rangle|^2 = |\\langle x | \\psi \\rangle|^2$) and the same expectation values ($\\langle e^{i\\alpha}\\psi | A | e^{i\\alpha}\\psi \\rangle = \\langle \\psi | A | \\psi \\rangle$ for Hermitian $A$).\n\nRelative phase matters. For $|\\psi\\rangle = \\alpha|0\\rangle + \\beta|1\\rangle$ and $|\\phi\\rangle = \\alpha|0\\rangle + e^{i\\theta}\\beta|1\\rangle$, we have $|\\langle \\psi | \\phi \\rangle| = |\\alpha^2 + \\beta^2 e^{-i\\theta}|$, which depends on $\\theta$. When you apply gates, relative phases change interference patterns.\n\nFor the Bloch sphere parametrization, $|\\psi\\rangle = \\cos(\\theta/2)|0\\rangle + e^{i\\phi}\\sin(\\theta/2)|1\\rangle$, the angle $\\phi \\in [0, 2\\pi)$ is the **azimuthal phase** (longitude on the Bloch sphere). Changing $\\phi$ moves the state around a circle of latitude. Gates like $R_z(\\theta)$ adjust $\\phi$.\n\nFor more, see Nielsen & Chuang §2.2 (the postulates, global phase) and §4.2 (Bloch sphere).\n\n### Try it\n1. Write $e^{i\\pi/3}$ in Cartesian form and verify $|e^{i\\pi/3}| = 1$.\n2. Explain why $|\\psi\\rangle = |0\\rangle$ and $|\\phi\\rangle = e^{i\\pi/4}|0\\rangle$ are physically the same (global phase).",
+  "quiz": [
+    {
+      "question": "What is the magnitude of every point on the unit circle?",
+      "options": [
+        "0",
+        "1",
+        "π"
+      ],
+      "correct": 1,
+      "explanation": "By definition, the unit circle is {z : |z| = 1}. Every point has magnitude 1."
+    },
+    {
+      "question": "Which form describes all points on the unit circle?",
+      "options": [
+        "z = a + bi where a, b can be any real numbers",
+        "z = e^(iθ) for θ ∈ [0, 2π)",
+        "z = r·e^(iθ) for r > 1"
+      ],
+      "correct": 1,
+      "explanation": "z = e^(iθ) is the polar form of a unit-magnitude complex number. As θ varies from 0 to 2π, you trace the unit circle."
+    },
+    {
+      "question": "What is a global phase?",
+      "options": [
+        "A phase that affects measurement probabilities",
+        "A phase factor e^(iα) that multiplies the entire state and doesn't affect physics",
+        "The phase of the first qubit only"
+      ],
+      "correct": 1,
+      "explanation": "A global phase e^(iα) multiplies every amplitude equally. It doesn't change probabilities or interference, so it's physically irrelevant."
+    },
+    {
+      "question": "Do quantum gates change the magnitude of amplitudes?",
+      "options": [
+        "Yes, gates can make amplitudes bigger",
+        "No, unitary gates preserve magnitude—they only rotate on the unit circle",
+        "Only measurement changes magnitude"
+      ],
+      "correct": 1,
+      "explanation": "Unitary gates preserve |α|. They rotate the state on the Bloch sphere (or unit circle for 1-qubit phases) without changing magnitude."
+    },
+    {
+      "question": "True or false: two states that differ only by a global phase are physically identical.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "correct": 0,
+      "explanation": "True. Global phases don't affect measurement probabilities, expectation values, or any observable quantity. They're physically the same state."
+    }
+  ],
+  "prev": "p01-l08",
+  "next": "p01-l10",
+  "id": "p01-l09"
+}

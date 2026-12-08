@@ -1,0 +1,110 @@
+{
+  "title": "Practice set",
+  "like5": "This is the practice gym for Phase 9. Each problem tests one part of what you've learned:\n- Computing periods by hand\n- Applying the QFT\n- Using order-finding to factor numbers\n- Continued fractions\n- Discrete logs\n- Resource estimates\n- Grover vs AES\n- Post-quantum crypto\n- QFT circuits\n- Experimental factoring\n\nWork through them all, then check your answers in the quiz.",
+  "standard": "This lesson is a collection of practice problems covering all of Phase 9: QFT, phase estimation, Shor's algorithm, and post-quantum cryptography.\n\nWork through these problems to solidify your understanding. Solutions are provided in the quiz at the end.\n\n---\n\n### Problem 1: Period of modular exponentiation\n\nCompute the period (order) $r$ of $a = 3$ modulo $N = 10$ by hand.\n\n**Hint:** Compute $3^1, 3^2, 3^3, \\ldots \\pmod{10}$ until you get 1.\n\n---\n\n### Problem 2: QFT on 1 qubit\n\nApply the 1-qubit QFT to the state $|1\\rangle$. What is the output?\n\n**Hint:** The 1-qubit QFT is the Hadamard gate.\n\n---\n\n### Problem 3: Factoring via order-finding\n\nYou want to factor $N = 21$ using Shor's algorithm. You pick $a = 2$ and find that the order is $r = 6$.\n\n(a) Compute $a^{r/2} = 2^3 \\pmod{21}$.\n\n(b) Compute $\\gcd(a^{r/2} - 1, N)$ and $\\gcd(a^{r/2} + 1, N)$.\n\n(c) What are the factors of 21?\n\n---\n\n### Problem 4: Continued fractions\n\nPhase estimation gives you the measurement $\\tilde{s} = 5$ with $2^t = 16$. Compute the continued fraction of $\\tilde{s}/2^t = 5/16$ and list the convergents.\n\n**Hint:** Use the algorithm from [Lesson 9.10](#/learn/p09-l10).\n\n---\n\n### Problem 5: Discrete logarithm\n\nFind the discrete logarithm of $h = 8$ to the base $g = 2$ modulo $p = 11$. That is, find $x$ such that $2^x \\equiv 8 \\pmod{11}$.\n\n**Hint:** Compute powers of 2 mod 11 until you find 8.\n\n---\n\n### Problem 6: Resource estimate reasoning\n\nThe 2019 Gidney & Ekerå estimate was 20 million qubits. The 2025 Gidney estimate is under a million qubits. By what factor did the estimate improve?\n\n---\n\n### Problem 7: Grover vs AES-128\n\nGrover's algorithm reduces AES-128's effective security from 128 bits to 64 bits. How many Grover iterations does it take to brute-force a 128-bit key?\n\n**Hint:** Grover uses $O(\\sqrt{N})$ queries, where $N = 2^{128}$ is the key space.\n\n---\n\n### Problem 8: Post-quantum crypto identification\n\nWhich of the following are post-quantum secure (resistant to Shor's algorithm)?\n\n(a) RSA-4096\n\n(b) ML-KEM (FIPS 203)\n\n(c) ECDSA-521\n\n(d) SHA-512\n\n(e) AES-256\n\n---\n\n### Problem 9: QFT circuit gates\n\nHow many Hadamard gates does the QFT circuit use for $n$ qubits?\n\n---\n\n### Problem 10: Factoring 15 experimentally\n\nThe 2001 Vandersypen et al. experiment factored 15 using 7 qubits. Was the circuit a general-purpose implementation of Shor's algorithm, or was it hard-coded for $N = 15$?\n\n---",
+  "deeper": "**Additional problems (for Go deeper):**\n\n1. **Prove that the order $r$ divides $\\phi(N)$.** (Hint: Use Euler's theorem.)\n2. **Derive the QFT matrix for $N = 4$.** Write out all 16 entries.\n3. **Estimate the number of physical qubits needed to factor RSA-4096** (double the key size of RSA-2048). Assume the qubit count scales linearly with $\\log N$.\n\n**Further practice:** Work through Nielsen & Chuang ch. 5 exercises, or the PennyLane Codebook sections on \"Quantum Fourier Transform\" and \"Shor's Algorithm\" ([pennylane.ai/codebook](https://pennylane.ai/codebook)).",
+  "quiz": [
+    {
+      "question": "Problem 1: What is the order of 3 modulo 10?",
+      "options": [
+        "2",
+        "4",
+        "5"
+      ],
+      "correct": 1,
+      "explanation": "3¹=3, 3²=9, 3³=27≡7, 3⁴=81≡1 (mod 10). So r=4."
+    },
+    {
+      "question": "Problem 2: What is QFT₁|1⟩?",
+      "options": [
+        "(|0⟩+|1⟩)/√2",
+        "(|0⟩-|1⟩)/√2",
+        "|1⟩"
+      ],
+      "correct": 1,
+      "explanation": "QFT₁ is the Hadamard gate. H|1⟩ = (|0⟩-|1⟩)/√2 = |-⟩."
+    },
+    {
+      "question": "Problem 3: What are the factors of 21 from a=2, r=6?",
+      "options": [
+        "3 and 7",
+        "2 and 11",
+        "3 and 5"
+      ],
+      "correct": 0,
+      "explanation": "2³=8 mod 21. gcd(8-1,21)=gcd(7,21)=7. gcd(8+1,21)=gcd(9,21)=3. So 21=3×7."
+    },
+    {
+      "question": "Problem 4: What are the convergents of 5/16?",
+      "options": [
+        "0/1, 1/3, 5/16",
+        "0/1, 1/4, 1/3, 5/16",
+        "1/3, 2/6, 5/16"
+      ],
+      "correct": 0,
+      "explanation": "5/16 = [0;3,5]. Convergents: 0/1, 1/3, 5/16."
+    },
+    {
+      "question": "Problem 5: What is log₂(8) mod 11?",
+      "options": [
+        "2",
+        "3",
+        "4"
+      ],
+      "correct": 1,
+      "explanation": "2¹=2, 2²=4, 2³=8 (mod 11). So x=3."
+    },
+    {
+      "question": "Problem 6: By what factor did the 2019→2025 estimate improve?",
+      "options": [
+        "About 2×",
+        "About 20-40×",
+        "About 100×"
+      ],
+      "correct": 1,
+      "explanation": "From 20 million to under a million is a factor of ~20-40× improvement."
+    },
+    {
+      "question": "Problem 7: How many Grover iterations to brute-force AES-128?",
+      "options": [
+        "2⁶⁴",
+        "2¹²⁸",
+        "√(2¹²⁸) = 2⁶⁴"
+      ],
+      "correct": 2,
+      "explanation": "Grover uses O(√N) queries. For N=2¹²⁸, that's 2⁶⁴ iterations. This is why AES-128→64 bits against quantum."
+    },
+    {
+      "question": "Problem 8: Which are post-quantum secure?",
+      "options": [
+        "(b) ML-KEM, (d) SHA-512, (e) AES-256",
+        "All of them",
+        "Only (b) ML-KEM"
+      ],
+      "correct": 0,
+      "explanation": "RSA-4096 and ECDSA-521 are broken by Shor. ML-KEM (lattice), SHA-512 (hash), and AES-256 (symmetric) are quantum-resistant."
+    },
+    {
+      "question": "Problem 9: How many Hadamard gates in the QFT for n qubits?",
+      "options": [
+        "1",
+        "n",
+        "n²"
+      ],
+      "correct": 1,
+      "explanation": "The QFT uses one Hadamard per qubit, so n Hadamards total (plus O(n²) controlled-phase gates)."
+    },
+    {
+      "question": "Problem 10: Was the 2001 circuit general-purpose or hard-coded?",
+      "options": [
+        "General-purpose (could factor any number)",
+        "Hard-coded for N=15 and a=7"
+      ],
+      "correct": 1,
+      "explanation": "The circuit was optimized specifically for N=15, a=7. It could not factor other numbers without being redesigned. The paper explicitly noted this limitation."
+    }
+  ],
+  "prev": "p09-l14",
+  "next": null,
+  "id": "p09-l15"
+}

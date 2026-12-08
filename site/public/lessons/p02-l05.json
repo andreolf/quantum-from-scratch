@@ -1,0 +1,60 @@
+{
+  "title": "Orthogonality and bases",
+  "like5": "Orthogonal means \"perpendicular.\" If two arrows point at right angles (like east and north), they're orthogonal.\n\nA basis is a set of directions that lets you describe any arrow. In 2D, you need two directions (like east and north). In 3D, you need three (east, north, up).\n\nFor quantum computing, the basis is $\\{|0\\rangle, |1\\rangle\\}$ for one qubit, and every state is a mix of those two.\n\n*Where the analogy breaks:* real arrows in 3D are easy to visualize. Quantum state vectors live in complex spaces ($\\mathbb{C}^{2^n}$), which you can't draw.",
+  "standard": "Two vectors $u$ and $v$ are **orthogonal** if their inner product is zero:\n\n$$\\langle u | v \\rangle = 0$$\n\nGeometrically, they're perpendicular. Algebraically, their components \"cancel out\" when you compute the inner product.\n\n**Example:** $(1, 0)$ and $(0, 1)$ are orthogonal: $\\langle (1,0) | (0,1) \\rangle = 1 \\cdot 0 + 0 \\cdot 1 = 0$.\n\n### Orthonormal basis\n\nAn **orthonormal basis** is a set of vectors that are:\n1. **Orthogonal** to each other (pairwise inner product = 0)\n2. **Normalized** (each has length 1)\n\n**Example in $\\mathbb{C}^2$:** $\\{|0\\rangle, |1\\rangle\\}$ where $|0\\rangle = (1,0)$ and $|1\\rangle = (0,1)$.\n\nCheck:\n- $\\langle 0 | 1 \\rangle = 0$ ✓ orthogonal\n- $\\|0\\| = \\|1\\| = 1$ ✓ normalized\n\nAny vector in $\\mathbb{C}^2$ can be written as $|\\psi\\rangle = \\alpha|0\\rangle + \\beta|1\\rangle$. The coefficients $\\alpha$ and $\\beta$ are found via inner products:\n\n$$\\alpha = \\langle 0 | \\psi \\rangle, \\quad \\beta = \\langle 1 | \\psi \\rangle$$\n\n### For quantum computing\n\nThe **computational basis** $\\{|0\\rangle, |1\\rangle, \\ldots, |2^n-1\\rangle\\}$ is orthonormal. Any quantum state is a superposition of these basis states. Measurement projects onto one basis state, and the probability is $|\\langle j | \\psi \\rangle|^2$.",
+  "deeper": "A set $\\{e_1, \\ldots, e_n\\}$ is an orthonormal basis for $\\mathbb{C}^n$ if:\n- $\\langle e_i | e_j \\rangle = \\delta_{ij}$ (Kronecker delta: 1 if $i=j$, 0 otherwise)\n- The vectors span $\\mathbb{C}^n$\n\nAny $v \\in \\mathbb{C}^n$ can be written uniquely as $v = \\sum_{i=1}^n \\langle e_i | v \\rangle e_i$. The coefficients $\\langle e_i | v \\rangle$ are the components of $v$ in the basis $\\{e_i\\}$.\n\nFor quantum mechanics, the standard (computational) basis for $n$ qubits is $\\{|j\\rangle : j = 0, 1, \\ldots, 2^n-1\\}$, where $|j\\rangle$ is the $j$-th standard basis vector. Any state $|\\psi\\rangle = \\sum_j \\alpha_j |j\\rangle$ with $\\sum_j |\\alpha_j|^2 = 1$ (normalization).\n\nChange of basis: if $\\{f_i\\}$ is another orthonormal basis, then $|\\psi\\rangle = \\sum_i \\langle f_i | \\psi \\rangle f_i$. Measurement in basis $\\{f_i\\}$ gives outcome $f_i$ with probability $|\\langle f_i | \\psi \\rangle|^2$.\n\nFor more, see Axler §6 (orthonormal bases), and Nielsen & Chuang §2.1.6 (bases and measurements).\n\n### Try it\n1. Verify that $|+\\rangle = (1/\\sqrt{2}, 1/\\sqrt{2})$ and $|-\\rangle = (1/\\sqrt{2}, -1/\\sqrt{2})$ are orthonormal.\n2. Write $(3, 4)$ as a linear combination of $(1, 0)$ and $(0, 1)$.",
+  "quiz": [
+    {
+      "question": "When are two vectors orthogonal?",
+      "options": [
+        "When their inner product is 1",
+        "When their inner product is 0",
+        "When they're parallel"
+      ],
+      "correct": 1,
+      "explanation": "⟨u|v⟩ = 0 means orthogonal (perpendicular)."
+    },
+    {
+      "question": "What does 'orthonormal' mean?",
+      "options": [
+        "Orthogonal and normalized (unit length)",
+        "Only orthogonal",
+        "Only normalized"
+      ],
+      "correct": 0,
+      "explanation": "Orthonormal = orthogonal + normalized. Inner products are δᵢⱼ."
+    },
+    {
+      "question": "Are |0⟩=(1,0) and |1⟩=(0,1) orthonormal?",
+      "options": [
+        "Yes",
+        "No, they're not orthogonal",
+        "No, they're not normalized"
+      ],
+      "correct": 0,
+      "explanation": "⟨0|1⟩=0 (orthogonal), ‖0‖=‖1‖=1 (normalized). So yes, orthonormal."
+    },
+    {
+      "question": "How many basis vectors do you need for ℂⁿ?",
+      "options": [
+        "1",
+        "n",
+        "2ⁿ"
+      ],
+      "correct": 1,
+      "explanation": "ℂⁿ has dimension n, so you need n basis vectors."
+    },
+    {
+      "question": "True or false: any quantum state can be written as a superposition of computational basis states.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "correct": 0,
+      "explanation": "True. The computational basis {|0⟩,|1⟩,...} spans the state space, so any |ψ⟩ = Σ αⱼ|j⟩."
+    }
+  ],
+  "prev": "p02-l04",
+  "next": "p02-l06",
+  "id": "p02-l05"
+}

@@ -1,0 +1,60 @@
+{
+  "title": "Amplitudes vs probabilities",
+  "like5": "Amplitudes are like \"how loud\" something is, but they can be negative or even imaginary.\n\nProbabilities are what you actually see: always between 0 and 1.\n\nTo go from amplitude to probability, you square it: $P = |\\alpha|^2$. This is like \"volume squared\" in physics (intensity = amplitude²).\n\n*Where the analogy breaks:* sound amplitudes are real. Quantum amplitudes are complex, so they carry phase information that lets them interfere.",
+  "standard": "**Amplitudes** are complex numbers. **Probabilities** are real numbers between 0 and 1. The Born rule connects them:\n\n$$P(0) = |\\alpha|^2, \\quad P(1) = |\\beta|^2$$\n\nFor a state $|\\psi\\rangle = \\alpha|0\\rangle + \\beta|1\\rangle$, the probability of measuring $|0\\rangle$ is the **squared magnitude** of $\\alpha$.\n\n### Example\n\n$$|\\psi\\rangle = \\frac{3}{5}|0\\rangle + \\frac{4}{5}|1\\rangle$$\n\n$$P(0) = \\left|\\frac{3}{5}\\right|^2 = \\frac{9}{25} = 0.36$$\n$$P(1) = \\left|\\frac{4}{5}\\right|^2 = \\frac{16}{25} = 0.64$$\n\nTotal: $0.36 + 0.64 = 1$ ✓\n\n### Why amplitudes, not probabilities?\n\nProbabilities can't be negative or complex. But quantum mechanics needs **interference**: amplitudes can cancel out.\n\n**Example:** The double-slit experiment. Two paths to the same point give amplitudes $\\alpha_1$ and $\\alpha_2$. The total amplitude is $\\alpha_1 + \\alpha_2$, and the probability is $|\\alpha_1 + \\alpha_2|^2$. This can be **less** than $|\\alpha_1|^2 + |\\alpha_2|^2$ (destructive interference) or **more** (constructive interference).\n\nIf you used probabilities directly, you'd just add them: $P_{\\text{total}} = P_1 + P_2$. No interference, no quantum advantage.\n\nWe'll see this in action in Phase 7 (Interference and Grover).",
+  "deeper": "The Born rule (Max Born, 1926) gives measurement probabilities from the state vector. For observable $A = \\sum_i \\lambda_i |i\\rangle\\langle i|$, measuring $A$ on state $|\\psi\\rangle$ yields eigenvalue $\\lambda_i$ with probability:\n\n$$P_i = |\\langle i|\\psi\\rangle|^2$$\n\nFor the computational basis, $A = Z$ (eigenvalues $+1, -1$), and $P(0) = |\\langle 0|\\psi\\rangle|^2 = |\\alpha|^2$.\n\nInterference: consider two paths to state $|f\\rangle$ from $|i\\rangle$, with amplitudes $\\mathcal{A}_1$ and $\\mathcal{A}_2$. Total amplitude:\n\n$$\\mathcal{A}_{\\text{total}} = \\mathcal{A}_1 + \\mathcal{A}_2$$\n\nProbability:\n\n$$P = |\\mathcal{A}_1 + \\mathcal{A}_2|^2 = |\\mathcal{A}_1|^2 + |\\mathcal{A}_2|^2 + 2\\text{Re}(\\mathcal{A}_1^* \\mathcal{A}_2)$$\n\nThe cross term $2\\text{Re}(\\mathcal{A}_1^* \\mathcal{A}_2)$ is the **interference term**. It can be positive (constructive) or negative (destructive), depending on the relative phase of $\\mathcal{A}_1$ and $\\mathcal{A}_2$. Classical probabilities have no such term: $P_{\\text{classical}} = P_1 + P_2$ (incoherent sum).\n\nFor more, see Feynman's *QED: The Strange Theory of Light and Matter* §1 (probability amplitudes), and Nielsen & Chuang §2.2.3 (the Born rule).\n\n### Try it\n1. Compute $P(0)$ and $P(1)$ for $|\\psi\\rangle = \\frac{1}{\\sqrt{2}}|0\\rangle + \\frac{i}{\\sqrt{2}}|1\\rangle$. (Hint: $|i/\\sqrt{2}|^2 = 1/2$.)\n2. Verify that $|\\frac{1}{\\sqrt{2}} + \\frac{i}{\\sqrt{2}}|^2 = 1$.",
+  "quiz": [
+    {
+      "question": "What is P(0) for |ψ⟩ = (3/5)|0⟩ + (4/5)|1⟩?",
+      "options": [
+        "3/5",
+        "9/25",
+        "1/2"
+      ],
+      "correct": 1,
+      "explanation": "P(0) = |α|² = (3/5)² = 9/25 ≈ 0.36."
+    },
+    {
+      "question": "Why use amplitudes instead of probabilities?",
+      "options": [
+        "Amplitudes are easier to compute",
+        "Amplitudes can interfere (cancel or add)",
+        "Probabilities don't exist in quantum mechanics"
+      ],
+      "correct": 1,
+      "explanation": "Amplitudes can be negative/complex, allowing interference. Probabilities are always ≥ 0, so they can't cancel."
+    },
+    {
+      "question": "What is |i|²?",
+      "options": [
+        "−1",
+        "1",
+        "i"
+      ],
+      "correct": 1,
+      "explanation": "|i|² = i·conj(i) = i·(−i) = 1. Magnitude squared of any unit complex number is 1."
+    },
+    {
+      "question": "For |ψ⟩ = (1/√2)|0⟩ + (i/√2)|1⟩, what is P(1)?",
+      "options": [
+        "1/√2",
+        "1/2",
+        "0"
+      ],
+      "correct": 1,
+      "explanation": "P(1) = |i/√2|² = (1/√2)² = 1/2."
+    },
+    {
+      "question": "True or false: probabilities can be negative.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "correct": 1,
+      "explanation": "False. Probabilities are always ≥ 0. Amplitudes can be negative/complex, but |amplitude|² is always ≥ 0."
+    }
+  ],
+  "prev": "p03-l01",
+  "next": "p03-l03",
+  "id": "p03-l02"
+}

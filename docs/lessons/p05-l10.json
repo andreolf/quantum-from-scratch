@@ -1,0 +1,59 @@
+{
+  "title": "Why simulating n qubits needs 2ⁿ numbers",
+  "like5": "Each qubit doubles the number of amplitudes you need to track.\n\n10 qubits = 1024 numbers. 20 qubits = 1 million. 50 qubits = more than all the stars.\n\nQuantum computers store this information *physically* (in superposition).",
+  "standard": "A single qubit: 2 amplitudes.  \nTwo qubits: 4 amplitudes.  \nThree qubits: 8 amplitudes.\n\n**$n$ qubits: $2^n$ amplitudes.**\n\n### The exponential wall\n\n- 50 qubits → $2^{50} \\approx 10^{15}$ amplitudes (petabytes of RAM)\n- 100 qubits → $2^{100} \\approx 10^{30}$ amplitudes (more than all atoms in the solar system)\n\nThis is why **classical simulation hits a wall** around 50 qubits (even on supercomputers).\n\n### Why $2^n$?\n\nEach qubit adds a factor of 2 to the state space: $\\mathbb{C}^2 \\otimes \\mathbb{C}^2 \\otimes \\cdots = \\mathbb{C}^{2^n}$.\n\nA gate on qubit $i$ requires a $2^n \\times 2^n$ matrix operation (expensive!).\n\n### This is the quantum advantage\n\nClassical computers **cannot efficiently represent** $n$-qubit states for large $n$.\n\nBut quantum computers **physically embody** the exponential state space (superposition + entanglement).",
+  "deeper": "This exponential growth is **not a bug** — it's **the reason quantum computers can outperform classical ones** for certain problems.\n\nBut it also means:\n- **Verification is hard.** You can't check a 100-qubit state classically.\n- **Debugging is hard.** No \"print statements\" for quantum states.\n\n**Tensor network methods** (like MPS) can simulate some circuits efficiently if entanglement is low. But fully entangled states require the full $2^n$ space.\n\n**Next:** Building your first circuit inline (with the circuit builder lab).\n\n### Free resources\n\nScott Aaronson, [Why are amplitudes complex?](https://scottaaronson.blog/?p=4021) <small>↗</small>  \nNielsen & Chuang, §4.1: \"Computational basis\"",
+  "quiz": [
+    {
+      "question": "How many amplitudes does a 10-qubit state have?",
+      "options": [
+        "10",
+        "100",
+        "1024"
+      ],
+      "correct": 2,
+      "explanation": "2^10 = 1024 amplitudes."
+    },
+    {
+      "question": "Why can't classical computers simulate 100 qubits?",
+      "options": [
+        "They're too slow",
+        "2^100 amplitudes would need more memory than exists",
+        "Quantum computers are always faster"
+      ],
+      "correct": 1,
+      "explanation": "2^100 ≈ 10^30 amplitudes — more than all atoms in the solar system."
+    },
+    {
+      "question": "How does each additional qubit affect the state space?",
+      "options": [
+        "Adds 2 amplitudes",
+        "Doubles the number of amplitudes",
+        "Adds 1 amplitude"
+      ],
+      "correct": 1,
+      "explanation": "Each qubit doubles the state space: 2^n amplitudes."
+    },
+    {
+      "question": "True or false: this exponential growth is why quantum computers can be powerful.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "correct": 0,
+      "explanation": "True. The exponential state space (when harnessed correctly) enables quantum advantage."
+    },
+    {
+      "question": "Can you 'print' a 100-qubit state to debug it?",
+      "options": [
+        "Yes",
+        "No — you'd need 2^100 numbers"
+      ],
+      "correct": 1,
+      "explanation": "No. 2^100 amplitudes can't be stored or printed classically."
+    }
+  ],
+  "prev": "p05-l09",
+  "next": "p05-l11",
+  "id": "p05-l10"
+}

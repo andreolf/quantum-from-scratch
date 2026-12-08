@@ -1,0 +1,60 @@
+{
+  "title": "The QFT circuit",
+  "like5": "Building the QFT is like building a tower of blocks, one block at a time.\n\nYou start with the top block (qubit 1). You twist it a little bit (Hadamard), then twist it a bit more based on the other blocks below it (controlled-phase gates).\n\nThen you do the same for the next block down, and so on. At the end, you flip the tower upside down (SWAP gates).\n\nEach block only depends on the blocks below it, so you can build the whole tower in $n^2$ twists (gates).\n\n*Where the analogy breaks:* Blocks are physical; qubits are quantum states. And the \"twisting\" is a rotation in complex phase space, not a physical turn.",
+  "standard": "In [Lesson 9.3](#/learn/p09-l03), we defined the QFT. Now we'll build the circuit that implements it using $O(n^2)$ gates.\n\n### The product representation (recap)\n\nFor $n$ qubits with $|j\\rangle = |j_1 j_2 \\ldots j_n\\rangle$ (binary), the QFT is:\n\n$$\\text{QFT}|j\\rangle = \\frac{1}{\\sqrt{2^n}} \\bigotimes_{k=1}^{n} \\left( |0\\rangle + e^{2\\pi i \\cdot 0.j_k j_{k+1} \\ldots j_n} |1\\rangle \\right)$$\n\nwhere $0.j_k j_{k+1} \\ldots j_n$ is the binary fraction starting at bit $k$.\n\n**Key insight:** Each output qubit depends only on the input bits from position $k$ onward. We can build it qubit-by-qubit, using Hadamards and controlled-phase gates.\n\n### The circuit (3 qubits)\n\nFor 3 qubits ($|j_1 j_2 j_3\\rangle$), the QFT circuit is:\n\n1. Apply $H$ to qubit 1\n2. Apply controlled-$R_2$ (phase gate with $\\theta = 2\\pi/4 = \\pi/2$) from qubit 2 to qubit 1\n3. Apply controlled-$R_3$ (phase gate with $\\theta = 2\\pi/8 = \\pi/4$) from qubit 3 to qubit 1\n4. Apply $H$ to qubit 2\n5. Apply controlled-$R_2$ from qubit 3 to qubit 2\n6. Apply $H$ to qubit 3\n7. SWAP qubits 1 and 3 (to reverse the order)\n\n**Controlled-phase gates:** $R_k$ is the phase gate:\n\n$$R_k = \\begin{pmatrix} 1 & 0 \\\\ 0 & e^{2\\pi i / 2^k} \\end{pmatrix}$$\n\nA controlled-$R_k$ applies $R_k$ to the target qubit if the control qubit is $|1\\rangle$.\n\n### General pattern (n qubits)\n\nFor qubit $k$ (from 1 to $n$):\n1. Apply $H$ to qubit $k$\n2. For each qubit $m > k$, apply controlled-$R_{m-k+1}$ from qubit $m$ to qubit $k$\n\nAfter all qubits are processed, reverse the order with $n/2$ SWAP gates.\n\n**Gate count:**\n- $n$ Hadamard gates\n- $\\sum_{k=1}^{n-1} (n - k) = \\frac{n(n-1)}{2}$ controlled-phase gates\n- $\\lfloor n/2 \\rfloor$ SWAP gates\n\nTotal: $O(n^2)$ gates.\n\n### Why the circuit works\n\nAfter step 1 (applying $H$ to qubit 1), the state is:\n\n$$\\frac{1}{\\sqrt{2}}(|0\\rangle + e^{2\\pi i \\cdot 0.j_1}|1\\rangle) \\otimes |j_2 \\ldots j_n\\rangle$$\n\n(The Hadamard gives $(|0\\rangle + (-1)^{j_1}|1\\rangle)/\\sqrt{2}$, which is the same as $|0\\rangle + e^{2\\pi i \\cdot 0.j_1}|1\\rangle$ since $j_1 \\in \\{0,1\\}$.)\n\nThe controlled-$R_2$ from qubit 2 adds a phase that depends on $j_2$:\n\n$$\\frac{1}{\\sqrt{2}}(|0\\rangle + e^{2\\pi i \\cdot 0.j_1 j_2}|1\\rangle) \\otimes |j_2 \\ldots j_n\\rangle$$\n\nThe controlled-$R_3$ from qubit 3 adds $j_3$'s contribution, and so on. After all controlled gates on qubit 1, we have:\n\n$$\\frac{1}{\\sqrt{2}}(|0\\rangle + e^{2\\pi i \\cdot 0.j_1 j_2 \\ldots j_n}|1\\rangle)$$\n\nRepeat this for each qubit, and you get the product representation. The final SWAP reverses the qubit order to match the standard QFT definition.\n\n### Approximate QFT\n\nFor large $n$, the smallest-angle phase gates (large $k$) have tiny angles: $2\\pi / 2^k$ becomes negligible for $k \\gg 1$.\n\n**Approximate QFT:** Drop all $R_k$ gates with $k > m$ (a cutoff parameter). This reduces the gate count to $O(nm)$ while introducing a small error.\n\nFor Shor's algorithm, $m = O(\\log n)$ is enough, giving $O(n \\log n)$ gates total. See Coppersmith (2002, [arXiv:quant-ph/0201067](https://arxiv.org/abs/quant-ph/0201067)).",
+  "deeper": "**Circuit derivation:** The product form of the QFT ([Lesson 9.3](#/learn/p09-l03)) is:\n\n$$\\text{QFT}|j\\rangle = \\frac{1}{\\sqrt{2^n}} \\bigotimes_{k=1}^{n} \\left( |0\\rangle + e^{2\\pi i \\cdot 0.j_k j_{k+1} \\ldots j_n} |1\\rangle \\right)$$\n\nEach factor is a 1-qubit state. To create the $k$-th factor:\n1. $H$ on qubit $k$ gives $(|0\\rangle + (-1)^{j_k}|1\\rangle)/\\sqrt{2}$\n2. Controlled-$R_2$ from qubit $k+1$ multiplies the $|1\\rangle$ amplitude by $e^{2\\pi i j_{k+1}/4}$\n3. Controlled-$R_3$ from qubit $k+2$ multiplies by $e^{2\\pi i j_{k+2}/8}$, and so on\n\nThe product of these phases is $e^{2\\pi i (j_k/2 + j_{k+1}/4 + \\cdots)} = e^{2\\pi i \\cdot 0.j_k j_{k+1} \\ldots}$.\n\n**Why the SWAP?** The circuit naturally produces the qubits in reverse order (qubit 1 ends up encoding the highest-frequency bit). The SWAP gates reverse this to match the standard QFT definition. Some algorithms (like Shor's) don't need the SWAP—they can work with the reversed output.\n\n**Comparison to FFT:** The classical FFT uses a divide-and-conquer approach: split the DFT into even and odd indices, recurse, then combine. The QFT circuit doesn't split; it builds the state qubit-by-qubit. Both achieve $O(n \\log n)$ depth (or $O(n^2)$ gates for QFT), but the QFT acts on exponentially many amplitudes in parallel.\n\n**Circuit depth:** If all gates can run in parallel, the depth is $O(n)$: each qubit's gates depend on later qubits, so you can pipeline them. But on real hardware with limited connectivity, the depth is closer to $O(n^2)$ due to SWAP insertions and routing.\n\n**QFT for non-power-of-2 N:** If $N$ is not a power of 2, you can:\n- Pad to the next power of 2 and use the standard circuit\n- Use a generalized QFT circuit with more complex phase gates (see Hales & Hallgren 2000, [arXiv:quant-ph/0007004](https://arxiv.org/abs/quant-ph/0007004))\n\nFor Shor's algorithm, $N$ can be any integer; the circuit uses $n = \\lceil \\log_2 N \\rceil + O(1)$ qubits.\n\n**Further reading:** Nielsen & Chuang §5.1; Preskill §6.4 ([arXiv:quant-ph/9712048](https://arxiv.org/abs/quant-ph/9712048)); Griffiths & Niu (1996, [arXiv:quant-ph/9511007](https://arxiv.org/abs/quant-ph/9511007)) for the original circuit construction.\n\n### Try it\n1. Draw the QFT circuit for 2 qubits by hand. (Hint: $H$ on qubit 1, controlled-$R_2$ from qubit 2 to qubit 1, $H$ on qubit 2, then SWAP.)\n2. Count the gates: how many Hadamards, controlled-phase gates, and SWAPs?",
+  "quiz": [
+    {
+      "question": "What is the gate cost of the QFT circuit on n qubits?",
+      "options": [
+        "O(n)",
+        "O(n²)",
+        "O(2ⁿ)"
+      ],
+      "correct": 1,
+      "explanation": "The QFT uses n Hadamards, n(n-1)/2 controlled-phase gates, and O(n) SWAPs. Total: O(n²) gates."
+    },
+    {
+      "question": "What gate is applied first to each qubit in the QFT circuit?",
+      "options": [
+        "X",
+        "Hadamard",
+        "CNOT"
+      ],
+      "correct": 1,
+      "explanation": "Each qubit gets a Hadamard first, which creates the (|0⟩ + e^(iφ)|1⟩)/√2 structure. Then controlled-phase gates add the phase contributions."
+    },
+    {
+      "question": "What is Rₖ (the k-th phase gate)?",
+      "options": [
+        "A rotation by π/k",
+        "A phase gate with angle 2π/2ᵏ",
+        "A controlled-NOT"
+      ],
+      "correct": 1,
+      "explanation": "Rₖ applies phase e^(2πi/2ᵏ) to the |1⟩ component: Rₖ = [[1,0],[0,e^(2πi/2ᵏ)]]."
+    },
+    {
+      "question": "Why are SWAP gates needed at the end?",
+      "options": [
+        "To reverse the qubit order, since the circuit naturally outputs them reversed",
+        "To measure the qubits",
+        "To apply the inverse QFT"
+      ],
+      "correct": 0,
+      "explanation": "The circuit processes qubits from 1 to n, which naturally produces them in reverse order. SWAPs correct this to match the standard QFT definition."
+    },
+    {
+      "question": "True or false: the approximate QFT drops small-angle phase gates to reduce gate count.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "correct": 0,
+      "explanation": "True. For large k, the phase 2π/2ᵏ is tiny. Dropping Rₖ gates with k > m reduces gate count to O(nm) with small error."
+    }
+  ],
+  "prev": "p09-l03",
+  "next": "p09-l05",
+  "id": "p09-l04"
+}

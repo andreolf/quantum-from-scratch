@@ -1,0 +1,59 @@
+{
+  "title": "Y",
+  "like5": "The Y gate flips 0 ↔ 1 (like X), but also adds an extra twist (phase).\n\nIt's like X and Z combined: flip AND phase.\n\n*Where the analogy breaks:* there's no good everyday analogy for the $y$-axis on the Bloch sphere. It's just the third perpendicular direction.",
+  "standard": "The **Pauli Y gate** flips $|0\\rangle \\leftrightarrow |1\\rangle$ **and** adds a phase:\n\n$$Y = \\begin{pmatrix} 0 & -i \\\\ i & 0 \\end{pmatrix}$$\n\n$$Y|0\\rangle = i|1\\rangle, \\quad Y|1\\rangle = -i|0\\rangle$$\n\nThink of $Y$ as $X$ plus a phase twist: $Y = iXZ$ (up to global phase).\n\n### On the Bloch sphere\n\n$Y$ is a $\\pi$ rotation around the $y$-axis. It maps the north pole to the south pole (like $X$), but with a phase.\n\n**Example:**\n\n$$Y|+\\rangle = Y \\cdot \\frac{1}{\\sqrt{2}}(|0\\rangle+|1\\rangle) = \\frac{1}{\\sqrt{2}}(i|1\\rangle-i|0\\rangle) = \\frac{i}{\\sqrt{2}}(|1\\rangle-|0\\rangle) = i|-\\rangle$$\n\n(up to global phase $i$, this is $|-\\rangle$).\n\n### For quantum computing\n\n$Y$ is less common than $X$ and $Z$, but it's useful for:\n- Completing the Pauli basis ($X, Y, Z$)\n- Rotation gates: $R_y(\\theta)$ rotates around the $y$-axis\n- Pauli algebra: $X, Y, Z$ generate all single-qubit unitaries\n\n$Y = iXZ = iZX$ (they all relate via $[X, Z] = 2iY$).",
+  "deeper": "$Y \\in SU(2)$ satisfies:\n- $Y^2 = I$\n- $Y^\\dagger = Y$ (Hermitian)\n- $\\text{Tr}(Y) = 0$, $\\det(Y) = -1$\n\nEigenvalues: $\\pm 1$. Eigenvectors:\n\n$$|i\\rangle = \\frac{1}{\\sqrt{2}}(|0\\rangle+i|1\\rangle), \\quad |-i\\rangle = \\frac{1}{\\sqrt{2}}(|0\\rangle-i|1\\rangle)$$\n\nwith $Y|i\\rangle = |i\\rangle$ and $Y|-i\\rangle = -|-i\\rangle$.\n\n**Pauli algebra:**\n- $XY = iZ$, $YZ = iX$, $ZX = iY$\n- $\\{X, Y\\} = \\{Y, Z\\} = \\{Z, X\\} = 0$ (anticommute)\n- $[X, Y] = 2iZ$, etc.\n\n**As a rotation:** $Y = e^{-i\\pi Y/2}$ is a $\\pi$ rotation around the $y$-axis.\n\nFor more, see Nielsen & Chuang §4.2 (Pauli gates), and Preskill's notes §3.2 ([arXiv:quant-ph/9712048](https://arxiv.org/abs/quant-ph/9712048)).\n\n### Try it\n1. Compute $Y|0\\rangle$ by hand. Check it equals $i|1\\rangle$.\n2. Verify $Y^2 = I$.",
+  "quiz": [
+    {
+      "question": "What does Y|0⟩ equal?",
+      "options": [
+        "|1⟩",
+        "i|1⟩",
+        "−i|1⟩"
+      ],
+      "correct": 1,
+      "explanation": "Y|0⟩ = i|1⟩. Y flips and adds a phase."
+    },
+    {
+      "question": "What is Y²?",
+      "options": [
+        "Y",
+        "I",
+        "−I"
+      ],
+      "correct": 1,
+      "explanation": "Y² = I. All Pauli gates square to identity."
+    },
+    {
+      "question": "How is Y related to X and Z?",
+      "options": [
+        "Y = XZ (up to phase)",
+        "Y = X + Z",
+        "Y = X/Z"
+      ],
+      "correct": 0,
+      "explanation": "Y = iXZ (up to global phase i). Y combines X and Z."
+    },
+    {
+      "question": "Is Y Hermitian?",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "correct": 0,
+      "explanation": "Yes. Y† = Y. Y is both unitary and Hermitian."
+    },
+    {
+      "question": "True or false: Y rotates around the y-axis on the Bloch sphere.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "correct": 0,
+      "explanation": "True. Y is a π rotation around the y-axis."
+    }
+  ],
+  "prev": "p04-l03",
+  "next": "p04-l05",
+  "id": "p04-l04"
+}

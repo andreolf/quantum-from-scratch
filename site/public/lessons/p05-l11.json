@@ -1,0 +1,60 @@
+{
+  "title": "Building your first circuit inline",
+  "like5": "This is your quantum LEGO set! Snap gates onto wires, hit Run, and watch the magic happen.\n\nThe bars show how likely each outcome is. The histogram shows what you'd measure if you ran the circuit 1000 times.",
+  "standard": "Time to build! Use the circuit builder below to:\n1. Select the number of qubits (1–3)\n2. Tap a gate from the palette\n3. Tap a wire to place it\n4. Run the circuit (1000 shots)\n5. See the state amplitudes and measurement histogram\n6. Export to Qiskit code\n\n### Try these circuits\n\n**Circuit 1: Bell state**\n- 2 qubits\n- H on q₀\n- CNOT (control q₀, target q₁)\n- Run → you'll see 50% |00⟩, 50% |11⟩\n\n**Circuit 2: 3-qubit GHZ state**\n- 3 qubits\n- H on q₀\n- CNOT q₀→q₁\n- CNOT q₀→q₂\n- Run → 50% |000⟩, 50% |111⟩ (fully entangled!)\n\n**Circuit 3: X then H**\n- 1 qubit\n- X gate\n- H gate\n- Run → you'll see |−⟩ state (50% each, with opposite phases)\n\n<div id=\"circuit-builder-lab\"></div>",
+  "deeper": "This circuit builder simulates up to 3 qubits (~10 seconds per run on a phone). Real quantum computers scale to 100+ qubits (but with noise).\n\n**Export to Qiskit** shows the Python code for the same circuit. Copy it, run it on IBM Quantum hardware (free tier), and compare results.\n\n**Challenges coming soon:** Circuit-building challenges with pass/fail checks will unlock points toward your certificate.\n\n**Next:** Practice set for Phase 5.\n\n### Free resources\n\n[Quirk](https://algassert.com/quirk) <small>↗</small> — interactive circuit simulator  \n[Qiskit Tutorials](https://qiskit.org/learn) <small>↗</small>",
+  "quiz": [
+    {
+      "question": "What does the circuit 'H then CNOT' create?",
+      "options": [
+        "Product state",
+        "Bell state (entangled)",
+        "Measurement"
+      ],
+      "correct": 1,
+      "explanation": "H on q₀, then CNOT → Bell state (1/√2)(|00⟩ + |11⟩)."
+    },
+    {
+      "question": "What do the amplitude bars show?",
+      "options": [
+        "Gate count",
+        "Probability of each basis state",
+        "Measurement results"
+      ],
+      "correct": 1,
+      "explanation": "Amplitude bars show |amplitude|² = probability of each basis state."
+    },
+    {
+      "question": "What does the histogram show?",
+      "options": [
+        "Theoretical probabilities",
+        "Measurement results from 1000 shots",
+        "Circuit depth"
+      ],
+      "correct": 1,
+      "explanation": "Histogram shows measurement outcomes from 1000 simulated runs."
+    },
+    {
+      "question": "True or false: you can export your circuit to Qiskit and run it on real hardware.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "correct": 0,
+      "explanation": "True! Export to Qiskit code and run on IBM Quantum (free tier)."
+    },
+    {
+      "question": "What's the GHZ state for 3 qubits?",
+      "options": [
+        "(1/√2)(|000⟩ + |111⟩)",
+        "|+++⟩",
+        "|000⟩"
+      ],
+      "correct": 0,
+      "explanation": "GHZ = (1/√2)(|000⟩ + |111⟩) — maximally entangled 3-qubit state."
+    }
+  ],
+  "prev": "p05-l10",
+  "next": "p05-l12",
+  "id": "p05-l11"
+}

@@ -1,0 +1,60 @@
+{
+  "title": "Matrix × matrix (order matters)",
+  "like5": "Matrix multiplication is like doing two things in a row.\n\nIf $B$ says \"turn left\" and $A$ says \"walk forward,\" then $AB$ means \"turn left, then walk forward.\"\n\nThe order matters: \"turn left then walk\" is different from \"walk then turn left\" (you end up in different places).\n\n*Where the analogy breaks:* walking and turning are physical actions. Matrices are mathematical transformations of vectors, not physical movements.",
+  "standard": "**Matrix multiplication** combines two transformations. If $A$ and $B$ are matrices, $AB$ means \"apply $B$ first, then $A$.\"\n\n$$AB \\neq BA \\text{ (in general)}$$\n\n**Order matters.** This is different from multiplying numbers, where $3 \\times 5 = 5 \\times 3$. With matrices, $AB$ and $BA$ can give completely different results.\n\n### How to multiply\n\nFor $A$ ($m \\times p$) and $B$ ($p \\times n$), the product $AB$ is $m \\times n$:\n\n$$(AB)_{ij} = \\sum_{k=1}^p A_{ik} B_{kj}$$\n\nEntry $(i,j)$ of $AB$ is the dot product of row $i$ of $A$ with column $j$ of $B$.\n\n### Example\n\n$$A = \\begin{pmatrix} 1 & 2 \\\\ 3 & 4 \\end{pmatrix}, \\quad B = \\begin{pmatrix} 5 & 6 \\\\ 7 & 8 \\end{pmatrix}$$\n\n$$(AB)_{11} = 1 \\cdot 5 + 2 \\cdot 7 = 19$$\n$$(AB)_{12} = 1 \\cdot 6 + 2 \\cdot 8 = 22$$\n$$(AB)_{21} = 3 \\cdot 5 + 4 \\cdot 7 = 43$$\n$$(AB)_{22} = 3 \\cdot 6 + 4 \\cdot 8 = 50$$\n\n$$AB = \\begin{pmatrix} 19 & 22 \\\\ 43 & 50 \\end{pmatrix}$$\n\nNow try $BA$:\n\n$$(BA)_{11} = 5 \\cdot 1 + 6 \\cdot 3 = 23 \\neq 19$$\n\nSo $AB \\neq BA$.\n\n### For quantum computing\n\nGate sequences compose via matrix multiplication. If you apply $H$ then $X$, the combined gate is $XH$ (note the reverse order!).\n\n$$XH = \\begin{pmatrix} 0 & 1 \\\\ 1 & 0 \\end{pmatrix} \\frac{1}{\\sqrt{2}} \\begin{pmatrix} 1 & 1 \\\\ 1 & -1 \\end{pmatrix} = \\frac{1}{\\sqrt{2}} \\begin{pmatrix} 1 & -1 \\\\ 1 & 1 \\end{pmatrix}$$\n\nThis is **not** the same as $HX$.",
+  "deeper": "Matrix product $(AB)_{ij} = \\sum_k A_{ik} B_{kj}$ is the composition of linear maps: $(AB)v = A(Bv)$. The inner dimension must match: $A$ is $m \\times p$, $B$ is $p \\times n$, result is $m \\times n$.\n\nNon-commutativity: $[A, B] = AB - BA$ is the **commutator**. In quantum mechanics, $[X, P] = i\\hbar I$ (position and momentum don't commute), which is why you can't measure both precisely (Heisenberg uncertainty).\n\nFor quantum gates, circuit order is right-to-left in matrix notation: gate sequence $U_1, U_2, U_3$ becomes $U_3 U_2 U_1 |\\psi\\rangle$ (apply $U_1$ first, $U_3$ last). This matches function composition $f(g(x))$: apply $g$ first.\n\nFor more, see Axler §3.3 (matrix multiplication), and Nielsen & Chuang §2.1.8 (composing quantum gates).\n\n### Try it\n1. Compute $\\begin{pmatrix} 1 & 0 \\\\ 0 & 2 \\end{pmatrix} \\begin{pmatrix} 3 & 4 \\\\ 5 & 6 \\end{pmatrix}$.\n2. Verify that $HH = I$ (Hadamard squared is identity).",
+  "quiz": [
+    {
+      "question": "Does AB always equal BA?",
+      "options": [
+        "Yes, multiplication is commutative",
+        "No, matrix multiplication order matters",
+        "Only if A and B are diagonal"
+      ],
+      "correct": 1,
+      "explanation": "In general, AB ≠ BA. Matrix multiplication is not commutative."
+    },
+    {
+      "question": "If you apply gate H then gate X, the combined gate is:",
+      "options": [
+        "HX",
+        "XH",
+        "H+X"
+      ],
+      "correct": 1,
+      "explanation": "Gates compose right-to-left in matrix notation: apply H first → XH. Like function composition."
+    },
+    {
+      "question": "What is [[2,0],[0,2]]·[[1,2],[3,4]]?",
+      "options": [
+        "[[2,4],[6,8]]",
+        "[[1,2],[3,4]]",
+        "[[4,0],[0,4]]"
+      ],
+      "correct": 0,
+      "explanation": "2I·A = [[2,4],[6,8]]. Each entry of A is doubled."
+    },
+    {
+      "question": "What is I·A for any matrix A?",
+      "options": [
+        "0",
+        "A",
+        "Aᵀ (transpose)"
+      ],
+      "correct": 1,
+      "explanation": "I·A = A. Identity matrix leaves A unchanged."
+    },
+    {
+      "question": "True or false: (AB)C = A(BC) (matrix multiplication is associative).",
+      "options": [
+        "True",
+        "False"
+      ],
+      "correct": 0,
+      "explanation": "True. Matrix multiplication is associative: you can regroup, but not reorder."
+    }
+  ],
+  "prev": "p02-l07",
+  "next": "p02-l09",
+  "id": "p02-l08"
+}

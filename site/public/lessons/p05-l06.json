@@ -1,0 +1,59 @@
+{
+  "title": "Toffoli and reversible classical logic",
+  "like5": "Toffoli is like a gate with two switches: **both switches must be ON** for the light to flip.\n\nIf only one switch is ON (or both OFF), nothing happens.",
+  "standard": "The **Toffoli gate** (CCNOT) has **two controls** and one target. It flips the target **only if both controls are $|1\\rangle$**.\n\n### Action\n\nToffoli$(c_1, c_2, t)$:\n- If $c_1 = 1$ **and** $c_2 = 1$, flip $t$.\n- Otherwise, do nothing.\n\n### Classical AND\n\nToffoli implements **reversible AND**:\n- Start with $|c_1, c_2, 0\\rangle$\n- Apply Toffoli → $|c_1, c_2, c_1 \\land c_2\\rangle$\n\nThe target now holds $c_1 \\land c_2$ (AND).\n\n### Universal for classical computation\n\nToffoli + NOT is **universal for classical logic**. Any Boolean function can be built from Toffoli gates.\n\nThis means: **quantum computers can do everything classical computers can do**, reversibly.\n\n### Why reversibility matters\n\nClassical gates like AND are **irreversible** (you can't recover inputs from output). But quantum evolution is **unitary** (reversible).\n\nToffoli makes classical logic reversible, so it can run on quantum hardware.",
+  "deeper": "Toffoli is a 3-qubit gate, so its matrix is $8 \\times 8$.\n\nToffoli can be decomposed into ~6 CNOTs + single-qubit gates. This is expensive on real hardware.\n\n**Reversible computing** (Bennett, 1973) showed that any classical computation can be made reversible with at most a linear slowdown. Toffoli is the key gate.\n\n**Next:** Measuring part of a system (partial measurement).\n\n### Free resources\n\nNielsen & Chuang, §4.5: \"Universal quantum gates\"  \n[Qiskit: Toffoli (CCX)](https://qiskit.org/documentation/stubs/qiskit.circuit.library.CCXGate.html) <small>↗</small>",
+  "quiz": [
+    {
+      "question": "How many controls does Toffoli have?",
+      "options": [
+        "1",
+        "2",
+        "3"
+      ],
+      "correct": 1,
+      "explanation": "Toffoli (CCNOT) has 2 controls and 1 target."
+    },
+    {
+      "question": "When does Toffoli flip the target?",
+      "options": [
+        "If any control is |1⟩",
+        "If both controls are |1⟩",
+        "Always"
+      ],
+      "correct": 1,
+      "explanation": "Toffoli flips the target only if both controls are |1⟩ (quantum AND)."
+    },
+    {
+      "question": "True or false: Toffoli can implement classical AND.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "correct": 0,
+      "explanation": "True. Toffoli with target initialized to |0⟩ computes reversible AND."
+    },
+    {
+      "question": "Why is reversibility important for quantum computers?",
+      "options": [
+        "Quantum gates must be unitary (reversible)",
+        "It makes circuits faster",
+        "It's not important"
+      ],
+      "correct": 0,
+      "explanation": "Quantum evolution is unitary, so all gates must be reversible."
+    },
+    {
+      "question": "True or false: any classical function can be made reversible.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "correct": 0,
+      "explanation": "True (Bennett 1973). Use ancilla qubits and Toffoli gates."
+    }
+  ],
+  "prev": "p05-l05",
+  "next": "p05-l07",
+  "id": "p05-l06"
+}

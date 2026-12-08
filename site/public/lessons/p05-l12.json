@@ -1,0 +1,59 @@
+{
+  "title": "Practice set",
+  "like5": "This is homework! Try the problems, check your answers at the bottom, and use the circuit builder ([#/learn/p05-l11]) to test things.",
+  "standard": "Phase 5 complete! Here's a practice set covering multi-qubit states, circuits, and gates.\n\n### Practice problems\n\n**1.** Write the state $|01\\rangle + |10\\rangle$ in normalized form.\n\n**2.** What is CNOT$|{+}{-}\\rangle$? (Control = $|+\\rangle$, target = $|-\\rangle$.)\n\n**3.** Show that SWAP = 3 CNOTs: $\\text{SWAP} = \\text{CNOT}_{01} \\cdot \\text{CNOT}_{10} \\cdot \\text{CNOT}_{01}$.\n\n**4.** How many T gates are needed to approximate any single-qubit gate to precision $\\epsilon$? (Use Solovay-Kitaev.)\n\n**5.** A circuit has 10 qubits and depth 50. What's its quantum volume?\n\n**6.** Why can't you simulate 100 qubits on a classical supercomputer?\n\n**7.** Build the Bell state $|\\Phi^+\\rangle = \\frac{1}{\\sqrt{2}}(|00\\rangle + |11\\rangle)$ using H and CNOT.\n\n**8.** Verify CZ$|11\\rangle = -|11\\rangle$.\n\n**9.** What's the depth of this circuit?\n```\nq₀: ─H─X─●───\n         │\nq₁: ─────X─H─\n```\n\n**10.** True or false: measuring one qubit of an entangled pair changes the other qubit faster than light.",
+  "deeper": "### Answers (try first!)\n\n1. $\\frac{1}{\\sqrt{2}}(|01\\rangle + |10\\rangle)$ ✓\n\n2. CNOT$|{+}{-}\\rangle = \\frac{1}{2}(\\text{CNOT}|00\\rangle - \\text{CNOT}|01\\rangle + \\text{CNOT}|10\\rangle - \\text{CNOT}|11\\rangle) = \\frac{1}{2}(|00\\rangle - |01\\rangle + |11\\rangle - |10\\rangle)$ — an entangled state.\n\n3. Apply CNOT₀₁ to $|01\\rangle$: → $|01\\rangle$ (control is 0). Then CNOT₁₀: → $|11\\rangle$. Then CNOT₀₁: → $|10\\rangle$. Swapped! ✓\n\n4. $O(\\log^c(1/\\epsilon))$ where $c \\approx 2$ (Solovay-Kitaev theorem).\n\n5. Quantum volume = $\\min(n, d)^2 = \\min(10, 50)^2 = 100$.\n\n6. $2^{100} \\approx 10^{30}$ amplitudes would require more memory than all atoms in the observable universe.\n\n7. Start with $|00\\rangle$. Apply $H \\otimes I$: → $\\frac{1}{\\sqrt{2}}(|00\\rangle + |10\\rangle)$. Then CNOT: → $\\frac{1}{\\sqrt{2}}(|00\\rangle + |11\\rangle) = |\\Phi^+\\rangle$ ✓\n\n8. CZ$|11\\rangle = \\begin{pmatrix} 1 & 0 & 0 & 0 \\\\ 0 & 1 & 0 & 0 \\\\ 0 & 0 & 1 & 0 \\\\ 0 & 0 & 0 & -1 \\end{pmatrix} \\begin{pmatrix} 0 \\\\ 0 \\\\ 0 \\\\ 1 \\end{pmatrix} = \\begin{pmatrix} 0 \\\\ 0 \\\\ 0 \\\\ -1 \\end{pmatrix} = -|11\\rangle$ ✓\n\n9. Depth = 3: (H and X on q₀ in parallel), then CNOT, then H on q₁.\n\n10. **False.** Measuring one qubit collapses the pair, but **no information is transmitted faster than light**. You need classical communication to compare results (more in Phase 6).\n\n### Free resources\n\n[Qiskit Textbook: Problem Sets](https://qiskit.org/textbook/ch-states/atoms-of-computation.html) <small>↗</small>",
+  "quiz": [
+    {
+      "question": "What is (1/√2)(|01⟩ + |10⟩)?",
+      "options": [
+        "Entangled state",
+        "Product state",
+        "Measurement"
+      ],
+      "correct": 0,
+      "explanation": "(1/√2)(|01⟩ + |10⟩) is entangled — it cannot be factored."
+    },
+    {
+      "question": "How do you build a Bell state?",
+      "options": [
+        "H then CNOT",
+        "CNOT then H",
+        "X then Z"
+      ],
+      "correct": 0,
+      "explanation": "H on q₀, then CNOT → Bell state."
+    },
+    {
+      "question": "What's the quantum volume of a 10-qubit, depth-50 circuit?",
+      "options": [
+        "50",
+        "100",
+        "500"
+      ],
+      "correct": 1,
+      "explanation": "Quantum volume = min(10, 50)² = 100."
+    },
+    {
+      "question": "True or false: SWAP = 3 CNOTs.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "correct": 0,
+      "explanation": "True. SWAP can be decomposed into 3 CNOTs."
+    },
+    {
+      "question": "True or false: entanglement enables faster-than-light communication.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "correct": 1,
+      "explanation": "False. Entanglement does NOT allow faster-than-light signaling (no-communication theorem)."
+    }
+  ],
+  "prev": "p05-l11",
+  "next": "p06-l01",
+  "id": "p05-l12"
+}

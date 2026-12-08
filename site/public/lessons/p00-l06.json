@@ -1,0 +1,60 @@
+{
+  "title": "Your toolkit: the in-page simulator, Quirk, optional Python",
+  "like5": "Imagine you want to learn how to draw. You don't need every kind of pencil, marker, and paintbrush before you start. You need **one pencil that works**.\n\nThis course gives you that pencil: a simulator that runs in your browser. You can draw (build circuits) right in the lesson. No setup, no install.\n\nThere's also a web app called Quirk where you can drag and drop gates onto qubits, like building with LEGO. That's your second tool.\n\nIf you want to try real quantum computers later (the fancy ones at IBM or Google), you can install Python and Qiskit. But you don't need that now. Start with what's built-in.\n\nThe post that said \"you need six tools\" was talking about professional quantum software engineers, not beginners. It's like saying \"to draw professionally, you need oil paints, watercolors, digital tablets, and a graphics degree.\" True for professionals, overkill for day one.\n\n*Where the analogy breaks:* learning to draw is about practice and muscle memory. Learning quantum computing is about understanding interference, unitarity, and measurement. The tool doesn't change the concept—it just runs the numbers.",
+  "standard": "You don't need six tools to start. You need **one that works, and two backups for when you're curious.**\n\nHere's what this course gives you, and what you can add later:\n\n### 1. The in-page simulator (built-in, no install)\n\nEvery lesson in this course has an **inline JavaScript simulator** that runs right in your browser. It's a statevector simulator: it tracks all 2ⁿ amplitudes for up to **5 qubits**. That's 32 amplitudes, which fits comfortably in memory and updates fast enough for real-time interaction.\n\nThe simulator lives in `src/sim/statevector.mjs` and includes:\n- Complex number arithmetic (`Complex` class with `add()`, `multiply()`, `conjugate()`, `magnitude()`)\n- Single-qubit gates: X, Y, Z, H, S, T\n- Two-qubit gates: CNOT\n- Measurement simulation with `measure(numShots)`\n\nYou'll use it in every \"Try it\" exercise. No Python, no install, no cloud account. Just open the lesson and type in the circuit.\n\n### 2. Quirk (drag-and-drop, web-based)\n\n[Quirk](https://algassert.com/quirk) by Craig Gidney is a **drag-and-drop circuit builder** that runs in the browser. It's perfect for visualizing what gates do, trying small circuits, and getting instant feedback. It supports:\n- All the standard gates (X, Y, Z, H, S, T, CNOT, Toffoli, SWAP)\n- Real-time visualization of amplitudes and probabilities\n- Up to 16 qubits (but it slows down above ~10)\n- Export to OpenQASM or other formats\n\nUse Quirk when you want to see what a gate does to the Bloch sphere, or when you want to build a circuit faster than typing it out.\n\n### 3. Python + Qiskit (optional, for real hardware)\n\nIf you want to run circuits on real quantum computers or scale beyond 5 qubits in simulation, install **Qiskit**:\n\n```bash\npip install qiskit qiskit-aer\n```\n\nQiskit is IBM's quantum SDK. It has:\n- A powerful simulator (Aer) that can handle 20–30 qubits on a laptop\n- Access to IBM Quantum hardware (free tier, with queue times)\n- Transpilation, optimization, noise modeling, and visualization tools\n\nYou don't need Qiskit for this course, but it's the standard tool for going deeper. We'll cover it properly in Phase 13 (Quantum Software).\n\n### 4. What you don't need yet\n\nThe Pandit post from 2026 listed: \"Python + Qiskit + Rust + C++ + CUDA-Q + LLVM/MLIR.\" That's the full stack for quantum software engineering. Here's what each is for, and when you'd use it:\n\n| Tool | What it's for | When you need it |\n|---|---|---|\n| Python + Qiskit | Writing circuits, running on simulators and hardware | Phase 13 and beyond |\n| Rust | Writing fast simulators, contributing to Qiskit internals | Only if you're building quantum software tools |\n| C++ | High-performance simulation, control software, CUDA-Q | Only for HPC or hardware-level work |\n| CUDA-Q | GPU-accelerated simulation for 30+ qubits | Only if you need massive simulation scale |\n| LLVM/MLIR | Compiler development, intermediate representations (QIR, MLIR dialects) | Only if you're working on quantum compilers |\n\n**You don't need all six to start. Python + Qiskit gets you 90% of the way.** Rust, C++, and LLVM show up when you're building tools, not using them.\n\n### Your path\n\n- **Phases 0–9 (this course):** Use the in-page simulator and Quirk. That's enough for learning the concepts and trying all the algorithms.\n- **Phases 10–15 (after the certificate):** Install Qiskit. Run circuits on IBM Quantum hardware. Try the PennyLane Codebook and Cirq tutorials.\n- **If you're building quantum dev tools:** learn Rust, C++, or MLIR. But that's a specialization, not a prerequisite.\n\nThe lesson learned: **tools don't block learning. Concepts do.** Master the concepts first, then pick up the tools when you need them.",
+  "deeper": "The in-page simulator is a **dense statevector** implementation in JavaScript. For $n$ qubits, it stores $2^n$ complex amplitudes as a `Float64Array` of length $2 \\cdot 2^n$ (real and imaginary parts interleaved). Single-qubit gates are applied via tensor product: $U \\otimes I^{\\otimes (n-k-1)} \\otimes I \\otimes I^{\\otimes k}$ for gate $U$ on qubit $k$ (zero-indexed). Two-qubit gates like CNOT are applied by iterating over the state vector and swapping amplitudes according to the gate matrix.\n\nFor measurement, the simulator computes $P(x) = |\\alpha_x|^2$ for each basis state $|x\\rangle$, then samples from that distribution using `Math.random()`. Repeated measurement (`numShots` times) approximates the true distribution. For perfect measurement (one sample), it uses inverse transform sampling.\n\nPerformance: the in-page simulator is limited to 5 qubits ($2^5 = 32$ amplitudes) to keep it responsive on mobile. Beyond 5 qubits, the exponential blowup ($2^{10} = 1024$, $2^{20} \\approx 10^6$) makes JavaScript too slow without WebAssembly or GPU acceleration. Qiskit Aer uses C++ with OpenMP and optional CUDA/MPI for scaling to 20–30 qubits on a workstation or 40+ qubits on a cluster ([Qiskit Aer paper, arXiv:1805.00988](https://arxiv.org/abs/1805.00988)).\n\nQuirk ([algassert.com/quirk](https://algassert.com/quirk)) is a WebGL-accelerated circuit simulator with real-time amplitude visualization. It uses GPU shaders to parallelize the statevector updates, which is why it can handle up to 16 qubits at interactive framerates. The source is on GitHub ([github.com/Strilanc/Quirk](https://github.com/Strilanc/Quirk)), written in JavaScript + WebGL. Craig Gidney built it as a teaching tool and a testing environment for his lattice surgery work at Google.\n\nFor Python + Qiskit:\n\n```python\nfrom qiskit import QuantumCircuit, transpile\nfrom qiskit_aer import Aer\n\nqc = QuantumCircuit(2)\nqc.h(0)\nqc.cx(0, 1)\nqc.measure_all()\n\nsim = Aer.get_backend('qasm_simulator')\njob = sim.run(transpile(qc, sim), shots=1000)\nprint(job.result().get_counts())\n```\n\nThis creates a Bell state and measures it 1000 times. `transpile()` converts the circuit to the simulator's native gate set. For real hardware, replace `Aer.get_backend()` with `IBMProvider().get_backend('ibm_brisbane')` or similar (requires IBM Quantum account).\n\nCUDA-Q ([nvidia.github.io/cuda-quantum](https://nvidia.github.io/cuda-quantum/latest/index.html)) is NVIDIA's C++/Python SDK for GPU-accelerated simulation. It can simulate 30–40 qubits on a single A100 GPU and scales to multiple GPUs via cuQuantum libraries. Use case: simulating noisy circuits at scale, training variational algorithms, running parameter sweeps.\n\nMLIR dialects for quantum ([mlir.llvm.org](https://mlir.llvm.org/)): QIR (Quantum Intermediate Representation, [qir-alliance.org](https://www.qir-alliance.org/)) is LLVM-based IR for quantum programs. Qiskit can emit QIR, and Azure Quantum Runtime consumes it. MLIR quantum dialects (Quake, etc.) are higher-level IRs for optimization and cross-compilation. This is compiler internals—only relevant if you're contributing to quantum SDKs or writing a new transpiler.\n\n### Try it\n1. Open [Quirk](https://algassert.com/quirk) <small>↗</small>. Add an H gate to qubit 1, then a CNOT from qubit 1 to qubit 2. Watch the probability display. You just made a Bell state.\n2. In the in-page simulator (try the circuit builder lab in lesson 3.10), build the same circuit and measure 100 shots. Compare the results to Quirk.\n\n### Free resources\n[Quirk](https://algassert.com/quirk) <small>↗</small> by Craig Gidney, [Qiskit documentation](https://docs.quantum.ibm.com/) <small>↗</small>, and the [CUDA-Q getting started guide](https://nvidia.github.io/cuda-quantum/latest/index.html) <small>↗</small>.",
+  "quiz": [
+    {
+      "question": "What is the in-page simulator's qubit limit?",
+      "options": [
+        "2 qubits",
+        "5 qubits",
+        "20 qubits"
+      ],
+      "correct": 1,
+      "explanation": "The in-page simulator handles up to 5 qubits (32 amplitudes), which keeps it fast and responsive in the browser on mobile devices."
+    },
+    {
+      "question": "What is Quirk?",
+      "options": [
+        "A Python quantum library",
+        "A drag-and-drop circuit builder that runs in the browser",
+        "A quantum computer made by IBM"
+      ],
+      "correct": 1,
+      "explanation": "Quirk is a web-based drag-and-drop circuit visualizer by Craig Gidney. It's perfect for trying small circuits and seeing what gates do in real time."
+    },
+    {
+      "question": "Do you need Python and Qiskit to complete this course?",
+      "options": [
+        "Yes, they're required for every lesson",
+        "No, the in-page simulator is enough for Phases 0-9",
+        "Yes, but only after Phase 5"
+      ],
+      "correct": 1,
+      "explanation": "Qiskit is optional. The course uses an in-page simulator for all exercises in Phases 0-9. Qiskit becomes useful in Phase 13 when you want real hardware access."
+    },
+    {
+      "question": "What are Rust, C++, CUDA-Q, and LLVM/MLIR used for in quantum computing?",
+      "options": [
+        "They're required for every quantum program",
+        "They're for building quantum tools, simulators, and compilers (specialized work)",
+        "They're beginner-friendly alternatives to Qiskit"
+      ],
+      "correct": 1,
+      "explanation": "These are tools for quantum software engineering: writing high-performance simulators (C++, Rust), GPU simulation (CUDA-Q), and compiler work (LLVM/MLIR). Python + Qiskit covers 90% of learning use cases."
+    },
+    {
+      "question": "True or false: you need all six tools from the Pandit post before you can start learning quantum computing.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "correct": 1,
+      "explanation": "False. That list was for professional quantum software engineers. For learning, the in-page simulator and Quirk are enough. Add Qiskit when you're ready for real hardware."
+    }
+  ],
+  "prev": "p00-l05",
+  "next": "p00-l07",
+  "id": "p00-l06"
+}

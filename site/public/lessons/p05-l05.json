@@ -1,0 +1,60 @@
+{
+  "title": "SWAP",
+  "like5": "SWAP is like swapping two cards: what was in the left hand goes to the right, and vice versa.",
+  "standard": "**SWAP** exchanges two qubits.\n\n### Action\n\n- $\\text{SWAP}|00\\rangle = |00\\rangle$\n- $\\text{SWAP}|01\\rangle = |10\\rangle$ (swap!)\n- $\\text{SWAP}|10\\rangle = |01\\rangle$ (swap!)\n- $\\text{SWAP}|11\\rangle = |11\\rangle$\n\n### Matrix\n\n$$\\text{SWAP} = \\begin{pmatrix} 1 & 0 & 0 & 0 \\\\ 0 & 0 & 1 & 0 \\\\ 0 & 1 & 0 & 0 \\\\ 0 & 0 & 0 & 1 \\end{pmatrix}$$\n\n### Building SWAP from CNOTs\n\n$$\\text{SWAP} = \\text{CNOT}_{01} \\cdot \\text{CNOT}_{10} \\cdot \\text{CNOT}_{01}$$\n\n(CNOT q₀→q₁, then q₁→q₀, then q₀→q₁ again.)\n\nThis is how SWAP is **decomposed** on hardware that only has CNOT.\n\n### Why SWAP matters\n\nOn real quantum computers, qubits have limited **connectivity**. If you need CNOT between non-adjacent qubits, you SWAP them first.\n\nMinimizing SWAPs reduces **circuit depth** and **gate errors**.",
+  "deeper": "SWAP is **not** a Clifford gate (unlike CNOT, CZ). But it's still important for **routing** on quantum hardware.\n\n$\\text{SWAP}^2 = I$ (self-inverse).\n\n**$\\sqrt{\\text{SWAP}}$** (square root of SWAP) exists and is used in some quantum algorithms. It partially entangles two qubits.\n\n**Next:** The Toffoli gate (3-qubit gate, universal for classical logic).\n\n### Free resources\n\n[Qiskit: SWAP Gate](https://qiskit.org/documentation/stubs/qiskit.circuit.library.SwapGate.html) <small>↗</small>  \nPreskill, Lecture Notes Ch. 4: \"Quantum Circuits\"",
+  "quiz": [
+    {
+      "question": "What does SWAP do?",
+      "options": [
+        "Flips both qubits",
+        "Exchanges the two qubits",
+        "Measures both qubits"
+      ],
+      "correct": 1,
+      "explanation": "SWAP exchanges the states of two qubits."
+    },
+    {
+      "question": "What is SWAP|01⟩?",
+      "options": [
+        "|01⟩",
+        "|10⟩",
+        "|11⟩"
+      ],
+      "correct": 1,
+      "explanation": "SWAP|01⟩ = |10⟩ (the two qubits swap)."
+    },
+    {
+      "question": "How many CNOTs does it take to build SWAP?",
+      "options": [
+        "1",
+        "2",
+        "3"
+      ],
+      "correct": 2,
+      "explanation": "SWAP = 3 CNOTs (back-and-forth)."
+    },
+    {
+      "question": "Why do we need SWAP on real hardware?",
+      "options": [
+        "To create entanglement",
+        "To route qubits that aren't adjacent",
+        "To measure qubits"
+      ],
+      "correct": 1,
+      "explanation": "Limited connectivity means you SWAP qubits to bring them next to each other for 2-qubit gates."
+    },
+    {
+      "question": "True or false: SWAP² = I.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "correct": 0,
+      "explanation": "True. Swapping twice returns to the original state."
+    }
+  ],
+  "prev": "p05-l04",
+  "next": "p05-l06",
+  "id": "p05-l05"
+}

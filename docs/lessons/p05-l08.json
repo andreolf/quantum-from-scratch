@@ -1,0 +1,60 @@
+{
+  "title": "Universal gate sets",
+  "like5": "A universal gate set is like a toolbox: if you have the right tools, you can build anything.\n\nYou don't need *every* gate — just a few key ones.",
+  "standard": "A gate set is **universal** if any unitary can be approximated to arbitrary precision using gates from that set.\n\n### Common universal sets\n\n1. **{H, T, CNOT}** — most common\n2. **{Rz(θ), Ry(θ), CNOT}** — continuous rotations\n3. **{Rz(θ), $\\sqrt{X}$, CNOT}** — used by some hardware\n\nAny of these can build **any** quantum circuit.\n\n### Why T is special\n\n{H, S, CNOT} is **not universal** — it's the **Clifford group** (Phase 4). Clifford circuits can be efficiently simulated classically (Gottesman-Knill).\n\nAdding **T** breaks out of Clifford → universal quantum computation.\n\nT is **non-Clifford** and allows **arbitrary rotations** via Solovay-Kitaev.\n\n### Discrete vs continuous\n\n- **Discrete sets** {H, T, CNOT}: finite gates, but universal via dense approximation\n- **Continuous sets** {Rz(θ), Ry(θ), CNOT}: parameterized gates (variational algorithms)\n\nReal hardware uses a **native gate set** (what the hardware implements directly). Other gates are **compiled** (decomposed).",
+  "deeper": "**Solovay-Kitaev theorem:** any single-qubit unitary can be approximated with $O(\\log^c(1/\\epsilon))$ gates from {H, T}, where $c \\approx 2$.\n\nThis means **efficient compilation** — you don't need exponentially many gates to get close.\n\n**Clifford+T** is the standard for **fault-tolerant** quantum computation. T gates are expensive (require magic state distillation), so minimizing T-count is important.\n\n**Next:** Circuit depth and width (how to measure circuit size).\n\n### Free resources\n\nNielsen & Chuang, §4.5: \"Universal quantum gates\"  \n[Solovay-Kitaev on arXiv](https://arxiv.org/abs/quant-ph/0505030) <small>↗</small>",
+  "quiz": [
+    {
+      "question": "What does 'universal gate set' mean?",
+      "options": [
+        "It contains every possible gate",
+        "Any unitary can be approximated using gates from the set",
+        "It works on all hardware"
+      ],
+      "correct": 1,
+      "explanation": "Universal = any unitary can be approximated to arbitrary precision."
+    },
+    {
+      "question": "Which set is universal?",
+      "options": [
+        "{H, S, CNOT}",
+        "{H, T, CNOT}",
+        "{X, Z}"
+      ],
+      "correct": 1,
+      "explanation": "{H, T, CNOT} is universal. {H, S, CNOT} is Clifford-only (not universal)."
+    },
+    {
+      "question": "Why is T special?",
+      "options": [
+        "It's the fastest gate",
+        "It's non-Clifford, enabling universal computation",
+        "It measures qubits"
+      ],
+      "correct": 1,
+      "explanation": "T is non-Clifford. Adding T to {H, S, CNOT} makes it universal."
+    },
+    {
+      "question": "True or false: Clifford circuits can be efficiently simulated classically.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "correct": 0,
+      "explanation": "True (Gottesman-Knill theorem). Clifford-only circuits are not 'fully quantum'."
+    },
+    {
+      "question": "What does Solovay-Kitaev say?",
+      "options": [
+        "Any unitary can be approximated efficiently with {H, T}",
+        "Quantum computers are exponentially faster",
+        "CNOT is universal"
+      ],
+      "correct": 0,
+      "explanation": "Solovay-Kitaev: efficient approximation with log^c(1/ε) gates."
+    }
+  ],
+  "prev": "p05-l07",
+  "next": "p05-l09",
+  "id": "p05-l08"
+}
