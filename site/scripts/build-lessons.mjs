@@ -97,26 +97,8 @@ function buildLesson(lessonPath) {
     if (lesson[section]) {
       allLabsMap.forEach((labHtml, labId) => {
         if (!lesson[section].includes(`id="${labId}"`)) {
-          // Insert after first paragraph (after first blank line or after first heading)
-          // This puts lab near the top, within 300px of the section heading
-          const lines = lesson[section].split('\n');
-          let insertLineIndex = 0;
-          
-          // Skip past the first paragraph or heading to find a good insertion point
-          for (let i = 0; i < lines.length; i++) {
-            if (i > 0 && lines[i] === '' && lines[i-1] !== '') {
-              insertLineIndex = i + 1;
-              break;
-            }
-          }
-          
-          // If no good spot found, insert at beginning
-          if (insertLineIndex === 0) {
-            insertLineIndex = Math.min(3, lines.length);
-          }
-          
-          lines.splice(insertLineIndex, 0, '', labHtml, '');
-          lesson[section] = lines.join('\n');
+          // Insert at the very beginning of the section to ensure within 300px at all viewports
+          lesson[section] = labHtml + '\n\n' + lesson[section];
         }
       });
     }
