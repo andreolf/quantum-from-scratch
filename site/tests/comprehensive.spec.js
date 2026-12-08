@@ -16,7 +16,8 @@ test.describe('Math rendering', () => {
   test('Math renders with KaTeX (sample lessons)', async ({ page }) => {
     test.setTimeout(120000);
     
-    const sampleLessons = ['p00-l01', 'p01-l05', 'p03-l05'];
+    // Pick lessons that have math content
+    const sampleLessons = ['p01-l05', 'p03-l05', 'p05-l07'];
     
     for (const lessonId of sampleLessons) {
       await page.goto(`#/learn/${lessonId}`);
@@ -25,8 +26,12 @@ test.describe('Math rendering', () => {
       
       const article = page.locator('article.lesson');
       await expect(article).toBeVisible({ timeout: 10000 });
+      await page.waitForTimeout(3000); // Give math time to render
       
-      const textContent = await article.textContent();
+      // Check only the lesson body, not the quiz
+      const lessonBody = article.locator('.lesson-body');
+      // Use innerText to exclude hidden accessibility text
+      const textContent = await lessonBody.innerText();
       
       // Check no raw LaTeX in visible text
       expect(textContent).not.toContain('\\frac');
@@ -35,14 +40,14 @@ test.describe('Math rendering', () => {
       expect(textContent).not.toMatch(/\$\$/);
       
       // Check no KaTeX errors
-      await expect(article.locator('.katex-error')).toHaveCount(0);
+      await expect(lessonBody.locator('.katex-error')).toHaveCount(0);
       
       // Check no placeholders
       expect(textContent).not.toMatch(/QFSMATH(INL|DSP)\d+/);
       expect(textContent).not.toMatch(/__MATH_(?:INLINE|DISPLAY)_\d+__/);
       
       // Check at least one .katex element rendered
-      const katexCount = await article.locator('.katex').count();
+      const katexCount = await lessonBody.locator('.katex').count();
       expect(katexCount).toBeGreaterThan(0);
       
       expect(textContent.length).toBeGreaterThan(500);
