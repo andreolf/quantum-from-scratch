@@ -377,6 +377,49 @@ export function mountCircuitBuilder(container) {
         ctx.moveTo(x, wireY(op.control));
         ctx.lineTo(x, y);
         ctx.stroke();
+      } else if (op.gate === 'CZ') {
+        // Control dots on both qubits
+        ctx.fillStyle = BLACK;
+        ctx.beginPath();
+        ctx.arc(x, wireY(op.control), 6, 0, 2 * Math.PI);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(x, y, 6, 0, 2 * Math.PI);
+        ctx.fill();
+        
+        // Control line
+        ctx.strokeStyle = BLACK;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(x, wireY(op.control));
+        ctx.lineTo(x, y);
+        ctx.stroke();
+      } else if (op.gate === 'SWAP') {
+        // X marks on both qubits
+        ctx.strokeStyle = BLACK;
+        ctx.lineWidth = 2;
+        
+        // X on control
+        ctx.beginPath();
+        ctx.moveTo(x - 10, wireY(op.control) - 10);
+        ctx.lineTo(x + 10, wireY(op.control) + 10);
+        ctx.moveTo(x + 10, wireY(op.control) - 10);
+        ctx.lineTo(x - 10, wireY(op.control) + 10);
+        ctx.stroke();
+        
+        // X on target
+        ctx.beginPath();
+        ctx.moveTo(x - 10, y - 10);
+        ctx.lineTo(x + 10, y + 10);
+        ctx.moveTo(x + 10, y - 10);
+        ctx.lineTo(x - 10, y + 10);
+        ctx.stroke();
+        
+        // Connect line
+        ctx.beginPath();
+        ctx.moveTo(x, wireY(op.control));
+        ctx.lineTo(x, y);
+        ctx.stroke();
       } else if (op.gate === 'M') {
         // Measurement box
         ctx.strokeStyle = BLACK;
@@ -408,7 +451,7 @@ export function mountCircuitBuilder(container) {
   // Export to Qiskit
   function exportQiskit() {
     let code = `from qiskit import QuantumCircuit\n\n`;
-    code += `qc = QuantumCircuit(${numQubits})\n\n`;
+    code += `qc = QuantumCircuit(${numQubits}, ${numQubits})\n\n`;
     
     const sortedGates = [...circuit].sort((a, b) => a.col - b.col);
     
