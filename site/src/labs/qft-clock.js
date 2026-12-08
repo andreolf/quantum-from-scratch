@@ -214,7 +214,7 @@ export function mountQFTClockLab(container) {
   playPauseBtn.addEventListener('click', () => {
     isPlaying = !isPlaying;
     playPauseBtn.innerHTML = isPlaying ? '⏸ Pause' : '▶ Play';
-    playPauseBtn.style.background = isPlaying ? '#FF6B81' : '#EEFF41';
+    playPauseBtn.style.background = isPlaying ? '#EEFF41' : '#666';
   });
 
   resetBtn.addEventListener('click', () => {

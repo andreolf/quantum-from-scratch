@@ -102,7 +102,7 @@ export function mountGroverLab(container) {
             <path d="M 0,-80 A 80,80 0 0,1 ${x},${y}" stroke="#EEFF41" stroke-width="2" fill="none" opacity="0.5"/>
             
             <!-- Target (optimal) marker -->
-            <circle cx="${targetX}" cy="${targetY}" r="4" fill="#FF6B81" opacity="0.5"/>
+            <circle cx="${targetX}" cy="${targetY}" r="4" fill="#888" opacity="0.7"/>
             
             <!-- Current state vector -->
             <line x1="0" y1="0" x2="${x}" y2="${y}" stroke="#EEFF41" stroke-width="3"/>

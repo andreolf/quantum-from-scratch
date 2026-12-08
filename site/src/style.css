@@ -1549,7 +1549,7 @@ body {
 }
 
 .grover-bar.marked .grover-bar-fill {
-  background: #FF6B81;
+  background: var(--highlight);
 }
 
 .grover-bar-label, .grover-bar-value {
@@ -2141,8 +2141,10 @@ body {
 
 /* Links styled in brand colors */
 a:not(.btn):not([class*="foot"]) {
-  color: var(--error);
-  text-decoration: underline;
+  color: #fff;
+  text-decoration-line: underline;
+  text-decoration-color: var(--highlight);
+  text-decoration-thickness: 1px;
 }
 
 a:not(.btn):not([class*="foot"]):hover {
@@ -2165,7 +2167,7 @@ input[type="range"]::-webkit-slider-thumb {
   width: 18px;
   height: 18px;
   border-radius: 50%;
-  background: var(--error);
+  background: var(--highlight);
   cursor: pointer;
 }
 
@@ -2173,7 +2175,7 @@ input[type="range"]::-moz-range-thumb {
   width: 18px;
   height: 18px;
   border-radius: 50%;
-  background: var(--error);
+  background: var(--highlight);
   cursor: pointer;
   border: none;
 }
