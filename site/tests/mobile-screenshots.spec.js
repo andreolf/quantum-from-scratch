@@ -4,7 +4,7 @@ test.describe('Mobile screenshots at 390px', () => {
   test.use({ viewport: { width: 390, height: 844 } });
 
   test('1.3 Phasor lab', async ({ page }) => {
-    await page.goto('http://localhost:3000/#/learn/p01-l03');
+    await page.goto('#/learn/p01-l03');
     
     // Wait for lesson to load
     await page.waitForSelector('.lesson h1', { timeout: 10000 });
@@ -22,7 +22,7 @@ test.describe('Mobile screenshots at 390px', () => {
   });
 
   test('3.9 Bloch sphere lab', async ({ page }) => {
-    await page.goto('http://localhost:3000/#/learn/p03-l09');
+    await page.goto('#/learn/p03-l09');
     
     // Wait for lesson to load
     await page.waitForSelector('.lesson h1', { timeout: 10000 });
@@ -44,7 +44,7 @@ test.describe('Mobile screenshots at 390px', () => {
   });
 
   test('1.2 Quiz lesson', async ({ page }) => {
-    await page.goto('http://localhost:3000/#/learn/p01-l02');
+    await page.goto('#/learn/p01-l02');
     
     // Wait for lesson to load
     await page.waitForSelector('.lesson h1', { timeout: 10000 });

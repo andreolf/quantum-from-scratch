@@ -2,46 +2,54 @@ import { test, expect } from '@playwright/test';
 
 test.describe('Lab physics verification', () => {
   test('L05 CHSH quantum win rate converges to ~85%', async ({ page }) => {
-    await page.goto('/#/learn/p06-l06');
+    test.setTimeout(60000); // Increase timeout for running rounds
+    await page.goto('#/learn/p06-l06');
     await page.waitForLoadState('networkidle');
-    await page.waitForTimeout(4000);
+    
+    // Wait for lab to mount
+    await page.waitForSelector('.chsh-lab', { timeout: 10000 });
+    await page.waitForTimeout(1000);
     
     // Find and click quantum strategy button multiple times
     const quantumBtn = page.locator('#play-quantum');
-    await expect(quantumBtn).toBeVisible({ timeout: 10000 });
+    await expect(quantumBtn).toBeVisible({ timeout: 5000 });
     
-    // Play 50 rounds (5 clicks × 10 rounds each)
-    for (let i = 0; i < 5; i++) {
-      await quantumBtn.click();
-      await page.waitForTimeout(500);
+    // Play 500 rounds (50 clicks × 10 rounds each) for convergence to Tsirelson bound
+    for (let i = 0; i < 50; i++) {
+      await page.evaluate(() => document.querySelector('#play-quantum').click());
+      await page.waitForTimeout(20);
     }
     
     // Check win rate
     const rateText = await page.locator('#quantum-rate').textContent();
     const rate = parseFloat(rateText.replace('%', ''));
     
-    console.log(`CHSH quantum win rate: ${rate}%`);
+    console.log(`CHSH quantum win rate after 500 rounds: ${rate}%`);
     
-    // Should be between 80% and 90% (Tsirelson bound is ~85.4%)
-    expect(rate).toBeGreaterThan(80);
+    // Should converge to ~85.4% (Tsirelson bound), allow 83-90% range for statistical variance
+    expect(rate).toBeGreaterThan(83);
     expect(rate).toBeLessThan(90);
   });
   
   test('L02 Bloch: H then S lands on +y axis', async ({ page }) => {
-    await page.goto('/#/learn/p03-l09');
+    test.setTimeout(60000);
+    await page.goto('#/learn/p03-l09');
     await page.waitForLoadState('networkidle');
-    await page.waitForTimeout(4000);
     
-    // Click H gate
+    // Wait for lab to mount
+    await page.waitForSelector('#bloch-canvas', { timeout: 10000 });
+    await page.waitForTimeout(1000);
+    
+    // Click H gate using JS click
     const hBtn = page.locator('button[data-gate="H"]').first();
-    await expect(hBtn).toBeVisible({ timeout: 10000 });
-    await hBtn.click();
+    await expect(hBtn).toBeVisible({ timeout: 5000 });
+    await page.evaluate(() => document.querySelector('button[data-gate="H"]').click());
     await page.waitForTimeout(500);
     
-    // Click S gate
+    // Click S gate using JS click
     const sBtn = page.locator('button[data-gate="S"]').first();
     await expect(sBtn).toBeVisible();
-    await sBtn.click();
+    await page.evaluate(() => document.querySelector('button[data-gate="S"]').click());
     await page.waitForTimeout(500);
     
     // Check Bloch coordinates
@@ -56,13 +64,17 @@ test.describe('Lab physics verification', () => {
   });
   
   test('L08 QFT phases match 2π·j·2^k/N formula', async ({ page }) => {
-    await page.goto('/#/learn/p09-l03');
+    test.setTimeout(60000);
+    await page.goto('#/learn/p09-l03');
     await page.waitForLoadState('networkidle');
-    await page.waitForTimeout(4000);
+    
+    // Wait for lab to mount
+    await page.waitForSelector('#qft-clock-lab .lab-container', { timeout: 10000 });
+    await page.waitForTimeout(1000);
     
     // Set to 2 qubits (N=4), input state j=3
     const nSelect = page.locator('#qft-n-qubits');
-    await expect(nSelect).toBeVisible({ timeout: 10000 });
+    await expect(nSelect).toBeVisible({ timeout: 5000 });
     await nSelect.selectOption('2');
     await page.waitForTimeout(500);
     

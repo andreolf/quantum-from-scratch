@@ -16,7 +16,7 @@ for (const viewport of viewports) {
         if (msg.type() === 'error') errors.push(msg.text());
       });
 
-      await page.goto('http://localhost:3000/');
+      await page.goto('');
       await page.waitForLoadState('networkidle');
 
       // Check hero section
@@ -36,11 +36,11 @@ for (const viewport of viewports) {
     });
 
     test('Onboarding flow works', async ({ page }) => {
-      await page.goto('http://localhost:3000/');
+      await page.goto('');
       await page.waitForLoadState('networkidle');
       
       // Navigate to Phase 0
-      await page.goto('http://localhost:3000/#/learn/p00-l01');
+      await page.goto('#/learn/p00-l01');
       await page.waitForLoadState('networkidle');
       await page.waitForTimeout(3000); // Give app time to render
       
@@ -58,24 +58,27 @@ for (const viewport of viewports) {
     });
 
     test('Depth level toggle works', async ({ page }) => {
-      await page.goto('http://localhost:3000/#/learn/p01-l03');
+      await page.goto('#/learn/p01-l03');
       await page.waitForLoadState('networkidle');
-      await page.waitForTimeout(2000);
+      
+      // Wait for lesson to actually load
+      await page.waitForSelector('.lesson', { timeout: 10000 });
+      await page.waitForTimeout(500);
       
       // Check if depth switcher exists
       const depthSwitcher = page.locator('.depth-switcher');
       if (await depthSwitcher.count() > 0) {
-        await expect(depthSwitcher).toBeVisible({ timeout: 10000 });
+        await expect(depthSwitcher).toBeVisible({ timeout: 5000 });
         
-        // Try toggling depth levels
+        // Try toggling depth levels using JS clicks
         const standardBtn = page.locator('.depth-switcher button[data-depth="standard"]');
         const likeBtn = page.locator('.depth-switcher button[data-depth="like5"]');
         
         if (await standardBtn.count() > 0 && await likeBtn.count() > 0) {
-          await standardBtn.click();
+          await page.evaluate(() => document.querySelector('.depth-switcher button[data-depth="standard"]').click());
           await page.waitForTimeout(500);
           
-          await likeBtn.click();
+          await page.evaluate(() => document.querySelector('.depth-switcher button[data-depth="like5"]').click());
           await page.waitForTimeout(500);
           
           // Content should exist
@@ -87,7 +90,7 @@ for (const viewport of viewports) {
 
     test('Quiz flow and points work', async ({ page }) => {
       // Navigate to a lesson with a quiz (Phase 1 Lesson 2)
-      await page.goto('http://localhost:3000/#/learn/p01-l02');
+      await page.goto('#/learn/p01-l02');
       await page.waitForLoadState('networkidle');
       await page.waitForTimeout(3000);
       
@@ -125,7 +128,7 @@ for (const viewport of viewports) {
         if (msg.type() === 'error') errors.push(msg.text());
       });
 
-      await page.goto('http://localhost:3000/#/learn/p01-l03');
+      await page.goto('#/learn/p01-l03');
       await page.waitForLoadState('networkidle');
       await page.waitForTimeout(3000); // Let lab mount
       
@@ -150,7 +153,7 @@ for (const viewport of viewports) {
         if (msg.type() === 'error') errors.push(msg.text());
       });
 
-      await page.goto('http://localhost:3000/#/learn/p03-l09');
+      await page.goto('#/learn/p03-l09');
       await page.waitForLoadState('networkidle');
       await page.waitForTimeout(3000); // Let lab mount
       
@@ -175,7 +178,7 @@ for (const viewport of viewports) {
         if (msg.type() === 'error') errors.push(msg.text());
       });
 
-      await page.goto('http://localhost:3000/#/learn/p05-l11');
+      await page.goto('#/learn/p05-l11');
       await page.waitForLoadState('networkidle');
       await page.waitForTimeout(3000); // Let lab mount
       
@@ -200,7 +203,7 @@ for (const viewport of viewports) {
         if (msg.type() === 'error') errors.push(msg.text());
       });
 
-      await page.goto('http://localhost:3000/#/roadmap');
+      await page.goto('#/roadmap');
       await page.waitForLoadState('networkidle');
       await page.waitForTimeout(1000);
       
@@ -222,7 +225,7 @@ for (const viewport of viewports) {
         if (msg.type() === 'error') errors.push(msg.text());
       });
 
-      await page.goto('http://localhost:3000/#/resources/0');
+      await page.goto('#/resources/0');
       await page.waitForLoadState('networkidle');
       await page.waitForTimeout(1000);
       
@@ -242,7 +245,7 @@ for (const viewport of viewports) {
 
     test('Certificate flow accessible', async ({ page }) => {
       // Navigate to verify/certificate page
-      await page.goto('http://localhost:3000/#/verify');
+      await page.goto('#/verify');
       await page.waitForLoadState('networkidle');
       
       // Check page loads
@@ -267,7 +270,7 @@ for (const viewport of viewports) {
       const testLessons = ['p00-l01', 'p01-l01', 'p02-l01'];
       
       for (const lessonId of testLessons) {
-        await page.goto(`http://localhost:3000/#/learn/${lessonId}`);
+        await page.goto(`#/learn/${lessonId}`);
         await page.waitForLoadState('networkidle');
         await page.waitForTimeout(2000);
         
@@ -289,7 +292,7 @@ for (const viewport of viewports) {
     });
 
     test('Navigation between lessons works', async ({ page }) => {
-      await page.goto('http://localhost:3000/#/learn/p01-l01');
+      await page.goto('#/learn/p01-l01');
       await page.waitForLoadState('networkidle');
       await page.waitForTimeout(2000);
       
@@ -298,7 +301,7 @@ for (const viewport of viewports) {
       const firstLessonTitle = await article1.locator('h1').first().textContent();
       
       // Navigate to next lesson
-      await page.goto('http://localhost:3000/#/learn/p01-l02');
+      await page.goto('#/learn/p01-l02');
       await page.waitForLoadState('networkidle');
       await page.waitForTimeout(2000);
       

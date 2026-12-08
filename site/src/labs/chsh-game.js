@@ -61,11 +61,11 @@ export function mountCHSHLab(container, options = {}) {
       const x = Math.random() < 0.5 ? 0 : 1;
       const y = Math.random() < 0.5 ? 0 : 1;
       
-      // Optimal quantum strategy angles
-      // Alice: 0 for x=0, π/4 for x=1
-      // Bob: π/8 for y=0, -π/8 for y=1
-      const theta_a = x === 0 ? 0 : Math.PI / 4;
-      const theta_b = y === 0 ? Math.PI / 8 : -Math.PI / 8;
+      // Optimal quantum strategy angles for CHSH (achieves Tsirelson bound ~85.4%)
+      // Alice: 0 for x=0, π/2 for x=1
+      // Bob: π/4 for y=0, -π/4 for y=1
+      const theta_a = x === 0 ? 0 : Math.PI / 2;
+      const theta_b = y === 0 ? Math.PI / 4 : -Math.PI / 4;
       
       // For Bell state |Φ⁺⟩ = (|00⟩ + |11⟩)/√2
       // P(same outcome) = cos²((θ_A - θ_B)/2)

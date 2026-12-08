@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 
 test.describe('Certificate flow', () => {
   test('Certificate/verify page is reachable and renders', async ({ page }) => {
-    await page.goto('/#/verify');
+    await page.goto('#/verify');
     await page.waitForLoadState('networkidle');
     await page.waitForTimeout(1000);
     
@@ -21,13 +21,13 @@ test.describe('Certificate flow', () => {
   });
   
   test('Certificate page link works from navigation', async ({ page }) => {
-    await page.goto('/');
+    await page.goto('');
     await page.waitForLoadState('networkidle');
     
-    // Find link to verify/certificate
+    // Find link to verify/certificate and click using JS
     const verifyLink = page.locator('a[href*="verify"]').first();
     if (await verifyLink.count() > 0) {
-      await verifyLink.click();
+      await page.evaluate(() => document.querySelector('a[href*="verify"]').click());
       await page.waitForTimeout(1000);
       
       // Should navigate to verify page

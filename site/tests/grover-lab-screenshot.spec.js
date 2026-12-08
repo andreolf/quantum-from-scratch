@@ -4,11 +4,11 @@ test('Grover lab screenshot at 390px', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   
   // Navigate to lesson with Grover lab
-  await page.goto('http://localhost:5173/#/learn/p08-l03');
+  await page.goto('#/learn/p08-l03', { waitUntil: 'networkidle' });
   
-  // Wait for lab to mount
-  await page.waitForSelector('#grover-lab', { timeout: 10000 });
-  await page.waitForTimeout(500); // Let animations settle
+  // Wait for lab to actually mount (async import + mount)
+  await page.waitForSelector('.grover-lab', { timeout: 10000 });
+  await page.waitForTimeout(1000); // Let canvas render
   
   // Take screenshot of the lab
   const labElement = await page.locator('#grover-lab');
