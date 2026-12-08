@@ -51,7 +51,7 @@
         "False"
       ],
       "correct": 1,
-      "explanation": "False. Quantum computers use interference to make wrong answers cancel and correct answers amplify. It's not 'trying every answer'—it's manipulating probability amplitudes."
+      "explanation": "False. Quantum computers use interference to make wrong answers cancel and correct answers amplify. It's not 'trying every answer'-it's manipulating probability amplitudes."
     }
   ],
   "prev": "p00-l03",

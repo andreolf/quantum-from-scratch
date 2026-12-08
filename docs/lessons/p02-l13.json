@@ -41,7 +41,7 @@
         "No, it's entangled"
       ],
       "correct": 1,
-      "explanation": "No. Bell states are entangled—they don't factor into single-qubit states."
+      "explanation": "No. Bell states are entangled-they don't factor into single-qubit states."
     },
     {
       "question": "True or false: tensor product is written |a⟩⊗|b⟩ or |ab⟩ or |a⟩|b⟩.",

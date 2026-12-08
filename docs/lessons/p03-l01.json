@@ -51,7 +51,7 @@
         "False"
       ],
       "correct": 1,
-      "explanation": "False. A qubit is a superposition—a unit vector—until measurement collapses it. This is a common misconception (see Lesson 3.3)."
+      "explanation": "False. A qubit is a superposition-a unit vector-until measurement collapses it. This is a common misconception (see Lesson 3.3)."
     }
   ],
   "prev": "p02-l15",

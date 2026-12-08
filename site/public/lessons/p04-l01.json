@@ -22,7 +22,7 @@
         "Only Pauli gates"
       ],
       "correct": 0,
-      "explanation": "Yes. All gates are unitary. Measurement is not a gate—it's non-unitary and irreversible."
+      "explanation": "Yes. All gates are unitary. Measurement is not a gate-it's non-unitary and irreversible."
     },
     {
       "question": "What is U⁻¹ for a unitary matrix U?",

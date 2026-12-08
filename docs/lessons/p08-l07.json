@@ -37,7 +37,7 @@
       "question": "What did 3Blue1Brown clarify about Grover?",
       "options": [
         "Grover is exponential",
-        "Grover is not linear in the number of items checked—it's √N queries",
+        "Grover is not linear in the number of items checked-it's √N queries",
         "Grover doesn't work"
       ],
       "correct": 1,

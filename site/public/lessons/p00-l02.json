@@ -28,7 +28,7 @@
       "question": "Two qubit states with the same measurement probabilities P(0) and P(1) are:",
       "options": [
         "Always identical in every way",
-        "Not necessarily the same—they can interfere differently",
+        "Not necessarily the same-they can interfere differently",
         "Impossible to construct"
       ],
       "correct": 1,
@@ -38,11 +38,11 @@
       "question": "Why is 'the qubit is both 0 and 1' misleading?",
       "options": [
         "Qubits don't actually exist",
-        "The qubit isn't 0 or 1 until you measure it—it's in superposition",
+        "The qubit isn't 0 or 1 until you measure it-it's in superposition",
         "Measurement is optional in quantum computing"
       ],
       "correct": 1,
-      "explanation": "Before measurement, the qubit is in a quantum superposition described by amplitudes. It's not secretly one value or the other—measurement creates the definite outcome."
+      "explanation": "Before measurement, the qubit is in a quantum superposition described by amplitudes. It's not secretly one value or the other-measurement creates the definite outcome."
     },
     {
       "question": "How can you tell classical randomness apart from quantum superposition?",

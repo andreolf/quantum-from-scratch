@@ -38,7 +38,7 @@
       "question": "Why is T important for universal computation?",
       "options": [
         "It's fast",
-        "It's not in the Clifford group—needed with H for universality",
+        "It's not in the Clifford group-needed with H for universality",
         "It's easy to implement"
       ],
       "correct": 1,
