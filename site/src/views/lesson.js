@@ -74,13 +74,19 @@ marked.use({
   }
 });
 
-// Store cleanup functions for labs
+// Store cleanup functions for labs and abort controller
 let labCleanups = [];
+let lessonAbortController = null;
 
 export async function renderLesson(lessonId, container) {
-  // Clean up any existing labs before re-rendering
+  // Clean up any existing labs and listeners before re-rendering
   labCleanups.forEach(cleanup => cleanup());
   labCleanups = [];
+  
+  if (lessonAbortController) {
+    lessonAbortController.abort();
+  }
+  lessonAbortController = new AbortController();
   
   try {
     const lesson = await fetchLesson(lessonId);
@@ -207,7 +213,7 @@ export async function renderLesson(lessonId, container) {
             lessonBody.scrollIntoView({ block: 'start', behavior: 'smooth' });
           }
         });
-      });
+      }, { signal: lessonAbortController.signal });
     });
     
     renderMath(container);
@@ -239,4 +245,9 @@ function renderMath(container) {
 export function cleanupLesson() {
   labCleanups.forEach(cleanup => cleanup());
   labCleanups = [];
+  
+  if (lessonAbortController) {
+    lessonAbortController.abort();
+    lessonAbortController = null;
+  }
 }

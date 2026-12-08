@@ -58,6 +58,9 @@ export function mountPhasorLab(container) {
   // Phasor arrow
   const arrowGroup = new THREE.Group();
   scene.add(arrowGroup);
+  
+  const abortController = new AbortController();
+  let rafId = null;
 
   function updatePhasor() {
     const theta = parseFloat(angleSlider.value);
@@ -80,13 +83,13 @@ export function mountPhasorLab(container) {
     arrowGroup.add(arrow);
   }
 
-  angleSlider.addEventListener('input', updatePhasor);
-  magSlider.addEventListener('input', updatePhasor);
+  angleSlider.addEventListener('input', updatePhasor, { signal: abortController.signal });
+  magSlider.addEventListener('input', updatePhasor, { signal: abortController.signal });
   
   updatePhasor();
   
   function animate() {
-    requestAnimationFrame(animate);
+    rafId = requestAnimationFrame(animate);
     renderer.render(scene, camera);
   }
   animate();
@@ -102,7 +105,22 @@ export function mountPhasorLab(container) {
   resizeObserver.observe(canvas);
   
   return () => {
+    if (rafId) cancelAnimationFrame(rafId);
+    abortController.abort();
     resizeObserver.disconnect();
+    
+    // Dispose geometries and materials
+    scene.traverse((object) => {
+      if (object.geometry) object.geometry.dispose();
+      if (object.material) {
+        if (Array.isArray(object.material)) {
+          object.material.forEach(mat => mat.dispose());
+        } else {
+          object.material.dispose();
+        }
+      }
+    });
+    
     renderer.dispose();
   };
 }

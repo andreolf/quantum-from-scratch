@@ -176,14 +176,19 @@ async function route() {
   });
 }
 
-window.addEventListener('hashchange', () => {
+// Deduplicate router calls (hashchange and popstate can both fire)
+let routeDebounceTimer = null;
+function scheduleRoute() {
+  if (routeDebounceTimer) clearTimeout(routeDebounceTimer);
   isRouting = true;
-  route();
-});
-window.addEventListener('popstate', () => {
-  isRouting = true;
-  route();
-});
+  routeDebounceTimer = setTimeout(() => {
+    routeDebounceTimer = null;
+    route();
+  }, 0);
+}
+
+window.addEventListener('hashchange', scheduleRoute);
+window.addEventListener('popstate', scheduleRoute);
 
 window.addEventListener('load', () => {
   // Initialize key on first load if missing

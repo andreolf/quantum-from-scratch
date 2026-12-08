@@ -322,10 +322,12 @@ export function mountBlochLab(container) {
     updateDisplay();
   }
 
+  const abortController = new AbortController();
+  
   container.querySelectorAll('.gate-btn').forEach(btn => {
     btn.addEventListener('click', () => {
       applyGate(btn.getAttribute('data-gate'));
-    });
+    }, { signal: abortController.signal });
   });
 
   // Mouse rotation
@@ -335,7 +337,7 @@ export function mountBlochLab(container) {
   canvas.addEventListener('mousedown', (e) => {
     isDragging = true;
     previousMousePosition = { x: e.clientX, y: e.clientY };
-  });
+  }, { signal: abortController.signal });
 
   canvas.addEventListener('mousemove', (e) => {
     if (isDragging) {
@@ -350,11 +352,11 @@ export function mountBlochLab(container) {
       
       previousMousePosition = { x: e.clientX, y: e.clientY };
     }
-  });
+  }, { signal: abortController.signal });
 
   canvas.addEventListener('mouseup', () => {
     isDragging = false;
-  });
+  }, { signal: abortController.signal });
 
   // Touch support - only rotate on horizontal drags, allow vertical scrolling
   let touchStartPos = { x: 0, y: 0 };
@@ -371,7 +373,7 @@ export function mountBlochLab(container) {
         y: (e.touches[0].clientY + e.touches[1].clientY) / 2
       };
     }
-  });
+  }, { signal: abortController.signal });
 
   canvas.addEventListener('touchmove', (e) => {
     if (e.touches.length === 1) {
@@ -412,11 +414,11 @@ export function mountBlochLab(container) {
       previousMousePosition = { x: centerX, y: centerY };
       e.preventDefault();
     }
-  });
+  }, { signal: abortController.signal });
 
   canvas.addEventListener('touchend', () => {
     isDragging = false;
-  });
+  }, { signal: abortController.signal });
 
   updateDisplay();
   
@@ -483,11 +485,20 @@ export function mountBlochLab(container) {
   
   return () => {
     if (animationId) cancelAnimationFrame(animationId);
+    abortController.abort();
     resizeObserver.disconnect();
     
     // Dispose THREE.js resources
-    sphereGeometry.dispose();
-    sphereMaterial.dispose();
+    scene.traverse((object) => {
+      if (object.geometry) object.geometry.dispose();
+      if (object.material) {
+        if (Array.isArray(object.material)) {
+          object.material.forEach(mat => mat.dispose());
+        } else {
+          object.material.dispose();
+        }
+      }
+    });
     
     // Force WebGL context loss to free GPU memory
     const gl = renderer.getContext();

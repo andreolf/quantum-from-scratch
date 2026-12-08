@@ -10,6 +10,8 @@
   --gray-1: #1a1a1a;
   --gray-2: #2a2a2a;
   --gray-3: #3a3a3a;
+  --gray-4: #4a4a4a;
+  --gray-5: #5a5a5a;
 }
 
 * {
@@ -210,6 +212,28 @@ h1[tabindex="-1"]:focus {
 
 .btn-small:visited {
   color: var(--highlight);
+}
+
+@media (pointer: coarse) {
+  .btn, button {
+    min-height: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  
+  /* Stop hero sphere animation */
+  #hero-canvas canvas {
+    display: none;
+  }
 }
 
 .hero-facts {

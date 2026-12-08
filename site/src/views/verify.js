@@ -40,6 +40,30 @@ export async function renderVerify(container) {
   const urlPoints = params.get('points');
   
   if (urlName && urlCode && urlCompleted && urlPoints) {
+    // Validate data
+    const completed = parseInt(urlCompleted, 10);
+    const points = parseInt(urlPoints, 10);
+    const COURSE_MAX_LESSONS = 120;
+    const COURSE_MAX_POINTS = 1700; // 120 lessons * 10 + 10 phase tests * 50
+    
+    // Reject impossible values
+    if (completed < 0 || completed > COURSE_MAX_LESSONS || 
+        points < 0 || points > COURSE_MAX_POINTS ||
+        urlName.length === 0 || urlName.length > 100) {
+      container.innerHTML = `
+        <div class="wrap page-wrap">
+          <h1>✗ Invalid Data</h1>
+          <div class="verify-error">
+            <p>The completion data contains impossible values.</p>
+          </div>
+          <div style="margin-top: 2rem;">
+            <a href="#/verify" class="btn btn-quiet">Verify Another Certificate</a>
+          </div>
+        </div>
+      `;
+      return;
+    }
+    
     // Verify shareable link
     const computedCode = await generateCodeFromData(urlName, urlCompleted, urlPoints);
     const safeName = escapeHtml(urlName);
@@ -47,11 +71,11 @@ export async function renderVerify(container) {
     if (computedCode === urlCode) {
       container.innerHTML = `
         <div class="wrap page-wrap">
-          <h1>✓ Verification Link Valid</h1>
+          <h1>Link Checksum Matches</h1>
           <div class="verify-success">
             <p><strong>${safeName}</strong></p>
-            <p>${urlCompleted} lessons completed • ${urlPoints} points earned</p>
-            <p class="cert-note"><small>This link shows the name and completion data the learner earned on their device. The code is a checksum of that data, verifying the link matches what was shared. It does not prove identity or prevent copying.</small></p>
+            <p>${urlCompleted} lessons completed • ${urlPoints} points</p>
+            <p class="cert-note"><small>The checksum shows this link wasn't edited by accident. It does not prove who completed the work or prevent copying. Anyone with this link can share it.</small></p>
           </div>
           <div style="margin-top: 2rem;">
             <a href="#/verify" class="btn btn-quiet">Verify Another Certificate</a>
@@ -62,9 +86,9 @@ export async function renderVerify(container) {
     } else {
       container.innerHTML = `
         <div class="wrap page-wrap">
-          <h1>✗ Verification Failed</h1>
+          <h1>✗ Checksum Mismatch</h1>
           <div class="verify-error">
-            <p>The code does not match the provided completion data. This link may have been tampered with.</p>
+            <p>The checksum does not match the provided data. This link may have been edited.</p>
           </div>
           <div style="margin-top: 2rem;">
             <a href="#/verify" class="btn btn-quiet">Verify Another Certificate</a>
