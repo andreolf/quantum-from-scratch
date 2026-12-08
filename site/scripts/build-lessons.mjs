@@ -1,0 +1,108 @@
+import fs from 'fs';
+import path from 'path';
+import { fileURLToPath } from 'url';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const lessonsDir = path.join(__dirname, '../../lessons');
+const outputDir = path.join(__dirname, '../src/generated/lessons');
+
+if (!fs.existsSync(outputDir)) {
+  fs.mkdirSync(outputDir, { recursive: true });
+}
+
+function buildLesson(lessonPath) {
+  const content = fs.readFileSync(lessonPath, 'utf-8');
+  const lines = content.split('\n');
+  
+  let lesson = {
+    title: '',
+    like5: '',
+    standard: '',
+    deeper: '',
+    quiz: [],
+    prev: null,
+    next: null
+  };
+  
+  let currentSection = null;
+  let buffer = [];
+  
+  for (const line of lines) {
+    if (line.startsWith('# ')) {
+      lesson.title = line.slice(2).trim();
+    } else if (line.startsWith('## Like I\'m 5')) {
+      if (currentSection && buffer.length) {
+        lesson[currentSection] = buffer.join('\n').trim();
+        buffer = [];
+      }
+      currentSection = 'like5';
+    } else if (line.startsWith('## Standard')) {
+      if (currentSection && buffer.length) {
+        lesson[currentSection] = buffer.join('\n').trim();
+        buffer = [];
+      }
+      currentSection = 'standard';
+    } else if (line.startsWith('## Go deeper')) {
+      if (currentSection && buffer.length) {
+        lesson[currentSection] = buffer.join('\n').trim();
+        buffer = [];
+      }
+      currentSection = 'deeper';
+    } else {
+      buffer.push(line);
+    }
+  }
+  
+  if (currentSection && buffer.length) {
+    lesson[currentSection] = buffer.join('\n').trim();
+  }
+  
+  return lesson;
+}
+
+function getAllLessons() {
+  const lessons = [];
+  
+  if (!fs.existsSync(lessonsDir)) {
+    console.log('No lessons directory found, skipping...');
+    return lessons;
+  }
+  
+  const files = fs.readdirSync(lessonsDir).filter(f => f.endsWith('.md')).sort();
+  
+  for (const file of files) {
+    const lessonPath = path.join(lessonsDir, file);
+    const lessonId = file.replace('.md', '');
+    const lesson = buildLesson(lessonPath);
+    lesson.id = lessonId;
+    lessons.push(lesson);
+  }
+  
+  for (let i = 0; i < lessons.length; i++) {
+    if (i > 0) lessons[i].prev = lessons[i - 1].id;
+    if (i < lessons.length - 1) lessons[i].next = lessons[i + 1].id;
+  }
+  
+  return lessons;
+}
+
+const lessons = getAllLessons();
+
+for (const lesson of lessons) {
+  const outputPath = path.join(outputDir, `${lesson.id}.json`);
+  fs.writeFileSync(outputPath, JSON.stringify(lesson, null, 2));
+}
+
+console.log(`Built ${lessons.length} lessons`);
+
+const indexPath = path.join(__dirname, '../src/generated/index.json');
+const index = {};
+for (const lesson of lessons) {
+  index[lesson.id] = {
+    title: lesson.title,
+    hasLike5: !!lesson.like5,
+    hasStandard: !!lesson.standard,
+    hasDeeper: !!lesson.deeper
+  };
+}
+fs.writeFileSync(indexPath, JSON.stringify(index, null, 2));

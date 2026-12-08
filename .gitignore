@@ -1,0 +1,9 @@
+node_modules/
+site/node_modules/
+.DS_Store
+*.log
+site/src/generated/
+playwright-report/
+test-results/
+.env
+.env.local
