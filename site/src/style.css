@@ -435,6 +435,30 @@ body {
   padding: 0;
 }
 
+.lesson-body table {
+  border-collapse: collapse;
+  margin: 1.5rem 0;
+  overflow-x: auto;
+  display: block;
+  max-width: 100%;
+}
+
+.lesson-body table th,
+.lesson-body table td {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--gray-2);
+  text-align: left;
+}
+
+.lesson-body table th {
+  background: var(--gray-1);
+  font-weight: 600;
+}
+
+.lesson-body table td .katex {
+  white-space: nowrap;
+}
+
 .lesson-nav {
   display: flex;
   justify-content: space-between;

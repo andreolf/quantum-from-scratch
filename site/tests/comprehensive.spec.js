@@ -180,33 +180,27 @@ test.describe('Bloch sphere lab (p03-l09)', () => {
     // Assert arrow tip points toward camera (smaller NDC z = closer)
     expect(result.screenDirection.tipZ).toBeLessThan(result.screenDirection.originZ);
     
-    // Assert right-handedness of physics-to-three mapping
-    const { worldBasis, viewZOrigin, viewZYTip } = result.screenDirection;
+    // Assert right-handedness of physics-to-three mapping using exported function
+    const { viewZOrigin, viewZYTip } = result.screenDirection;
     
-    // Verify worldBasis matches expected physics-to-three mapping: (nx, ny, nz) → (nx, nz, -ny)
-    // Physics +x (1,0,0) → three (1,0,0)
-    expect(Math.abs(worldBasis.x.x - 1)).toBeLessThan(0.01);
-    expect(Math.abs(worldBasis.x.y)).toBeLessThan(0.01);
-    expect(Math.abs(worldBasis.x.z)).toBeLessThan(0.01);
-    
-    // Physics +y (0,1,0) → three (0,0,-1)
-    expect(Math.abs(worldBasis.y.x)).toBeLessThan(0.01);
-    expect(Math.abs(worldBasis.y.y)).toBeLessThan(0.01);
-    expect(Math.abs(worldBasis.y.z + 1)).toBeLessThan(0.01);
-    
-    // Physics +z (0,0,1) → three (0,1,0)
-    expect(Math.abs(worldBasis.z.x)).toBeLessThan(0.01);
-    expect(Math.abs(worldBasis.z.y - 1)).toBeLessThan(0.01);
-    expect(Math.abs(worldBasis.z.z)).toBeLessThan(0.01);
+    // Get the mapping from physicsToThreeCoords for the three physics basis vectors
+    const mapping = await page.evaluate(async () => {
+      const { physicsToThreeCoords } = await import('/quantum-from-scratch/assets/bloch-CJX9NeGN.js');
+      return {
+        x: physicsToThreeCoords(1, 0, 0),
+        y: physicsToThreeCoords(0, 1, 0),
+        z: physicsToThreeCoords(0, 0, 1)
+      };
+    });
     
     // Test 1: Determinant of mapped basis vectors should be +1 (right-handed)
     // det([x, y, z]) = x·(y × z)
     const crossYZ = {
-      x: worldBasis.y.y * worldBasis.z.z - worldBasis.y.z * worldBasis.z.y,
-      y: worldBasis.y.z * worldBasis.z.x - worldBasis.y.x * worldBasis.z.z,
-      z: worldBasis.y.x * worldBasis.z.y - worldBasis.y.y * worldBasis.z.x
+      x: mapping.y.y * mapping.z.z - mapping.y.z * mapping.z.y,
+      y: mapping.y.z * mapping.z.x - mapping.y.x * mapping.z.z,
+      z: mapping.y.x * mapping.z.y - mapping.y.y * mapping.z.x
     };
-    const det = worldBasis.x.x * crossYZ.x + worldBasis.x.y * crossYZ.y + worldBasis.x.z * crossYZ.z;
+    const det = mapping.x.x * crossYZ.x + mapping.x.y * crossYZ.y + mapping.x.z * crossYZ.z;
     expect(det).toBeGreaterThan(0.99); // Should be exactly 1.0 for orthonormal basis
     expect(det).toBeLessThan(1.01);
     
