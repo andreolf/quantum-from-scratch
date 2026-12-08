@@ -254,8 +254,10 @@ export function mountDecoherenceLab(container) {
     stateDisplay.textContent = `${alphaStr}|0⟩ + ${betaStr}|1⟩`;
   }
 
+  let rafId = null;
+  
   function animate() {
-    requestAnimationFrame(animate);
+    rafId = requestAnimationFrame(animate);
     
     if (decaying) {
       const dt = 2; // μs per frame
@@ -276,6 +278,15 @@ export function mountDecoherenceLab(container) {
 
   updateDisplay();
   animate();
+  
+  // Return cleanup function to stop animation loop
+  return () => {
+    if (rafId !== null) {
+      cancelAnimationFrame(rafId);
+      rafId = null;
+    }
+    renderer.dispose();
+  };
 }
 
 // Simple complex number helper

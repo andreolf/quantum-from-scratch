@@ -174,8 +174,10 @@ export function mountDilutionFridgeLab(container) {
   });
 
   // Animation loop
+  let rafId = null;
+  
   function animate() {
-    requestAnimationFrame(animate);
+    rafId = requestAnimationFrame(animate);
 
     // Smooth explode/collapse animation
     stageMeshes.forEach((mesh, idx) => {
@@ -205,4 +207,14 @@ export function mountDilutionFridgeLab(container) {
 
   updateStageInfo();
   animate();
+  
+  // Return cleanup function to stop animation loop
+  return () => {
+    if (rafId !== null) {
+      cancelAnimationFrame(rafId);
+      rafId = null;
+    }
+    resizeObserver.disconnect();
+    renderer.dispose();
+  };
 }

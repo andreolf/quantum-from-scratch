@@ -214,8 +214,10 @@ export function mountIonTrapLab(container) {
   });
 
   // Animation loop
+  let rafId = null;
+  
   function animate() {
-    requestAnimationFrame(animate);
+    rafId = requestAnimationFrame(animate);
 
     // Gentle oscillation for ions
     if (mode === 'ions') {
@@ -246,4 +248,14 @@ export function mountIonTrapLab(container) {
   resizeObserver.observe(canvas);
 
   animate();
+  
+  // Return cleanup function to stop animation loop
+  return () => {
+    if (rafId !== null) {
+      cancelAnimationFrame(rafId);
+      rafId = null;
+    }
+    resizeObserver.disconnect();
+    renderer.dispose();
+  };
 }
