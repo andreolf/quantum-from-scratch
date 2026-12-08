@@ -6,11 +6,24 @@ import { test, expect } from '@playwright/test';
  * at every depth level (Standard, Like I'm 5, Go deeper) and viewport (1280, 390).
  */
 
+// All lessons with labs (R1 + R2)
 const testCases = [
+  { lesson: 'p01-l03', lab: 'phasor-playground-lab', name: 'Phasor playground' },
   { lesson: 'p03-l09', lab: 'bloch-sphere-lab', name: 'Bloch sphere' },
+  { lesson: 'p04-l08', lab: 'circuit-builder-lab', name: 'Circuit builder' },
+  { lesson: 'p04-l11', lab: 'chsh-game-lab', name: 'CHSH game' },
+  { lesson: 'p05-l11', lab: 'teleportation-lab', name: 'Teleportation' },
   { lesson: 'p07-l02', lab: 'mach-zehnder-lab', name: 'Mach-Zehnder' },
+  { lesson: 'p08-l03', lab: 'grover-lab', name: 'Grover' },
+  { lesson: 'p08-l06', lab: 'qft-clock-lab', name: 'QFT clock' },
+  { lesson: 'p09-l03', lab: 'shor-15-lab', name: 'Shor N=15' },
+  { lesson: 'p09-l06', lab: 'decoherence-lab', name: 'Decoherence' },
   { lesson: 'p11-l06', lab: 'surface-code-lab', name: 'Surface code' },
-  { lesson: 'p12-l06', lab: 'ion-trap-lab', name: 'Ion trap' }
+  { lesson: 'p12-l03', lab: 'dilution-fridge-lab', name: 'Dilution fridge' },
+  { lesson: 'p12-l06', lab: 'ion-trap-lab', name: 'Ion trap' },
+  { lesson: 'p13-l05', lab: 'transpiler-viz-lab', name: 'Transpiler viz' },
+  { lesson: 'p14-l06', lab: 'crypto-toy-rsa-ecc-lab', name: 'RSA/ECC' },
+  { lesson: 'p14-l14', lab: 'crypto-lattice-lamport-lab', name: 'Lattice/Lamport' }
 ];
 
 const depths = ['standard', 'like5', 'deeper'];
@@ -58,52 +71,33 @@ for (const { lesson, lab, name } of testCases) {
           const labBox = await labDiv.boundingBox();
           expect(labBox).not.toBeNull();
           
-          // Find the closest preceding heading (h3 or h2)
-          const headingSelector = `#${lab} ~ h3:last-of-type, #${lab} ~ h2:last-of-type`;
-          
-          // Alternative: find heading that comes before the lab in DOM order
+          // Find the nearest preceding heading IN THE LESSON CONTENT (not page header)
           const headingAboveLab = await page.evaluate((labId) => {
             const labEl = document.getElementById(labId);
             if (!labEl) return null;
             
-            // Walk backwards through siblings to find the nearest h2 or h3
-            let current = labEl.previousElementSibling;
-            while (current) {
-              if (current.tagName === 'H2' || current.tagName === 'H3') {
-                return {
-                  text: current.textContent.trim(),
-                  top: current.getBoundingClientRect().top,
-                  id: current.id
-                };
+            // Find the lesson content container to stay within lesson boundaries
+            const lessonContent = labEl.closest('.lesson-body, .lesson-content, article, main') || document.body;
+            
+            // Get all h2/h3 headings before the lab within lesson content
+            const allHeadings = Array.from(lessonContent.querySelectorAll('h2, h3'));
+            const labIndex = Array.from(lessonContent.querySelectorAll('*')).indexOf(labEl);
+            
+            // Find the last heading that appears before the lab in DOM order
+            let nearestHeading = null;
+            for (const heading of allHeadings) {
+              const headingIndex = Array.from(lessonContent.querySelectorAll('*')).indexOf(heading);
+              if (headingIndex < labIndex) {
+                nearestHeading = heading;
               }
-              current = current.previousElementSibling;
             }
             
-            // If no sibling heading, check parent's previous siblings
-            let parent = labEl.parentElement;
-            while (parent && parent !== document.body) {
-              current = parent.previousElementSibling;
-              while (current) {
-                if (current.tagName === 'H2' || current.tagName === 'H3') {
-                  return {
-                    text: current.textContent.trim(),
-                    top: current.getBoundingClientRect().top,
-                    id: current.id
-                  };
-                }
-                // Check inside current element
-                const headers = current.querySelectorAll('h2, h3');
-                if (headers.length > 0) {
-                  const lastHeader = headers[headers.length - 1];
-                  return {
-                    text: lastHeader.textContent.trim(),
-                    top: lastHeader.getBoundingClientRect().top,
-                    id: lastHeader.id
-                  };
-                }
-                current = current.previousElementSibling;
-              }
-              parent = parent.parentElement;
+            if (nearestHeading) {
+              return {
+                text: nearestHeading.textContent.trim(),
+                top: nearestHeading.getBoundingClientRect().top,
+                id: nearestHeading.id || ''
+              };
             }
             
             return null;
@@ -120,7 +114,11 @@ for (const { lesson, lab, name } of testCases) {
           expect(distance).toBeLessThanOrEqual(300);
           
           // Log for debugging
-          console.log(`${lesson} ${depth} ${vpName}: heading="${headingAboveLab.text.substring(0, 40)}..." distance=${Math.round(distance)}px`);
+          console.log(`${lesson} ${depth} ${vpName}: heading="${headingAboveLab.text.substring(0, 50)}..." distance=${Math.round(distance)}px`);
+          
+          // Additional assertion: ensure exactly one instance of this lab in DOM
+          const labCount = await page.locator(`#${lab}`).count();
+          expect(labCount).toBe(1);
         });
       }
     });

@@ -115,8 +115,8 @@ function buildLessonRail(lessonId, lesson, container) {
   const phaseNum = phaseMatch ? parseInt(phaseMatch[1]) : 0;
   const lessonNum = phaseMatch ? parseInt(phaseMatch[2]) : 1;
   
-  // Phase lesson counts (from course-index.json)
-  const phaseLessonCounts = [0, 11, 15, 14, 12, 12, 13, 10, 11, 15, 10, 12, 14, 15, 18, 6];
+  // Phase lesson counts (from course structure)
+  const phaseLessonCounts = [7, 11, 15, 14, 12, 12, 13, 10, 11, 15, 10, 12, 14, 15, 18, 6];
   const totalInPhase = phaseLessonCounts[phaseNum] || 10;
   const points = store.get('totalPoints') || 0;
   
@@ -254,46 +254,7 @@ export async function renderLesson(lessonId, container) {
     const depthLevel = store.getDepthLevel();
     let content = lesson[depthLevel] || lesson.standard;
     
-    // Extract labs from all depths (usually only in standard)
-    const allDepths = [lesson.standard, lesson.like5, lesson.deeper].filter(Boolean);
-    const labMap = new Map(); // id -> html
-    for (const depthContent of allDepths) {
-      const labMatches = depthContent.matchAll(/<div[^>]*class="lab-embed"[^>]*id="([^"]+)"[^>]*>[\s\S]*?<\/div>/g);
-      for (const match of labMatches) {
-        const labId = match[1];
-        if (!labMap.has(labId)) {
-          labMap.set(labId, match[0]);
-        }
-      }
-    }
-    
-    // Inject labs into current depth if not already present
-    // Strategy: insert before "### Try it" or quiz marker, whichever comes first
-    for (const [labId, labHtml] of labMap) {
-      const hasLabInCurrentDepth = content.includes(`id="${labId}"`);
-      if (!hasLabInCurrentDepth) {
-        // Try to find insertion point, in order of preference:
-        // 1. Before "### Try it" heading
-        // 2. Before quiz marker
-        // 3. At the end
-        
-        const tryItMatch = content.match(/###\s+Try it/);
-        const quizMarkerIndex = content.indexOf('---QUIZ---');
-        
-        let insertPos = -1;
-        if (tryItMatch && tryItMatch.index !== undefined) {
-          insertPos = tryItMatch.index;
-        } else if (quizMarkerIndex > 0) {
-          insertPos = quizMarkerIndex;
-        }
-        
-        if (insertPos > 0) {
-          content = content.slice(0, insertPos) + '\n\n' + labHtml + '\n\n' + content.slice(insertPos);
-        } else {
-          content = content + '\n\n' + labHtml + '\n\n';
-        }
-      }
-    }
+    // No lab extraction/injection needed here - labs are already in the JSON from build-lessons.mjs
     
     const html = `
       <article class="lesson">
@@ -387,10 +348,11 @@ export async function renderLesson(lessonId, container) {
     // Add phase test button for last lesson of each phase
     const phaseLastLessons = {
       'p00-l07': 0, 'p01-l11': 1, 'p02-l15': 2, 'p03-l14': 3, 'p04-l12': 4,
-      'p05-l12': 5, 'p06-l13': 6, 'p07-l10': 7, 'p08-l11': 8, 'p09-l15': 9
+      'p05-l12': 5, 'p06-l13': 6, 'p07-l10': 7, 'p08-l11': 8, 'p09-l15': 9,
+      'p10-l10': 10, 'p11-l12': 11, 'p12-l14': 12, 'p13-l15': 13, 'p14-l18': 14, 'p15-l06': 15
     };
     
-    const phaseLessonCounts = [0, 11, 15, 14, 12, 12, 13, 10, 11, 15, 10, 12, 14, 15, 18, 6];
+    const phaseLessonCounts = [7, 11, 15, 14, 12, 12, 13, 10, 11, 15, 10, 12, 14, 15, 18, 6];
     
     if (phaseLastLessons[lessonId] !== undefined) {
       const phaseNum = phaseLastLessons[lessonId];

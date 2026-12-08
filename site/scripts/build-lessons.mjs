@@ -77,7 +77,8 @@ function buildLesson(lessonPath) {
   }
   
   // Extract labs from all sections and ensure they appear in every section
-  const labPattern = /<div[^>]*class="lab-embed"[^>]*id="([^"]+)"[^>]*>[\s\S]*?<\/div>/g;
+  // Match both old R1 format (<div id="xxx-lab"></div>) and new format (<div class="lab-embed" id="xxx-lab">...</div>)
+  const labPattern = /<div[^>]*id="([^"]*-lab)"[^>]*>(?:[\s\S]*?<\/div>)?/g;
   const allLabsMap = new Map(); // labId -> labHtml
   
   ['standard', 'like5', 'deeper'].forEach(section => {
@@ -92,13 +93,33 @@ function buildLesson(lessonPath) {
     }
   });
   
-  // Inject missing labs into each section
+  // Inject missing labs into each section after first paragraph block
   ['like5', 'deeper'].forEach(section => {
     if (lesson[section]) {
       allLabsMap.forEach((labHtml, labId) => {
         if (!lesson[section].includes(`id="${labId}"`)) {
-          // Insert at the very beginning of the section to ensure within 300px at all viewports
-          lesson[section] = labHtml + '\n\n' + lesson[section];
+          // Split by double newline to find paragraph blocks
+          const paragraphs = lesson[section].split(/\n\n+/);
+          
+          // Find first non-heading paragraph
+          let insertAfterParagraph = 0;
+          for (let i = 0; i < paragraphs.length; i++) {
+            const para = paragraphs[i].trim();
+            if (para && !para.startsWith('#')) {
+              insertAfterParagraph = i;
+              break;
+            }
+          }
+          
+          // Insert after first paragraph
+          if (insertAfterParagraph >= 0 && paragraphs.length > 1) {
+            const before = paragraphs.slice(0, insertAfterParagraph + 1).join('\n\n');
+            const after = paragraphs.slice(insertAfterParagraph + 1).join('\n\n');
+            lesson[section] = before + '\n\n' + labHtml + '\n\n' + after;
+          } else {
+            // Fallback: insert at beginning
+            lesson[section] = labHtml + '\n\n' + lesson[section];
+          }
         }
       });
     }

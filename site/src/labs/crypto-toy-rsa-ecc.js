@@ -59,7 +59,7 @@ export function mountRSAECCLab(container) {
         <div class="crypto-section">
           <h3>Elliptic curve: y² = x³ + 2x + 3 (mod 97)</h3>
           <p>Tap to add point P to itself (scalar multiplication):</p>
-          <div class="crypto-status" id="ecc-status">P = (3, 6)</div>
+          <div class="crypto-status" id="ecc-status">P = (17, 10)</div>
           <div class="crypto-buttons">
             <button class="crypto-btn" id="ecc-double">2P</button>
             <button class="crypto-btn" id="ecc-add3">3P</button>
@@ -75,8 +75,8 @@ export function mountRSAECCLab(container) {
           <p>Given Q = kP, brute-force k by trying k = 1, 2, 3, ...</p>
           <div class="crypto-input-row">
             <label>Target Q (x, y):</label>
-            <input type="number" id="dlog-x" placeholder="x" value="88">
-            <input type="number" id="dlog-y" placeholder="y" value="51">
+            <input type="number" id="dlog-x" placeholder="x" value="1">
+            <input type="number" id="dlog-y" placeholder="y" value="43">
             <button class="crypto-btn" id="dlog-btn">Find k</button>
           </div>
           <div class="crypto-result" id="dlog-result"></div>
@@ -94,7 +94,7 @@ export function mountRSAECCLab(container) {
   container.innerHTML = html;
   
   let rsaState = { p: null, q: null, N: null, e: 17, d: null, phi: null, ciphertext: null };
-  let eccState = { x: 3, y: 6, k: 1 };
+  let eccState = { x: 17, y: 10, k: 1 };
   
   // Tab switching
   container.querySelectorAll('.crypto-tab').forEach(tab => {
@@ -209,72 +209,106 @@ export function mountRSAECCLab(container) {
   }
   
   function eccMul(P, k) {
+    if (k === 0) return null;
     let R = null;
     for (let i = 0; i < k; i++) {
       R = eccAdd(R, P);
+      // If we hit point at infinity before completing k additions
+      if (R === null && i < k - 1) {
+        return null;
+      }
     }
     return R;
   }
   
+  const basePoint = { x: 17, y: 10 }; // Generator point with order 50
+  
   container.querySelector('#ecc-double').addEventListener('click', () => {
     eccState.k = 2;
-    const Q = eccMul({ x: 3, y: 6 }, 2);
-    eccState.x = Q.x;
-    eccState.y = Q.y;
-    container.querySelector('#ecc-status').textContent = `2P = (${Q.x}, ${Q.y})`;
-    container.querySelector('#ecc-result').innerHTML = '';
+    const Q = eccMul(basePoint, 2);
+    if (Q) {
+      eccState.x = Q.x;
+      eccState.y = Q.y;
+      container.querySelector('#ecc-status').textContent = `2P = (${Q.x}, ${Q.y})`;
+      container.querySelector('#ecc-result').innerHTML = '';
+    } else {
+      container.querySelector('#ecc-status').textContent = `2P = O (point at infinity)`;
+      container.querySelector('#ecc-result').innerHTML = '<span class="crypto-error">Hit point at infinity</span>';
+    }
   });
   
   container.querySelector('#ecc-add3').addEventListener('click', () => {
     eccState.k = 3;
-    const Q = eccMul({ x: 3, y: 6 }, 3);
-    eccState.x = Q.x;
-    eccState.y = Q.y;
-    container.querySelector('#ecc-status').textContent = `3P = (${Q.x}, ${Q.y})`;
-    container.querySelector('#ecc-result').innerHTML = '';
+    const Q = eccMul(basePoint, 3);
+    if (Q) {
+      eccState.x = Q.x;
+      eccState.y = Q.y;
+      container.querySelector('#ecc-status').textContent = `3P = (${Q.x}, ${Q.y})`;
+      container.querySelector('#ecc-result').innerHTML = '';
+    } else {
+      container.querySelector('#ecc-status').textContent = `3P = O (point at infinity)`;
+      container.querySelector('#ecc-result').innerHTML = '<span class="crypto-error">Hit point at infinity</span>';
+    }
   });
   
   container.querySelector('#ecc-add5').addEventListener('click', () => {
     eccState.k = 5;
-    const Q = eccMul({ x: 3, y: 6 }, 5);
-    eccState.x = Q.x;
-    eccState.y = Q.y;
-    container.querySelector('#ecc-status').textContent = `5P = (${Q.x}, ${Q.y})`;
-    container.querySelector('#ecc-result').innerHTML = '';
+    const Q = eccMul(basePoint, 5);
+    if (Q) {
+      eccState.x = Q.x;
+      eccState.y = Q.y;
+      container.querySelector('#ecc-status').textContent = `5P = (${Q.x}, ${Q.y})`;
+      container.querySelector('#ecc-result').innerHTML = '';
+    } else {
+      container.querySelector('#ecc-status').textContent = `5P = O (point at infinity)`;
+      container.querySelector('#ecc-result').innerHTML = '<span class="crypto-error">Hit point at infinity</span>';
+    }
   });
   
   container.querySelector('#ecc-add13').addEventListener('click', () => {
     eccState.k = 13;
-    const Q = eccMul({ x: 3, y: 6 }, 13);
-    eccState.x = Q.x;
-    eccState.y = Q.y;
-    container.querySelector('#ecc-status').textContent = `13P = (${Q.x}, ${Q.y})`;
-    container.querySelector('#ecc-result').innerHTML = '';
+    const Q = eccMul(basePoint, 13);
+    if (Q) {
+      eccState.x = Q.x;
+      eccState.y = Q.y;
+      container.querySelector('#ecc-status').textContent = `13P = (${Q.x}, ${Q.y})`;
+      container.querySelector('#ecc-result').innerHTML = '';
+    } else {
+      container.querySelector('#ecc-status').textContent = `13P = O (point at infinity)`;
+      container.querySelector('#ecc-result').innerHTML = '<span class="crypto-error">Hit point at infinity</span>';
+    }
   });
   
   container.querySelector('#ecc-reset').addEventListener('click', () => {
-    eccState = { x: 3, y: 6, k: 1 };
-    container.querySelector('#ecc-status').textContent = 'P = (3, 6)';
+    eccState.k = 1;
+    eccState.x = 17;
+    eccState.y = 10;
+    container.querySelector('#ecc-status').textContent = `P = (17, 10)`;
     container.querySelector('#ecc-result').innerHTML = '';
   });
   
   // Discrete log
   container.querySelector('#dlog-btn').addEventListener('click', () => {
-    const targetX = parseInt(container.querySelector('#dlog-x').value);
-    const targetY = parseInt(container.querySelector('#dlog-y').value);
-    const P = { x: 3, y: 6 };
+    const targetX = parseInt(container.querySelector('#dlog-x').value, 10);
+    const targetY = parseInt(container.querySelector('#dlog-y').value, 10);
     
-    const startTime = performance.now();
     for (let k = 1; k <= 100; k++) {
-      const Q = eccMul(P, k);
+      const Q = eccMul(basePoint, k);
       if (Q && Q.x === targetX && Q.y === targetY) {
-        const endTime = performance.now();
         container.querySelector('#dlog-result').innerHTML = `
-          <strong>Found!</strong> k = ${k} (tried ${k} values in ${(endTime - startTime).toFixed(1)} ms)
+          Found k = ${k}<br>
+          Verification: ${k}P = (${Q.x}, ${Q.y})<br>
+          <span style="color: #EEFF41;">Brute-force took ${k} additions</span>
         `;
         return;
       }
+      // If we hit infinity, the point can't be found beyond this
+      if (Q === null) {
+        container.querySelector('#dlog-result').innerHTML = `<span class="crypto-error">Generator has order ${k}, target not reachable</span>`;
+        return;
+      }
     }
+    
     container.querySelector('#dlog-result').innerHTML = `<span class="crypto-error">Not found in first 100 multiples</span>`;
   });
   

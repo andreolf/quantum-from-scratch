@@ -57,7 +57,7 @@ export function renderQuiz(container, questions, lessonId) {
           </button>
           <p class="skip-gate-note">
             Skipping means you won't earn points from Phase ${gate.phase}, 
-            but you can still complete it later. The skip doesn't affect your certificate.
+            but you can come back to it anytime. Skipped lessons still count toward your certificate when you complete them.
           </p>
         </div>`;
       }

@@ -58,10 +58,15 @@ export async function renderVerify(container) {
     
     const completed = parseInt(urlCompleted, 10);
     const points = parseInt(urlPoints, 10);
-    const COURSE_MAX_LESSONS = 120;
-    const COURSE_MAX_POINTS = 2750; // 195 lessons * 10 + 16 phase tests * 50
+    
+    // Derive from course structure: [7, 11, 15, 14, 12, 12, 13, 10, 11, 15, 10, 12, 14, 15, 18, 6]
+    const phaseLessonCounts = [7, 11, 15, 14, 12, 12, 13, 10, 11, 15, 10, 12, 14, 15, 18, 6];
+    const COURSE_MAX_LESSONS = phaseLessonCounts.reduce((sum, count) => sum + count, 0);
+    const NUM_PHASES = phaseLessonCounts.length;
     const MAX_POINTS_PER_LESSON = 10;
-    const MAX_PHASE_TEST_POINTS = 500; // 10 phase tests * 50
+    const PHASE_TEST_POINTS = 50;
+    const MAX_PHASE_TEST_POINTS = NUM_PHASES * PHASE_TEST_POINTS;
+    const COURSE_MAX_POINTS = COURSE_MAX_LESSONS * MAX_POINTS_PER_LESSON + MAX_PHASE_TEST_POINTS;
     
     // Reject impossible values and inconsistent counts
     if (completed < 0 || completed > COURSE_MAX_LESSONS || 
