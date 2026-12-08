@@ -62,7 +62,11 @@ async function renderPhaseList(container) {
   const index = await loadCourseIndex();
   
   if (!index) {
-    container.innerHTML = '<p>Loading phases...</p>';
+    container.innerHTML = `
+      <p class="error-message">
+        Failed to load course data. Please refresh the page to try again.
+      </p>
+    `;
     return;
   }
   

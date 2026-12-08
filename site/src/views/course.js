@@ -11,7 +11,7 @@ export async function renderCourse(container) {
     <div class="wrap page-wrap">
       <h1>Course</h1>
       <p class="lede course-intro">All 10 phases and 120 lessons. Tap a phase to expand its lesson list.</p>
-      <div id="course-list" aria-live="polite" aria-atomic="false">Loading course data...</div>
+      <div id="course-list"><p class="course-loading" aria-live="polite" aria-atomic="true">Loading course data...</p></div>
     </div>
   `;
   
@@ -34,7 +34,7 @@ export async function renderCourse(container) {
         const isCompleted = completedLessons[lesson.id];
         return `
           <li class="course-lesson ${isCompleted ? 'completed' : ''}">
-            ${isCompleted ? '<span class="course-lesson-check" aria-label="completed">✓</span>' : ''}
+            ${isCompleted ? '<span class="course-lesson-check" role="img" aria-label="completed">✓</span>' : ''}
             <a href="#/learn/${escapeHtml(lesson.id)}">${escapeHtml(lesson.title)}</a>
           </li>
         `;
@@ -42,9 +42,9 @@ export async function renderCourse(container) {
       
       return `
         <div class="course-phase">
-          <button class="course-phase-header" aria-expanded="false" aria-controls="phase-${phase.id}-lessons" data-phase="${phase.id}">
-            <div class="course-phase-header-content">
-              <h2>Phase ${phase.id}: ${escapeHtml(phase.title)}</h2>
+          <h2 class="course-phase-heading">
+            <button class="course-phase-header" aria-expanded="false" aria-controls="phase-${phase.id}-lessons" data-phase="${phase.id}">
+              <span class="course-phase-title">Phase ${phase.id}: ${escapeHtml(phase.title)}</span>
               <p class="course-phase-desc">${escapeHtml(phase.desc)}</p>
               <div class="course-phase-meta">
                 <span>${phase.lessonCount} lessons</span>
@@ -56,8 +56,8 @@ export async function renderCourse(container) {
                   <path d="M4 6l4 4 4-4z"/>
                 </svg>
               </span>
-            </div>
-          </button>
+            </button>
+          </h2>
           <div class="course-phase-lessons" id="phase-${phase.id}-lessons" hidden>
             <ul class="course-lesson-list">
               ${lessonListHtml}
@@ -98,7 +98,7 @@ export async function renderCourse(container) {
   } catch (error) {
     console.error('Failed to load course index:', error);
     courseList.innerHTML = `
-      <p class="error-message" style="color: var(--coral); padding: 2rem; border: 2px solid var(--coral); border-radius: 0.5rem; background: rgba(255, 107, 129, 0.05);">
+      <p class="error-message">
         Failed to load course data. Please refresh the page to try again.
       </p>
     `;

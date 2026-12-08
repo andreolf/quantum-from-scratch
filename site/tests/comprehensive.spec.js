@@ -371,14 +371,18 @@ test.describe('Course page (#/course)', () => {
     const testLinks = page.locator('a[href^="#/test/p"]');
     await expect(testLinks).toHaveCount(10);
     
-    // Verify lesson titles match (sample check)
-    const sampleLessonIds = ['p00-l01', 'p02-l15', 'p05-l06', 'p08-l11', 'p09-l15'];
-    for (const lessonId of sampleLessonIds) {
-      const response = await fetch(`http://localhost:3002/quantum-from-scratch/lessons/${lessonId}.json`);
-      const data = await response.json();
-      const link = page.locator(`.course-lesson a[href="#/learn/${lessonId}"]`);
-      const displayedTitle = await link.textContent();
-      expect(displayedTitle.trim()).toBe(data.title);
+    // Verify ALL 120 lesson titles match the JSON files
+    const courseIndex = await page.evaluate(async () => {
+      const response = await fetch('course-index.json');
+      return await response.json();
+    });
+    
+    for (const phase of courseIndex.phases) {
+      for (const lesson of phase.lessons) {
+        const link = page.locator(`.course-lesson a[href="#/learn/${lesson.id}"]`);
+        const displayedTitle = await link.textContent();
+        expect(displayedTitle.trim()).toBe(lesson.title);
+      }
     }
     
     // Verify at most 3 requests for course data (1 for index, maybe 2 for home page)
@@ -483,9 +487,59 @@ test.describe('Course page responsive', () => {
     await page.locator('.course-phase-header').first().click();
     await page.waitForTimeout(200);
     
-    // Check lesson link height
-    const firstLesson = page.locator('.course-lesson').first();
-    const box = await firstLesson.boundingBox();
+    // Check lesson link <a> height
+    const firstLink = page.locator('.course-lesson a').first();
+    const box = await firstLink.boundingBox();
     expect(box.height).toBeGreaterThanOrEqual(44);
+  });
+});
+
+test.describe('Course page error handling', () => {
+  test('Shows visible error when course-index.json fails to load', async ({ page }) => {
+    // Block course-index.json
+    await page.route('**/course-index.json', route => route.abort());
+    
+    await page.goto('#/course');
+    await page.waitForLoadState('networkidle');
+    await page.waitForTimeout(1000);
+    
+    // Check that error message is visible
+    const errorMessage = page.locator('.error-message');
+    await expect(errorMessage).toBeVisible();
+    
+    // Verify error color is rgb(255, 107, 129)
+    const color = await errorMessage.evaluate(el => {
+      return window.getComputedStyle(el).color;
+    });
+    expect(color).toBe('rgb(255, 107, 129)');
+    
+    const borderColor = await errorMessage.evaluate(el => {
+      return window.getComputedStyle(el).borderTopColor;
+    });
+    expect(borderColor).toBe('rgb(255, 107, 129)');
+  });
+  
+  test('Home page shows visible error when course-index.json fails to load', async ({ page }) => {
+    // Block course-index.json
+    await page.route('**/course-index.json', route => route.abort());
+    
+    await page.goto('#/');
+    await page.waitForLoadState('networkidle');
+    await page.waitForTimeout(1000);
+    
+    // Check that error message is visible in phase grid
+    const errorMessage = page.locator('#phase-grid .error-message');
+    await expect(errorMessage).toBeVisible();
+    
+    // Verify error color is rgb(255, 107, 129)
+    const color = await errorMessage.evaluate(el => {
+      return window.getComputedStyle(el).color;
+    });
+    expect(color).toBe('rgb(255, 107, 129)');
+    
+    const borderColor = await errorMessage.evaluate(el => {
+      return window.getComputedStyle(el).borderTopColor;
+    });
+    expect(borderColor).toBe('rgb(255, 107, 129)');
   });
 });
