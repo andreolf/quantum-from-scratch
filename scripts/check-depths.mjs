@@ -7,7 +7,7 @@ import { fileURLToPath } from 'url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const lessonsDir = path.join(__dirname, '../lessons');
 
-const PHASES_TO_CHECK = [9, 10, 11, 12, 14, 15]; // Exclude Phase 13 as requested
+const PHASES_TO_CHECK = [9, 10, 11, 12, 13, 14, 15];
 
 function checkLesson(filePath) {
   const content = fs.readFileSync(filePath, 'utf-8');
@@ -103,7 +103,7 @@ function main() {
     
     process.exit(1);
   } else {
-    console.log('✓ All lessons in phases 9-12, 14-15 have non-empty depth sections');
+    console.log('✓ All lessons in phases 9-15 (195 total) have non-empty depth sections');
   }
 }
 
