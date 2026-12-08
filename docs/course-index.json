@@ -84,7 +84,7 @@
         },
         {
           "id": "p01-l11",
-          "title": "Practice set"
+          "title": "Practice set: Complex numbers"
         }
       ]
     },
@@ -216,7 +216,7 @@
         },
         {
           "id": "p03-l14",
-          "title": "Practice set"
+          "title": "Practice set: One qubit"
         }
       ]
     },
@@ -272,7 +272,7 @@
         },
         {
           "id": "p04-l12",
-          "title": "Practice set"
+          "title": "Practice set: Single-qubit gates"
         }
       ]
     },
@@ -328,7 +328,7 @@
         },
         {
           "id": "p05-l12",
-          "title": "Practice set"
+          "title": "Practice set: Many qubits and circuits"
         }
       ]
     },
@@ -388,7 +388,7 @@
         },
         {
           "id": "p06-l13",
-          "title": "Practice set"
+          "title": "Practice set: Entanglement"
         }
       ]
     },
@@ -436,7 +436,7 @@
         },
         {
           "id": "p07-l10",
-          "title": "Practice set"
+          "title": "Practice set: Interference"
         }
       ]
     },
@@ -604,7 +604,7 @@
         },
         {
           "id": "p10-l10",
-          "title": "Practice set"
+          "title": "Practice set: Decoherence"
         }
       ]
     },
@@ -660,7 +660,7 @@
         },
         {
           "id": "p11-l12",
-          "title": "Practice set"
+          "title": "Practice set: Error correction"
         }
       ]
     },
@@ -724,7 +724,7 @@
         },
         {
           "id": "p12-l14",
-          "title": "Practice set"
+          "title": "Practice set: Quantum information"
         }
       ]
     },
@@ -792,7 +792,7 @@
         },
         {
           "id": "p13-l15",
-          "title": "Practice set"
+          "title": "Practice set: The quantum software stack"
         }
       ]
     },
@@ -872,7 +872,7 @@
         },
         {
           "id": "p14-l18",
-          "title": "Practice set"
+          "title": "Practice set: Post-quantum cryptography"
         }
       ]
     },
