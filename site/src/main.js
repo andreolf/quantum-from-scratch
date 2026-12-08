@@ -191,23 +191,18 @@ window.addEventListener('load', () => {
     history.replaceState({ key: crypto.randomUUID() }, '');
   }
   
-  // Handle skip link
+  // Handle skip link - no hash change, just focus and scroll
   const skipLink = document.getElementById('skip-link');
   if (skipLink) {
-    const handleSkip = () => {
-      window.location.hash = 'app';
-      requestAnimationFrame(() => {
-        const app = document.getElementById('app');
-        if (app) app.focus();
-      });
+    const handleSkip = (e) => {
+      e.preventDefault();
+      const app = document.getElementById('app');
+      if (app) {
+        app.scrollIntoView({ behavior: 'smooth' });
+        app.focus();
+      }
     };
     skipLink.addEventListener('click', handleSkip);
-    skipLink.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        handleSkip();
-      }
-    });
   }
   
   route();

@@ -215,16 +215,27 @@ test.describe('UX Regression Tests - Skip Link', () => {
     await page.waitForLoadState('networkidle');
     await page.waitForTimeout(1000);
     
-    // Press Tab to focus skip link
-    await page.keyboard.press('Tab');
-    await page.waitForTimeout(200);
+    const urlBefore = page.url();
+    
+    // Click the skip link (simulates keyboard activation)
+    const skipLink = page.locator('.skip');
+    await skipLink.focus();
+    await page.waitForTimeout(100);
+    
+    // Skip link should be visible on focus
+    const skipLinkVisible = await skipLink.evaluate((el) => {
+      const styles = window.getComputedStyle(el);
+      return styles.position === 'fixed' && el === document.activeElement;
+    });
+    expect(skipLinkVisible).toBe(true);
     
     // Press Enter
     await page.keyboard.press('Enter');
     await page.waitForTimeout(500);
     
-    // Should still be on the same lesson (hash changes to #app)
-    expect(page.url()).toContain('#app');
+    // Hash should be unchanged
+    const urlAfter = page.url();
+    expect(urlAfter).toBe(urlBefore);
     
     // #app (main) should be focused
     const appFocused = await page.evaluate(() => {
@@ -490,39 +501,54 @@ test.describe('UX Regression Tests - Course Expanded Phases', () => {
   test.use({ viewport: { width: 390, height: 844 }, hasTouch: true });
   
   test('course back restores expanded phases', async ({ page }) => {
+    test.setTimeout(45000);
     await page.goto('#/course');
-    await page.waitForLoadState('networkidle');
-    await page.waitForTimeout(1000);
+    await page.waitForSelector('.course-phase-header', { state: 'visible', timeout: 10000 });
+    await page.waitForTimeout(500);
     
     // Expand phase 5
     const phase5Header = page.locator('.course-phase-header[data-phase="5"]');
     await phase5Header.click();
-    await page.waitForTimeout(500);
+    await page.waitForSelector('#phase-5-lessons:not([hidden])', { state: 'visible' });
     
     // Expand phase 6
     const phase6Header = page.locator('.course-phase-header[data-phase="6"]');
     await phase6Header.click();
-    await page.waitForTimeout(500);
+    await page.waitForSelector('#phase-6-lessons:not([hidden])', { state: 'visible' });
     
-    // Scroll down
+    // Scroll down and save position
     await page.evaluate(() => window.scrollTo(0, 2500));
     await page.waitForTimeout(500);
+    const scrollBefore = await page.evaluate(() => window.scrollY);
     
-    // Navigate to a lesson
-    const lessonLink = page.locator('.course-lesson a').first();
+    // Navigate to a lesson (from expanded phase 5)
+    const lessonLink = page.locator('#phase-5-lessons .course-lesson a').first();
+    await expect(lessonLink).toBeVisible();
     await lessonLink.click();
-    await page.waitForLoadState('networkidle');
-    await page.waitForTimeout(500);
+    await page.waitForSelector('.lesson-body', { state: 'visible', timeout: 10000 });
+    
+    // Check URL changed
+    const lessonURL = page.url();
+    expect(lessonURL).toContain('#/learn/');
     
     // Go back
     await page.goBack();
-    await page.waitForLoadState('networkidle');
-    await page.waitForTimeout(500);
+    
+    // Wait for URL to change back
+    await page.waitForFunction(() => window.location.hash.includes('/course'), { timeout: 10000 });
+    
+    // Wait for course list to load
+    await page.waitForSelector('#course-list', { state: 'visible', timeout: 10000 });
+    await page.waitForTimeout(1000);
     
     // Check that phases 5 and 6 are still expanded
     const phase5Expanded = await phase5Header.getAttribute('aria-expanded');
     const phase6Expanded = await phase6Header.getAttribute('aria-expanded');
     expect(phase5Expanded).toBe('true');
     expect(phase6Expanded).toBe('true');
+    
+    // Check scroll position restored within 50px
+    const scrollAfter = await page.evaluate(() => window.scrollY);
+    expect(Math.abs(scrollAfter - scrollBefore)).toBeLessThanOrEqual(50);
   });
 });
