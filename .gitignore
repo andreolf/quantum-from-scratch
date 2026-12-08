@@ -7,3 +7,5 @@ playwright-report/
 test-results/
 .env
 .env.local
+test-results/
+screenshots-review/
