@@ -13,8 +13,8 @@ const tests = {
     console.log('  Expected: (1/√2)(|0⟩ + |1⟩)');
     
     // Verify: should be ~0.707 for both amplitudes
-    const amp0 = Math.sqrt(sv.state[0].real**2 + sv.state[0].imag**2);
-    const amp1 = Math.sqrt(sv.state[1].real**2 + sv.state[1].imag**2);
+    const amp0 = sv.amps[0].norm();
+    const amp1 = sv.amps[1].norm();
     console.log(`  Amplitude |0⟩: ${amp0.toFixed(4)} (expect 0.7071)`);
     console.log(`  Amplitude |1⟩: ${amp1.toFixed(4)} (expect 0.7071)`);
   },
@@ -49,14 +49,12 @@ const tests = {
   
   'S² = Z': () => {
     const sv1 = new Statevector(1);
-    sv1.state[1].real = 1;
-    sv1.state[0].real = 0;
+    sv1.applyGate(Gates.X, [0]); // Set to |1⟩
     sv1.applyGate(Gates.S, [0]);
     sv1.applyGate(Gates.S, [0]);
     
     const sv2 = new Statevector(1);
-    sv2.state[1].real = 1;
-    sv2.state[0].real = 0;
+    sv2.applyGate(Gates.X, [0]); // Set to |1⟩
     sv2.applyGate(Gates.Z, [0]);
     
     console.log('✓ S²|1⟩ =', sv1.toString());
