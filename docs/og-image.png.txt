@@ -1,7 +1,0 @@
-# This should be a 1200x630 PNG image
-# Signal style: black background, #EEFF41 (highlighter yellow) text
-# Font: Archivo Bold
-# Text: "Quantum from Scratch"
-# 
-# To create: use a tool like ImageMagick or design software
-# For now, creating a placeholder
