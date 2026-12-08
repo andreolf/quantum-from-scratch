@@ -35,6 +35,34 @@ export function renderQuiz(container, questions, lessonId) {
         ${attempt.pointsEarned ? `<span class="points-earned">+${attempt.pointsEarned} points</span>` : ''}
       </div>
     </div>`;
+    
+    // Show skip gate for self-check lessons
+    const skipGates = {
+      'p01-l01': { phase: 1, nextLesson: 'p02-l01', phaseName: 'Phase 2 (Linear algebra)' },
+      'p02-l01': { phase: 2, nextLesson: 'p03-l01', phaseName: 'Phase 3 (Qubits)' }
+    };
+    
+    if (attempt.passed && skipGates[lessonId]) {
+      const gate = skipGates[lessonId];
+      const threshold = 0.75;
+      const scorePercent = attempt.score / questions.length;
+      
+      if (scorePercent >= threshold) {
+        html += `<div class="skip-gate">
+          <p class="skip-gate-message">
+            You scored ${Math.round(scorePercent * 100)}% on this self-check. 
+            You can skip to ${gate.phaseName} if you're already familiar with this material.
+          </p>
+          <button class="btn btn-primary skip-phase-btn" data-phase="${gate.phase}" data-next="${gate.nextLesson}">
+            Skip to ${gate.phaseName}
+          </button>
+          <p class="skip-gate-note">
+            Skipping means you won't earn points from Phase ${gate.phase}, 
+            but you can still complete it later. The skip doesn't affect your certificate.
+          </p>
+        </div>`;
+      }
+    }
   }
   
   questions.forEach((q, idx) => {
@@ -178,6 +206,20 @@ export function renderQuiz(container, questions, lessonId) {
           firstQuestion.scrollIntoView({ block: 'start', behavior: scrollBehavior() });
         }
       });
+    });
+  }
+  
+  const skipBtn = container.querySelector('.skip-phase-btn');
+  if (skipBtn) {
+    skipBtn.addEventListener('click', () => {
+      const phase = parseInt(skipBtn.dataset.phase);
+      const nextLesson = skipBtn.dataset.next;
+      
+      // Record the skip
+      store.skipPhase(phase, lessonId);
+      
+      // Navigate to next phase
+      window.location.hash = `#/learn/${nextLesson}`;
     });
   }
 }

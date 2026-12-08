@@ -19,6 +19,7 @@ export function renderRoadmap(container) {
   const progress = store.getProgress();
   const startLesson = findNextIncompleteLesson();
   const ctaText = progress.completed === 0 ? 'Start Phase 0' : 'Continue Learning';
+  const skippedPhases = store.get('skippedPhases') || {};
   
   container.innerHTML = `
     <div class="wrap page-wrap roadmap-page">
@@ -43,8 +44,9 @@ export function renderRoadmap(container) {
         
         <div class="roadmap-step">
           <div class="roadmap-week">Weeks 1–2</div>
-          <div class="roadmap-phase">
+          <div class="roadmap-phase ${skippedPhases[1] ? 'phase-skipped' : ''}">
             <h3>Phase 1: Complex Numbers</h3>
+            ${skippedPhases[1] ? '<p class="skip-badge">Skipped (self-check passed)</p>' : ''}
             <p>11 lessons</p>
             <p class="roadmap-desc">Polar form, Euler's formula, phases and the unit circle</p>
             <a href="#/learn/p01-l01" class="btn btn-small" style="margin-top: 0.5rem;">Start Phase 1</a>
@@ -53,8 +55,9 @@ export function renderRoadmap(container) {
         
         <div class="roadmap-step">
           <div class="roadmap-week">Week 3</div>
-          <div class="roadmap-phase">
+          <div class="roadmap-phase ${skippedPhases[2] ? 'phase-skipped' : ''}">
             <h3>Phase 2: Linear Algebra</h3>
+            ${skippedPhases[2] ? '<p class="skip-badge">Skipped (self-check passed)</p>' : ''}
             <p>15 lessons</p>
             <p class="roadmap-desc">Vectors, matrices, unitaries, Hermitians, tensor products, bra-ket</p>
             <a href="#/learn/p02-l01" class="btn btn-small" style="margin-top: 0.5rem;">Start Phase 2</a>

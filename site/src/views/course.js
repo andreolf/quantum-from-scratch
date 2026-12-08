@@ -26,9 +26,12 @@ export async function renderCourse(container) {
     const courseIndex = await response.json();
     const completedLessons = store.get('completedLessons') || {};
     
+    const skippedPhases = store.get('skippedPhases') || {};
+    
     const html = courseIndex.phases.map(phase => {
       const completedCount = phase.lessons.filter(l => completedLessons[l.id]).length;
       const phaseId = String(phase.id).padStart(2, '0');
+      const isSkipped = skippedPhases[phase.id];
       
       const lessonListHtml = phase.lessons.map(lesson => {
         const isCompleted = completedLessons[lesson.id];
@@ -48,7 +51,7 @@ export async function renderCourse(container) {
               <p class="course-phase-desc">${escapeHtml(phase.desc)}</p>
               <div class="course-phase-meta">
                 <span>${phase.lessonCount} lessons</span>
-                ${completedCount > 0 ? `<span>${completedCount} of ${phase.lessonCount} completed</span>` : ''}
+                ${isSkipped ? `<span class="phase-skipped">Skipped (self-check passed)</span>` : completedCount > 0 ? `<span>${completedCount} of ${phase.lessonCount} completed</span>` : ''}
               </div>
               <span class="course-phase-hint" aria-hidden="true">
                 <span class="toggle-text">Show lessons</span>

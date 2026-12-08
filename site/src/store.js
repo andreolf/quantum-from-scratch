@@ -40,7 +40,8 @@ class Store {
       totalPoints: 0,
       streak: 0,
       lastVisit: null,
-      certificates: []
+      certificates: [],
+      skippedPhases: {}
     };
   }
   
@@ -97,6 +98,18 @@ class Store {
   setDepthLevel(level) {
     this.data.depthLevel = level;
     this.save();
+  }
+  
+  skipPhase(phaseNum, lessonId) {
+    this.data.skippedPhases[phaseNum] = {
+      skippedAt: Date.now(),
+      selfCheckLesson: lessonId
+    };
+    this.save();
+  }
+  
+  isPhaseSkipped(phaseNum) {
+    return !!this.data.skippedPhases[phaseNum];
   }
   
   getDepthLevel() {
