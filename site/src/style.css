@@ -425,6 +425,8 @@ h1[tabindex="-1"]:focus {
 .lesson-head h1 {
   font-size: 2.5rem;
   margin-bottom: 1.5rem;
+  line-height: 1.1;
+  text-wrap: balance;
 }
 
 .depth-switcher {
