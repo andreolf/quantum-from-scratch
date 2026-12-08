@@ -27,11 +27,11 @@ export function renderQuiz(container, questions, lessonId) {
   let html = '<div class="quiz">';
   
   if (attempt && attempt.submitted) {
-    html += `<div class="quiz-result">
+    html += `<div class="quiz-result" role="status" tabindex="-1">
       <div class="quiz-score ${attempt.passed ? 'pass' : 'fail'}">
         Score: ${attempt.score}/${questions.length} 
         ${attempt.passed ? '✓ Passed' : '✗ Try again'}
-        ${attempt.pointsEarned ? `<span class="points-earned">+${attempt.pointsEarned} pts</span>` : ''}
+        ${attempt.pointsEarned ? `<span class="points-earned">+${attempt.pointsEarned} points</span>` : ''}
       </div>
     </div>`;
   }
@@ -48,8 +48,20 @@ export function renderQuiz(container, questions, lessonId) {
       const opt = q.options[originalIdx];
       const checked = attempt && attempt.answers[idx] === originalIdx ? 'checked' : '';
       const disabled = attempt && attempt.submitted ? 'disabled' : '';
+      
+      // Highlight correct answer if user answered wrong
+      let highlightClass = '';
+      if (attempt && attempt.submitted) {
+        const userAnswer = attempt.answers[idx];
+        if (originalIdx === q.correct && userAnswer !== q.correct) {
+          highlightClass = ' correct';
+        } else if (originalIdx === userAnswer && userAnswer !== q.correct) {
+          highlightClass = ' incorrect';
+        }
+      }
+      
       html += `
-        <label class="quiz-option">
+        <label class="quiz-option${highlightClass}">
           <input type="radio" name="q${idx}" value="${originalIdx}" ${checked} ${disabled} />
           <span>${opt}</span>
         </label>`;
@@ -118,6 +130,15 @@ export function renderQuiz(container, questions, lessonId) {
       }
       
       renderQuiz(container, questions, lessonId);
+      
+      // Scroll result into view and focus it
+      requestAnimationFrame(() => {
+        const result = container.querySelector('.quiz-result');
+        if (result) {
+          result.scrollIntoView({ block: 'start', behavior: 'smooth' });
+          result.focus({ preventScroll: true });
+        }
+      });
     });
   }
   
@@ -128,6 +149,14 @@ export function renderQuiz(container, questions, lessonId) {
       delete attempts[quizId];
       store.set('quizAttempts', attempts);
       renderQuiz(container, questions, lessonId);
+      
+      // Scroll to first question
+      requestAnimationFrame(() => {
+        const firstQuestion = container.querySelector('.quiz-question');
+        if (firstQuestion) {
+          firstQuestion.scrollIntoView({ block: 'start', behavior: 'smooth' });
+        }
+      });
     });
   }
 }
@@ -166,13 +195,30 @@ export function renderPhaseTest(container, phaseId, questions, title = null, des
     const tests = store.get('phaseTests') || {};
     const passedCount = Object.values(tests).filter(t => t.passed).length;
     const canUnlock = canUnlockCertificate();
+    const nextPhaseId = phaseId + 1;
+    const hasNextPhase = nextPhaseId <= 9;
+    const nextPhaseLesson = hasNextPhase ? `p${nextPhaseId.toString().padStart(2, '0')}-l01` : null;
+    
     const statusMsg = attempt.passed 
       ? (canUnlock ? '✓ Passed! Certificate unlocked.' : `✓ Passed! (${passedCount}/10 phase tests complete)`)
       : '✗ Not quite. Review the lessons and try again.';
     
-    html += `<div class="test-result ${attempt.passed ? 'pass' : 'fail'}">
+    let nextSteps = '';
+    if (attempt.passed) {
+      if (canUnlock) {
+        nextSteps = '<div style="margin-top: 1rem;"><a href="#/certificate" class="btn btn-primary">Get Your Certificate</a></div>';
+      } else if (nextPhaseLesson) {
+        nextSteps = `<div style="margin-top: 1rem;"><a href="#/learn/${nextPhaseLesson}" class="btn btn-primary">Start Phase ${nextPhaseId}</a></div>`;
+      }
+    } else {
+      const reviewLesson = `p${phaseId.toString().padStart(2, '0')}-l01`;
+      nextSteps = `<div style="margin-top: 1rem;"><a href="#/learn/${reviewLesson}" class="btn btn-quiet">Review Phase ${phaseId} Lessons</a></div>`;
+    }
+    
+    html += `<div class="test-result ${attempt.passed ? 'pass' : 'fail'}" role="status" tabindex="-1">
       <div class="test-score">Score: ${attempt.score}/${questions.length} (${pct}%)</div>
       <div class="${attempt.passed ? 'test-pass' : 'test-fail'}">${statusMsg}</div>
+      ${nextSteps}
     </div>`;
   }
   
@@ -228,20 +274,23 @@ export function renderPhaseTest(container, phaseId, questions, title = null, des
       
       const score = answers.filter((a, idx) => a === questions[idx].correct).length;
       const passed = score >= Math.ceil(questions.length * passThreshold);
-      const points = passed ? 50 : 0;
       
       const tests = store.get('phaseTests') || {};
+      const previouslyPassed = tests[testId]?.passed || false;
+      const points = (passed && !previouslyPassed) ? 50 : 0;
+      
       tests[testId] = { 
         answers, 
         score, 
         submitted: true, 
-        passed, 
+        passed: passed || previouslyPassed, // Keep pass if previously passed
+        bestScore: Math.max(score, tests[testId]?.bestScore || 0),
         timestamp: Date.now(),
         shuffleMap: attempt.shuffleMap 
       };
       store.set('phaseTests', tests);
       
-      if (passed) {
+      if (points > 0) {
         const data = store.data;
         data.totalPoints += points;
         store.save();
@@ -250,10 +299,19 @@ export function renderPhaseTest(container, phaseId, questions, title = null, des
       // Update points display immediately
       const pointsPill = document.querySelector('#pts-pill');
       if (pointsPill) {
-        pointsPill.textContent = `${store.data.totalPoints} pts`;
+        pointsPill.textContent = `${store.data.totalPoints} points`;
       }
       
       renderPhaseTest(container, phaseId, questions, title, description, passThreshold);
+      
+      // Scroll result into view and focus it
+      requestAnimationFrame(() => {
+        const result = container.querySelector('.test-result');
+        if (result) {
+          result.scrollIntoView({ block: 'start', behavior: 'smooth' });
+          result.focus({ preventScroll: true });
+        }
+      });
     });
   }
   
@@ -261,9 +319,30 @@ export function renderPhaseTest(container, phaseId, questions, title = null, des
   if (retakeBtn) {
     retakeBtn.addEventListener('click', () => {
       const tests = store.get('phaseTests') || {};
-      delete tests[testId];
-      store.set('phaseTests', tests);
+      
+      // Keep pass and bestScore, only clear answers and submitted state
+      if (tests[testId]) {
+        tests[testId] = {
+          ...tests[testId],
+          answers: undefined,
+          submitted: false,
+          shuffleMap: questions.map((q, idx) => {
+            const indices = q.options.map((_, i) => i);
+            return shuffle(indices);
+          })
+        };
+        store.set('phaseTests', tests);
+      }
+      
       renderPhaseTest(container, phaseId, questions, title, description, passThreshold);
+      
+      // Scroll to first question
+      requestAnimationFrame(() => {
+        const firstQuestion = container.querySelector('.test-question');
+        if (firstQuestion) {
+          firstQuestion.scrollIntoView({ block: 'start', behavior: 'smooth' });
+        }
+      });
     });
   }
 }

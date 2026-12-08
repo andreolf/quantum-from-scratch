@@ -101,8 +101,9 @@ export function mountBlochHero(container) {
 export function mountBlochLab(container) {
   container.innerHTML = `
     <div class="lab-container" style="max-width: 600px; margin: 2rem auto;">
-      <h3>Lab L02: Bloch Sphere</h3>
-      <div id="bloch-canvas" style="width: 100%; aspect-ratio: 1; background: #111; border-radius: 8px; position: relative; touch-action: none; max-height: 400px;"></div>
+      <h3>Interactive Bloch Sphere</h3>
+      <p style="font-size: 0.9rem; opacity: 0.8; margin: 0.5rem 0;">Drag sideways to rotate · Tap a gate to apply it</p>
+      <div id="bloch-canvas" style="width: 100%; aspect-ratio: 1; background: #111; border-radius: 8px; position: relative; touch-action: pan-y pinch-zoom; max-height: min(400px, 45vh);"></div>
       <div class="lab-controls" style="margin-top: 1rem; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem;">
         <button class="gate-btn" data-gate="X" style="min-height: 44px; padding: 0.5rem; background: #333; color: #EEFF41; border: 1px solid #555; border-radius: 4px; cursor: pointer; font-size: 1rem;">X</button>
         <button class="gate-btn" data-gate="Y" style="min-height: 44px; padding: 0.5rem; background: #333; color: #EEFF41; border: 1px solid #555; border-radius: 4px; cursor: pointer; font-size: 1rem;">Y</button>
@@ -355,26 +356,61 @@ export function mountBlochLab(container) {
     isDragging = false;
   });
 
-  // Touch support
+  // Touch support - only rotate on horizontal drags, allow vertical scrolling
+  let touchStartPos = { x: 0, y: 0 };
+  
   canvas.addEventListener('touchstart', (e) => {
     if (e.touches.length === 1) {
-      isDragging = true;
+      touchStartPos = { x: e.touches[0].clientX, y: e.touches[0].clientY };
       previousMousePosition = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+    } else if (e.touches.length === 2) {
+      // Two-finger touch can rotate in both directions
+      isDragging = true;
+      previousMousePosition = { 
+        x: (e.touches[0].clientX + e.touches[1].clientX) / 2,
+        y: (e.touches[0].clientY + e.touches[1].clientY) / 2
+      };
     }
   });
 
   canvas.addEventListener('touchmove', (e) => {
-    if (isDragging && e.touches.length === 1) {
+    if (e.touches.length === 1) {
+      const dx = e.touches[0].clientX - touchStartPos.x;
+      const dy = e.touches[0].clientY - touchStartPos.y;
+      
+      // Only start dragging if horizontal movement is dominant
+      if (!isDragging && Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 5) {
+        isDragging = true;
+        e.preventDefault();
+      }
+      
+      if (isDragging) {
+        const deltaMove = {
+          x: e.touches[0].clientX - previousMousePosition.x,
+          y: 0 // No vertical rotation on single touch
+        };
+        
+        camera.position.applyAxisAngle(new THREE.Vector3(0, 1, 0), deltaMove.x * 0.01);
+        camera.lookAt(0, 0, 0);
+        
+        previousMousePosition = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+        e.preventDefault();
+      }
+    } else if (e.touches.length === 2 && isDragging) {
+      const centerX = (e.touches[0].clientX + e.touches[1].clientX) / 2;
+      const centerY = (e.touches[0].clientY + e.touches[1].clientY) / 2;
+      
       const deltaMove = {
-        x: e.touches[0].clientX - previousMousePosition.x,
-        y: e.touches[0].clientY - previousMousePosition.y
+        x: centerX - previousMousePosition.x,
+        y: centerY - previousMousePosition.y
       };
       
       camera.position.applyAxisAngle(new THREE.Vector3(0, 1, 0), deltaMove.x * 0.01);
       camera.position.applyAxisAngle(new THREE.Vector3(1, 0, 0), deltaMove.y * 0.01);
       camera.lookAt(0, 0, 0);
       
-      previousMousePosition = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+      previousMousePosition = { x: centerX, y: centerY };
+      e.preventDefault();
     }
   });
 
@@ -384,8 +420,9 @@ export function mountBlochLab(container) {
 
   updateDisplay();
   
+  let animationId = null;
   function animate() {
-    requestAnimationFrame(animate);
+    animationId = requestAnimationFrame(animate);
     renderer.render(scene, camera);
   }
   animate();
@@ -445,7 +482,10 @@ export function mountBlochLab(container) {
   };
   
   return () => {
+    if (animationId) cancelAnimationFrame(animationId);
     resizeObserver.disconnect();
     renderer.dispose();
+    sphereGeometry.dispose();
+    sphereMaterial.dispose();
   };
 }

@@ -12,6 +12,21 @@ import { renderCertificate } from './certificate.js';
 import { showOnboarding } from './onboarding.js';
 import { renderPhaseTestView } from './views/phase-test.js';
 
+// Scroll restoration system
+history.scrollRestoration = 'manual';
+const getKey = () => history.state?.k;
+if (!getKey()) history.replaceState({ k: crypto.randomUUID() }, '');
+
+const scrollPositions = JSON.parse(sessionStorage.getItem('qfs-scroll') || '{}');
+
+window.addEventListener('scroll', () => {
+  const key = getKey();
+  if (key) {
+    scrollPositions[key] = window.scrollY;
+    sessionStorage.setItem('qfs-scroll', JSON.stringify(scrollPositions));
+  }
+}, { passive: true });
+
 function updateNav() {
   const path = location.hash.slice(1) || '/';
   document.querySelectorAll('[data-nav]').forEach(a => {
@@ -25,7 +40,17 @@ function updateNav() {
 }
 
 async function route() {
-  const path = location.hash.slice(1) || '/';
+  const hash = location.hash;
+  
+  // Ignore hashes that don't start with #/ (like skip links)
+  if (hash && !hash.startsWith('#/')) return;
+  
+  // Assign new key for new navigations
+  if (!getKey()) {
+    history.replaceState({ k: crypto.randomUUID() }, '');
+  }
+  
+  const path = hash.slice(1) || '/';
   const homeView = document.getElementById('view-home');
   const pageView = document.getElementById('view-page');
   
@@ -76,7 +101,19 @@ async function route() {
     renderHome();
   }
   
-  document.getElementById('app').focus();
+  // Restore scroll position or scroll to top
+  const savedPosition = scrollPositions[getKey()];
+  window.scrollTo(0, savedPosition ?? 0);
+  
+  // Focus h1 and set page title
+  const h1 = document.querySelector('#app h1:not([hidden])');
+  if (h1) {
+    h1.setAttribute('tabindex', '-1');
+    h1.focus({ preventScroll: true });
+    document.title = h1.textContent + ' · Quantum from Scratch';
+  } else {
+    document.title = 'Quantum from Scratch';
+  }
 }
 
 window.addEventListener('hashchange', route);
