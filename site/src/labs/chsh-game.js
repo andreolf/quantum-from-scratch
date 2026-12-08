@@ -1,4 +1,4 @@
-export function createCHSHGameLab(container, options = {}) {
+export function mountCHSHLab(container, options = {}) {
   const presentMode = new URLSearchParams(location.search).get('present') === '1';
   
   let classicalWins = 0;

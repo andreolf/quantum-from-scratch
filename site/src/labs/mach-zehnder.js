@@ -1,4 +1,4 @@
-export function createMachZehnderLab(container, options = {}) {
+export function mountMachZehnderLab(container, options = {}) {
   const presentMode = new URLSearchParams(location.search).get('present') === '1';
   
   container.innerHTML = `

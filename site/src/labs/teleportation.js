@@ -1,4 +1,4 @@
-export function createTeleportationLab(container, options = {}) {
+export function mountTeleportationLab(container, options = {}) {
   const presentMode = new URLSearchParams(location.search).get('present') === '1';
   
   let step = 0;

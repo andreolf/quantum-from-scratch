@@ -5,6 +5,9 @@ import { renderQuiz } from '../quiz.js';
 import { mountPhasorLab } from '../labs/phasor.js';
 import { mountBlochLab } from '../labs/bloch.js';
 import { mountCircuitBuilder } from '../labs/circuit.js';
+import { mountMachZehnderLab } from '../labs/mach-zehnder.js';
+import { mountCHSHLab } from '../labs/chsh-game.js';
+import { mountTeleportationLab } from '../labs/teleportation.js';
 
 // Lab registry: maps div IDs to mount functions
 // Add new labs here for automatic mounting (parallel PRs merge cleanly)
@@ -12,10 +15,10 @@ const LAB_REGISTRY = {
   'phasor-playground-lab': mountPhasorLab,
   'bloch-sphere-lab': mountBlochLab,
   'circuit-builder-lab': mountCircuitBuilder,
-  // Add future labs here:
-  // 'interference-lab': mountInterferenceLab,
-  // 'chsh-game-lab': mountCHSHLab,
-  // etc.
+  'mach-zehnder-lab': mountMachZehnderLab,
+  'chsh-game-lab': mountCHSHLab,
+  'teleportation-lab': mountTeleportationLab,
+  // Add future labs here as needed
 };
 
 marked.use({
