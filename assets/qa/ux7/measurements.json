@@ -1,0 +1,226 @@
+[
+  {
+    "testCase": "p01-l01-go-deeper",
+    "viewport": "1280x800",
+    "measurements": {
+      "viewportWidth": 1280,
+      "bodyLeft": 112,
+      "bodyRight": 832,
+      "bodyWidth": 720,
+      "railVisible": true,
+      "railLeft": 888,
+      "railRight": 1168,
+      "railWidth": 280,
+      "unionLeft": 112,
+      "unionRight": 1168,
+      "leftMargin": 112,
+      "rightMargin": 112,
+      "marginDiff": 0,
+      "railGap": 56
+    },
+    "checks": {
+      "leftMarginGte32": true,
+      "railGap56": true,
+      "centeredWithin8px": true,
+      "noEdgeTouching": true
+    },
+    "passed": true,
+    "screenshot": "/agent/repos/quantum-from-scratch/assets/qa/ux7/p01-l01-go-deeper-1280w.png"
+  },
+  {
+    "testCase": "p01-l01-go-deeper",
+    "viewport": "1440x900",
+    "measurements": {
+      "viewportWidth": 1440,
+      "bodyLeft": 192,
+      "bodyRight": 912,
+      "bodyWidth": 720,
+      "railVisible": true,
+      "railLeft": 968,
+      "railRight": 1248,
+      "railWidth": 280,
+      "unionLeft": 192,
+      "unionRight": 1248,
+      "leftMargin": 192,
+      "rightMargin": 192,
+      "marginDiff": 0,
+      "railGap": 56
+    },
+    "checks": {
+      "leftMarginGte32": true,
+      "railGap56": true,
+      "centeredWithin8px": true,
+      "noEdgeTouching": true
+    },
+    "passed": true,
+    "screenshot": "/agent/repos/quantum-from-scratch/assets/qa/ux7/p01-l01-go-deeper-1440w.png"
+  },
+  {
+    "testCase": "p01-l01-go-deeper",
+    "viewport": "1920x1080",
+    "measurements": {
+      "viewportWidth": 1920,
+      "bodyLeft": 432,
+      "bodyRight": 1152,
+      "bodyWidth": 720,
+      "railVisible": true,
+      "railLeft": 1208,
+      "railRight": 1488,
+      "railWidth": 280,
+      "unionLeft": 432,
+      "unionRight": 1488,
+      "leftMargin": 432,
+      "rightMargin": 432,
+      "marginDiff": 0,
+      "railGap": 56
+    },
+    "checks": {
+      "leftMarginGte32": true,
+      "railGap56": true,
+      "centeredWithin8px": true,
+      "noEdgeTouching": true
+    },
+    "passed": true,
+    "screenshot": "/agent/repos/quantum-from-scratch/assets/qa/ux7/p01-l01-go-deeper-1920w.png"
+  },
+  {
+    "testCase": "p01-l01-go-deeper",
+    "viewport": "1024x768",
+    "measurements": {
+      "viewportWidth": 1024,
+      "bodyLeft": 152,
+      "bodyRight": 872,
+      "bodyWidth": 720,
+      "railVisible": false,
+      "railLeft": null,
+      "railRight": null,
+      "railWidth": null,
+      "unionLeft": 152,
+      "unionRight": 872,
+      "leftMargin": 152,
+      "rightMargin": 152,
+      "marginDiff": 0,
+      "railGap": null
+    },
+    "checks": {
+      "leftMarginGte32": true,
+      "railGap56": true,
+      "centeredWithin8px": true,
+      "noEdgeTouching": true
+    },
+    "passed": true,
+    "screenshot": "/agent/repos/quantum-from-scratch/assets/qa/ux7/p01-l01-go-deeper-1024w.png"
+  },
+  {
+    "testCase": "p03-l09-standard",
+    "viewport": "1280x800",
+    "measurements": {
+      "viewportWidth": 1280,
+      "bodyLeft": 112,
+      "bodyRight": 832,
+      "bodyWidth": 720,
+      "railVisible": true,
+      "railLeft": 888,
+      "railRight": 1168,
+      "railWidth": 280,
+      "unionLeft": 112,
+      "unionRight": 1168,
+      "leftMargin": 112,
+      "rightMargin": 112,
+      "marginDiff": 0,
+      "railGap": 56
+    },
+    "checks": {
+      "leftMarginGte32": true,
+      "railGap56": true,
+      "centeredWithin8px": true,
+      "noEdgeTouching": true
+    },
+    "passed": true,
+    "screenshot": "/agent/repos/quantum-from-scratch/assets/qa/ux7/p03-l09-standard-1280w.png"
+  },
+  {
+    "testCase": "p03-l09-standard",
+    "viewport": "1440x900",
+    "measurements": {
+      "viewportWidth": 1440,
+      "bodyLeft": 192,
+      "bodyRight": 912,
+      "bodyWidth": 720,
+      "railVisible": true,
+      "railLeft": 968,
+      "railRight": 1248,
+      "railWidth": 280,
+      "unionLeft": 192,
+      "unionRight": 1248,
+      "leftMargin": 192,
+      "rightMargin": 192,
+      "marginDiff": 0,
+      "railGap": 56
+    },
+    "checks": {
+      "leftMarginGte32": true,
+      "railGap56": true,
+      "centeredWithin8px": true,
+      "noEdgeTouching": true
+    },
+    "passed": true,
+    "screenshot": "/agent/repos/quantum-from-scratch/assets/qa/ux7/p03-l09-standard-1440w.png"
+  },
+  {
+    "testCase": "p03-l09-standard",
+    "viewport": "1920x1080",
+    "measurements": {
+      "viewportWidth": 1920,
+      "bodyLeft": 432,
+      "bodyRight": 1152,
+      "bodyWidth": 720,
+      "railVisible": true,
+      "railLeft": 1208,
+      "railRight": 1488,
+      "railWidth": 280,
+      "unionLeft": 432,
+      "unionRight": 1488,
+      "leftMargin": 432,
+      "rightMargin": 432,
+      "marginDiff": 0,
+      "railGap": 56
+    },
+    "checks": {
+      "leftMarginGte32": true,
+      "railGap56": true,
+      "centeredWithin8px": true,
+      "noEdgeTouching": true
+    },
+    "passed": true,
+    "screenshot": "/agent/repos/quantum-from-scratch/assets/qa/ux7/p03-l09-standard-1920w.png"
+  },
+  {
+    "testCase": "p03-l09-standard",
+    "viewport": "1024x768",
+    "measurements": {
+      "viewportWidth": 1024,
+      "bodyLeft": 152,
+      "bodyRight": 872,
+      "bodyWidth": 720,
+      "railVisible": false,
+      "railLeft": null,
+      "railRight": null,
+      "railWidth": null,
+      "unionLeft": 152,
+      "unionRight": 872,
+      "leftMargin": 152,
+      "rightMargin": 152,
+      "marginDiff": 0,
+      "railGap": null
+    },
+    "checks": {
+      "leftMarginGte32": true,
+      "railGap56": true,
+      "centeredWithin8px": true,
+      "noEdgeTouching": true
+    },
+    "passed": true,
+    "screenshot": "/agent/repos/quantum-from-scratch/assets/qa/ux7/p03-l09-standard-1024w.png"
+  }
+]

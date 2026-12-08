@@ -51,7 +51,7 @@
         "False"
       ],
       "correct": 1,
-      "explanation": "False. |e^(iθ)| = 1, so multiplying by e^(iθ) only rotates—it doesn't change magnitude."
+      "explanation": "False. |e^(iθ)| = 1, so multiplying by e^(iθ) only rotates-it doesn't change magnitude."
     }
   ],
   "prev": "p01-l07",

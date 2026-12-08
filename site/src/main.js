@@ -1,8 +1,8 @@
 import './style.css';
 import { store } from './store.js';
 import { router } from './router.js';
-import { renderHome } from './views/home.js';
-import { renderLesson } from './views/lesson.js';
+import { renderHome, cleanupHome } from './views/home.js';
+import { renderLesson, cleanupLesson } from './views/lesson.js';
 import { renderCourse } from './views/course.js';
 import { renderRoadmap } from './views/roadmap.js';
 import { renderProgress } from './views/progress.js';
@@ -11,6 +11,49 @@ import { renderResources } from './views/resources.js';
 import { renderCertificate } from './certificate.js';
 import { showOnboarding } from './onboarding.js';
 import { renderPhaseTestView } from './views/phase-test.js';
+
+// Utility: Get scroll behavior based on user preference
+export function scrollBehavior() {
+  return window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+}
+
+// Scroll restoration system
+history.scrollRestoration = 'manual';
+
+// Persistent scroll position map
+const getScrollPositions = () => JSON.parse(sessionStorage.getItem('qfs-scroll') || '{}');
+const saveScrollPositions = (pos) => sessionStorage.setItem('qfs-scroll', JSON.stringify(pos));
+
+let pos = getScrollPositions();
+let currentKey = null;
+let isRouting = false;
+let rafId = null;
+
+// Throttled scroll saver with rAF
+function saveCurrentScroll() {
+  if (rafId) return;
+  rafId = requestAnimationFrame(() => {
+    if (!isRouting && currentKey) {
+      pos[currentKey] = window.scrollY;
+      saveScrollPositions(pos);
+    }
+    rafId = null;
+  });
+}
+
+window.addEventListener('scroll', saveCurrentScroll, { passive: true });
+window.addEventListener('pagehide', () => {
+  if (currentKey && !isRouting) {
+    pos[currentKey] = window.scrollY;
+    saveScrollPositions(pos);
+  }
+});
+window.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'hidden' && currentKey && !isRouting) {
+    pos[currentKey] = window.scrollY;
+    saveScrollPositions(pos);
+  }
+});
 
 function updateNav() {
   const path = location.hash.slice(1) || '/';
@@ -21,25 +64,68 @@ function updateNav() {
   
   const pts = store.get('totalPoints') || 0;
   const pill = document.getElementById('pts-pill');
-  if (pill) pill.textContent = `${pts} pts`;
+  if (pill) pill.textContent = `${pts} points`;
 }
 
 async function route() {
-  const path = location.hash.slice(1) || '/';
+  let hash = location.hash;
+  
+  // Redirect #/lesson/ to #/learn/ (replace history so Back doesn't bounce)
+  if (hash.startsWith('#/lesson/')) {
+    const lessonId = hash.replace('#/lesson/', '');
+    const newHash = `#/learn/${lessonId}`;
+    history.replaceState(history.state, '', newHash);
+    hash = newHash;
+  }
+  
+  // Ignore hashes that don't start with #/ (like skip links)
+  if (hash && !hash.startsWith('#/')) {
+    isRouting = false;
+    return;
+  }
+  
+  const path = hash.slice(1) || '/';
   const homeView = document.getElementById('view-home');
   const pageView = document.getElementById('view-page');
   
+  // Hide both views immediately to prevent flash and clamp scroll events
+  homeView.hidden = true;
+  pageView.hidden = true;
+  
+  // Clean up previous lesson if any
+  cleanupLesson();
+  
+  // Clean up home hero if leaving home
+  if (path !== '/' && path !== '') {
+    cleanupHome();
+  }
+  
   updateNav();
   
+  // Determine target scroll position: new navigation = 0, back/forward = saved position
+  let key = history.state?.key;
+  let target = 0;
+  
+  if (!key) {
+    // NEW navigation: create key and set target to 0
+    key = crypto.randomUUID();
+    history.replaceState({ ...history.state, key }, '');
+    target = 0;
+  } else {
+    // Back, forward, or reload: restore saved position
+    target = pos[key] ?? 0;
+  }
+  
+  // Render the new view
   if (path === '/' || path === '') {
     homeView.hidden = false;
-    pageView.hidden = true;
     renderHome();
   } else if (path.startsWith('/learn/')) {
-    homeView.hidden = true;
+    pageView.style.minHeight = '100vh';
     pageView.hidden = false;
     const lessonId = path.split('/')[2];
     await renderLesson(lessonId, pageView);
+    pageView.style.minHeight = '';
   } else if (path === '/course') {
     homeView.hidden = true;
     pageView.hidden = false;
@@ -52,14 +138,14 @@ async function route() {
     homeView.hidden = true;
     pageView.hidden = false;
     renderProgress(pageView);
-  } else if (path === '/verify') {
+  } else if (path.startsWith('/verify')) {
     homeView.hidden = true;
     pageView.hidden = false;
-    renderVerify(pageView);
+    await renderVerify(pageView);
   } else if (path === '/certificate') {
     homeView.hidden = true;
     pageView.hidden = false;
-    renderCertificate(pageView);
+    await renderCertificate(pageView);
   } else if (path.startsWith('/resources/')) {
     homeView.hidden = true;
     pageView.hidden = false;
@@ -76,11 +162,72 @@ async function route() {
     renderHome();
   }
   
-  document.getElementById('app').focus();
+  // Wait for content to settle
+  await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+  
+  // Apply target scroll position
+  window.scrollTo({ top: target, behavior: 'instant' });
+  
+  // Update currentKey and re-enable scroll listener
+  currentKey = key;
+  
+  // Focus h1 and set page title - use visible view
+  const visibleView = document.querySelector('#app .view:not([hidden])');
+  const h1 = visibleView?.querySelector('h1');
+  
+  if (h1 && h1.offsetParent !== null) {
+    h1.setAttribute('tabindex', '-1');
+    h1.focus({ preventScroll: true });
+    let title = h1.innerHTML.replace(/<br\s*\/?>/gi, ' ').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+    if (title !== 'Quantum from Scratch') {
+      document.title = title + ' · Quantum from Scratch';
+    } else {
+      document.title = 'Quantum from Scratch';
+    }
+  } else {
+    document.title = 'Quantum from Scratch';
+  }
+  
+  // Re-enable scroll listener on next frame
+  requestAnimationFrame(() => {
+    isRouting = false;
+  });
 }
 
-window.addEventListener('hashchange', route);
+// Deduplicate router calls (hashchange and popstate can both fire)
+let routeDebounceTimer = null;
+function scheduleRoute() {
+  if (routeDebounceTimer) clearTimeout(routeDebounceTimer);
+  isRouting = true;
+  routeDebounceTimer = setTimeout(() => {
+    routeDebounceTimer = null;
+    route();
+  }, 0);
+}
+
+window.addEventListener('hashchange', scheduleRoute);
+window.addEventListener('popstate', scheduleRoute);
+
 window.addEventListener('load', () => {
+  // Initialize key on first load if missing
+  if (!history.state?.key) {
+    history.replaceState({ key: crypto.randomUUID() }, '');
+  }
+  
+  // Handle skip link - no hash change, just focus and scroll
+  const skipLink = document.getElementById('skip-link');
+  if (skipLink) {
+    const handleSkip = (e) => {
+      e.preventDefault();
+      const app = document.getElementById('app');
+      if (app) {
+        app.scrollIntoView({ behavior: scrollBehavior() });
+        app.focus();
+      }
+    };
+    skipLink.addEventListener('click', handleSkip);
+  }
+  
   route();
   showOnboarding();
 });

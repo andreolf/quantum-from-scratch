@@ -31,7 +31,7 @@
         "False"
       ],
       "correct": 1,
-      "explanation": "False. This state is entangled — it cannot be factored as (qubit A) ⊗ (qubit B)."
+      "explanation": "False. This state is entangled - it cannot be factored as (qubit A) ⊗ (qubit B)."
     },
     {
       "question": "If a 2-qubit state has amplitude α for |00⟩, what's the probability of measuring |00⟩?",

@@ -8,10 +8,28 @@ class Store {
   load() {
     try {
       const json = localStorage.getItem(STORE_KEY);
-      return json ? JSON.parse(json) : this.getDefaults();
+      if (!json) return this.getDefaults();
+      
+      const parsed = JSON.parse(json);
+      // Deep merge with defaults to handle old/partial data
+      return this.deepMerge(this.getDefaults(), parsed);
     } catch {
       return this.getDefaults();
     }
+  }
+  
+  deepMerge(defaults, data) {
+    const result = { ...defaults };
+    for (const key in data) {
+      if (data[key] !== null && data[key] !== undefined) {
+        if (typeof data[key] === 'object' && !Array.isArray(data[key]) && typeof result[key] === 'object' && !Array.isArray(result[key])) {
+          result[key] = { ...result[key], ...data[key] };
+        } else {
+          result[key] = data[key];
+        }
+      }
+    }
+    return result;
   }
   
   getDefaults() {
@@ -22,7 +40,8 @@ class Store {
       totalPoints: 0,
       streak: 0,
       lastVisit: null,
-      certificates: []
+      certificates: [],
+      skippedPhases: {}
     };
   }
   
@@ -79,6 +98,18 @@ class Store {
   setDepthLevel(level) {
     this.data.depthLevel = level;
     this.save();
+  }
+  
+  skipPhase(phaseNum, lessonId) {
+    this.data.skippedPhases[phaseNum] = {
+      skippedAt: Date.now(),
+      selfCheckLesson: lessonId
+    };
+    this.save();
+  }
+  
+  isPhaseSkipped(phaseNum) {
+    return !!this.data.skippedPhases[phaseNum];
   }
   
   getDepthLevel() {

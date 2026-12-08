@@ -51,7 +51,7 @@
         "|000⟩"
       ],
       "correct": 0,
-      "explanation": "GHZ = (1/√2)(|000⟩ + |111⟩) — maximally entangled 3-qubit state."
+      "explanation": "GHZ = (1/√2)(|000⟩ + |111⟩) - maximally entangled 3-qubit state."
     }
   ],
   "prev": "p05-l10",

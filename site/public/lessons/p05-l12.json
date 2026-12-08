@@ -12,7 +12,7 @@
         "Measurement"
       ],
       "correct": 0,
-      "explanation": "(1/√2)(|01⟩ + |10⟩) is entangled — it cannot be factored."
+      "explanation": "(1/√2)(|01⟩ + |10⟩) is entangled - it cannot be factored."
     },
     {
       "question": "How do you build a Bell state?",

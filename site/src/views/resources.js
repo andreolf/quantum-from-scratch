@@ -87,7 +87,7 @@ export function renderResources(container, phaseId) {
     <div class="wrap page-wrap resources-page">
       <h1>Free Resources</h1>
       <h2>${data.title}</h2>
-      <p class="lede">Save this page — these resources complement the lessons and take you deeper.</p>
+      <p class="lede">Save this page: these resources complement the lessons and take you deeper.</p>
       
       <div class="resource-list">
         ${data.resources.map(r => `

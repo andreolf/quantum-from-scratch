@@ -1,11 +1,20 @@
 import { store } from './store.js';
 
-function generateVerificationCode() {
+async function generateVerificationCode(name, completed, points) {
+  const data = `${name}|${completed}|${points}`;
+  const encoder = new TextEncoder();
+  const dataBuffer = encoder.encode(data);
+  const hashBuffer = await crypto.subtle.digest('SHA-256', dataBuffer);
+  const hashArray = Array.from(new Uint8Array(hashBuffer));
+  const hashHex = hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+  
+  // Convert first 12 hex chars to base32-like code
   const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
   let code = '';
   for (let i = 0; i < 12; i++) {
-    if (i > 0 && i % 4 === 0) code += '-';
-    code += chars[Math.floor(Math.random() * chars.length)];
+    const val = parseInt(hashHex.substr(i * 2, 2), 16);
+    code += chars[val % chars.length];
+    if ((i + 1) % 4 === 0 && i < 11) code += '-';
   }
   return code;
 }
@@ -13,15 +22,18 @@ function generateVerificationCode() {
 export function canUnlockCertificate() {
   const { completed } = store.getProgress();
   const tests = store.get('phaseTests') || {};
-  const passedTests = Object.values(tests).filter(t => t.passed).length;
   
-  // Require all lessons + all 16 phase tests (00-15) + final exam
-  const totalLessonsRequired = store.data.manifest?.lessons?.length || 0;
-  const totalPhaseTestsRequired = 16; // Phases 00-15
+  // Count passed tests: phases 00-15 + final exam
+  const phaseTestsPassed = Object.entries(tests)
+    .filter(([id, t]) => id !== 'final-exam' && t.passed)
+    .length;
   const finalExamPassed = tests['final-exam']?.passed || false;
   
+  const totalLessonsRequired = store.data.manifest?.lessons?.length || 195;
+  
+  // Require all lessons + all 16 phase tests (00-15) + final exam
   return completed >= totalLessonsRequired && 
-         passedTests >= totalPhaseTestsRequired && 
+         phaseTestsPassed >= 16 && 
          finalExamPassed;
 }
 
@@ -35,20 +47,23 @@ export function getCertificate() {
   return null;
 }
 
-export function generateCertificate(learnerName) {
-  const code = generateVerificationCode();
+export async function generateCertificate(learnerName) {
+  const totalPoints = store.get('totalPoints');
   const { completed } = store.getProgress();
   const tests = store.get('phaseTests') || {};
-  const passedTests = Object.values(tests).filter(t => t.passed).length;
+  const phaseTestsPassed = Object.entries(tests)
+    .filter(([id, t]) => id !== 'final-exam' && t.passed)
+    .length;
   
+  const code = await generateVerificationCode(learnerName, completed, totalPoints);
   const cert = {
     code,
     learnerName,
     courseName: 'Quantum from Scratch - Complete',
     completedAt: Date.now(),
-    totalPoints: store.get('totalPoints'),
+    totalPoints,
     lessonsCompleted: completed,
-    phasesPassed: passedTests
+    phasesPassed: phaseTestsPassed
   };
   
   const certs = store.get('certificates') || [];
@@ -63,22 +78,46 @@ export function verifyCertificate(code) {
   return certs.find(c => c.code === code);
 }
 
-export function renderCertificate(container) {
+function findNextIncompleteLesson() {
+  const completedLessons = store.get('completedLessons') || {};
+  const manifest = store.data.manifest;
+  
+  if (manifest?.lessons) {
+    for (const lesson of manifest.lessons) {
+      if (!completedLessons[lesson.id]) {
+        return lesson.id;
+      }
+    }
+  }
+  
+  return 'p00-l01'; // Fallback
+}
+
+export async function renderCertificate(container) {
   if (!canUnlockCertificate()) {
-    const { completed } = store.getProgress();
+    const progress = store.getProgress();
     const tests = store.get('phaseTests') || {};
-    const passedTests = Object.values(tests).filter(t => t.passed).length;
-    const totalLessons = store.data.manifest?.lessons?.length || 0;
+    const phaseTestsPassed = Object.entries(tests)
+      .filter(([id, t]) => id !== 'final-exam' && t.passed)
+      .length;
     const finalExamPassed = tests['final-exam']?.passed || false;
+    const totalLessons = store.data.manifest?.lessons?.length || 195;
+    const nextLesson = findNextIncompleteLesson();
     
     container.innerHTML = `
-      <div class="cert-locked">
-        <h2>Certificate Not Yet Available</h2>
-        <p>Complete all requirements to unlock your certificate:</p>
-        <div class="cert-progress">
-          <div>Lessons: ${completed} / ${totalLessons}</div>
-          <div>Phase tests (00-15): ${passedTests} / 16 (80% required)</div>
-          <div>Final exam: ${finalExamPassed ? '✓ Passed' : '✗ Not passed'}</div>
+      <div class="wrap page-wrap">
+        <h1>Certificate Not Yet Available</h1>
+        <div class="cert-locked">
+          <p>Complete all requirements to unlock your certificate:</p>
+          <div class="cert-progress">
+            <div>Lessons: ${progress.completed} / ${totalLessons}</div>
+            <div>Phase tests (00-15): ${phaseTestsPassed} / 16 (80% required)</div>
+            <div>Final exam: ${finalExamPassed ? '✓ Passed' : '✗ Not passed'}</div>
+          </div>
+          <div style="margin-top: 2rem; display: flex; gap: 0.5rem; flex-wrap: wrap;">
+            <a href="#/progress" class="btn btn-primary">View Your Progress</a>
+            ${nextLesson ? `<a href="#/learn/${nextLesson}" class="btn btn-quiet">Continue Learning</a>` : ''}
+          </div>
         </div>
       </div>
     `;
@@ -90,24 +129,26 @@ export function renderCertificate(container) {
   if (!cert) {
     // Show name input form
     container.innerHTML = `
-      <div class="cert-form">
-        <h2>Generate Your Certificate</h2>
-        <p>You've completed all requirements! Enter your name to generate your certificate.</p>
-        <form id="cert-name-form">
-          <label for="learner-name">Your name (as it should appear on the certificate):</label>
-          <input type="text" id="learner-name" required minlength="2" maxlength="100" placeholder="Full Name" />
-          <button type="submit" class="btn btn-primary">Generate Certificate</button>
-        </form>
-        <p class="cert-storage-note"><small>Your certificate is stored locally in your browser. The verification code can be shared.</small></p>
+      <div class="wrap page-wrap">
+        <div class="cert-form">
+          <h1>Generate Your Certificate</h1>
+          <p>You've completed all requirements! Enter your name to generate your certificate.</p>
+          <form id="cert-name-form">
+            <label for="learner-name">Your name (as it should appear on the certificate):</label>
+            <input type="text" id="learner-name" required minlength="2" maxlength="100" placeholder="Full Name" autocomplete="name" style="font-size: 16px; min-height: 44px; padding: 0.75rem; border-radius: 0.5rem; border: 1px solid var(--gray-2); background: var(--gray-1); color: var(--white); width: 100%; max-width: 400px; display: block; margin: 1rem 0;" />
+            <button type="submit" class="btn btn-primary">Generate Certificate</button>
+          </form>
+          <p class="cert-storage-note" style="margin-top: 1rem;"><small>Verification works only in this browser. Your certificate and progress are stored locally.</small></p>
+        </div>
       </div>
     `;
     
-    document.getElementById('cert-name-form')?.addEventListener('submit', (e) => {
+    document.getElementById('cert-name-form')?.addEventListener('submit', async (e) => {
       e.preventDefault();
       const name = document.getElementById('learner-name').value.trim();
       if (name) {
-        generateCertificate(name);
-        renderCertificate(container);
+        await generateCertificate(name);
+        await renderCertificate(container);
       }
     });
     return;
@@ -150,18 +191,49 @@ export function renderCertificate(container) {
         </div>
       </div>
       <div class="cert-storage-info">
-        <p><small>This certificate is stored in your browser's local storage. To verify this certificate, visit the verification page and enter the code above.</small></p>
+        <p><small>Verification works only in this browser. Your certificate and progress are stored locally.</small></p>
       </div>
       <div class="cert-actions">
         <button class="btn btn-primary" id="print-cert">Print Certificate</button>
         <button class="btn btn-quiet" id="copy-code">Copy Verification Code</button>
+        <button class="btn btn-quiet" id="share-cert" style="margin-left: 0.5rem;">Share Verification Link</button>
+        <span id="copy-feedback" style="margin-left: 1rem; color: var(--highlight); display: none;"></span>
       </div>
     </div>
   `;
   
   document.getElementById('print-cert')?.addEventListener('click', () => window.print());
-  document.getElementById('copy-code')?.addEventListener('click', () => {
-    navigator.clipboard.writeText(cert.code);
-    alert('Verification code copied!');
+  
+  document.getElementById('copy-code')?.addEventListener('click', async () => {
+    const feedback = document.getElementById('copy-feedback');
+    try {
+      await navigator.clipboard.writeText(cert.code);
+      feedback.textContent = 'Copied!';
+      feedback.style.display = 'inline';
+      feedback.style.color = 'var(--highlight)';
+      setTimeout(() => { feedback.style.display = 'none'; }, 2000);
+    } catch (e) {
+      feedback.textContent = 'Select and copy: ' + cert.code;
+      feedback.style.display = 'inline';
+      feedback.style.color = 'var(--error)';
+    }
+  });
+  
+  document.getElementById('share-cert')?.addEventListener('click', async () => {
+    const feedback = document.getElementById('copy-feedback');
+    const baseUrl = window.location.origin + window.location.pathname;
+    const shareUrl = `${baseUrl}#/verify?name=${encodeURIComponent(cert.learnerName)}&code=${encodeURIComponent(cert.code)}&completed=${cert.lessonsCompleted}&points=${cert.totalPoints}`;
+    
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      feedback.textContent = 'Share link copied!';
+      feedback.style.display = 'inline';
+      feedback.style.color = 'var(--highlight)';
+      setTimeout(() => { feedback.style.display = 'none'; }, 2000);
+    } catch (e) {
+      feedback.textContent = 'Failed to copy link';
+      feedback.style.display = 'inline';
+      feedback.style.color = 'var(--error)';
+    }
   });
 }

@@ -2,6 +2,7 @@ import { store } from '../store.js';
 import { marked } from 'marked';
 import katex from 'katex';
 import { renderQuiz } from '../quiz.js';
+import { scrollBehavior } from '../main.js';
 
 // Lab registry: maps div IDs to dynamic import paths (code-split for performance)
 // Add new labs here for automatic mounting (parallel PRs merge cleanly)
@@ -81,13 +82,173 @@ marked.use({
   }
 });
 
+// Store cleanup functions for labs, abort controller, and rail observer
+let labCleanups = [];
+let lessonAbortController = null;
+let railCleanups = [];
+
+function buildLessonRail(lessonId, lesson, container) {
+  // Extract h2 and h3 from the lesson body
+  const toc = [];
+  const lessonBody = container.querySelector('.lesson-body');
+  if (lessonBody) {
+    const headings = lessonBody.querySelectorAll('h2, h3');
+    headings.forEach((h, idx) => {
+      const level = h.tagName.toLowerCase();
+      
+      // Strip KaTeX from TOC labels: get the text content without math annotations
+      let text = h.textContent;
+      const clone = h.cloneNode(true);
+      // Remove all KaTeX elements
+      clone.querySelectorAll('.katex').forEach(el => el.remove());
+      text = clone.textContent.trim() || h.textContent;
+      
+      const id = h.id || `heading-${idx}`;
+      if (!h.id) h.id = id;
+      toc.push({ level, text, id });
+    });
+  }
+  
+  // Get lesson progress
+  const phaseMatch = lessonId.match(/p(\d+)-l(\d+)/);
+  const phaseNum = phaseMatch ? parseInt(phaseMatch[1]) : 0;
+  const lessonNum = phaseMatch ? parseInt(phaseMatch[2]) : 1;
+  
+  // Phase lesson counts (from course-index.json)
+  const phaseLessonCounts = [7, 11, 15, 14, 12, 12, 13, 10, 11, 15];
+  const totalInPhase = phaseLessonCounts[phaseNum] || 10;
+  const points = store.get('totalPoints') || 0;
+  
+  // Build TOC HTML (wrapped in card)
+  const tocHtml = toc.length > 0 ? `
+    <div class="lesson-toc-card">
+      <h3>On this page</h3>
+      <nav>
+        <ul class="lesson-toc">
+          ${toc.map(h => `
+            <li>
+              <a href="#${h.id}" class="toc-${h.level}" data-toc-id="${h.id}">${h.text}</a>
+            </li>
+          `).join('')}
+        </ul>
+      </nav>
+    </div>
+  ` : '';
+  
+  // Progress HTML (wrapped in card)
+  const progressHtml = `
+    <div class="lesson-progress">
+      <h3>Progress</h3>
+      <p><strong>Lesson ${lessonNum} of ${totalInPhase}</strong> in Phase ${phaseNum}</p>
+      <p>Total: ${points} points</p>
+    </div>
+  `;
+  
+  // Key terms (wrapped in card)
+  const keyTermsHtml = lesson.keyTerms && lesson.keyTerms.length > 0 ? `
+    <div class="lesson-key-terms">
+      <h3>Key terms</h3>
+      <ul>
+        ${lesson.keyTerms.map(term => `
+          <li><a href="#/glossary/${term.toLowerCase().replace(/\s+/g, '-')}">${term}</a></li>
+        `).join('')}
+      </ul>
+    </div>
+  ` : '';
+  
+  // Next lesson link (wrapped in card)
+  const nextLessonHtml = lesson.next ? `
+    <div class="lesson-next-card">
+      <a href="#/learn/${lesson.next}" class="lesson-next-link">Next lesson →</a>
+    </div>
+  ` : '';
+  
+  return tocHtml + progressHtml + keyTermsHtml + nextLessonHtml;
+}
+
+function setupLessonRail(container, lessonId) {
+  const rail = container.querySelector('.lesson-rail');
+  if (!rail) return;
+  
+  const tocLinks = rail.querySelectorAll('.lesson-toc a');
+  if (tocLinks.length === 0) return;
+  
+  // Set sticky top based on depth switcher height
+  const depthSwitcher = document.querySelector('.depth-switcher');
+  if (depthSwitcher) {
+    const switcherHeight = depthSwitcher.offsetHeight;
+    document.documentElement.style.setProperty('--switcher-h', switcherHeight + 'px');
+    rail.style.top = `calc(${switcherHeight}px + 16px)`;
+  }
+  
+  // TOC click handler
+  tocLinks.forEach(link => {
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      const targetId = link.getAttribute('data-toc-id');
+      const targetEl = document.getElementById(targetId);
+      if (targetEl) {
+        const depthSwitcher = document.querySelector('.depth-switcher');
+        const offset = depthSwitcher ? depthSwitcher.offsetHeight : 60;
+        const targetTop = targetEl.getBoundingClientRect().top + window.scrollY - offset - 8;
+        const behavior = scrollBehavior();
+        window.scrollTo({ top: targetTop, behavior });
+      }
+    }, { signal: lessonAbortController.signal });
+  });
+  
+  // Scroll-spy with IntersectionObserver
+  const headings = Array.from(tocLinks).map(link => {
+    const id = link.getAttribute('data-toc-id');
+    return document.getElementById(id);
+  }).filter(Boolean);
+  
+  if (headings.length > 0) {
+    const observerOptions = {
+      rootMargin: '-80px 0px -60% 0px',
+      threshold: 0
+    };
+    
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        const link = rail.querySelector(`[data-toc-id="${entry.target.id}"]`);
+        if (entry.isIntersecting) {
+          tocLinks.forEach(l => l.classList.remove('active'));
+          if (link) link.classList.add('active');
+        }
+      });
+    }, observerOptions);
+    
+    headings.forEach(h => observer.observe(h));
+    
+    railCleanups.push(() => {
+      observer.disconnect();
+    });
+  }
+}
+
 export async function renderLesson(lessonId, container) {
+  // Clean up any existing labs, listeners, and rail before re-rendering
+  labCleanups.forEach(cleanup => cleanup());
+  labCleanups = [];
+  
+  railCleanups.forEach(cleanup => cleanup());
+  railCleanups = [];
+  
+  if (lessonAbortController) {
+    lessonAbortController.abort();
+  }
+  lessonAbortController = new AbortController();
+  
   try {
     const lesson = await fetchLesson(lessonId);
     if (!lesson) {
       container.innerHTML = '<div class="wrap"><h1>Lesson not found</h1></div>';
       return;
     }
+    
+    // Show loading state
+    container.setAttribute('aria-busy', 'true');
     
     const depthLevel = store.getDepthLevel();
     const content = lesson[depthLevel] || lesson.standard;
@@ -97,25 +258,41 @@ export async function renderLesson(lessonId, container) {
         <div class="lesson-head">
           <div class="wrap">
             <h1>${lesson.title}</h1>
-            <div class="depth-switcher">
-              <button class="${depthLevel === 'like5' ? 'active' : ''}" data-depth="like5">Like I'm 5</button>
-              <button class="${depthLevel === 'standard' ? 'active' : ''}" data-depth="standard">Standard</button>
-              <button class="${depthLevel === 'deeper' ? 'active' : ''}" data-depth="deeper">Go deeper</button>
-            </div>
           </div>
         </div>
-        <div class="lesson-body wrap">
-          ${restoreMath(marked.parse(preprocessMath(content)))}
+        <div class="depth-switcher">
+          <div class="wrap">
+            <button class="${depthLevel === 'like5' ? 'active' : ''}" data-depth="like5">Like I'm 5</button>
+            <button class="${depthLevel === 'standard' ? 'active' : ''}" data-depth="standard">Standard</button>
+            <button class="${depthLevel === 'deeper' ? 'active' : ''}" data-depth="deeper">Go deeper</button>
+          </div>
         </div>
-        <div class="lesson-quiz-container wrap"></div>
-        <div class="lesson-nav wrap">
-          ${lesson.prev ? `<a href="#/learn/${lesson.prev}" class="btn btn-quiet">← Previous</a>` : '<span></span>'}
-          ${lesson.next ? `<a href="#/learn/${lesson.next}" class="btn btn-primary">Next →</a>` : '<span></span>'}
+        <div class="wrap">
+          <div class="lesson-body-wrapper">
+            <div class="lesson-body">
+              ${restoreMath(marked.parse(preprocessMath(content)))}
+            </div>
+            <div class="lesson-quiz-container"></div>
+            <div class="lesson-nav">
+              ${lesson.prev ? `<a href="#/learn/${lesson.prev}" class="btn btn-quiet">← Previous</a>` : '<span></span>'}
+              ${lesson.next ? `<a href="#/learn/${lesson.next}" class="btn btn-primary">Next →</a>` : '<span></span>'}
+            </div>
+          </div>
+          <aside class="lesson-rail" aria-label="Lesson sidebar"></aside>
         </div>
       </article>
     `;
     
     container.innerHTML = html;
+    container.removeAttribute('aria-busy');
+    
+    // Populate lesson rail (desktop >=1200px only, via CSS)
+    const rail = container.querySelector('.lesson-rail');
+    if (rail) {
+      const railContent = buildLessonRail(lessonId, lesson, container);
+      rail.innerHTML = railContent;
+      setupLessonRail(container, lessonId);
+    }
     
     // Make external links open in new tab with rel="noopener"
     container.querySelectorAll('.lesson-body a').forEach(link => {
@@ -139,7 +316,12 @@ export async function renderLesson(lessonId, container) {
           
           // Clear loading and mount
           labDiv.innerHTML = '';
-          mountFn(labDiv);
+          const cleanup = mountFn(labDiv);
+          
+          // Store cleanup function if provided
+          if (typeof cleanup === 'function') {
+            labCleanups.push(cleanup);
+          }
         } catch (err) {
           console.error(`Failed to mount lab ${divId}:`, err);
           labDiv.innerHTML = `<div class="lab-error">Lab failed to load. Please refresh the page.</div>`;
@@ -159,14 +341,25 @@ export async function renderLesson(lessonId, container) {
       'p05-l12': 5, 'p06-l13': 6, 'p07-l10': 7, 'p08-l11': 8, 'p09-l15': 9
     };
     
+    const phaseLessonCounts = [7, 11, 15, 14, 12, 12, 13, 10, 11, 15];
+    
     if (phaseLastLessons[lessonId] !== undefined) {
       const phaseNum = phaseLastLessons[lessonId];
+      
+      // Check if all lessons in this phase are completed
+      const phaseIdStr = `p${phaseNum.toString().padStart(2, '0')}`;
+      const completedLessons = store.get('completedLessons') || {};
+      const phaseLessonsCompleted = Object.keys(completedLessons).filter(id => 
+        id.startsWith(phaseIdStr + '-')
+      ).length;
+      const allPhaseComplete = phaseLessonsCompleted === phaseLessonCounts[phaseNum];
+      
       const navContainer = container.querySelector('.lesson-nav');
       const testButton = document.createElement('div');
       testButton.style.cssText = 'margin-top: 2rem; padding: 1rem; background: #222; border: 2px solid #EEFF41; border-radius: 8px; text-align: center; max-width: 100%; box-sizing: border-box;';
       testButton.innerHTML = `
-        <h3 style="margin: 0 0 0.5rem 0; color: #EEFF41; font-size: 1.1rem;">Phase ${phaseNum} Complete!</h3>
-        <p style="margin: 0 0 1rem 0; opacity: 0.9; font-size: 0.9rem;">Test your knowledge with 10 questions.</p>
+        <h3 style="margin: 0 0 0.5rem 0; color: #EEFF41; font-size: 1.1rem;">${allPhaseComplete ? `Phase ${phaseNum} Complete!` : `Ready for the Phase ${phaseNum} test?`}</h3>
+        <p style="margin: 0 0 1rem 0; opacity: 0.9; font-size: 0.9rem;">${allPhaseComplete ? 'Test your knowledge with 10 questions.' : 'You can take the test anytime. Pass with 80% or better.'}</p>
         <a href="#/test/p${phaseNum.toString().padStart(2, '0')}" class="btn btn-primary" style="display: inline-block; max-width: 100%; word-wrap: break-word;">Take Phase ${phaseNum} Test</a>
       `;
       navContainer.parentElement.insertBefore(testButton, navContainer);
@@ -176,8 +369,22 @@ export async function renderLesson(lessonId, container) {
       btn.addEventListener('click', () => {
         const newDepth = btn.getAttribute('data-depth');
         store.setDepthLevel(newDepth);
+        
+        // Re-render will rebuild rail TOC
         renderLesson(lessonId, container);
-      });
+        
+        // Scroll to lesson body after depth switch
+        requestAnimationFrame(() => {
+          const lessonBody = container.querySelector('.lesson-body');
+          const depthSwitcher = document.querySelector('.depth-switcher');
+          if (lessonBody && depthSwitcher) {
+            const switcherHeight = depthSwitcher.offsetHeight;
+            const targetTop = lessonBody.getBoundingClientRect().top + window.scrollY - switcherHeight - 8;
+            const behavior = scrollBehavior();
+            window.scrollTo({ top: targetTop, behavior });
+          }
+        });
+      }, { signal: lessonAbortController.signal });
     });
     
     renderMath(container);
@@ -204,4 +411,17 @@ function renderMath(container) {
     const display = el.classList.contains('display');
     el.innerHTML = katex.renderToString(tex, { displayMode: display, throwOnError: false });
   });
+}
+
+export function cleanupLesson() {
+  labCleanups.forEach(cleanup => cleanup());
+  labCleanups = [];
+  
+  railCleanups.forEach(cleanup => cleanup());
+  railCleanups = [];
+  
+  if (lessonAbortController) {
+    lessonAbortController.abort();
+    lessonAbortController = null;
+  }
 }

@@ -38,7 +38,7 @@
       "question": "Do quantum gates change the magnitude of amplitudes?",
       "options": [
         "Yes, gates can make amplitudes bigger",
-        "No, unitary gates preserve magnitude—they only rotate on the unit circle",
+        "No, unitary gates preserve magnitude-they only rotate on the unit circle",
         "Only measurement changes magnitude"
       ],
       "correct": 1,

@@ -26,9 +26,12 @@ export async function renderCourse(container) {
     const courseIndex = await response.json();
     const completedLessons = store.get('completedLessons') || {};
     
+    const skippedPhases = store.get('skippedPhases') || {};
+    
     const html = courseIndex.phases.map(phase => {
       const completedCount = phase.lessons.filter(l => completedLessons[l.id]).length;
       const phaseId = String(phase.id).padStart(2, '0');
+      const isSkipped = skippedPhases[phase.id];
       
       const lessonListHtml = phase.lessons.map(lesson => {
         const isCompleted = completedLessons[lesson.id];
@@ -48,7 +51,7 @@ export async function renderCourse(container) {
               <p class="course-phase-desc">${escapeHtml(phase.desc)}</p>
               <div class="course-phase-meta">
                 <span>${phase.lessonCount} lessons</span>
-                ${completedCount > 0 ? `<span>${completedCount} of ${phase.lessonCount} completed</span>` : ''}
+                ${isSkipped ? `<span class="phase-skipped">Skipped (self-check passed)</span>` : completedCount > 0 ? `<span>${completedCount} of ${phase.lessonCount} completed</span>` : ''}
               </div>
               <span class="course-phase-hint" aria-hidden="true">
                 <span class="toggle-text">Show lessons</span>
@@ -70,21 +73,50 @@ export async function renderCourse(container) {
     
     courseList.innerHTML = html;
     
+    // Restore expanded phases from sessionStorage BEFORE scroll restoration
+    const expandedPhases = JSON.parse(sessionStorage.getItem('course-expanded-phases') || '[]');
+    if (expandedPhases.length > 0) {
+      expandedPhases.forEach(phaseId => {
+        const btn = container.querySelector(`.course-phase-header[data-phase="${phaseId}"]`);
+        if (btn) {
+          const targetId = btn.getAttribute('aria-controls');
+          const target = container.querySelector(`#${targetId}`);
+          const toggleText = btn.querySelector('.toggle-text');
+          btn.setAttribute('aria-expanded', 'true');
+          target.hidden = false;
+          toggleText.textContent = 'Hide lessons';
+        }
+      });
+      // Wait a tick for height to stabilize before returning
+      await new Promise(resolve => requestAnimationFrame(resolve));
+    }
+    
     container.querySelectorAll('.course-phase-header').forEach(btn => {
       btn.addEventListener('click', () => {
         const expanded = btn.getAttribute('aria-expanded') === 'true';
         const targetId = btn.getAttribute('aria-controls');
         const target = container.querySelector(`#${targetId}`);
         const toggleText = btn.querySelector('.toggle-text');
+        const phaseId = btn.getAttribute('data-phase');
         
         if (expanded) {
           btn.setAttribute('aria-expanded', 'false');
           target.hidden = true;
           toggleText.textContent = 'Show lessons';
+          // Remove from expanded list
+          const expandedPhases = JSON.parse(sessionStorage.getItem('course-expanded-phases') || '[]');
+          const filtered = expandedPhases.filter(id => id !== phaseId);
+          sessionStorage.setItem('course-expanded-phases', JSON.stringify(filtered));
         } else {
           btn.setAttribute('aria-expanded', 'true');
           target.hidden = false;
           toggleText.textContent = 'Hide lessons';
+          // Add to expanded list
+          const expandedPhases = JSON.parse(sessionStorage.getItem('course-expanded-phases') || '[]');
+          if (!expandedPhases.includes(phaseId)) {
+            expandedPhases.push(phaseId);
+            sessionStorage.setItem('course-expanded-phases', JSON.stringify(expandedPhases));
+          }
         }
       });
       

@@ -17,7 +17,7 @@
     {
       "question": "Why do you need many shots?",
       "options": [
-        "Because measurement is random—one shot doesn't reveal the probability",
+        "Because measurement is random-one shot doesn't reveal the probability",
         "Because gates are slow",
         "Because qubits are noisy"
       ],

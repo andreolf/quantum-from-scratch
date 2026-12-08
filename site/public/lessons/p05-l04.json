@@ -21,7 +21,7 @@
         "False"
       ],
       "correct": 0,
-      "explanation": "True. CZ is symmetric — both qubits play the same role."
+      "explanation": "True. CZ is symmetric - both qubits play the same role."
     },
     {
       "question": "How is CNOT related to CZ?",

@@ -12,7 +12,7 @@
         "Sends qubits faster than light"
       ],
       "correct": 1,
-      "explanation": "QKD creates a shared secret key between Alice and Bob, detecting any eavesdropper. It doesn't encrypt data—you still need classical encryption."
+      "explanation": "QKD creates a shared secret key between Alice and Bob, detecting any eavesdropper. It doesn't encrypt data-you still need classical encryption."
     },
     {
       "question": "In BB84, what do Alice and Bob publicly announce?",
@@ -37,7 +37,7 @@
     {
       "question": "What happens if Alice and Bob detect a high error rate?",
       "options": [
-        "They abort—an eavesdropper is present",
+        "They abort-an eavesdropper is present",
         "They continue anyway",
         "They encrypt the errors"
       ],

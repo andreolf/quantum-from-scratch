@@ -233,37 +233,40 @@ export function mountQFTClockLab(container) {
     }
   }
 
+  const abortController = new AbortController();
+  let rafId = null;
+
   nQubitsSelect.addEventListener('change', () => {
     updateStateOptions();
     createClocks();
     updateDisplay();
     time = 0;
-  });
+  }, { signal: abortController.signal });
 
   inputStateSelect.addEventListener('change', () => {
     updateDisplay();
     time = 0;
-  });
+  }, { signal: abortController.signal });
 
   playPauseBtn.addEventListener('click', () => {
     isPlaying = !isPlaying;
     playPauseBtn.innerHTML = isPlaying ? '⏸ Pause' : '▶ Play';
     playPauseBtn.style.background = isPlaying ? '#EEFF41' : '#666';
-  });
+  }, { signal: abortController.signal });
 
   resetBtn.addEventListener('click', () => {
     time = 0;
     isPlaying = false;
     playPauseBtn.innerHTML = '▶ Play';
     playPauseBtn.style.background = '#EEFF41';
-  });
+  }, { signal: abortController.signal });
 
   updateStateOptions();
   createClocks();
   updateDisplay();
 
   function animate() {
-    requestAnimationFrame(animate);
+    rafId = requestAnimationFrame(animate);
     
     if (isPlaying) {
       time += 0.02;
@@ -275,7 +278,22 @@ export function mountQFTClockLab(container) {
   animate();
 
   return () => {
+    if (rafId) cancelAnimationFrame(rafId);
+    abortController.abort();
     resizeObserver.disconnect();
+    
+    // Dispose geometries and materials
+    scene.traverse((object) => {
+      if (object.geometry) object.geometry.dispose();
+      if (object.material) {
+        if (Array.isArray(object.material)) {
+          object.material.forEach(mat => mat.dispose());
+        } else {
+          object.material.dispose();
+        }
+      }
+    });
+    
     renderer.dispose();
   };
 }

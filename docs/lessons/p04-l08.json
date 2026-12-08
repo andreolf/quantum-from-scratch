@@ -37,9 +37,9 @@
     {
       "question": "What is the Bloch vector for |0⟩?",
       "options": [
-        "(0,0,1) — north pole",
-        "(1,0,0) — x-axis",
-        "(0,0,−1) — south pole"
+        "(0,0,1) - north pole",
+        "(1,0,0) - x-axis",
+        "(0,0,−1) - south pole"
       ],
       "correct": 0,
       "explanation": "|0⟩ is at the north pole: Bloch vector (0,0,1)."
