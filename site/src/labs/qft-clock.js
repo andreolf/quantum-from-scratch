@@ -174,10 +174,10 @@ export function mountQFTClockLab(container) {
     const binary = j.toString(2).padStart(n, '0');
     inputDisplay.textContent = `|${binary}⟩ (j=${j})`;
 
-    // Show phases for each qubit
+    // Show phases for each qubit (standard QFT convention: 2π·j·2^k/N)
     let phasesText = '';
     for (let k = 0; k < n; k++) {
-      const phase = (2 * Math.PI * j * k) / N;
+      const phase = (2 * Math.PI * j * Math.pow(2, k)) / N;
       phasesText += `q${k}: e^(i·${(phase / Math.PI).toFixed(2)}π) `;
     }
     phasesDisplay.textContent = phasesText;
@@ -187,11 +187,11 @@ export function mountQFTClockLab(container) {
     const speed = 0.5; // Rotation speed factor
 
     for (let k = 0; k < n; k++) {
-      // Phase for qubit k: 2πijk/N
-      const basePhase = (2 * Math.PI * j * k) / N;
+      // Phase for qubit k: 2π·j·2^k/N (standard QFT convention)
+      const basePhase = (2 * Math.PI * j * Math.pow(2, k)) / N;
       
       // Add time evolution to show rotation (optional visualization)
-      const phase = basePhase + time * speed * k;
+      const phase = basePhase + time * speed * Math.pow(2, k);
       
       const clock = clocks[k];
       clock.arrow.rotation.z = -phase; // Rotate arrow
