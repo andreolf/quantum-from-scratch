@@ -12,14 +12,29 @@ if (!fs.existsSync(outputDir)) {
 
 function buildLesson(lessonPath) {
   const content = fs.readFileSync(lessonPath, 'utf-8');
-  const lines = content.split('\n');
+  
+  // Extract quiz JSON if present
+  const quizMatch = content.match(/---QUIZ---\s*\n([\s\S]*?)(?:\n---END-QUIZ---|$)/);
+  let quizData = [];
+  let mainContent = content;
+  
+  if (quizMatch) {
+    try {
+      quizData = JSON.parse(quizMatch[1].trim());
+      mainContent = content.replace(quizMatch[0], '');
+    } catch (e) {
+      console.error(`Error parsing quiz in ${lessonPath}:`, e.message);
+    }
+  }
+  
+  const lines = mainContent.split('\n');
   
   let lesson = {
     title: '',
     like5: '',
     standard: '',
     deeper: '',
-    quiz: [],
+    quiz: quizData,
     prev: null,
     next: null
   };

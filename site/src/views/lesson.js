@@ -1,6 +1,7 @@
 import { store } from '../store.js';
 import { marked } from 'marked';
 import katex from 'katex';
+import { renderQuiz } from '../quiz.js';
 
 marked.use({
   renderer: {
@@ -39,6 +40,7 @@ export async function renderLesson(lessonId, container) {
         <div class="lesson-body wrap">
           ${marked.parse(content)}
         </div>
+        <div class="lesson-quiz-container wrap"></div>
         <div class="lesson-nav wrap">
           ${lesson.prev ? `<a href="#/learn/${lesson.prev}" class="btn btn-quiet">← Previous</a>` : '<span></span>'}
           ${lesson.next ? `<a href="#/learn/${lesson.next}" class="btn btn-primary">Next →</a>` : '<span></span>'}
@@ -47,6 +49,12 @@ export async function renderLesson(lessonId, container) {
     `;
     
     container.innerHTML = html;
+    
+    // Render quiz if present
+    if (lesson.quiz && lesson.quiz.length > 0) {
+      const quizContainer = container.querySelector('.lesson-quiz-container');
+      renderQuiz(quizContainer, lesson.quiz, lessonId);
+    }
     
     container.querySelectorAll('[data-depth]').forEach(btn => {
       btn.addEventListener('click', () => {
