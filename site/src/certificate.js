@@ -53,13 +53,23 @@ export function verifyCertificate(code) {
 
 export function renderCertificate(container) {
   if (!canUnlockCertificate()) {
+    const progress = store.getProgress();
+    const passedTests = Object.values(store.get('phaseTests') || {}).filter(t => t.passed).length;
+    const nextLesson = progress.completed < 120 ? `p00-l01` : null; // Could be smarter about finding next incomplete lesson
+    
     container.innerHTML = `
-      <div class="cert-locked">
-        <h2>Certificate Not Yet Available</h2>
-        <p>Complete all 120 lessons and pass all 10 phase tests to unlock your certificate.</p>
-        <div class="cert-progress">
-          <div>Lessons: ${store.getProgress().completed} / 120</div>
-          <div>Phase tests passed: ${Object.values(store.get('phaseTests') || {}).filter(t => t.passed).length} / 10</div>
+      <div class="wrap page-wrap">
+        <h1>Certificate Not Yet Available</h1>
+        <div class="cert-locked">
+          <p>Complete all 120 lessons and pass all 10 phase tests to unlock your certificate.</p>
+          <div class="cert-progress">
+            <div>Lessons: ${progress.completed} / 120</div>
+            <div>Phase tests passed: ${passedTests} / 10</div>
+          </div>
+          <div style="margin-top: 2rem;">
+            <a href="#/progress" class="btn btn-primary">View Your Progress</a>
+            ${nextLesson ? `<a href="#/learn/${nextLesson}" class="btn btn-quiet" style="margin-left: 1rem;">Continue Learning</a>` : ''}
+          </div>
         </div>
       </div>
     `;
@@ -71,15 +81,17 @@ export function renderCertificate(container) {
   if (!cert) {
     // Show name input form
     container.innerHTML = `
-      <div class="cert-form">
-        <h2>Generate Your Certificate</h2>
-        <p>You've completed all requirements! Enter your name to generate your certificate.</p>
-        <form id="cert-name-form">
-          <label for="learner-name">Your name (as it should appear on the certificate):</label>
-          <input type="text" id="learner-name" required minlength="2" maxlength="100" placeholder="Full Name" />
-          <button type="submit" class="btn btn-primary">Generate Certificate</button>
-        </form>
-        <p class="cert-storage-note"><small>Your certificate is stored locally in your browser. The verification code can be shared.</small></p>
+      <div class="wrap page-wrap">
+        <div class="cert-form">
+          <h1>Generate Your Certificate</h1>
+          <p>You've completed all requirements! Enter your name to generate your certificate.</p>
+          <form id="cert-name-form">
+            <label for="learner-name">Your name (as it should appear on the certificate):</label>
+            <input type="text" id="learner-name" required minlength="2" maxlength="100" placeholder="Full Name" autocomplete="name" style="font-size: 16px; min-height: 44px; padding: 0.75rem; border-radius: 0.5rem; border: 1px solid var(--gray-2); background: var(--gray-1); color: var(--white); width: 100%; max-width: 400px; display: block; margin: 1rem 0;" />
+            <button type="submit" class="btn btn-primary">Generate Certificate</button>
+          </form>
+          <p class="cert-storage-note" style="margin-top: 1rem;"><small>Verification works only in this browser. Your certificate and progress are stored locally.</small></p>
+        </div>
       </div>
     `;
     
@@ -131,18 +143,29 @@ export function renderCertificate(container) {
         </div>
       </div>
       <div class="cert-storage-info">
-        <p><small>This certificate is stored in your browser's local storage. To verify this certificate, visit the verification page and enter the code above.</small></p>
+        <p><small>Verification works only in this browser. Your certificate and progress are stored locally.</small></p>
       </div>
       <div class="cert-actions">
         <button class="btn btn-primary" id="print-cert">Print Certificate</button>
         <button class="btn btn-quiet" id="copy-code">Copy Verification Code</button>
+        <span id="copy-feedback" style="margin-left: 1rem; color: var(--highlight); display: none;"></span>
       </div>
     </div>
   `;
   
   document.getElementById('print-cert')?.addEventListener('click', () => window.print());
-  document.getElementById('copy-code')?.addEventListener('click', () => {
-    navigator.clipboard.writeText(cert.code);
-    alert('Verification code copied!');
+  document.getElementById('copy-code')?.addEventListener('click', async () => {
+    const btn = document.getElementById('copy-code');
+    const feedback = document.getElementById('copy-feedback');
+    try {
+      await navigator.clipboard.writeText(cert.code);
+      feedback.textContent = 'Copied!';
+      feedback.style.display = 'inline';
+      setTimeout(() => { feedback.style.display = 'none'; }, 2000);
+    } catch (e) {
+      feedback.textContent = 'Select and copy: ' + cert.code;
+      feedback.style.display = 'inline';
+      feedback.style.color = 'var(--error)';
+    }
   });
 }

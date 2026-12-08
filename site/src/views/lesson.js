@@ -74,13 +74,23 @@ marked.use({
   }
 });
 
+// Store cleanup functions for labs
+let labCleanups = [];
+
 export async function renderLesson(lessonId, container) {
+  // Clean up any existing labs before re-rendering
+  labCleanups.forEach(cleanup => cleanup());
+  labCleanups = [];
+  
   try {
     const lesson = await fetchLesson(lessonId);
     if (!lesson) {
       container.innerHTML = '<div class="wrap"><h1>Lesson not found</h1></div>';
       return;
     }
+    
+    // Show loading state
+    container.setAttribute('aria-busy', 'true');
     
     const depthLevel = store.getDepthLevel();
     const content = lesson[depthLevel] || lesson.standard;
@@ -109,6 +119,7 @@ export async function renderLesson(lessonId, container) {
     `;
     
     container.innerHTML = html;
+    container.removeAttribute('aria-busy');
     
     // Make external links open in new tab with rel="noopener"
     container.querySelectorAll('.lesson-body a').forEach(link => {
@@ -132,7 +143,12 @@ export async function renderLesson(lessonId, container) {
           
           // Clear loading and mount
           labDiv.innerHTML = '';
-          mountFn(labDiv);
+          const cleanup = mountFn(labDiv);
+          
+          // Store cleanup function if provided
+          if (typeof cleanup === 'function') {
+            labCleanups.push(cleanup);
+          }
         } catch (err) {
           console.error(`Failed to mount lab ${divId}:`, err);
           labDiv.innerHTML = `<div class="lab-error">Lab failed to load. Please refresh the page.</div>`;
@@ -152,14 +168,25 @@ export async function renderLesson(lessonId, container) {
       'p05-l12': 5, 'p06-l13': 6, 'p07-l10': 7, 'p08-l11': 8, 'p09-l15': 9
     };
     
+    const phaseLessonCounts = [7, 11, 15, 14, 12, 12, 13, 10, 11, 15];
+    
     if (phaseLastLessons[lessonId] !== undefined) {
       const phaseNum = phaseLastLessons[lessonId];
+      
+      // Check if all lessons in this phase are completed
+      const phaseIdStr = `p${phaseNum.toString().padStart(2, '0')}`;
+      const completedLessons = store.get('completedLessons') || {};
+      const phaseLessonsCompleted = Object.keys(completedLessons).filter(id => 
+        id.startsWith(phaseIdStr + '-')
+      ).length;
+      const allPhaseComplete = phaseLessonsCompleted === phaseLessonCounts[phaseNum];
+      
       const navContainer = container.querySelector('.lesson-nav');
       const testButton = document.createElement('div');
       testButton.style.cssText = 'margin-top: 2rem; padding: 1rem; background: #222; border: 2px solid #EEFF41; border-radius: 8px; text-align: center; max-width: 100%; box-sizing: border-box;';
       testButton.innerHTML = `
-        <h3 style="margin: 0 0 0.5rem 0; color: #EEFF41; font-size: 1.1rem;">Phase ${phaseNum} Complete!</h3>
-        <p style="margin: 0 0 1rem 0; opacity: 0.9; font-size: 0.9rem;">Test your knowledge with 10 questions.</p>
+        <h3 style="margin: 0 0 0.5rem 0; color: #EEFF41; font-size: 1.1rem;">${allPhaseComplete ? `Phase ${phaseNum} Complete!` : `Ready for the Phase ${phaseNum} test?`}</h3>
+        <p style="margin: 0 0 1rem 0; opacity: 0.9; font-size: 0.9rem;">${allPhaseComplete ? 'Test your knowledge with 10 questions.' : 'You can take the test anytime. Pass with 80% or better.'}</p>
         <a href="#/test/p${phaseNum.toString().padStart(2, '0')}" class="btn btn-primary" style="display: inline-block; max-width: 100%; word-wrap: break-word;">Take Phase ${phaseNum} Test</a>
       `;
       navContainer.parentElement.insertBefore(testButton, navContainer);
@@ -170,6 +197,14 @@ export async function renderLesson(lessonId, container) {
         const newDepth = btn.getAttribute('data-depth');
         store.setDepthLevel(newDepth);
         renderLesson(lessonId, container);
+        
+        // Scroll to lesson body after depth switch
+        requestAnimationFrame(() => {
+          const lessonBody = container.querySelector('.lesson-body');
+          if (lessonBody) {
+            lessonBody.scrollIntoView({ block: 'start', behavior: 'smooth' });
+          }
+        });
       });
     });
     
@@ -197,4 +232,9 @@ function renderMath(container) {
     const display = el.classList.contains('display');
     el.innerHTML = katex.renderToString(tex, { displayMode: display, throwOnError: false });
   });
+}
+
+export function cleanupLesson() {
+  labCleanups.forEach(cleanup => cleanup());
+  labCleanups = [];
 }
