@@ -345,9 +345,15 @@ test.describe('Course page (#/course)', () => {
     await page.waitForLoadState('networkidle');
     await page.waitForTimeout(1000);
     
-    // Check for 10 phases
+    // Load course index to get expected counts
+    const indexResponse = await page.request.get('/quantum-from-scratch/course-index.json');
+    const courseIndex = await indexResponse.json();
+    const expectedPhases = courseIndex.phases.length;
+    const expectedLessons = courseIndex.phases.reduce((sum, p) => sum + p.lessonCount, 0);
+    
+    // Check for expected phases
     const phases = page.locator('.course-phase');
-    await expect(phases).toHaveCount(10);
+    await expect(phases).toHaveCount(expectedPhases);
     
     // Expand all phases to see lessons
     const toggleButtons = page.locator('.course-phase-header');
@@ -357,9 +363,9 @@ test.describe('Course page (#/course)', () => {
       await page.waitForTimeout(100);
     }
     
-    // Check for 120 lesson links
+    // Check for expected lesson links
     const lessonLinks = page.locator('.course-lesson a');
-    await expect(lessonLinks).toHaveCount(120);
+    await expect(lessonLinks).toHaveCount(expectedLessons);
     
     // Verify all lesson links resolve
     for (let i = 0; i < 120; i++) {
