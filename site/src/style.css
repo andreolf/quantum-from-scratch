@@ -2109,3 +2109,71 @@ body {
     width: 100%;
   }
 }
+
+/* Mobile overflow fixes (360px-390px) */
+@media (max-width: 450px) {
+  .site-head {
+    padding: 1rem;
+  }
+  
+  .site-nav {
+    gap: 0.5rem;
+    font-size: 0.875rem;
+  }
+  
+  .site-nav a {
+    padding: 0.4rem 0.6rem;
+  }
+  
+  .nav-label {
+    display: none;
+  }
+  
+  .lesson-body {
+    padding: 1rem !important;
+  }
+}
+
+/* Focus outline fix - no white outline on main */
+#app:focus {
+  outline: none;
+}
+
+/* Links styled in brand colors */
+a:not(.btn):not([class*="foot"]) {
+  color: var(--error);
+  text-decoration: underline;
+}
+
+a:not(.btn):not([class*="foot"]):hover {
+  color: var(--highlight);
+}
+
+/* Range slider styling */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  background: var(--gray-3);
+  height: 6px;
+  border-radius: 3px;
+  outline: none;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--error);
+  cursor: pointer;
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--error);
+  cursor: pointer;
+  border: none;
+}
