@@ -21,15 +21,14 @@ if (typeof window !== 'undefined') {
 }
 
 export function mountBlochHero(container) {
-  // Clean hero version: just the rotating sphere, no controls
+  // Interactive hero version: draggable state vector, orbit controls, auto-rotation
   container.innerHTML = `
-    <div style="width: 100%; height: 100%; background: #000; border-radius: 8px; position: relative;"></div>
+    <div style="width: 100%; height: 100%; background: #000; border-radius: 8px; position: relative; cursor: grab;"></div>
   `;
 
   const canvas = container.firstElementChild;
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(45, container.clientWidth / container.clientHeight, 0.1, 1000);
-  // Start camera on -z side for consistency with lab
   camera.position.set(2.2, 2.2, -3.8);
   camera.lookAt(0, 0, 0);
 
@@ -60,41 +59,296 @@ export function mountBlochHero(container) {
   const sphere = new THREE.Mesh(sphereGeometry, sphereMaterial);
   scene.add(sphere);
 
-  // Axes (gray reference axes showing three.js basis that maps to physics)
+  // Axes
   const axisLength = 1.3;
   const xAxis = new THREE.ArrowHelper(new THREE.Vector3(1, 0, 0), new THREE.Vector3(0, 0, 0), axisLength, 0x666666, 0.1, 0.1);
   const yAxis = new THREE.ArrowHelper(new THREE.Vector3(0, 0, -1), new THREE.Vector3(0, 0, 0), axisLength, 0x666666, 0.1, 0.1);
   const zAxis = new THREE.ArrowHelper(new THREE.Vector3(0, 1, 0), new THREE.Vector3(0, 0, 0), axisLength, 0x666666, 0.1, 0.1);
   scene.add(xAxis, yAxis, zAxis);
 
-  // State arrow (start at |+⟩ for visual interest)
-  const stateArrow = new THREE.ArrowHelper(
-    new THREE.Vector3(1, 0, 0).normalize(), 
-    new THREE.Vector3(0, 0, 0), 
-    1, 
-    0xEEFF41, 
-    0.3, 
-    0.2
-  );
-  scene.add(stateArrow);
+  // State vector (physics coords: start at |+⟩ for visual interest)
+  let nx = 1, ny = 0, nz = 0; // Physics Bloch vector
+  const stateVector = physicsToThreeCoords(nx, ny, nz);
+  
+  // Create arrow with proper cone geometry
+  const arrowDir = new THREE.Vector3(stateVector.x, stateVector.y, stateVector.z).normalize();
+  const arrowLength = 1;
+  const arrowColor = 0xEEFF41;
+  
+  // Shaft
+  const shaftGeometry = new THREE.CylinderGeometry(0.02, 0.02, arrowLength * 0.7, 8);
+  const shaftMaterial = new THREE.MeshBasicMaterial({ color: arrowColor });
+  const shaft = new THREE.Mesh(shaftGeometry, shaftMaterial);
+  
+  // Cone head with proper segments
+  const coneGeometry = new THREE.ConeGeometry(0.08, 0.3, 16);
+  const coneMaterial = new THREE.MeshBasicMaterial({ color: arrowColor });
+  const cone = new THREE.Mesh(coneGeometry, coneMaterial);
+  
+  const arrowGroup = new THREE.Group();
+  arrowGroup.add(shaft);
+  arrowGroup.add(cone);
+  
+  // Position shaft and cone
+  shaft.position.y = arrowLength * 0.35;
+  cone.position.y = arrowLength * 0.85;
+  
+  // Orient arrow
+  arrowGroup.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), arrowDir);
+  scene.add(arrowGroup);
 
-  // Slow auto-rotation (orbit in x-z plane, centered on -z side, close to fill 75% of canvas)
-  let time = Math.PI; // Start at -z side
+  // Readout overlay
+  const readout = document.createElement('div');
+  readout.className = 'hero-state-readout';
+  container.appendChild(readout);
+  
+  function updateReadout() {
+    // Convert Bloch vector to theta, phi (physics convention)
+    const r = Math.sqrt(nx*nx + ny*ny + nz*nz);
+    if (r < 0.01) {
+      readout.innerHTML = 'θ = 0°, φ = 0°<br/>|0⟩';
+      return;
+    }
+    
+    const theta = Math.acos(Math.max(-1, Math.min(1, nz / r))) * 180 / Math.PI;
+    const phi = Math.atan2(ny, nx) * 180 / Math.PI;
+    
+    // State representation: cos(θ/2)|0⟩ + e^(iφ) sin(θ/2)|1⟩
+    const thetaRad = theta * Math.PI / 180;
+    const phiRad = phi * Math.PI / 180;
+    const cosHalf = Math.cos(thetaRad / 2);
+    const sinHalf = Math.sin(thetaRad / 2);
+    
+    let stateStr = '';
+    if (Math.abs(sinHalf) < 0.01) {
+      stateStr = '|0⟩';
+    } else if (Math.abs(cosHalf) < 0.01) {
+      stateStr = '|1⟩';
+    } else {
+      const realPart = sinHalf * Math.cos(phiRad);
+      const imagPart = sinHalf * Math.sin(phiRad);
+      const phase = Math.abs(imagPart) < 0.01 ? '' : (imagPart > 0 ? '+' : '') + imagPart.toFixed(2) + 'i';
+      stateStr = `${cosHalf.toFixed(2)}|0⟩ + ${realPart < 0 ? '-' : ''}${Math.abs(realPart).toFixed(2)}${phase}|1⟩`;
+    }
+    
+    readout.innerHTML = `θ = ${theta.toFixed(0)}°, φ = ${phi.toFixed(0)}°<br/>${stateStr}`;
+  }
+  updateReadout();
+
+  // Raycaster for vector interaction
+  const raycaster = new THREE.Raycaster();
+  raycaster.params.Line = { threshold: 0.15 };
+  const mouse = new THREE.Vector2();
+  
+  let isDraggingVector = false;
+  let isOrbitingCamera = false;
+  let previousMousePosition = { x: 0, y: 0 };
+  let autoRotationEnabled = true;
+  let lastInteractionTime = Date.now();
+  let idleTimer = null;
+  let hovering = false;
+  let animationId = null;
+  
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function checkVectorHit(clientX, clientY) {
+    const rect = canvas.getBoundingClientRect();
+    mouse.x = ((clientX - rect.left) / rect.width) * 2 - 1;
+    mouse.y = -((clientY - rect.top) / rect.height) * 2 + 1;
+    
+    raycaster.setFromCamera(mouse, camera);
+    const intersects = raycaster.intersectObjects([shaft, cone], true);
+    return intersects.length > 0;
+  }
+
+  function updateArrowOrientation() {
+    const threeCoords = physicsToThreeCoords(nx, ny, nz);
+    const dir = new THREE.Vector3(threeCoords.x, threeCoords.y, threeCoords.z).normalize();
+    arrowGroup.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir);
+    updateReadout();
+  }
+
+  function handlePointerDown(e) {
+    const clientX = e.clientX || (e.touches && e.touches[0].clientX);
+    const clientY = e.clientY || (e.touches && e.touches[0].clientY);
+    
+    if (checkVectorHit(clientX, clientY)) {
+      isDraggingVector = true;
+      canvas.style.cursor = 'grabbing';
+      if (e.cancelable) e.preventDefault();
+    } else {
+      isOrbitingCamera = true;
+      canvas.style.cursor = 'grabbing';
+    }
+    
+    previousMousePosition = { x: clientX, y: clientY };
+    autoRotationEnabled = false;
+    lastInteractionTime = Date.now();
+    clearTimeout(idleTimer);
+  }
+
+  function handlePointerMove(e) {
+    const clientX = e.clientX || (e.touches && e.touches[0].clientX);
+    const clientY = e.clientY || (e.touches && e.touches[0].clientY);
+    
+    if (!isDraggingVector && !isOrbitingCamera) {
+      // Hover detection
+      const wasHovering = hovering;
+      hovering = checkVectorHit(clientX, clientY);
+      if (hovering !== wasHovering) {
+        canvas.style.cursor = hovering ? 'grab' : 'grab';
+        if (hovering) {
+          shaft.material.color.setHex(0xFFFF66);
+          cone.material.color.setHex(0xFFFF66);
+        } else {
+          shaft.material.color.setHex(0xEEFF41);
+          cone.material.color.setHex(0xEEFF41);
+        }
+      }
+      return;
+    }
+    
+    if (isDraggingVector) {
+      // Raycast onto unit sphere to update vector
+      const rect = canvas.getBoundingClientRect();
+      mouse.x = ((clientX - rect.left) / rect.width) * 2 - 1;
+      mouse.y = -((clientY - rect.top) / rect.height) * 2 + 1;
+      
+      raycaster.setFromCamera(mouse, camera);
+      const sphereIntersects = raycaster.intersectObject(sphere);
+      
+      if (sphereIntersects.length > 0) {
+        const point = sphereIntersects[0].point;
+        // Convert three.js coords back to physics coords
+        const threeToPhysics = (tx, ty, tz) => ({ x: tx, y: -tz, z: ty });
+        const physCoords = threeToPhysics(point.x, point.y, point.z);
+        nx = physCoords.x;
+        ny = physCoords.y;
+        nz = physCoords.z;
+        
+        // Normalize
+        const len = Math.sqrt(nx*nx + ny*ny + nz*nz);
+        if (len > 0.01) {
+          nx /= len;
+          ny /= len;
+          nz /= len;
+        }
+        
+        updateArrowOrientation();
+      }
+      
+      if (e.cancelable) e.preventDefault();
+    } else if (isOrbitingCamera) {
+      const deltaMove = {
+        x: clientX - previousMousePosition.x,
+        y: clientY - previousMousePosition.y
+      };
+      
+      camera.position.applyAxisAngle(new THREE.Vector3(0, 1, 0), deltaMove.x * 0.01);
+      camera.position.applyAxisAngle(new THREE.Vector3(1, 0, 0), deltaMove.y * 0.01);
+      camera.lookAt(0, 0, 0);
+      
+      previousMousePosition = { x: clientX, y: clientY };
+    }
+    
+    lastInteractionTime = Date.now();
+  }
+
+  function handlePointerUp() {
+    isDraggingVector = false;
+    isOrbitingCamera = false;
+    canvas.style.cursor = 'grab';
+    
+    // Resume auto-rotation after 3s idle
+    if (!prefersReducedMotion) {
+      clearTimeout(idleTimer);
+      idleTimer = setTimeout(() => {
+        autoRotationEnabled = true;
+      }, 3000);
+    }
+  }
+
+  // Mouse events
+  canvas.addEventListener('mousedown', handlePointerDown);
+  canvas.addEventListener('mousemove', handlePointerMove);
+  canvas.addEventListener('mouseup', handlePointerUp);
+  canvas.addEventListener('mouseleave', handlePointerUp);
+
+  // Touch events
+  canvas.addEventListener('touchstart', handlePointerDown, { passive: false });
+  canvas.addEventListener('touchmove', handlePointerMove, { passive: false });
+  canvas.addEventListener('touchend', handlePointerUp);
+
+  // Auto-rotation and animation
+  let time = Math.PI;
   function animate() {
-    requestAnimationFrame(animate);
-    time += 0.003;
-    // Orbit radius ~2.5 centered around (0, 2.2, -3.8) for sphere to fill ~75% of view
-    camera.position.x = 1.8 * Math.cos(time);
-    camera.position.z = -3.8 + 1.5 * Math.sin(time);
-    camera.position.y = 2.2;
-    camera.lookAt(0, 0, 0);
+    animationId = requestAnimationFrame(animate);
+    
+    if (autoRotationEnabled && !prefersReducedMotion) {
+      time += 0.003;
+      camera.position.x = 1.8 * Math.cos(time);
+      camera.position.z = -3.8 + 1.5 * Math.sin(time);
+      camera.position.y = 2.2;
+      camera.lookAt(0, 0, 0);
+    }
+    
     renderer.render(scene, camera);
   }
-  animate();
+  
+  if (!prefersReducedMotion) {
+    animate();
+  } else {
+    // Single render for reduced motion
+    renderer.render(scene, camera);
+  }
+
+  // Expose state for testing
+  if (typeof window !== 'undefined') {
+    window.__heroBloch = {
+      getVector: () => ({ x: nx, y: ny, z: nz })
+    };
+  }
 
   return () => {
+    if (animationId) cancelAnimationFrame(animationId);
+    clearTimeout(idleTimer);
     resizeObserver.disconnect();
+    
+    // Remove event listeners
+    canvas.removeEventListener('mousedown', handlePointerDown);
+    canvas.removeEventListener('mousemove', handlePointerMove);
+    canvas.removeEventListener('mouseup', handlePointerUp);
+    canvas.removeEventListener('mouseleave', handlePointerUp);
+    canvas.removeEventListener('touchstart', handlePointerDown);
+    canvas.removeEventListener('touchmove', handlePointerMove);
+    canvas.removeEventListener('touchend', handlePointerUp);
+    
+    // Dispose THREE.js resources
+    scene.traverse((object) => {
+      if (object.geometry) object.geometry.dispose();
+      if (object.material) {
+        if (Array.isArray(object.material)) {
+          object.material.forEach(mat => mat.dispose());
+        } else {
+          object.material.dispose();
+        }
+      }
+    });
+    
+    const gl = renderer.getContext();
+    if (gl) {
+      const loseContext = gl.getExtension('WEBGL_lose_context');
+      if (loseContext) loseContext.loseContext();
+    }
     renderer.dispose();
+    
+    if (readout && readout.parentNode) {
+      readout.parentNode.removeChild(readout);
+    }
+    
+    if (window.__heroBloch) {
+      delete window.__heroBloch;
+    }
   };
 }
 
