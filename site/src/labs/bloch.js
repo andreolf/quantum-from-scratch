@@ -378,9 +378,8 @@ export function mountBlochLab(container) {
     getScreenDirection: () => {
       // Project arrow origin and tip to screen space
       const origin = new THREE.Vector3(0, 0, 0);
-      const tip = stateArrow.position.clone().add(
-        stateArrow.getDirection(new THREE.Vector3()).multiplyScalar(stateArrow.length)
-      );
+      // Use stateVector (normalized three.js coordinates) for the tip
+      const tip = stateVector.clone();
       
       origin.project(camera);
       tip.project(camera);
