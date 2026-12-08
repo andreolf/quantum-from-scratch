@@ -25,9 +25,9 @@ export function renderRoadmap(container) {
       <h1>Roadmap</h1>
       <p class="lede">A suggested pace through the course, about 3–4 hours a week.</p>
       
-      <div style="margin: 2rem 0; text-align: center;">
+      <div style="margin: 2rem 0; display: flex; gap: 0.5rem; justify-content: center; flex-wrap: wrap;">
         <a href="#/learn/${startLesson}" class="btn btn-primary">${ctaText}</a>
-        <a href="#/course" class="btn btn-quiet" style="margin-left: 1rem;">View All Lessons</a>
+        <a href="#/course" class="btn btn-quiet">View All Lessons</a>
       </div>
       
       <div class="roadmap-diagram">

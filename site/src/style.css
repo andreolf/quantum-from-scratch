@@ -50,6 +50,11 @@ body {
   align-items: center;
 }
 
+/* Hide focus outline for programmatic focus (page load), keep for keyboard users */
+h1[tabindex="-1"]:focus {
+  outline: none;
+}
+
 .site-head {
   display: flex;
   justify-content: space-between;
@@ -373,19 +378,25 @@ body {
 }
 
 .depth-switcher {
+  background: var(--gray-1);
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--gray-2);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  margin-bottom: 2rem;
+}
+
+.depth-switcher .wrap {
   display: flex;
   gap: 0.5rem;
   background: var(--gray-2);
   padding: 0.5rem;
   border-radius: 0.5rem;
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  margin-bottom: 2rem;
   width: fit-content;
 }
 
-.depth-switcher button {
+.depth-switcher .wrap button {
   padding: 0.5rem 1rem;
   background: transparent;
   color: var(--white);
@@ -395,11 +406,19 @@ body {
   font-family: inherit;
   font-weight: 600;
   transition: all 0.2s;
+  font-size: 14px;
+  min-height: 44px;
 }
 
-.depth-switcher button.active {
+.depth-switcher .wrap button.active {
   background: var(--highlight);
   color: var(--black);
+}
+
+@media (pointer: coarse) {
+  .depth-switcher .wrap button {
+    min-height: 44px;
+  }
 }
 
 .lesson-body {
@@ -1189,6 +1208,8 @@ body {
 
 .onboarding-card {
   max-width: 600px;
+  max-height: calc(100dvh - 2rem);
+  overflow-y: auto;
   padding: 3rem;
   background: var(--gray-1);
   border: 2px solid var(--highlight);

@@ -91,9 +91,9 @@ export async function renderCertificate(container) {
             <div>Lessons: ${progress.completed} / 120</div>
             <div>Phase tests passed: ${passedTests} / 10</div>
           </div>
-          <div style="margin-top: 2rem;">
+          <div style="margin-top: 2rem; display: flex; gap: 0.5rem; flex-wrap: wrap;">
             <a href="#/progress" class="btn btn-primary">View Your Progress</a>
-            ${nextLesson ? `<a href="#/learn/${nextLesson}" class="btn btn-quiet" style="margin-left: 1rem;">Continue Learning</a>` : ''}
+            ${nextLesson ? `<a href="#/learn/${nextLesson}" class="btn btn-quiet">Continue Learning</a>` : ''}
           </div>
         </div>
       </div>

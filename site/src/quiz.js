@@ -192,7 +192,8 @@ export function renderPhaseTest(container, phaseId, questions, title = null, des
   
   if (attempt && attempt.submitted) {
     const pct = Math.round((attempt.score / questions.length) * 100);
-    const currentAttemptPassed = attempt.score >= 7;
+    const passingScore = Math.ceil(questions.length * passThreshold);
+    const currentAttemptPassed = attempt.score >= passingScore;
     const everPassed = attempt.passed; // This is the stored "ever passed" flag
     const tests = store.get('phaseTests') || {};
     const passedCount = Object.values(tests).filter(t => t.passed).length;

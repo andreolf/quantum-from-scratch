@@ -100,11 +100,13 @@ export async function renderLesson(lessonId, container) {
         <div class="lesson-head">
           <div class="wrap">
             <h1>${lesson.title}</h1>
-            <div class="depth-switcher">
-              <button class="${depthLevel === 'like5' ? 'active' : ''}" data-depth="like5">Like I'm 5</button>
-              <button class="${depthLevel === 'standard' ? 'active' : ''}" data-depth="standard">Standard</button>
-              <button class="${depthLevel === 'deeper' ? 'active' : ''}" data-depth="deeper">Go deeper</button>
-            </div>
+          </div>
+        </div>
+        <div class="depth-switcher">
+          <div class="wrap">
+            <button class="${depthLevel === 'like5' ? 'active' : ''}" data-depth="like5">Like I'm 5</button>
+            <button class="${depthLevel === 'standard' ? 'active' : ''}" data-depth="standard">Standard</button>
+            <button class="${depthLevel === 'deeper' ? 'active' : ''}" data-depth="deeper">Go deeper</button>
           </div>
         </div>
         <div class="lesson-body wrap">

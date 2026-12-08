@@ -484,8 +484,20 @@ export function mountBlochLab(container) {
   return () => {
     if (animationId) cancelAnimationFrame(animationId);
     resizeObserver.disconnect();
-    renderer.dispose();
+    
+    // Dispose THREE.js resources
     sphereGeometry.dispose();
     sphereMaterial.dispose();
+    
+    // Force WebGL context loss to free GPU memory
+    const gl = renderer.getContext();
+    if (gl) {
+      const loseContext = gl.getExtension('WEBGL_lose_context');
+      if (loseContext) loseContext.loseContext();
+    }
+    renderer.dispose();
+    
+    // Clear the container
+    if (container) container.innerHTML = '';
   };
 }

@@ -1,5 +1,17 @@
 import { test, expect } from '@playwright/test';
 
+// Most tests need onboarding dismissed
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript(() => {
+    localStorage.setItem('quantum-from-scratch', JSON.stringify({
+      hasSeenOnboarding: true,
+      depthLevel: 'standard',
+      completedLessons: {},
+      totalPoints: 0
+    }));
+  });
+});
+
 test.describe('UX Regression Tests - Scroll Restoration', () => {
   test.use({ viewport: { width: 390, height: 844 }, hasTouch: true });
   

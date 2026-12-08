@@ -70,19 +70,23 @@ export async function renderCourse(container) {
     
     courseList.innerHTML = html;
     
-    // Restore expanded phases from sessionStorage
+    // Restore expanded phases from sessionStorage BEFORE scroll restoration
     const expandedPhases = JSON.parse(sessionStorage.getItem('course-expanded-phases') || '[]');
-    expandedPhases.forEach(phaseId => {
-      const btn = container.querySelector(`.course-phase-header[data-phase="${phaseId}"]`);
-      if (btn) {
-        const targetId = btn.getAttribute('aria-controls');
-        const target = container.querySelector(`#${targetId}`);
-        const toggleText = btn.querySelector('.toggle-text');
-        btn.setAttribute('aria-expanded', 'true');
-        target.hidden = false;
-        toggleText.textContent = 'Hide lessons';
-      }
-    });
+    if (expandedPhases.length > 0) {
+      expandedPhases.forEach(phaseId => {
+        const btn = container.querySelector(`.course-phase-header[data-phase="${phaseId}"]`);
+        if (btn) {
+          const targetId = btn.getAttribute('aria-controls');
+          const target = container.querySelector(`#${targetId}`);
+          const toggleText = btn.querySelector('.toggle-text');
+          btn.setAttribute('aria-expanded', 'true');
+          target.hidden = false;
+          toggleText.textContent = 'Hide lessons';
+        }
+      });
+      // Wait a tick for height to stabilize before returning
+      await new Promise(resolve => requestAnimationFrame(resolve));
+    }
     
     container.querySelectorAll('.course-phase-header').forEach(btn => {
       btn.addEventListener('click', () => {

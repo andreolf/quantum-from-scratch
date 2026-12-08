@@ -30,8 +30,10 @@ async function generateCodeFromData(name, completed, points) {
 }
 
 export async function renderVerify(container) {
-  // Check for URL parameters (shareable verify link)
-  const params = new URLSearchParams(location.search);
+  // Check for URL parameters (shareable verify link) - params are in the hash after ?
+  const hash = location.hash;
+  const queryStart = hash.indexOf('?');
+  const params = queryStart >= 0 ? new URLSearchParams(hash.slice(queryStart + 1)) : new URLSearchParams();
   const urlName = params.get('name');
   const urlCode = params.get('code');
   const urlCompleted = params.get('completed');
@@ -45,11 +47,11 @@ export async function renderVerify(container) {
     if (computedCode === urlCode) {
       container.innerHTML = `
         <div class="wrap page-wrap">
-          <h1>✓ Certificate Verified</h1>
+          <h1>✓ Verification Link Valid</h1>
           <div class="verify-success">
             <p><strong>${safeName}</strong></p>
             <p>${urlCompleted} lessons completed • ${urlPoints} points earned</p>
-            <p class="cert-note"><small>This verification proves that someone with this name completed the requirements. The data is encoded in this URL and cannot be forged without recomputing the cryptographic hash.</small></p>
+            <p class="cert-note"><small>This link shows the name and completion data the learner earned on their device. The code is a checksum of that data, verifying the link matches what was shared. It does not prove identity or prevent copying.</small></p>
           </div>
           <div style="margin-top: 2rem;">
             <a href="#/verify" class="btn btn-quiet">Verify Another Certificate</a>

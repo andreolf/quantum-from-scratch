@@ -18,16 +18,24 @@ const getKey = () => history.state?.k;
 if (!getKey()) history.replaceState({ k: crypto.randomUUID() }, '');
 
 const scrollPositions = JSON.parse(sessionStorage.getItem('qfs-scroll') || '{}');
+let currentKey = getKey(); // Track the ACTUAL current key
 let isRouting = false;
 
 window.addEventListener('scroll', () => {
   if (isRouting) return; // Ignore scroll events during routing
-  const key = getKey();
-  if (key) {
-    scrollPositions[key] = window.scrollY;
+  if (currentKey) {
+    scrollPositions[currentKey] = window.scrollY;
     sessionStorage.setItem('qfs-scroll', JSON.stringify(scrollPositions));
   }
 }, { passive: true });
+
+// Save scroll position before unload (for reload)
+window.addEventListener('pagehide', () => {
+  if (currentKey) {
+    scrollPositions[currentKey] = window.scrollY;
+    sessionStorage.setItem('qfs-scroll', JSON.stringify(scrollPositions));
+  }
+});
 
 function updateNav() {
   const path = location.hash.slice(1) || '/';
@@ -47,25 +55,24 @@ async function route() {
   // Ignore hashes that don't start with #/ (like skip links)
   if (hash && !hash.startsWith('#/')) return;
   
-  // Save scroll position for CURRENT key before doing anything
-  const oldKey = getKey();
-  if (oldKey) {
-    scrollPositions[oldKey] = window.scrollY;
-    sessionStorage.setItem('qfs-scroll', JSON.stringify(scrollPositions));
-  }
-  
   // Block scroll listener during routing
   isRouting = true;
   
   // Assign new key for new navigations
-  const isNewNavigation = !oldKey;
-  if (isNewNavigation) {
+  if (!getKey()) {
     history.replaceState({ k: crypto.randomUUID() }, '');
   }
+  
+  // Update currentKey to the new destination key
+  currentKey = getKey();
   
   const path = hash.slice(1) || '/';
   const homeView = document.getElementById('view-home');
   const pageView = document.getElementById('view-page');
+  
+  // Hide both views immediately to prevent flash
+  homeView.hidden = true;
+  pageView.hidden = true;
   
   // Clean up previous lesson if any
   cleanupLesson();
@@ -74,13 +81,14 @@ async function route() {
   
   if (path === '/' || path === '') {
     homeView.hidden = false;
-    pageView.hidden = true;
     renderHome();
   } else if (path.startsWith('/learn/')) {
-    homeView.hidden = true;
+    // Set min-height to prevent CLS while loading
+    pageView.style.minHeight = '100vh';
     pageView.hidden = false;
     const lessonId = path.split('/')[2];
     await renderLesson(lessonId, pageView);
+    pageView.style.minHeight = '';
   } else if (path === '/course') {
     homeView.hidden = true;
     pageView.hidden = false;
@@ -117,16 +125,20 @@ async function route() {
     renderHome();
   }
   
-  // Let DOM settle before scrolling and focusing
-  await new Promise(resolve => setTimeout(resolve, 100));
+  // Let DOM settle, then wait for fonts/images with double rAF
+  await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+  
+  // For course page, need extra time for phases to expand
+  if (path === '/course') {
+    await new Promise(resolve => setTimeout(resolve, 100));
+  }
   
   // Restore scroll position or scroll to top for new navigations
-  const newKey = getKey();
-  const savedPosition = scrollPositions[newKey];
+  const savedPosition = scrollPositions[currentKey];
   window.scrollTo(0, savedPosition ?? 0);
   
-  // Re-enable scroll listener after DOM and scroll settle
-  setTimeout(() => { isRouting = false; }, 150);
+  // Re-enable scroll listener after scroll settles
+  setTimeout(() => { isRouting = false; }, 100);
   
   // Focus h1 and set page title - use visible view
   const visibleView = document.querySelector('#app .view:not([hidden])');
@@ -147,7 +159,17 @@ async function route() {
   }
 }
 
-window.addEventListener('hashchange', route);
+// Save scroll BEFORE hashchange updates history.state
+window.addEventListener('hashchange', () => {
+  // hashchange fires AFTER history.state is updated, so getKey() returns new key
+  // We need to save under the OLD currentKey before calling route
+  if (currentKey && !isRouting) {
+    scrollPositions[currentKey] = window.scrollY;
+    sessionStorage.setItem('qfs-scroll', JSON.stringify(scrollPositions));
+  }
+  route();
+});
+
 window.addEventListener('load', () => {
   route();
   showOnboarding();
