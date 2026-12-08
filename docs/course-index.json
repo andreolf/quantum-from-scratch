@@ -732,7 +732,7 @@
       "id": 13,
       "title": "The quantum software stack",
       "desc": "Qiskit, PennyLane, Cirq, Q#, transpilation, simulators",
-      "lessonCount": 16,
+      "lessonCount": 15,
       "lessons": [
         {
           "id": "p13-l01",
@@ -741,10 +741,6 @@
         {
           "id": "p13-l02",
           "title": "Qiskit: writing your first circuit"
-        },
-        {
-          "id": "p13-l03-old",
-          "title": "Circuit compilation deep dive"
         },
         {
           "id": "p13-l03",

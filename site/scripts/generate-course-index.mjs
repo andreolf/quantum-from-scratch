@@ -46,7 +46,9 @@ const courseIndex = {
   phases: phases.map(phase => {
     const phaseIdStr = String(phase.id).padStart(2, '0');
     const pattern = path.join(lessonsDir, `p${phaseIdStr}-l*.md`);
-    const lessonFiles = globSync(pattern).sort();
+    const allFiles = globSync(pattern).sort();
+    // Filter to only pNN-lMM.md format (ignore backups like p13-l03-old.md)
+    const lessonFiles = allFiles.filter(f => path.basename(f).match(/^p\d{2}-l\d{2}\.md$/));
     
     if (lessonFiles.length === 0) {
       console.error(`ERROR: Phase ${phase.id} has no lessons!`);
