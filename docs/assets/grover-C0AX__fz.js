@@ -5,28 +5,28 @@ function e(e){let t=new URLSearchParams(location.search).get(`present`)===`1`,n=
           <div class="grover-bar-value">${(e*100).toFixed(1)}%</div>
           <div class="grover-bar-amp">${s}${Math.abs(o).toFixed(3)}</div>
         </div>
-      `}).join(``),_=``;if(o){let e=2*Math.asin(1/Math.sqrt(n)),t=(i+.5)*e;(p+.5)*e;let r=Math.sin(t)*80,a=-Math.cos(t)*80;_=`
+      `}).join(``),_=``;if(o){let e=2*Math.asin(1/Math.sqrt(n)),t=(i+.5)*e,r=(p+.5)*e,a=Math.cos(t)*80,o=-Math.sin(t)*80,s=Math.cos(r)*80,c=-Math.sin(r)*80,l=.5*e;_=`
         <div class="grover-rotation">
           <svg viewBox="-100 -100 200 200" class="grover-rotation-svg">
             <!-- Axes -->
             <line x1="-90" y1="0" x2="90" y2="0" stroke="#333" stroke-width="1" opacity="0.3"/>
             <line x1="0" y1="-90" x2="0" y2="90" stroke="#333" stroke-width="1" opacity="0.3"/>
             
-            <!-- |s⟩ axis (horizontal, equal superposition) -->
-            <text x="85" y="-5" font-size="10" fill="#666">|s⟩</text>
+            <!-- |s'⟩ axis (horizontal, unmarked superposition) -->
+            <text x="85" y="-5" font-size="10" fill="#666">|s'⟩</text>
             
             <!-- |w⟩ axis (vertical, marked state) -->
             <text x="5" y="-85" font-size="10" fill="#666">|w⟩</text>
             
-            <!-- Arc showing rotation -->
-            <path d="M 0,-80 A 80,80 0 0,1 ${r},${a}" stroke="#EEFF41" stroke-width="2" fill="none" opacity="0.5"/>
+            <!-- Arc showing rotation from start to current -->
+            <path d="M ${Math.cos(l)*80},${-Math.sin(l)*80} A 80,80 0 ${+(t-l>Math.PI)},0 ${a},${o}" stroke="#EEFF41" stroke-width="2" fill="none" opacity="0.5"/>
             
             <!-- Target (optimal) marker -->
-            <circle cx="${Math.sin(Math.PI/2)*80}" cy="${-Math.cos(Math.PI/2)*80}" r="4" fill="#888" opacity="0.7"/>
+            <circle cx="${s}" cy="${c}" r="4" fill="#888" opacity="0.7"/>
             
             <!-- Current state vector -->
-            <line x1="0" y1="0" x2="${r}" y2="${a}" stroke="#EEFF41" stroke-width="3"/>
-            <circle cx="${r}" cy="${a}" r="5" fill="#EEFF41"/>
+            <line x1="0" y1="0" x2="${a}" y2="${o}" stroke="#EEFF41" stroke-width="3"/>
+            <circle cx="${a}" cy="${o}" r="5" fill="#EEFF41"/>
             
             <!-- Angle label -->
             <text x="0" y="10" font-size="10" fill="#EEFF41" text-anchor="middle">
@@ -34,7 +34,7 @@ function e(e){let t=new URLSearchParams(location.search).get(`present`)===`1`,n=
             </text>
           </svg>
           <div class="grover-rotation-label">
-            2D rotation view: each iteration rotates by θ ≈ ${(e*180/Math.PI).toFixed(1)}°
+            2D rotation view: starts at θ/2 ≈ ${(l*180/Math.PI).toFixed(1)}° above |s'⟩, rotates by θ ≈ ${(e*180/Math.PI).toFixed(1)}° per iteration
           </div>
         </div>
       `}e.innerHTML=`
