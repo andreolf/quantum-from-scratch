@@ -67,12 +67,30 @@ const tests = {
 
 console.log('=== Mathematical Verification ===\n');
 
+let passed = 0;
+let failed = 0;
+
 for (const [name, test] of Object.entries(tests)) {
   console.log(`Testing: ${name}`);
   try {
     test();
+    passed++;
   } catch (e) {
-    console.log(`✗ FAILED: ${e.message}`);
+    console.error(`✗ FAILED: ${e.message}`);
+    console.error(e.stack);
+    failed++;
   }
   console.log('');
+}
+
+console.log('=== Summary ===');
+console.log(`Passed: ${passed}`);
+console.log(`Failed: ${failed}`);
+
+if (failed > 0) {
+  console.error(`\n❌ ${failed} test(s) failed`);
+  process.exit(1);
+} else {
+  console.log(`\n✅ All tests passed`);
+  process.exit(0);
 }

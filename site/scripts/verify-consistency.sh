@@ -61,45 +61,18 @@ done
 echo "✓ Quiz markers checked"
 echo ""
 
-# Check lesson titles match spec
-echo "Checking lesson titles against spec..."
-SPEC_FILE="../../spec/curriculum.md"
-if [ -f "$SPEC_FILE" ]; then
-  # Phase 0
-  for i in {1..7}; do
-    file="$LESSONS_DIR/p00-l$(printf '%02d' $i).md"
-    if [ -f "$file" ]; then
-      title=$(head -1 "$file" | sed 's/^# //')
-      # Just check file exists and has title for now
-      if [ -z "$title" ]; then
-        echo "❌ $(basename $file): No title found"
-        ERRORS=$((ERRORS + 1))
-      fi
+# Check lesson titles exist
+echo "Checking lesson titles..."
+for file in $LESSONS_DIR/p*.md; do
+  if [ -f "$file" ]; then
+    title=$(head -1 "$file" | sed 's/^# //')
+    if [ -z "$title" ]; then
+      echo "❌ $(basename $file): No title found"
+      ERRORS=$((ERRORS + 1))
     fi
-  done
-  
-  # Phases 1-5 (similar check)
-  for phase in 01 02 03 04 05; do
-    max_lessons=$(ls $LESSONS_DIR/p${phase}-l*.md 2>/dev/null | wc -l)
-    if [ $max_lessons -eq 0 ]; then
-      continue
-    fi
-    for i in $(seq 1 $max_lessons); do
-      file="$LESSONS_DIR/p${phase}-l$(printf '%02d' $i).md"
-      if [ -f "$file" ]; then
-        title=$(head -1 "$file" | sed 's/^# //')
-        if [ -z "$title" ]; then
-          echo "❌ $(basename $file): No title found"
-          ERRORS=$((ERRORS + 1))
-        fi
-      fi
-    done
-  done
-  echo "✓ Lesson titles checked"
-else
-  echo "⚠️  spec/curriculum.md not found, skipping title check"
-  WARNINGS=$((WARNINGS + 1))
-fi
+  fi
+done
+echo "✓ Lesson titles checked"
 echo ""
 
 # Summary
