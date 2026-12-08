@@ -422,6 +422,12 @@ h1[tabindex="-1"]:focus {
   margin-bottom: 2rem;
 }
 
+.lesson-head .wrap {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding-inline: clamp(20px, 4vw, 48px);
+}
+
 .lesson-head h1 {
   font-size: 2.5rem;
   margin-bottom: 1.5rem;
@@ -1096,6 +1102,7 @@ h1[tabindex="-1"]:focus {
 
 .skip-gate {
   margin-top: 2rem;
+  margin-bottom: 2rem;
   padding: 1.5rem;
   background: var(--gray-1);
   border: 2px solid var(--highlight);
@@ -1115,7 +1122,7 @@ h1[tabindex="-1"]:focus {
 .skip-gate-note {
   margin-top: 1rem;
   font-size: 0.875rem;
-  color: var(--gray-3);
+  color: #999;
   line-height: 1.5;
 }
 

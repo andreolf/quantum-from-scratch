@@ -107,10 +107,9 @@ async function runQA() {
             streak: 0,
             lastVisit: Date.now(),
             certificates: [],
-            skippedPhases: {}
+            skippedPhases: {},
+            hasSeenOnboarding: true
           }));
-          // Also dismiss onboarding
-          localStorage.setItem('quantum-onboarding-dismissed', 'true');
         }, testCase.depth);
         
         // Navigate to lesson

@@ -38,16 +38,15 @@ export function renderQuiz(container, questions, lessonId) {
     
     // Show skip gate for self-check lessons
     const skipGates = {
-      'p01-l01': { phase: 1, nextLesson: 'p02-l01', phaseName: 'Phase 2 (Linear algebra)' },
-      'p02-l01': { phase: 2, nextLesson: 'p03-l01', phaseName: 'Phase 3 (Qubits)' }
+      'p01-l01': { phase: 1, nextLesson: 'p02-l01', phaseName: 'Phase 2 (Linear algebra)', threshold: 0.75 },
+      'p02-l01': { phase: 2, nextLesson: 'p03-l01', phaseName: 'Phase 3 (Qubits)', threshold: 0.70 }
     };
     
     if (attempt.passed && skipGates[lessonId]) {
       const gate = skipGates[lessonId];
-      const threshold = 0.75;
       const scorePercent = attempt.score / questions.length;
       
-      if (scorePercent >= threshold) {
+      if (scorePercent >= gate.threshold) {
         html += `<div class="skip-gate">
           <p class="skip-gate-message">
             You scored ${Math.round(scorePercent * 100)}% on this self-check. 
@@ -155,6 +154,14 @@ export function renderQuiz(container, questions, lessonId) {
         if (pill) {
           const totalPts = store.get('totalPoints') || 0;
           pill.textContent = `${totalPts} points`;
+        }
+        
+        // Update rail progress if visible
+        const railProgress = document.querySelector('.lesson-progress p:last-child');
+        if (railProgress) {
+          const completedData = store.get('completedLessons') || {};
+          const lessonPoints = completedData[lessonId]?.points || 0;
+          railProgress.textContent = `${lessonPoints} points earned`;
         }
       }
       

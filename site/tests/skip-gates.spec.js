@@ -19,42 +19,44 @@ test.describe('Skip Gates', () => {
     });
   });
 
-  test('p01-l01 self-check: shows skip gate at 75% score', async ({ page }) => {
+  test('p01-l01 self-check: shows skip gate at 6/8 (75%)', async ({ page }) => {
     await page.goto('/#/learn/p01-l01', { waitUntil: 'networkidle' });
-    
-    // Wait for quiz to load
     await page.waitForSelector('.quiz');
     
-    // Answer questions to get ≥75% (need 6/8 correct)
-    // This is a simplified test - in reality we'd need to know correct answers
-    // For now, check that the quiz renders
-    const questions = await page.locator('.quiz-question').count();
-    expect(questions).toBe(8);
+    // Correct answers for p01-l01: 1,0,0,0,1,1,1,1
+    // Select 6 correct: 1,0,0,0,1,1,1,0 (skip last)
+    const correctAnswers = [1, 0, 0, 0, 1, 1, 1, 1];
+    for (let i = 0; i < 6; i++) {
+      await page.locator(`input[name="q${i}"][value="${correctAnswers[i]}"]`).check();
+    }
+    // Answer last 2 (one correct, one wrong)
+    await page.locator(`input[name="q6"][value="1"]`).check();
+    await page.locator(`input[name="q7"][value="0"]`).check(); // wrong
     
-    // Answer all questions (selecting first option for each)
-    for (let i = 0; i < questions; i++) {
-      const firstOption = page.locator(`input[name="q${i}"]`).first();
-      await firstOption.check();
+    await page.click('.quiz-submit');
+    await page.waitForSelector('.quiz-result');
+    
+    // Should show skip gate (6/8 = 75%)
+    await expect(page.locator('.skip-gate')).toBeVisible();
+    await expect(page.locator('.skip-phase-btn')).toBeVisible();
+  });
+
+  test('p01-l01 self-check: no skip gate at 5/8 (62.5%)', async ({ page }) => {
+    await page.goto('/#/learn/p01-l01', { waitUntil: 'networkidle' });
+    await page.waitForSelector('.quiz');
+    
+    // Correct answers: 1,0,0,0,1,1,1,1
+    // Select 5 correct: 1,0,0,0,1,0,0,0
+    const answers = [1, 0, 0, 0, 1, 0, 0, 0];
+    for (let i = 0; i < 8; i++) {
+      await page.locator(`input[name="q${i}"][value="${answers[i]}"]`).check();
     }
     
     await page.click('.quiz-submit');
     await page.waitForSelector('.quiz-result');
     
-    // If passed at ≥75%, skip gate should appear
-    const scoreText = await page.locator('.quiz-score').textContent();
-    const match = scoreText.match(/Score: (\d+)\/(\d+)/);
-    
-    if (match) {
-      const score = parseInt(match[1]);
-      const total = parseInt(match[2]);
-      const percentage = score / total;
-      
-      if (percentage >= 0.75) {
-        await expect(page.locator('.skip-gate')).toBeVisible();
-        await expect(page.locator('.skip-phase-btn')).toBeVisible();
-        await expect(page.locator('.skip-gate-message')).toContainText('skip to Phase 2');
-      }
-    }
+    // Should NOT show skip gate (5/8 = 62.5% < 75%)
+    await expect(page.locator('.skip-gate')).not.toBeVisible();
   });
 
   test('skip button navigates to next phase', async ({ page }) => {
@@ -156,19 +158,79 @@ test.describe('Skip Gates', () => {
     await expect(phase1Skipped).toBeVisible();
   });
 
-  test('p02-l01 self-check: shows skip gate at 70% score', async ({ page }) => {
+  test('p02-l01 self-check: shows skip gate at 7/10 (70%)', async ({ page }) => {
     await page.goto('/#/learn/p02-l01', { waitUntil: 'networkidle' });
-    
-    // Wait for quiz to load
     await page.waitForSelector('.quiz');
     
-    // Check that we have 10 questions
-    const questions = await page.locator('.quiz-question').count();
-    expect(questions).toBe(10);
+    // Correct answers for p02-l01: 0,0,1,1,0,0,1,1,1,0
+    // Select 7 correct: 0,0,1,1,0,0,1,1,1,0
+    const correctAnswers = [0, 0, 1, 1, 0, 0, 1, 1, 1, 0];
+    for (let i = 0; i < 7; i++) {
+      await page.locator(`input[name="q${i}"][value="${correctAnswers[i]}"]`).check();
+    }
+    // Last 3: get 2 wrong
+    await page.locator(`input[name="q7"][value="0"]`).check(); // wrong
+    await page.locator(`input[name="q8"][value="0"]`).check(); // wrong  
+    await page.locator(`input[name="q9"][value="0"]`).check(); // correct
     
-    // For p02-l01, threshold is 70% (7/10)
-    // The quiz should render with submit button
-    await expect(page.locator('.quiz-submit')).toBeVisible();
+    await page.click('.quiz-submit');
+    await page.waitForSelector('.quiz-result');
+    
+    // Should show skip gate (7/10 = 70%)
+    await expect(page.locator('.skip-gate')).toBeVisible();
+    await expect(page.locator('.skip-phase-btn')).toBeVisible();
+  });
+
+  test('p02-l01 self-check: no skip gate at 6/10 (60%)', async ({ page }) => {
+    await page.goto('/#/learn/p02-l01', { waitUntil: 'networkidle' });
+    await page.waitForSelector('.quiz');
+    
+    // Correct answers: 0,0,1,1,0,0,1,1,1,0
+    // Select 6 correct: 0,0,1,1,0,1,0,0,0,0 (Q5 wrong, Q6-Q8 wrong)
+    const answers = [0, 0, 1, 1, 0, 1, 0, 0, 0, 0];
+    for (let i = 0; i < 10; i++) {
+      await page.locator(`input[name="q${i}"][value="${answers[i]}"]`).check();
+    }
+    
+    await page.click('.quiz-submit');
+    await page.waitForSelector('.quiz-result');
+    
+    // Should NOT show skip gate (6/10 = 60% < 70%)
+    await expect(page.locator('.skip-gate')).not.toBeVisible();
+  });
+
+  test('onboarding depth selection applies to current lesson immediately', async ({ page }) => {
+    // Clear onboarding flag to trigger modal
+    await page.addInitScript(() => {
+      localStorage.setItem('quantum-from-scratch', JSON.stringify({
+        depthLevel: 'standard',
+        completedLessons: {},
+        quizScores: {},
+        totalPoints: 0,
+        streak: 0,
+        lastVisit: null,
+        certificates: [],
+        skippedPhases: {},
+        hasSeenOnboarding: false
+      }));
+    });
+    
+    await page.goto('/#/learn/p03-l01', { waitUntil: 'networkidle' });
+    
+    // Onboarding modal should appear
+    await expect(page.locator('.onboarding-overlay')).toBeVisible();
+    
+    // Select "Go deeper"
+    await page.locator('.onboarding-opt[data-level="deeper"]').click();
+    
+    // Modal should close
+    await expect(page.locator('.onboarding-overlay')).not.toBeVisible();
+    
+    // Depth switcher should show "Go deeper" as active
+    await expect(page.locator('.depth-switcher button[data-depth="deeper"]')).toHaveClass(/active/);
+    
+    // Content should be Go deeper level
+    await expect(page.locator('.lesson-body')).toBeVisible();
   });
 
   test('skip gate shows correct next phase links', async ({ page }) => {

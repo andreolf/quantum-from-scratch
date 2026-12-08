@@ -70,6 +70,14 @@ function updateNav() {
 async function route() {
   const hash = location.hash;
   
+  // Redirect #/lesson/ to #/learn/
+  if (hash.startsWith('#/lesson/')) {
+    const lessonId = hash.replace('#/lesson/', '');
+    location.hash = `#/learn/${lessonId}`;
+    isRouting = false;
+    return;
+  }
+  
   // Ignore hashes that don't start with #/ (like skip links)
   if (hash && !hash.startsWith('#/')) {
     isRouting = false;

@@ -52,6 +52,14 @@ export function showOnboarding() {
       store.setDepthLevel(level);
       store.set('hasSeenOnboarding', true);
       closeDialog();
+      
+      // If on a lesson page, apply depth immediately
+      const hash = window.location.hash;
+      const lessonMatch = hash.match(/#\/learn\/(p\d+-l\d+)/);
+      if (lessonMatch) {
+        // Trigger lesson re-render by dispatching hashchange
+        window.dispatchEvent(new HashChangeEvent('hashchange'));
+      }
     });
   });
   
