@@ -1557,6 +1557,267 @@ body {
   opacity: 0.8;
 }
 
+/* Circuit Builder Lab (L03) */
+.circuit-builder {
+  background: var(--gray-1);
+  border-radius: 0.5rem;
+  padding: 1.5rem;
+  margin: 2rem 0;
+}
+
+.circuit-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.circuit-header h3 {
+  margin: 0;
+  color: var(--highlight);
+}
+
+.qubit-selector {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.qubit-btn {
+  padding: 0.5rem 1rem;
+  background: var(--gray-2);
+  border: 2px solid var(--gray-3);
+  color: var(--text);
+  border-radius: 0.25rem;
+  cursor: pointer;
+  font-family: 'Archivo', sans-serif;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+
+.qubit-btn:hover {
+  background: var(--gray-3);
+}
+
+.qubit-btn.active {
+  background: var(--highlight);
+  color: var(--black);
+  border-color: var(--highlight);
+}
+
+.gate-palette {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  padding: 1rem;
+  background: var(--gray-2);
+  border-radius: 0.5rem;
+}
+
+.gate-category {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.category-label {
+  font-size: 0.85rem;
+  color: var(--gray-5);
+  font-weight: 600;
+  min-width: 80px;
+}
+
+.gate-btn {
+  padding: 0.5rem 1rem;
+  background: var(--black);
+  border: 2px solid var(--gray-4);
+  color: var(--highlight);
+  border-radius: 0.25rem;
+  cursor: pointer;
+  font-family: 'Archivo', sans-serif;
+  font-weight: 700;
+  min-width: 50px;
+  transition: all 0.2s;
+  touch-action: manipulation;
+}
+
+.gate-btn:hover, .gate-btn:active {
+  background: var(--highlight);
+  color: var(--black);
+  border-color: var(--highlight);
+}
+
+.gate-btn.active {
+  background: var(--highlight);
+  color: var(--black);
+  border-color: var(--highlight);
+}
+
+.circuit-canvas-wrapper {
+  margin: 1.5rem 0;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.circuit-canvas {
+  display: block;
+  background: white;
+  border-radius: 0.5rem;
+  cursor: crosshair;
+  max-width: 100%;
+  height: auto;
+}
+
+.circuit-hint {
+  margin-top: 0.5rem;
+  padding: 0.5rem;
+  background: var(--gray-2);
+  border-radius: 0.25rem;
+  font-size: 0.85rem;
+  color: var(--gray-5);
+  text-align: center;
+}
+
+.circuit-controls {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.control-btn {
+  padding: 0.75rem 1.5rem;
+  background: var(--highlight);
+  color: var(--black);
+  border: none;
+  border-radius: 0.25rem;
+  cursor: pointer;
+  font-family: 'Archivo', sans-serif;
+  font-weight: 600;
+  transition: all 0.2s;
+  touch-action: manipulation;
+}
+
+.control-btn:hover, .control-btn:active {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+.control-btn.secondary {
+  background: var(--gray-3);
+  color: var(--text);
+}
+
+.circuit-results {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.amplitude-display, .histogram-display {
+  background: var(--gray-2);
+  border-radius: 0.5rem;
+  padding: 1rem;
+}
+
+.amplitude-display h4, .histogram-display h4 {
+  margin: 0 0 1rem 0;
+  color: var(--highlight);
+  font-size: 1rem;
+}
+
+.amplitude-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.amplitude-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+}
+
+.basis-label {
+  font-family: 'Courier New', monospace;
+  min-width: 60px;
+  color: var(--text);
+}
+
+.bar-bg {
+  flex: 1;
+  height: 20px;
+  background: var(--gray-3);
+  border-radius: 0.25rem;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  transition: width 0.3s;
+}
+
+.prob-label {
+  min-width: 50px;
+  text-align: right;
+  color: var(--gray-5);
+}
+
+.histogram-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: white;
+  border-radius: 0.5rem;
+}
+
+.qiskit-export {
+  margin-top: 1.5rem;
+  padding: 1rem;
+  background: var(--gray-2);
+  border-radius: 0.5rem;
+}
+
+.qiskit-export h4 {
+  margin: 0 0 1rem 0;
+  color: var(--highlight);
+}
+
+.qiskit-code {
+  background: var(--black);
+  color: var(--highlight);
+  padding: 1rem;
+  border-radius: 0.5rem;
+  overflow-x: auto;
+  font-family: 'Courier New', monospace;
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+
+@media (max-width: 768px) {
+  .circuit-results {
+    grid-template-columns: 1fr;
+  }
+  
+  .gate-palette {
+    padding: 0.75rem;
+  }
+  
+  .gate-category {
+    width: 100%;
+  }
+  
+  .category-label {
+    min-width: 100%;
+    margin-bottom: 0.25rem;
+  }
+}
+
 /* QFT Lab */
 .qft-explanation {
   margin-bottom: 2rem;

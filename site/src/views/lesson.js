@@ -4,6 +4,7 @@ import katex from 'katex';
 import { renderQuiz } from '../quiz.js';
 import { mountPhasorLab } from '../labs/phasor.js';
 import { mountBlochLab } from '../labs/bloch.js';
+import { mountCircuitBuilder } from '../labs/circuit.js';
 
 marked.use({
   renderer: {
@@ -70,6 +71,11 @@ export async function renderLesson(lessonId, container) {
     const blochLab = container.querySelector('#bloch-sphere-lab');
     if (blochLab) {
       mountBlochLab(blochLab);
+    }
+    
+    const circuitLab = container.querySelector('#circuit-builder-lab');
+    if (circuitLab) {
+      mountCircuitBuilder(circuitLab);
     }
     
     // Render quiz if present

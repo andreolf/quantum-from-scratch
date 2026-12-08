@@ -10,22 +10,24 @@ Per spec/curriculum.md §8, there are 16 interactive labs. Here's the status of 
 |---|---|---|---|---|
 | **L01** | Phasor playground | Phase 1 | ✅ **REAL** | `src/labs/phasor.js` |
 | **L02** | Bloch sphere you can rotate | 3.9–4.12 | ✅ **REAL** | `src/labs/bloch.js` |
+| **L03** | Circuit builder (inline) | 5.x onward | ✅ **REAL** | `src/labs/circuit.js` |
 
 **Details:**
 - **L01 (Phasor):** Three.js visualization, angle/magnitude sliders, real-time complex plane, Cartesian + polar display
 - **L02 (Bloch sphere):** Three.js 3D sphere, mouse/touch rotation, gate buttons (X,Y,Z,H,S,T,reset), live state display, Bloch coordinates
+- **L03 (Circuit builder):** Canvas-based circuit editor, 1-3 qubits, gate palette (H,X,Y,Z,S,T,CNOT,CZ,SWAP,M), tap-to-place interface, live amplitude bars, measurement histogram (1000 shots), Qiskit export
 
-**Mounted in:** `src/views/lesson.js` via `mountPhasorLab()` and `mountBlochLab()`
+**Mounted in:** `src/views/lesson.js` via `mountPhasorLab()`, `mountBlochLab()`, and `mountCircuitBuilder()`
 
 **Used in lessons:**
 - L01: `p01-l03.md` (div#phasor-playground-lab)
-- L02: `p03-l09.md` (div#bloch-sphere-lab)
+- L02: `p03-l09.md`, `p04-l08.md` (div#bloch-sphere-lab)
+- L03: `p05-l11.md` (div#circuit-builder-lab)
 
 ## Labs Not Yet Built (Placeholders or Missing)
 
 | # | Lab | Used In | Status |
 |---|---|---|---|
-| L03 | Circuit builder (inline) | 5.x onward | ❌ Placeholder |
 | L04 | Interference visual | 7.1–7.2 | ❌ Not built |
 | L05 | CHSH game | 6.6 | ❌ Not built |
 | L06 | Teleportation stepper | 6.10 | ❌ Not built |
@@ -52,8 +54,9 @@ Per spec/curriculum.md §8, there are 16 interactive labs. Here's the status of 
 
 ## Summary
 
-**Built:** 2 real working labs (L01, L02)  
-**Placeholder/Missing:** 14 labs (L03-L16)  
-**To do:** Embed L02 in Phase 4 lessons per spec
+**Built:** 3 real working labs (L01, L02, L03)  
+**Placeholder/Missing:** 13 labs (L04-L16)
 
-The earlier claim of "9 labs done" was inaccurate. Only 2 labs are real working components.
+**Phase 0-5 lab requirements:**  
+✅ All labs needed for Phases 0-5 are now real working components.  
+✅ No placeholders in Release 1 Phases 0-5.
