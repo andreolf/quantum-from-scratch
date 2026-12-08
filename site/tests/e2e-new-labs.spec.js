@@ -5,6 +5,13 @@ test.describe('New Labs (Release 2) at 360px', () => {
   test.use({ viewport: { width: 360, height: 640 } });
 
   test('L10 Decoherence lab mounts and responds to controls', async ({ page }) => {
+    // Seed localStorage to skip onboarding modal
+    await page.addInitScript(() => {
+      localStorage.setItem('quantum-from-scratch', JSON.stringify({
+        hasSeenOnboarding: true
+      }));
+    });
+    
     await page.goto('/#/learn/p10-l03');
     await page.waitForLoadState('networkidle');
     
@@ -41,6 +48,13 @@ test.describe('New Labs (Release 2) at 360px', () => {
   });
 
   test('L11 Surface code lab renders grid and responds to inject', async ({ page }) => {
+    // Seed localStorage to skip onboarding modal
+    await page.addInitScript(() => {
+      localStorage.setItem('quantum-from-scratch', JSON.stringify({
+        hasSeenOnboarding: true
+      }));
+    });
+    
     await page.goto('/#/learn/p11-l06');
     await page.waitForLoadState('networkidle');
     await page.waitForTimeout(2000);
@@ -76,6 +90,13 @@ test.describe('New Labs (Release 2) at 360px', () => {
   });
 
   test('L12 Dilution fridge lab renders 3D and responds to explode', async ({ page }) => {
+    // Seed localStorage to skip onboarding modal
+    await page.addInitScript(() => {
+      localStorage.setItem('quantum-from-scratch', JSON.stringify({
+        hasSeenOnboarding: true
+      }));
+    });
+    
     await page.goto('/#/learn/p12-l03');
     await page.waitForLoadState('networkidle');
     await page.waitForTimeout(2000);
@@ -105,6 +126,13 @@ test.describe('New Labs (Release 2) at 360px', () => {
   });
 
   test('L13 Ion trap lab renders 3D and toggles modes', async ({ page }) => {
+    // Seed localStorage to skip onboarding modal
+    await page.addInitScript(() => {
+      localStorage.setItem('quantum-from-scratch', JSON.stringify({
+        hasSeenOnboarding: true
+      }));
+    });
+    
     await page.goto('/#/learn/p12-l06');
     await page.waitForLoadState('networkidle');
     await page.waitForTimeout(2000);
@@ -137,6 +165,13 @@ test.describe('New Labs (Release 2) at 360px', () => {
   });
 
   test('L14 Transpiler viz lab renders and steps through workflow', async ({ page }) => {
+    // Seed localStorage to skip onboarding modal
+    await page.addInitScript(() => {
+      localStorage.setItem('quantum-from-scratch', JSON.stringify({
+        hasSeenOnboarding: true
+      }));
+    });
+    
     await page.goto('/#/learn/p13-l08');
     await page.waitForLoadState('networkidle');
     await page.waitForTimeout(2000);
