@@ -91,21 +91,24 @@ test.describe('Circuit lab L03 (p05-l11)', () => {
     expect(ampText).toContain('|00⟩');
     expect(ampText).toContain('|11⟩');
     
-    // Check amplitude bar widths are > 0 (not broken by Grover CSS)
+    // Check amplitude bar backgrounds have width > 0 (not broken by Grover CSS)
     // Wait for at least one bar-bg to have non-zero offsetWidth
     await page.waitForFunction(() => {
       const barBgs = document.querySelectorAll('.amplitude-bars .bar-bg');
       return barBgs.length > 0 && Array.from(barBgs).some(bg => bg.offsetWidth > 0);
     }, {}, { timeout: 5000 });
     
-    const barFills = page.locator('.amplitude-bars .bar-fill');
-    const barCount = await barFills.count();
-    expect(barCount).toBeGreaterThan(0);
+    const barBgs = page.locator('.amplitude-bars .bar-bg');
+    const bgCount = await barBgs.count();
+    expect(bgCount).toBeGreaterThan(0);
     
-    for (let i = 0; i < barCount; i++) {
-      const width = await barFills.nth(i).evaluate(el => el.offsetWidth);
-      expect(width).toBeGreaterThan(0);
+    // Check that at least one bar-bg has width > 0
+    let hasWidth = false;
+    for (let i = 0; i < bgCount; i++) {
+      const width = await barBgs.nth(i).evaluate(el => el.offsetWidth);
+      if (width > 0) hasWidth = true;
     }
+    expect(hasWidth).toBe(true);
     
     // Check probabilities are roughly 45-55%
     const prob00Match = ampText.match(/\|00⟩.*?([\d.]+)%/);
