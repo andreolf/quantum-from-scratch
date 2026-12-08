@@ -100,16 +100,22 @@ export function renderCertificate(container) {
     day: 'numeric' 
   });
   
+  const escapeName = (name) => {
+    const div = document.createElement('div');
+    div.textContent = name;
+    return div.innerHTML;
+  };
+  
   container.innerHTML = `
     <div class="certificate">
       <div class="cert-border">
         <div class="cert-content">
           <h1>Certificate of Completion</h1>
-          <div class="cert-learner">${cert.learnerName}</div>
+          <div class="cert-learner">${escapeName(cert.learnerName)}</div>
           <div class="cert-title">Quantum from Scratch</div>
           <div class="cert-subtitle">Part 1: Phases 0–9</div>
           <div class="cert-body">
-            <p>This certifies that ${cert.learnerName} has successfully completed:</p>
+            <p>This certifies that ${escapeName(cert.learnerName)} has successfully completed:</p>
             <ul>
               <li>120 lessons across 10 phases</li>
               <li>10 phase tests (passed with ≥80%)</li>
@@ -125,7 +131,7 @@ export function renderCertificate(container) {
         </div>
       </div>
       <div class="cert-storage-info">
-        <p><small>This certificate is stored in your browser's local storage. You can verify completion using the code above.</small></p>
+        <p><small>This certificate is stored in your browser's local storage. To verify this certificate, visit the verification page and enter the code above.</small></p>
       </div>
       <div class="cert-actions">
         <button class="btn btn-primary" id="print-cert">Print Certificate</button>

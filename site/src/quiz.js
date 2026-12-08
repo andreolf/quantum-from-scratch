@@ -248,7 +248,7 @@ export function renderPhaseTest(container, phaseId, questions, title = null, des
       }
       
       // Update points display immediately
-      const pointsPill = document.querySelector('.points-pill');
+      const pointsPill = document.querySelector('#pts-pill');
       if (pointsPill) {
         pointsPill.textContent = `${store.data.totalPoints} pts`;
       }
