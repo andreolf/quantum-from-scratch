@@ -47,7 +47,7 @@ function buildLesson(lessonPath) {
   let buffer = [];
   
   for (const line of lines) {
-    if (line.startsWith('# ')) {
+    if (line.startsWith('# ') && !lesson.title) {
       lesson.title = line.slice(2).trim();
     } else if (line.startsWith('## Like I\'m 5')) {
       if (currentSection && buffer.length) {
