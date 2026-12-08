@@ -9,9 +9,15 @@ import * as THREE from 'three';
  * Physics convention: (x, y, z) where +z is |0⟩ (top), +y toward viewer, +x right.
  * Three.js: (x, y, z) where +y is up, +z toward viewer, +x right.
  * Mapping: physics (nx, ny, nz) → three.js (nx, nz, -ny)
+ * Exported for e2e testing - DO NOT REMOVE
  */
 export function physicsToThreeCoords(nx, ny, nz) {
   return { x: nx, y: nz, z: -ny };
+}
+
+// Ensure function is not tree-shaken by marking it as a used export
+if (typeof window !== 'undefined') {
+  window.__physicsToThreeCoords = physicsToThreeCoords;
 }
 
 export function mountBlochHero(container) {

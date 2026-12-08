@@ -184,12 +184,12 @@ test.describe('Bloch sphere lab (p03-l09)', () => {
     const { viewZOrigin, viewZYTip } = result.screenDirection;
     
     // Get the mapping from physicsToThreeCoords for the three physics basis vectors
-    const mapping = await page.evaluate(async () => {
-      const { physicsToThreeCoords } = await import('/quantum-from-scratch/assets/bloch-CJX9NeGN.js');
+    const mapping = await page.evaluate(() => {
+      const fn = window.__physicsToThreeCoords;
       return {
-        x: physicsToThreeCoords(1, 0, 0),
-        y: physicsToThreeCoords(0, 1, 0),
-        z: physicsToThreeCoords(0, 0, 1)
+        x: fn(1, 0, 0),
+        y: fn(0, 1, 0),
+        z: fn(0, 0, 1)
       };
     });
     
