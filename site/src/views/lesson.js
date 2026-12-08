@@ -372,15 +372,9 @@ export async function renderLesson(lessonId, container) {
           const depthSwitcher = document.querySelector('.depth-switcher');
           if (lessonBody && depthSwitcher) {
             const switcherHeight = depthSwitcher.offsetHeight;
+            const targetTop = lessonBody.getBoundingClientRect().top + window.scrollY - switcherHeight - 8;
             const behavior = scrollBehavior();
-            lessonBody.scrollIntoView({ block: 'start', behavior: 'auto' });
-            window.scrollBy(0, -switcherHeight - 8);
-            
-            // Apply smooth scroll if preferred
-            if (behavior === 'smooth') {
-              lessonBody.scrollIntoView({ block: 'start', behavior: 'smooth' });
-              window.scrollBy({ top: -switcherHeight - 8, behavior: 'smooth' });
-            }
+            window.scrollTo({ top: targetTop, behavior });
           }
         });
       }, { signal: lessonAbortController.signal });

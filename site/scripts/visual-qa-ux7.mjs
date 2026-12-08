@@ -96,21 +96,22 @@ async function runQA() {
       const page = await browser.newPage({ viewport });
       
       try {
-        // Seed localStorage to skip onboarding
+        // Seed localStorage to skip onboarding and set depth level
         await page.goto(BASE_URL, { waitUntil: 'domcontentloaded' });
-        await page.evaluate(() => {
+        await page.evaluate((depth) => {
           localStorage.setItem('quantum-from-scratch', JSON.stringify({
-            depthLevel: 'standard',
+            depthLevel: depth,
             completedLessons: {},
             quizScores: {},
             totalPoints: 0,
             streak: 0,
             lastVisit: Date.now(),
             certificates: [],
-            skippedPhases: {},
-            onboardingComplete: true
+            skippedPhases: {}
           }));
-        });
+          // Also dismiss onboarding
+          localStorage.setItem('quantum-onboarding-dismissed', 'true');
+        }, testCase.depth);
         
         // Navigate to lesson
         await page.goto(`${BASE_URL}/#/learn/${testCase.lesson}`, { waitUntil: 'domcontentloaded' });

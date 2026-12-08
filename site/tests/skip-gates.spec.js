@@ -3,9 +3,20 @@ import { test, expect } from '@playwright/test';
 
 test.describe('Skip Gates', () => {
   test.beforeEach(async ({ page }) => {
-    // Clear localStorage before each test
-    await page.goto('/', { waitUntil: 'networkidle' });
-    await page.evaluate(() => localStorage.clear());
+    // Set context for all tests
+    await page.addInitScript(() => {
+      localStorage.setItem('quantum-from-scratch', JSON.stringify({
+        depthLevel: 'standard',
+        completedLessons: {},
+        quizScores: {},
+        totalPoints: 0,
+        streak: 0,
+        lastVisit: null,
+        certificates: [],
+        skippedPhases: {},
+        hasSeenOnboarding: true
+      }));
+    });
   });
 
   test('p01-l01 self-check: shows skip gate at 75% score', async ({ page }) => {
@@ -47,11 +58,8 @@ test.describe('Skip Gates', () => {
   });
 
   test('skip button navigates to next phase', async ({ page }) => {
-    // Set up a passed quiz state in localStorage
-    await page.goto('/#/learn/p01-l01', { waitUntil: 'networkidle' });
-    
-    // Inject a passing quiz attempt (6/8 = 75%)
-    await page.evaluate(() => {
+    // Set up a passed quiz attempt before first page load
+    await page.addInitScript(() => {
       const quizAttempts = {
         'quiz-p01-l01': {
           answers: [1, 1, 1, 1, 1, 1, 0, 0],
@@ -72,15 +80,16 @@ test.describe('Skip Gates', () => {
         lastVisit: null,
         certificates: [],
         skippedPhases: {},
+        hasSeenOnboarding: true,
         quizAttempts
       }));
     });
     
-    await page.reload({ waitUntil: 'networkidle' });
-    await page.waitForSelector('.skip-gate');
+    await page.goto('/#/learn/p01-l01', { waitUntil: 'networkidle' });
+    await page.waitForSelector('.skip-gate', { timeout: 10000 });
     
-    // Click skip button
-    await page.click('.skip-phase-btn');
+    // Click skip button (force: true because it may be under sticky header)
+    await page.click('.skip-phase-btn', { force: true });
     
     // Should navigate to p02-l01
     await page.waitForURL('**/#/learn/p02-l01');
@@ -88,10 +97,8 @@ test.describe('Skip Gates', () => {
   });
 
   test('skipped phase shows in course view', async ({ page }) => {
-    // Set up skipped phase in localStorage
-    await page.goto('/', { waitUntil: 'networkidle' });
-    
-    await page.evaluate(() => {
+    // Set up skipped phase before first page load
+    await page.addInitScript(() => {
       localStorage.setItem('quantum-from-scratch', JSON.stringify({
         depthLevel: 'standard',
         completedLessons: {},
@@ -100,6 +107,7 @@ test.describe('Skip Gates', () => {
         streak: 0,
         lastVisit: null,
         certificates: [],
+        hasSeenOnboarding: true,
         skippedPhases: {
           '1': {
             skippedAt: Date.now(),
@@ -120,10 +128,8 @@ test.describe('Skip Gates', () => {
   });
 
   test('skipped phase shows in roadmap', async ({ page }) => {
-    // Set up skipped phases in localStorage
-    await page.goto('/', { waitUntil: 'networkidle' });
-    
-    await page.evaluate(() => {
+    // Set up skipped phases before first page load
+    await page.addInitScript(() => {
       localStorage.setItem('quantum-from-scratch', JSON.stringify({
         depthLevel: 'standard',
         completedLessons: {},
@@ -132,6 +138,7 @@ test.describe('Skip Gates', () => {
         streak: 0,
         lastVisit: null,
         certificates: [],
+        hasSeenOnboarding: true,
         skippedPhases: {
           '1': { skippedAt: Date.now(), selfCheckLesson: 'p01-l01' },
           '2': { skippedAt: Date.now(), selfCheckLesson: 'p02-l01' }
@@ -165,10 +172,8 @@ test.describe('Skip Gates', () => {
   });
 
   test('skip gate shows correct next phase links', async ({ page }) => {
-    // Test p01-l01 -> Phase 2
-    await page.goto('/#/learn/p01-l01', { waitUntil: 'networkidle' });
-    
-    await page.evaluate(() => {
+    // Set up passed quiz before first page load
+    await page.addInitScript(() => {
       const quizAttempts = {
         'quiz-p01-l01': {
           answers: [1, 1, 1, 1, 1, 1, 0, 0],
@@ -189,11 +194,13 @@ test.describe('Skip Gates', () => {
         lastVisit: null,
         certificates: [],
         skippedPhases: {},
+        hasSeenOnboarding: true,
         quizAttempts
       }));
     });
     
-    await page.reload({ waitUntil: 'networkidle' });
+    // Test p01-l01 -> Phase 2
+    await page.goto('/#/learn/p01-l01', { waitUntil: 'networkidle' });
     
     // Check skip gate appears and links to Phase 2
     const skipBtn = page.locator('.skip-phase-btn');

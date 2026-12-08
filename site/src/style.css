@@ -2657,14 +2657,14 @@ h1[tabindex="-1"]:focus {
 }
 
 /* Links styled in brand colors */
-a:not(.btn):not([class*="foot"]) {
+a:not(.btn):not([class*="foot"]):not(.lesson-next-link) {
   color: #fff;
   text-decoration-line: underline;
   text-decoration-color: var(--highlight);
   text-decoration-thickness: 1px;
 }
 
-a:not(.btn):not([class*="foot"]):hover {
+a:not(.btn):not([class*="foot"]):not(.lesson-next-link):hover {
   color: var(--highlight);
 }
 
@@ -2849,7 +2849,7 @@ input[type="range"]::-moz-range-thumb {
     display: block;
     padding: 0.75rem 1rem;
     background: var(--highlight);
-    color: #000;
+    color: #000 !important;
     text-align: center;
     border-radius: 0.5rem;
     text-decoration: none;
@@ -2857,8 +2857,9 @@ input[type="range"]::-moz-range-thumb {
     transition: all 0.2s;
   }
   
-  .lesson-next-link:hover {
+  .lesson-next-link:hover,
+  .lesson-next-link:visited {
     background: var(--white);
-    color: #000;
+    color: #000 !important;
   }
 }

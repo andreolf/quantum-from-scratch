@@ -552,3 +552,53 @@ test.describe('UX Regression Tests - Course Expanded Phases', () => {
     expect(Math.abs(scrollAfter - scrollBefore)).toBeLessThanOrEqual(50);
   });
 });
+
+test.describe('UX Regression Tests - Rail Button Contrast', () => {
+  test.use({ viewport: { width: 1280, height: 800 } });
+  
+  test('Next lesson button has sufficient contrast ratio', async ({ page }) => {
+    await page.goto('#/learn/p01-l01');
+    await page.waitForLoadState('networkidle');
+    await page.waitForTimeout(1000);
+    
+    // Get computed styles of the Next lesson button
+    const nextLink = page.locator('.lesson-next-link');
+    await expect(nextLink).toBeVisible();
+    
+    const styles = await nextLink.evaluate(el => {
+      const computed = window.getComputedStyle(el);
+      return {
+        color: computed.color,
+        backgroundColor: computed.backgroundColor
+      };
+    });
+    
+    // Parse RGB values and compute relative luminance
+    function parseRgb(rgb) {
+      const match = rgb.match(/^rgb\((\d+),\s*(\d+),\s*(\d+)\)$/);
+      if (!match) return null;
+      return [parseInt(match[1]), parseInt(match[2]), parseInt(match[3])];
+    }
+    
+    function relativeLuminance([r, g, b]) {
+      const [rs, gs, bs] = [r, g, b].map(c => {
+        c = c / 255;
+        return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+      });
+      return 0.2126 * rs + 0.7152 * gs + 0.0722 * bs;
+    }
+    
+    const textColor = parseRgb(styles.color);
+    const bgColor = parseRgb(styles.backgroundColor);
+    
+    expect(textColor).not.toBeNull();
+    expect(bgColor).not.toBeNull();
+    
+    const textLum = relativeLuminance(textColor);
+    const bgLum = relativeLuminance(bgColor);
+    const contrastRatio = (Math.max(textLum, bgLum) + 0.05) / (Math.min(textLum, bgLum) + 0.05);
+    
+    // WCAG AA requires 4.5:1 for normal text
+    expect(contrastRatio).toBeGreaterThanOrEqual(4.5);
+  });
+});
