@@ -48,15 +48,32 @@
 14. ✅ Outer products and projectors
 15. ✅ Practice set (with embedded 3Blue1Brown video)
 
-## Progress: 33/120 lessons complete (27.5%)
+## Phase 3: One qubit ✅ COMPLETE (14/14)
+1. ✅ The qubit as a unit vector
+2. ✅ Amplitudes vs probabilities
+3. ✅ **Common misconceptions: superposition** (Bell's theorem, 2022 Nobel Prize)
+4. ✅ The Born rule
+5. ✅ Measurement collapses the state
+6. ✅ Measuring in other bases
+7. ✅ **Common misconceptions: measurement** (no-cloning, decoherence, non-locality)
+8. ✅ Global vs relative phase
+9. ✅ The Bloch sphere (with Bloch sphere lab embed)
+10. ✅ Poles, equator and the |+⟩/|−⟩ states
+11. ✅ Why you can't read amplitudes directly
+12. ✅ Sampling and shots
+13. ✅ Classical randomness vs superposition
+14. ✅ Practice set
+
+## Progress: 47/120 lessons complete (39.2%)
 
 ✅ **Phase 0:** 7/7 (100%)
 ✅ **Phase 1:** 11/11 (100%)
 ✅ **Phase 2:** 15/15 (100%)
+✅ **Phase 3:** 14/14 (100%)
 
-**Next:** Phase 3: One qubit (14 lessons)
+**Next:** Phase 4: Single-qubit gates (12 lessons)
 
-## Remaining Work (87 lessons for Release 1)
+## Remaining Work (73 lessons for Release 1)
 
 ### Phase 3: One qubit (14 lessons)
 - 3.3 **MISCONCEPTION LESSON**: superposition
