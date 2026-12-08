@@ -316,6 +316,57 @@ test(
   `Phase k=1: ${(phase1Norm / Math.PI).toFixed(4)}π (3π ≡ π mod 2π)`
 );
 
+// R2 Checks
+console.log('\n===== Release 2 Checks =====');
+
+// R2 Check 1: Grover iterations for N=8 (3 qubits)
+console.log('Testing: Grover iterations for N=8');
+const N_grover = 8;
+const optimal_grover = Math.PI * Math.sqrt(N_grover) / 4;
+const iterations_grover = Math.round(optimal_grover);
+test(
+  'Grover N=8: 2 iterations',
+  iterations_grover === 2,
+  `Expected: π√8/4 ≈ ${optimal_grover.toFixed(2)} → 2 iterations`
+);
+
+// R2 Check 2: Shor-15 period finding
+console.log('\nTesting: Shor-15 period and factors');
+const N_shor = 15;
+const a_shor = 7;
+const period_shor = 4;
+
+function gcd(a, b) {
+  a = Math.abs(Math.round(a));
+  b = Math.abs(Math.round(b));
+  while (b) {
+    [a, b] = [b, a % b];
+  }
+  return a;
+}
+
+const factor1 = gcd(Math.pow(a_shor, period_shor/2) - 1, N_shor);
+const factor2 = gcd(Math.pow(a_shor, period_shor/2) + 1, N_shor);
+test(
+  'Shor N=15, a=7: period=4, factors 3×5',
+  period_shor === 4 && factor1 * factor2 === N_shor,
+  `period=${period_shor}, factors=${factor1}×${factor2}=15`
+);
+
+// R2 Check 3: Surface code logical error rate scaling
+console.log('\nTesting: Surface code logical error scaling');
+const p_phys = 0.001;
+const p_th = 0.01;
+const d_code = 3;
+const exponent_code = (d_code + 1) / 2;
+const p_L = Math.pow(p_phys / p_th, exponent_code);
+
+test(
+  'Surface code d=3: p_L ~ (p/p_th)^2',
+  p_L < p_phys && Math.abs(p_L - 0.00001) < 0.000001,
+  `p_L = (${p_phys}/${p_th})^${exponent_code} = ${p_L.toFixed(6)}\n  Logical error ${Math.round(p_phys / p_L)}× better than physical`
+);
+
 // Summary
 console.log('\n=== Summary ===');
 console.log(`Passed: ${passed}`);
