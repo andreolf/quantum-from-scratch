@@ -1,9 +1,27 @@
 import { store } from './store.js';
 
+// Fisher-Yates shuffle
+function shuffle(array) {
+  const arr = [...array];
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
 export function renderQuiz(container, questions, lessonId) {
   const quizId = `quiz-${lessonId}`;
   const saved = store.get('quizAttempts') || {};
   const attempt = saved[quizId];
+  
+  // Generate or restore shuffled order
+  let shuffledIndices;
+  if (attempt && attempt.shuffledIndices) {
+    shuffledIndices = attempt.shuffledIndices;
+  } else {
+    shuffledIndices = questions.map(q => shuffle(q.options.map((_, i) => i)));
+  }
   
   let html = '<div class="quiz">';
   
@@ -12,6 +30,7 @@ export function renderQuiz(container, questions, lessonId) {
       <div class="quiz-score ${attempt.passed ? 'pass' : 'fail'}">
         Score: ${attempt.score}/${questions.length} 
         ${attempt.passed ? '✓ Passed' : '✗ Try again'}
+        ${attempt.pointsEarned ? `<span class="points-earned">+${attempt.pointsEarned} pts</span>` : ''}
       </div>
     </div>`;
   }
@@ -22,12 +41,15 @@ export function renderQuiz(container, questions, lessonId) {
       <p>${q.question}</p>
       <div class="quiz-options">`;
     
-    q.options.forEach((opt, oidx) => {
-      const checked = attempt && attempt.answers[idx] === oidx ? 'checked' : '';
+    const shuffled = shuffledIndices[idx];
+    
+    shuffled.forEach((originalIdx) => {
+      const opt = q.options[originalIdx];
+      const checked = attempt && attempt.answers[idx] === originalIdx ? 'checked' : '';
       const disabled = attempt && attempt.submitted ? 'disabled' : '';
       html += `
         <label class="quiz-option">
-          <input type="radio" name="q${idx}" value="${oidx}" ${checked} ${disabled} />
+          <input type="radio" name="q${idx}" value="${originalIdx}" ${checked} ${disabled} />
           <span>${opt}</span>
         </label>`;
     });
@@ -56,6 +78,9 @@ export function renderQuiz(container, questions, lessonId) {
   html += '</div>';
   container.innerHTML = html;
   
+  // Store shuffled indices for submit handler
+  container._shuffledIndices = shuffledIndices;
+  
   const submitBtn = container.querySelector('.quiz-submit');
   if (submitBtn) {
     submitBtn.addEventListener('click', () => {
@@ -69,11 +94,26 @@ export function renderQuiz(container, questions, lessonId) {
       const points = passed ? 10 : 0;
       
       const attempts = store.get('quizAttempts') || {};
-      attempts[quizId] = { answers, score, submitted: true, passed, timestamp: Date.now() };
+      attempts[quizId] = { 
+        answers, 
+        score, 
+        submitted: true, 
+        passed, 
+        pointsEarned: points,
+        shuffledIndices: container._shuffledIndices,
+        timestamp: Date.now() 
+      };
       store.set('quizAttempts', attempts);
       
       if (passed) {
         store.completeLesson(lessonId, points);
+        
+        // Update points pill immediately
+        const pill = document.getElementById('pts-pill');
+        if (pill) {
+          const totalPts = store.get('totalPoints') || 0;
+          pill.textContent = `${totalPts} pts`;
+        }
       }
       
       renderQuiz(container, questions, lessonId);
