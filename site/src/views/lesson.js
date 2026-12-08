@@ -2,26 +2,18 @@ import { store } from '../store.js';
 import { marked } from 'marked';
 import katex from 'katex';
 import { renderQuiz } from '../quiz.js';
-import { mountPhasorLab } from '../labs/phasor.js';
-import { mountBlochLab } from '../labs/bloch.js';
-import { mountCircuitBuilder } from '../labs/circuit.js';
-import { mountMachZehnderLab } from '../labs/mach-zehnder.js';
-import { mountCHSHLab } from '../labs/chsh-game.js';
-import { mountTeleportationLab } from '../labs/teleportation.js';
-import { mountGroverLab } from '../labs/grover.js';
-import { mountQFTClockLab } from '../labs/qft-clock.js';
 
-// Lab registry: maps div IDs to mount functions
+// Lab registry: maps div IDs to dynamic import paths (code-split for performance)
 // Add new labs here for automatic mounting (parallel PRs merge cleanly)
 const LAB_REGISTRY = {
-  'phasor-playground-lab': mountPhasorLab,
-  'bloch-sphere-lab': mountBlochLab,
-  'circuit-builder-lab': mountCircuitBuilder,
-  'mach-zehnder-lab': mountMachZehnderLab,
-  'chsh-game-lab': mountCHSHLab,
-  'teleportation-lab': mountTeleportationLab,
-  'grover-lab': mountGroverLab,
-  'qft-clock-lab': mountQFTClockLab,
+  'phasor-playground-lab': () => import('../labs/phasor.js').then(m => m.mountPhasorLab),
+  'bloch-sphere-lab': () => import('../labs/bloch.js').then(m => m.mountBlochLab),
+  'circuit-builder-lab': () => import('../labs/circuit.js').then(m => m.mountCircuitBuilder),
+  'mach-zehnder-lab': () => import('../labs/mach-zehnder.js').then(m => m.mountMachZehnderLab),
+  'chsh-game-lab': () => import('../labs/chsh-game.js').then(m => m.mountCHSHLab),
+  'teleportation-lab': () => import('../labs/teleportation.js').then(m => m.mountTeleportationLab),
+  'grover-lab': () => import('../labs/grover.js').then(m => m.mountGroverLab),
+  'qft-clock-lab': () => import('../labs/qft-clock.js').then(m => m.mountQFTClockLab),
   // Add future labs here as needed
 };
 
@@ -81,11 +73,19 @@ export async function renderLesson(lessonId, container) {
       }
     });
     
-    // Mount labs if present (data-driven from LAB_REGISTRY)
-    Object.entries(LAB_REGISTRY).forEach(([divId, mountFn]) => {
+    // Mount labs if present (data-driven from LAB_REGISTRY, code-split)
+    Object.entries(LAB_REGISTRY).forEach(async ([divId, importFn]) => {
       const labDiv = container.querySelector(`#${divId}`);
       if (labDiv) {
         try {
+          // Show loading state
+          labDiv.innerHTML = '<div class="lab-loading">Loading lab...</div>';
+          
+          // Dynamic import (code-split)
+          const mountFn = await importFn();
+          
+          // Clear loading and mount
+          labDiv.innerHTML = '';
           mountFn(labDiv);
         } catch (err) {
           console.error(`Failed to mount lab ${divId}:`, err);
