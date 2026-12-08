@@ -128,7 +128,7 @@ h1[tabindex="-1"]:focus {
 .hero {
   min-height: 60vh;
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: space-between;
   gap: 4rem;
   padding: 4rem 2rem;

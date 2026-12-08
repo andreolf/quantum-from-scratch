@@ -1,7 +1,7 @@
 import './style.css';
 import { store } from './store.js';
 import { router } from './router.js';
-import { renderHome } from './views/home.js';
+import { renderHome, cleanupHome } from './views/home.js';
 import { renderLesson, cleanupLesson } from './views/lesson.js';
 import { renderCourse } from './views/course.js';
 import { renderRoadmap } from './views/roadmap.js';
@@ -86,6 +86,11 @@ async function route() {
   
   // Clean up previous lesson if any
   cleanupLesson();
+  
+  // Clean up home hero if leaving home
+  if (path !== '/' && path !== '') {
+    cleanupHome();
+  }
   
   updateNav();
   

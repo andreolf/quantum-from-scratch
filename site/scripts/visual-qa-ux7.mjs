@@ -42,13 +42,23 @@ async function measureLayout(page) {
     }
     
     const viewportWidth = window.innerWidth;
-    const wrapRect = wrap.getBoundingClientRect();
     const bodyRect = lessonBody.getBoundingClientRect();
-    const railRect = rail ? rail.getBoundingClientRect() : null;
+    const railRect = rail && rail.offsetHeight > 0 ? rail.getBoundingClientRect() : null;
     
-    // Calculate margins
-    const leftMargin = bodyRect.left;
-    const rightMargin = viewportWidth - bodyRect.right;
+    // Measure union bounding box (content + rail if visible)
+    let unionLeft, unionRight;
+    if (railRect) {
+      // With rail: measure from content left to rail right
+      unionLeft = bodyRect.left;
+      unionRight = railRect.right;
+    } else {
+      // No rail: measure content column itself
+      unionLeft = bodyRect.left;
+      unionRight = bodyRect.right;
+    }
+    
+    const leftMargin = unionLeft;
+    const rightMargin = viewportWidth - unionRight;
     const marginDiff = Math.abs(leftMargin - rightMargin);
     
     // Calculate rail gap (if rail exists)
@@ -56,18 +66,19 @@ async function measureLayout(page) {
     
     return {
       viewportWidth,
-      wrapLeft: wrapRect.left,
-      wrapRight: wrapRect.right,
       bodyLeft: bodyRect.left,
       bodyRight: bodyRect.right,
       bodyWidth: bodyRect.width,
+      railVisible: !!railRect,
+      railLeft: railRect ? railRect.left : null,
+      railRight: railRect ? railRect.right : null,
+      railWidth: railRect ? railRect.width : null,
+      unionLeft,
+      unionRight,
       leftMargin,
       rightMargin,
       marginDiff,
-      railGap,
-      railVisible: !!railRect,
-      railLeft: railRect ? railRect.left : null,
-      railWidth: railRect ? railRect.width : null
+      railGap
     };
   });
 }
@@ -85,15 +96,38 @@ async function runQA() {
       const page = await browser.newPage({ viewport });
       
       try {
+        // Seed localStorage to skip onboarding
+        await page.goto(BASE_URL, { waitUntil: 'domcontentloaded' });
+        await page.evaluate(() => {
+          localStorage.setItem('quantum-from-scratch', JSON.stringify({
+            depthLevel: 'standard',
+            completedLessons: {},
+            quizScores: {},
+            totalPoints: 0,
+            streak: 0,
+            lastVisit: Date.now(),
+            certificates: [],
+            skippedPhases: {},
+            onboardingComplete: true
+          }));
+        });
+        
         // Navigate to lesson
         await page.goto(`${BASE_URL}/#/learn/${testCase.lesson}`, { waitUntil: 'domcontentloaded' });
         await page.waitForSelector('.lesson-body', { timeout: 10000 });
         
+        // Wait for any inert overlays to be removed
+        await page.waitForTimeout(500);
+        
         // Switch to desired depth level if not already active
-        const isActive = await page.locator(`[data-depth="${testCase.depth}"]`).evaluate(el => el.classList.contains('active'));
+        const depthBtn = page.locator(`[data-depth="${testCase.depth}"]`);
+        await depthBtn.waitFor({ state: 'visible', timeout: 5000 });
+        
+        const isActive = await depthBtn.evaluate(el => el.classList.contains('active'));
         if (!isActive) {
-          await page.locator(`[data-depth="${testCase.depth}"]`).click({ timeout: 5000 });
+          await depthBtn.click({ force: true });
           await page.waitForTimeout(1000);
+          await page.waitForSelector('.lesson-body', { timeout: 5000 });
         }
         
         // Take screenshot

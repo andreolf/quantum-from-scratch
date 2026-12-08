@@ -1,6 +1,7 @@
 import { store } from '../store.js';
 
 let heroBlochMounted = false;
+let heroBlochCleanup = null;
 let courseIndexCache = null;
 
 export function renderHome() {
@@ -25,7 +26,7 @@ export function renderHome() {
   if (heroCanvas && !heroBlochMounted) {
     heroBlochMounted = true;
     import('../labs/bloch.js').then(m => {
-      m.mountBlochHero(heroCanvas);
+      heroBlochCleanup = m.mountBlochHero(heroCanvas);
     });
   }
   
@@ -94,4 +95,12 @@ function countCompletedInPhase(phaseId) {
   const completed = store.get('completedLessons') || {};
   const prefix = `p${String(phaseId).padStart(2, '0')}-`;
   return Object.keys(completed).filter(k => k.startsWith(prefix)).length;
+}
+
+export function cleanupHome() {
+  if (heroBlochCleanup) {
+    heroBlochCleanup();
+    heroBlochCleanup = null;
+    heroBlochMounted = false;
+  }
 }

@@ -235,6 +235,11 @@ export function mountBlochHero(container) {
         }
         
         updateArrowOrientation();
+        
+        // Redraw under reduced motion
+        if (prefersReducedMotion) {
+          renderer.render(scene, camera);
+        }
       }
       
       if (e.cancelable) e.preventDefault();
@@ -247,6 +252,11 @@ export function mountBlochHero(container) {
       camera.position.applyAxisAngle(new THREE.Vector3(0, 1, 0), deltaMove.x * 0.01);
       camera.position.applyAxisAngle(new THREE.Vector3(1, 0, 0), deltaMove.y * 0.01);
       camera.lookAt(0, 0, 0);
+      
+      // Redraw under reduced motion
+      if (prefersReducedMotion) {
+        renderer.render(scene, camera);
+      }
       
       previousMousePosition = { x: clientX, y: clientY };
     }
