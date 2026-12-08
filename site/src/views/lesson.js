@@ -16,6 +16,9 @@ const LAB_REGISTRY = {
   'qft-clock-lab': () => import('../labs/qft-clock.js').then(m => m.mountQFTClockLab),
   'decoherence-lab': () => import('../labs/decoherence.js').then(m => m.mountDecoherenceLab),
   'transpiler-viz-lab': () => import('../labs/transpiler-viz.js').then(m => m.mountTranspilerVizLab),
+  'surface-code-lab': () => import('../labs/surface-code.js').then(m => m.mountSurfaceCodeLab),
+  'dilution-fridge-lab': () => import('../labs/dilution-fridge.js').then(m => m.mountDilutionFridgeLab),
+  'ion-trap-lab': () => import('../labs/ion-trap.js').then(m => m.mountIonTrapLab),
   // Add future labs here as needed
 };
 
