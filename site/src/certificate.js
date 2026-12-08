@@ -23,16 +23,23 @@ export function getCertificate() {
   
   if (!canUnlockCertificate()) return null;
   
+  // Certificate needs learner name - will be set when generated
+  return null;
+}
+
+export function generateCertificate(learnerName) {
   const code = generateVerificationCode();
   const cert = {
     code,
-    name: 'Quantum from Scratch - Part 1',
+    learnerName,
+    courseName: 'Quantum from Scratch - Part 1',
     completedAt: Date.now(),
     totalPoints: store.get('totalPoints'),
     lessonsCompleted: 120,
     phasesPassed: 10
   };
   
+  const certs = store.get('certificates') || [];
   certs.push(cert);
   store.set('certificates', certs);
   
@@ -48,18 +55,46 @@ export function renderCertificate(container) {
   if (!canUnlockCertificate()) {
     container.innerHTML = `
       <div class="cert-locked">
-        <h2>Certificate Locked</h2>
+        <h2>Certificate Not Yet Available</h2>
         <p>Complete all 120 lessons and pass all 10 phase tests to unlock your certificate.</p>
         <div class="cert-progress">
           <div>Lessons: ${store.getProgress().completed} / 120</div>
           <div>Phase tests passed: ${Object.values(store.get('phaseTests') || {}).filter(t => t.passed).length} / 10</div>
         </div>
+        <p class="cert-note"><small>Note: Phase tests are not yet implemented in this preview.</small></p>
       </div>
     `;
     return;
   }
   
   const cert = getCertificate();
+  
+  if (!cert) {
+    // Show name input form
+    container.innerHTML = `
+      <div class="cert-form">
+        <h2>Generate Your Certificate</h2>
+        <p>You've completed all requirements! Enter your name to generate your certificate.</p>
+        <form id="cert-name-form">
+          <label for="learner-name">Your name (as it should appear on the certificate):</label>
+          <input type="text" id="learner-name" required minlength="2" maxlength="100" placeholder="Full Name" />
+          <button type="submit" class="btn btn-primary">Generate Certificate</button>
+        </form>
+        <p class="cert-storage-note"><small>Your certificate is stored locally in your browser. The verification code can be shared.</small></p>
+      </div>
+    `;
+    
+    document.getElementById('cert-name-form')?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('learner-name').value.trim();
+      if (name) {
+        generateCertificate(name);
+        renderCertificate(container);
+      }
+    });
+    return;
+  }
+  
   const date = new Date(cert.completedAt).toLocaleDateString('en-US', { 
     year: 'numeric', 
     month: 'long', 
@@ -71,10 +106,11 @@ export function renderCertificate(container) {
       <div class="cert-border">
         <div class="cert-content">
           <h1>Certificate of Completion</h1>
+          <div class="cert-learner">${cert.learnerName}</div>
           <div class="cert-title">Quantum from Scratch</div>
           <div class="cert-subtitle">Part 1: Phases 0–9</div>
           <div class="cert-body">
-            <p>This certifies that the holder has successfully completed:</p>
+            <p>This certifies that ${cert.learnerName} has successfully completed:</p>
             <ul>
               <li>120 lessons across 10 phases</li>
               <li>10 phase tests (passed with ≥70%)</li>
@@ -85,9 +121,12 @@ export function renderCertificate(container) {
           <div class="cert-code">Verification code: <strong>${cert.code}</strong></div>
           <div class="cert-footer">
             <p>Francesco Andreoli</p>
-            <p class="cert-link">quantum-from-scratch.com/verify</p>
+            <p class="cert-link">andreolf.github.io/quantum-from-scratch/</p>
           </div>
         </div>
+      </div>
+      <div class="cert-storage-info">
+        <p><small>This certificate is stored in your browser's local storage. You can verify completion using the code above.</small></p>
       </div>
       <div class="cert-actions">
         <button class="btn btn-primary" id="print-cert">Print Certificate</button>
