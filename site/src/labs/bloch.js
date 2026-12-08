@@ -3,6 +3,7 @@
  * Orbit the sphere, tap gates (X, Y, Z, H, S, T, Rθ) and watch the state vector animate
  */
 import * as THREE from 'three';
+import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 
 /**
  * Export the physics-to-three.js coordinate mapping.
@@ -80,19 +81,29 @@ export function mountBlochHero(container) {
 
   // Slow auto-rotation (orbit in x-z plane, centered on -z side, close to fill 75% of canvas)
   let time = Math.PI; // Start at -z side
-  function animate() {
-    requestAnimationFrame(animate);
-    time += 0.003;
-    // Orbit radius ~2.5 centered around (0, 2.2, -3.8) for sphere to fill ~75% of view
-    camera.position.x = 1.8 * Math.cos(time);
-    camera.position.z = -3.8 + 1.5 * Math.sin(time);
-    camera.position.y = 2.2;
-    camera.lookAt(0, 0, 0);
+  let rafId = null;
+  
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  
+  if (prefersReducedMotion) {
+    // Render one static frame
     renderer.render(scene, camera);
+  } else {
+    function animate() {
+      rafId = requestAnimationFrame(animate);
+      time += 0.003;
+      // Orbit radius ~2.5 centered around (0, 2.2, -3.8) for sphere to fill ~75% of view
+      camera.position.x = 1.8 * Math.cos(time);
+      camera.position.z = -3.8 + 1.5 * Math.sin(time);
+      camera.position.y = 2.2;
+      camera.lookAt(0, 0, 0);
+      renderer.render(scene, camera);
+    }
+    animate();
   }
-  animate();
 
   return () => {
+    if (rafId) cancelAnimationFrame(rafId);
     resizeObserver.disconnect();
     renderer.dispose();
   };

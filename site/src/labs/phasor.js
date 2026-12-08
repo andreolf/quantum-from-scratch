@@ -121,6 +121,13 @@ export function mountPhasorLab(container) {
       }
     });
     
+    // Force WebGL context loss
+    const gl = renderer.getContext();
+    if (gl) {
+      const loseContext = gl.getExtension('WEBGL_lose_context');
+      if (loseContext) loseContext.loseContext();
+    }
+    
     renderer.dispose();
   };
 }

@@ -12,6 +12,11 @@ import { renderCertificate } from './certificate.js';
 import { showOnboarding } from './onboarding.js';
 import { renderPhaseTestView } from './views/phase-test.js';
 
+// Utility: Get scroll behavior based on user preference
+export function scrollBehavior() {
+  return window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+}
+
 // Scroll restoration system
 history.scrollRestoration = 'manual';
 
@@ -203,7 +208,7 @@ window.addEventListener('load', () => {
       e.preventDefault();
       const app = document.getElementById('app');
       if (app) {
-        app.scrollIntoView({ behavior: 'smooth' });
+        app.scrollIntoView({ behavior: scrollBehavior() });
         app.focus();
       }
     };

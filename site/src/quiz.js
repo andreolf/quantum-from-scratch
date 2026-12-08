@@ -1,4 +1,5 @@
 import { store } from './store.js';
+import { scrollBehavior } from './main.js';
 import { canUnlockCertificate } from './certificate.js';
 
 // Fisher-Yates shuffle
@@ -135,7 +136,7 @@ export function renderQuiz(container, questions, lessonId) {
       requestAnimationFrame(() => {
         const result = container.querySelector('.quiz-result');
         if (result) {
-          result.scrollIntoView({ block: 'start', behavior: 'smooth' });
+          result.scrollIntoView({ block: 'start', behavior: scrollBehavior() });
           result.focus({ preventScroll: true });
         }
       });
@@ -154,7 +155,7 @@ export function renderQuiz(container, questions, lessonId) {
       requestAnimationFrame(() => {
         const firstQuestion = container.querySelector('.quiz-question');
         if (firstQuestion) {
-          firstQuestion.scrollIntoView({ block: 'start', behavior: 'smooth' });
+          firstQuestion.scrollIntoView({ block: 'start', behavior: scrollBehavior() });
         }
       });
     });
@@ -318,7 +319,7 @@ export function renderPhaseTest(container, phaseId, questions, title = null, des
       requestAnimationFrame(() => {
         const result = container.querySelector('.test-result');
         if (result) {
-          result.scrollIntoView({ block: 'start', behavior: 'smooth' });
+          result.scrollIntoView({ block: 'start', behavior: scrollBehavior() });
           result.focus({ preventScroll: true });
         }
       });
@@ -350,7 +351,7 @@ export function renderPhaseTest(container, phaseId, questions, title = null, des
       requestAnimationFrame(() => {
         const firstQuestion = container.querySelector('.test-question');
         if (firstQuestion) {
-          firstQuestion.scrollIntoView({ block: 'start', behavior: 'smooth' });
+          firstQuestion.scrollIntoView({ block: 'start', behavior: scrollBehavior() });
         }
       });
     });

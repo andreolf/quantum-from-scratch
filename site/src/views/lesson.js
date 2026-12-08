@@ -1,4 +1,5 @@
 import { store } from '../store.js';
+import { scrollBehavior } from '../main.js';
 import { marked } from 'marked';
 import katex from 'katex';
 import { renderQuiz } from '../quiz.js';
@@ -200,6 +201,22 @@ export async function renderLesson(lessonId, container) {
       navContainer.parentElement.insertBefore(testButton, navContainer);
     }
     
+    // Set up switcher height observer for scroll-margin
+    const switcher = container.querySelector('.depth-switcher');
+    if (switcher) {
+      const updateSwitcherHeight = () => {
+        const height = switcher.offsetHeight;
+        document.documentElement.style.setProperty('--switcher-h', `${height}px`);
+      };
+      
+      const switcherObserver = new ResizeObserver(updateSwitcherHeight);
+      switcherObserver.observe(switcher);
+      updateSwitcherHeight();
+      
+      // Store cleanup
+      labCleanups.push(() => switcherObserver.disconnect());
+    }
+    
     container.querySelectorAll('[data-depth]').forEach(btn => {
       btn.addEventListener('click', () => {
         const newDepth = btn.getAttribute('data-depth');
@@ -210,7 +227,7 @@ export async function renderLesson(lessonId, container) {
         requestAnimationFrame(() => {
           const lessonBody = container.querySelector('.lesson-body');
           if (lessonBody) {
-            lessonBody.scrollIntoView({ block: 'start', behavior: 'smooth' });
+            lessonBody.scrollIntoView({ block: 'start', behavior: scrollBehavior() });
           }
         });
       }, { signal: lessonAbortController.signal });

@@ -69,8 +69,8 @@ test.describe('Memory Leak Tests', () => {
       return liveContexts;
     });
     
-    // Navigate between lessons with labs
-    const lessons = ['p03-l09', 'p01-l04', 'p05-l08', 'p08-l03'];
+    // Navigate between lessons with labs (including p01-l03 phasor)
+    const lessons = ['p03-l09', 'p01-l03', 'p01-l04', 'p05-l08', 'p08-l03'];
     for (let i = 0; i < 10; i++) {
       const lessonId = lessons[i % lessons.length];
       await page.goto(`#/learn/${lessonId}`);

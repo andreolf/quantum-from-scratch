@@ -40,21 +40,39 @@ export async function renderVerify(container) {
   const urlPoints = params.get('points');
   
   if (urlName && urlCode && urlCompleted && urlPoints) {
-    // Validate data
-    const completed = parseInt(urlCompleted, 10);
-    const points = parseInt(urlPoints, 10);
-    const COURSE_MAX_LESSONS = 120;
-    const COURSE_MAX_POINTS = 1700; // 120 lessons * 10 + 10 phase tests * 50
-    
-    // Reject impossible values
-    if (completed < 0 || completed > COURSE_MAX_LESSONS || 
-        points < 0 || points > COURSE_MAX_POINTS ||
-        urlName.length === 0 || urlName.length > 100) {
+    // Strictly parse integers - reject strings like '1700abc' or 'abc'
+    if (!/^\d+$/.test(urlCompleted) || !/^\d+$/.test(urlPoints)) {
       container.innerHTML = `
         <div class="wrap page-wrap">
           <h1>✗ Invalid Data</h1>
           <div class="verify-error">
-            <p>The completion data contains impossible values.</p>
+            <p>The completion data contains invalid values.</p>
+          </div>
+          <div style="margin-top: 2rem;">
+            <a href="#/verify" class="btn btn-quiet">Verify Another Certificate</a>
+          </div>
+        </div>
+      `;
+      return;
+    }
+    
+    const completed = parseInt(urlCompleted, 10);
+    const points = parseInt(urlPoints, 10);
+    const COURSE_MAX_LESSONS = 120;
+    const COURSE_MAX_POINTS = 1700; // 120 lessons * 10 + 10 phase tests * 50
+    const MAX_POINTS_PER_LESSON = 10;
+    const MAX_PHASE_TEST_POINTS = 500; // 10 phase tests * 50
+    
+    // Reject impossible values and inconsistent counts
+    if (completed < 0 || completed > COURSE_MAX_LESSONS || 
+        points < 0 || points > COURSE_MAX_POINTS ||
+        urlName.length === 0 || urlName.length > 100 ||
+        points > (completed * MAX_POINTS_PER_LESSON + MAX_PHASE_TEST_POINTS)) {
+      container.innerHTML = `
+        <div class="wrap page-wrap">
+          <h1>✗ Invalid Data</h1>
+          <div class="verify-error">
+            <p>The completion data contains impossible or inconsistent values.</p>
           </div>
           <div style="margin-top: 2rem;">
             <a href="#/verify" class="btn btn-quiet">Verify Another Certificate</a>
