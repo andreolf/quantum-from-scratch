@@ -59,7 +59,7 @@ export async function renderVerify(container) {
     const completed = parseInt(urlCompleted, 10);
     const points = parseInt(urlPoints, 10);
     const COURSE_MAX_LESSONS = 120;
-    const COURSE_MAX_POINTS = 1700; // 120 lessons * 10 + 10 phase tests * 50
+    const COURSE_MAX_POINTS = 2750; // 195 lessons * 10 + 16 phase tests * 50
     const MAX_POINTS_PER_LESSON = 10;
     const MAX_PHASE_TEST_POINTS = 500; // 10 phase tests * 50
     

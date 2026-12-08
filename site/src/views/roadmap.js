@@ -136,7 +136,7 @@ export function renderRoadmap(container) {
         
         <div class="roadmap-milestone">
           <strong>🎓 Certificate Unlocked</strong>
-          <p>Complete all 120 lessons and pass all 10 phase tests</p>
+          <p>Complete all 195 lessons and pass all 16 phase tests</p>
         </div>
       </div>
       

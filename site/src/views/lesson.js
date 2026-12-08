@@ -116,7 +116,7 @@ function buildLessonRail(lessonId, lesson, container) {
   const lessonNum = phaseMatch ? parseInt(phaseMatch[2]) : 1;
   
   // Phase lesson counts (from course-index.json)
-  const phaseLessonCounts = [7, 11, 15, 14, 12, 12, 13, 10, 11, 15];
+  const phaseLessonCounts = [0, 11, 15, 14, 12, 12, 13, 10, 11, 15, 10, 12, 14, 15, 18, 6];
   const totalInPhase = phaseLessonCounts[phaseNum] || 10;
   const points = store.get('totalPoints') || 0;
   
@@ -364,7 +364,7 @@ export async function renderLesson(lessonId, container) {
       'p05-l12': 5, 'p06-l13': 6, 'p07-l10': 7, 'p08-l11': 8, 'p09-l15': 9
     };
     
-    const phaseLessonCounts = [7, 11, 15, 14, 12, 12, 13, 10, 11, 15];
+    const phaseLessonCounts = [0, 11, 15, 14, 12, 12, 13, 10, 11, 15, 10, 12, 14, 15, 18, 6];
     
     if (phaseLastLessons[lessonId] !== undefined) {
       const phaseNum = phaseLastLessons[lessonId];
