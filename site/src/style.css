@@ -176,6 +176,18 @@ body {
 .btn-small {
   padding: 0.5rem 1rem;
   font-size: 0.875rem;
+  background: var(--black);
+  color: var(--highlight);
+  border: 1px solid var(--highlight);
+}
+
+.btn-small:hover {
+  background: var(--highlight);
+  color: var(--black);
+}
+
+.btn-small:visited {
+  color: var(--highlight);
 }
 
 .hero-facts {
@@ -1539,7 +1551,7 @@ body {
   border-radius: 0.5rem;
 }
 
-.amplitude-display {
+.grover-lab .amplitude-display {
   display: flex;
   gap: 0.5rem;
   align-items: flex-end;
@@ -1982,7 +1994,7 @@ body {
   font-weight: 600;
 }
 
-.amplitude-display {
+.grover-lab .amplitude-display {
   display: flex;
   justify-content: space-around;
   align-items: flex-end;
@@ -2100,7 +2112,7 @@ body {
     gap: 0.5rem;
   }
   
-  .amplitude-display {
+  .grover-lab .amplitude-display {
     height: 200px;
   }
   

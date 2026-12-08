@@ -229,7 +229,7 @@ export function mountQFTClockLab(container) {
       const arrowLength = 0.6;
       clock.head.position.x = arrowLength * Math.sin(phase);
       clock.head.position.y = arrowLength * Math.cos(phase);
-      clock.head.rotation.z = Math.PI - phase; // Point outward from center
+      clock.head.rotation.z = -phase; // Point outward along the hand
     }
   }
 

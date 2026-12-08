@@ -91,6 +91,16 @@ test.describe('Circuit lab L03 (p05-l11)', () => {
     expect(ampText).toContain('|00⟩');
     expect(ampText).toContain('|11⟩');
     
+    // Check amplitude bar widths are > 0 (not broken by Grover CSS)
+    const barFills = page.locator('.amplitude-bars .bar-fill');
+    const barCount = await barFills.count();
+    expect(barCount).toBeGreaterThan(0);
+    
+    for (let i = 0; i < barCount; i++) {
+      const width = await barFills.nth(i).evaluate(el => el.offsetWidth);
+      expect(width).toBeGreaterThan(0);
+    }
+    
     // Check probabilities are roughly 45-55%
     const prob00Match = ampText.match(/\|00⟩.*?([\d.]+)%/);
     const prob11Match = ampText.match(/\|11⟩.*?([\d.]+)%/);
@@ -158,8 +168,18 @@ test.describe('Bloch sphere lab (p03-l09)', () => {
     expect(Math.abs(result.physicsVector.y - 1.0)).toBeLessThan(0.01);
     expect(Math.abs(result.physicsVector.z)).toBeLessThan(0.01);
     
-    // Assert arrow tip points toward camera (positive screen z)
-    expect(result.screenDirection.tipZ).toBeGreaterThan(result.screenDirection.originZ);
+    // Assert arrow tip points toward camera (smaller NDC z = closer)
+    expect(result.screenDirection.tipZ).toBeLessThan(result.screenDirection.originZ);
+    
+    // Assert right-handedness: screen-projected x̂ × ŷ · ẑ > 0
+    const { xAxis, yAxis, zAxis } = result.screenDirection;
+    // Cross product: x × y
+    const crossX = xAxis.y * yAxis.z - xAxis.z * yAxis.y;
+    const crossY = xAxis.z * yAxis.x - xAxis.x * yAxis.z;
+    const crossZ = xAxis.x * yAxis.y - xAxis.y * yAxis.x;
+    // Dot product with z axis
+    const dot = crossX * zAxis.x + crossY * zAxis.y + crossZ * zAxis.z;
+    expect(dot).toBeGreaterThan(0);
   });
 });
 

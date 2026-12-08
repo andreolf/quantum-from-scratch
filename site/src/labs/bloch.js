@@ -31,7 +31,7 @@ export function mountBlochHero(container) {
     camera.updateProjectionMatrix();
     renderer.setSize(width, height);
   });
-  resizeObserver.observe(canvas);
+  resizeObserver.observe(container);
 
   // Sphere
   const sphereGeometry = new THREE.SphereGeometry(1, 32, 32);
@@ -169,13 +169,13 @@ export function mountBlochLab(container) {
   };
   
   // Label all 6 basis states (physics convention mapped to three.js)
-  // Physics (x,y,z) -> three.js (x, z, y) so physics +z is up, +y toward viewer
+  // Physics (x,y,z) -> three.js (x, z, -y) so physics +z is up, +y toward viewer
   scene.add(createTextSprite('|0⟩', new THREE.Vector3(0, 1.5, 0)));     // physics +z -> three.js +y (top)
   scene.add(createTextSprite('|1⟩', new THREE.Vector3(0, -1.5, 0)));    // physics -z -> three.js -y (bottom)
   scene.add(createTextSprite('|+⟩', new THREE.Vector3(1.5, 0, 0)));     // physics +x -> three.js +x (right)
   scene.add(createTextSprite('|-⟩', new THREE.Vector3(-1.5, 0, 0)));    // physics -x -> three.js -x (left)
-  scene.add(createTextSprite('|+i⟩', new THREE.Vector3(0, 0, 1.5)));    // physics +y -> three.js +z (toward viewer)
-  scene.add(createTextSprite('|-i⟩', new THREE.Vector3(0, 0, -1.5)));   // physics -y -> three.js -z (away)
+  scene.add(createTextSprite('|+i⟩', new THREE.Vector3(0, 0, -1.5)));   // physics +y -> three.js -z (toward viewer)
+  scene.add(createTextSprite('|-i⟩', new THREE.Vector3(0, 0, 1.5)));    // physics -y -> three.js +z (away)
 
   // State vector arrow (physics +z maps to three.js +y)
   let stateVector = new THREE.Vector3(0, 1, 0); // |0⟩ in three.js coords
@@ -207,8 +207,8 @@ export function mountBlochLab(container) {
     // ⟨Z⟩ = |α|² - |β|²
     const nz = cnorm(alpha) - cnorm(beta);
     
-    // Map physics (nx, ny, nz) to three.js (nx, nz, ny) so physics +z up, +y toward viewer
-    stateVector.set(nx, nz, ny);
+    // Map physics (nx, ny, nz) to three.js (nx, nz, -ny) so physics +z up, +y toward viewer
+    stateVector.set(nx, nz, -ny);
     const len = Math.sqrt(nx*nx + ny*ny + nz*nz);
     if (len > 0.01) {
       stateArrow.setDirection(stateVector.clone().normalize());
@@ -384,9 +384,21 @@ export function mountBlochLab(container) {
       origin.project(camera);
       tip.project(camera);
       
+      // Also project basis vectors to check right-handedness
+      const xAxis = new THREE.Vector3(1, 0, 0);
+      const yAxis = new THREE.Vector3(0, 1, 0);
+      const zAxis = new THREE.Vector3(0, 0, 1);
+      
+      xAxis.project(camera);
+      yAxis.project(camera);
+      zAxis.project(camera);
+      
       return {
         originZ: origin.z,
-        tipZ: tip.z
+        tipZ: tip.z,
+        xAxis: { x: xAxis.x, y: xAxis.y, z: xAxis.z },
+        yAxis: { x: yAxis.x, y: yAxis.y, z: yAxis.z },
+        zAxis: { x: zAxis.x, y: zAxis.y, z: zAxis.z }
       };
     },
     applyGate: (gate) => applyGate(gate)
