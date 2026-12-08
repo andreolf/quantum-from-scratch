@@ -14,6 +14,8 @@ const LAB_REGISTRY = {
   'teleportation-lab': () => import('../labs/teleportation.js').then(m => m.mountTeleportationLab),
   'grover-lab': () => import('../labs/grover.js').then(m => m.mountGroverLab),
   'qft-clock-lab': () => import('../labs/qft-clock.js').then(m => m.mountQFTClockLab),
+  'crypto-toy-rsa-ecc-lab': () => import('../labs/crypto-toy-rsa-ecc.js').then(m => m.mountRSAECCLab),
+  'crypto-lattice-lamport-lab': () => import('../labs/crypto-lattice-lamport.js').then(m => m.mountLatticeLamportLab),
   // Add future labs here as needed
 };
 
