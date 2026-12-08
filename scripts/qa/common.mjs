@@ -1,10 +1,11 @@
-import { chromium } from 'playwright';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import pkg from '../../site/node_modules/@playwright/test/index.js';
+const { chromium } = pkg;
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
-export const B = 'http://127.0.0.1:8080/quantum-from-scratch/';
+export const B = 'http://127.0.0.1:8080/docs/';
 export const LESSONS_DIR = path.join(__dirname, '../../docs/lessons');
 export { chromium };
 
