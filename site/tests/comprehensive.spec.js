@@ -332,7 +332,15 @@ test.describe('All labs render at 360px', () => {
 });
 
 test.describe('Course page (#/course)', () => {
-  test('Shows all 10 phases and 120 lesson links', async ({ page }) => {
+  test('Shows all 10 phases and 120 lesson links with correct titles', async ({ page }) => {
+    let requestCount = 0;
+    page.on('request', request => {
+      const url = request.url();
+      if (url.includes('course-index.json') || url.includes('/lessons/p')) {
+        requestCount++;
+      }
+    });
+    
     await page.goto('#/course');
     await page.waitForLoadState('networkidle');
     await page.waitForTimeout(1000);
@@ -342,7 +350,7 @@ test.describe('Course page (#/course)', () => {
     await expect(phases).toHaveCount(10);
     
     // Expand all phases to see lessons
-    const toggleButtons = page.locator('.course-phase-toggle');
+    const toggleButtons = page.locator('.course-phase-header');
     const count = await toggleButtons.count();
     for (let i = 0; i < count; i++) {
       await toggleButtons.nth(i).click();
@@ -353,28 +361,131 @@ test.describe('Course page (#/course)', () => {
     const lessonLinks = page.locator('.course-lesson a');
     await expect(lessonLinks).toHaveCount(120);
     
-    // Verify all lesson links resolve (check a sample)
-    const sampleIndices = [0, 30, 60, 90, 119]; // Sample across all phases
-    for (const idx of sampleIndices) {
-      const href = await lessonLinks.nth(idx).getAttribute('href');
+    // Verify all lesson links resolve
+    for (let i = 0; i < 120; i++) {
+      const href = await lessonLinks.nth(i).getAttribute('href');
       expect(href).toMatch(/^#\/learn\/p\d{2}-l\d{2}$/);
     }
     
     // Check that phase test links exist
     const testLinks = page.locator('a[href^="#/test/p"]');
     await expect(testLinks).toHaveCount(10);
+    
+    // Verify lesson titles match (sample check)
+    const sampleLessonIds = ['p00-l01', 'p02-l15', 'p05-l06', 'p08-l11', 'p09-l15'];
+    for (const lessonId of sampleLessonIds) {
+      const response = await fetch(`http://localhost:3002/quantum-from-scratch/lessons/${lessonId}.json`);
+      const data = await response.json();
+      const link = page.locator(`.course-lesson a[href="#/learn/${lessonId}"]`);
+      const displayedTitle = await link.textContent();
+      expect(displayedTitle.trim()).toBe(data.title);
+    }
+    
+    // Verify at most 3 requests for course data (1 for index, maybe 2 for home page)
+    expect(requestCount).toBeLessThanOrEqual(3);
+  });
+  
+  test('Keyboard navigation and toggle works', async ({ page }) => {
+    await page.goto('#/course');
+    await page.waitForLoadState('networkidle');
+    await page.waitForTimeout(1000);
+    
+    const firstToggle = page.locator('.course-phase-header').first();
+    
+    // Focus and press Enter
+    await firstToggle.focus();
+    await page.keyboard.press('Enter');
+    await page.waitForTimeout(200);
+    
+    let expanded = await firstToggle.getAttribute('aria-expanded');
+    expect(expanded).toBe('true');
+    
+    // Press Space to collapse
+    await page.keyboard.press('Space');
+    await page.waitForTimeout(200);
+    
+    expanded = await firstToggle.getAttribute('aria-expanded');
+    expect(expanded).toBe('false');
+  });
+  
+  test('Completed marks appear after completing a lesson', async ({ context, page }) => {
+    // Set completed lessons in context before creating page
+    await context.addInitScript(() => {
+      localStorage.setItem('quantum-from-scratch', JSON.stringify({
+        depthLevel: 'standard',
+        hasSeenOnboarding: true,
+        completedLessons: {
+          'p00-l01': { completedAt: Date.now(), points: 10 },
+          'p00-l02': { completedAt: Date.now(), points: 10 },
+          'p01-l01': { completedAt: Date.now(), points: 10 }
+        },
+        totalPoints: 30,
+        phaseTests: {}
+      }));
+    });
+    
+    await page.goto('#/course');
+    await page.waitForLoadState('networkidle');
+    await page.waitForTimeout(1000);
+    
+    // Expand first two phases
+    const toggleButtons = page.locator('.course-phase-header');
+    await toggleButtons.nth(0).click();
+    await page.waitForTimeout(200);
+    await toggleButtons.nth(1).click();
+    await page.waitForTimeout(200);
+    
+    // Check that completed lessons have checkmarks
+    const completedLessons = page.locator('.course-lesson.completed');
+    await expect(completedLessons).toHaveCount(3);
+    
+    const checkmarks = page.locator('.course-lesson-check');
+    await expect(checkmarks).toHaveCount(3);
+    
+    // Verify checkmark text
+    const firstCheck = await checkmarks.first().textContent();
+    expect(firstCheck.trim()).toBe('✓');
+    
+    // Verify aria-label
+    const ariaLabel = await checkmarks.first().getAttribute('aria-label');
+    expect(ariaLabel).toBe('completed');
   });
 });
 
 test.describe('Course page responsive', () => {
   test.use({ viewport: { width: 360, height: 640 } });
   
-  test('Course page has no horizontal overflow at 360px', async ({ page }) => {
+  test('Course page has no horizontal overflow at 360px with all phases expanded', async ({ page }) => {
     await page.goto('#/course');
     await page.waitForLoadState('networkidle');
     await page.waitForTimeout(1000);
     
+    // Expand all phases
+    const toggleButtons = page.locator('.course-phase-header');
+    const count = await toggleButtons.count();
+    for (let i = 0; i < count; i++) {
+      await toggleButtons.nth(i).click();
+      await page.waitForTimeout(50);
+    }
+    
+    await page.waitForTimeout(500);
+    
     const docWidth = await page.evaluate(() => document.documentElement.scrollWidth);
     expect(docWidth).toBeLessThanOrEqual(360);
+  });
+  
+  test('Lesson links are at least 44px tall on mobile', async ({ page }) => {
+    await page.goto('#/course');
+    await page.waitForLoadState('networkidle');
+    await page.waitForTimeout(1000);
+    
+    // Expand first phase
+    await page.locator('.course-phase-header').first().click();
+    await page.waitForTimeout(200);
+    
+    // Check lesson link height
+    const firstLesson = page.locator('.course-lesson').first();
+    const box = await firstLesson.boundingBox();
+    expect(box.height).toBeGreaterThanOrEqual(44);
   });
 });
