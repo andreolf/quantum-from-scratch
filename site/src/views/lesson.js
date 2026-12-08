@@ -254,7 +254,7 @@ export async function renderLesson(lessonId, container) {
     const depthLevel = store.getDepthLevel();
     let content = lesson[depthLevel] || lesson.standard;
     
-    // Extract labs from all depths to ensure they're available at every depth
+    // Extract labs from all depths (usually only in standard)
     const allDepths = [lesson.standard, lesson.like5, lesson.deeper].filter(Boolean);
     const labMap = new Map(); // id -> html
     for (const depthContent of allDepths) {
@@ -267,24 +267,30 @@ export async function renderLesson(lessonId, container) {
       }
     }
     
-    // Inject labs into current depth content if they don't already exist there
-    // Find lab placeholders in current content and ensure each extracted lab appears there
+    // Inject labs into current depth if not already present
+    // Strategy: insert before "### Try it" or quiz marker, whichever comes first
     for (const [labId, labHtml] of labMap) {
       const hasLabInCurrentDepth = content.includes(`id="${labId}"`);
       if (!hasLabInCurrentDepth) {
-        // Find similar heading or section to place lab
-        // Simple heuristic: look for "Lab L" headings and insert before next h2/h3
-        const labNumMatch = labHtml.match(/Lab L(\d+):/);
-        if (labNumMatch) {
-          // Try to insert after a "### " heading that contains "lab" or "interactive"
-          const labHeadingPattern = /###\s+(?:Interactive lab|Lab)[^\n]*/gi;
-          const matches = [...content.matchAll(labHeadingPattern)];
-          if (matches.length > 0) {
-            // Insert after the last lab heading
-            const lastMatch = matches[matches.length - 1];
-            const insertPos = lastMatch.index + lastMatch[0].length;
-            content = content.slice(0, insertPos) + '\n\n' + labHtml + '\n\n' + content.slice(insertPos);
-          }
+        // Try to find insertion point, in order of preference:
+        // 1. Before "### Try it" heading
+        // 2. Before quiz marker
+        // 3. At the end
+        
+        const tryItMatch = content.match(/###\s+Try it/);
+        const quizMarkerIndex = content.indexOf('---QUIZ---');
+        
+        let insertPos = -1;
+        if (tryItMatch && tryItMatch.index !== undefined) {
+          insertPos = tryItMatch.index;
+        } else if (quizMarkerIndex > 0) {
+          insertPos = quizMarkerIndex;
+        }
+        
+        if (insertPos > 0) {
+          content = content.slice(0, insertPos) + '\n\n' + labHtml + '\n\n' + content.slice(insertPos);
+        } else {
+          content = content + '\n\n' + labHtml + '\n\n';
         }
       }
     }
@@ -341,7 +347,14 @@ export async function renderLesson(lessonId, container) {
     
     // Mount labs if present (data-driven from LAB_REGISTRY, code-split)
     Object.entries(LAB_REGISTRY).forEach(async ([divId, importFn]) => {
-      const labDiv = container.querySelector(`#${divId}`);
+      const labDivs = container.querySelectorAll(`#${divId}`);
+      
+      // Assert: exactly one instance per lab
+      if (labDivs.length > 1) {
+        console.error(`Lab ${divId} appears ${labDivs.length} times in the DOM (should be exactly 1)`);
+      }
+      
+      const labDiv = labDivs[0];
       if (labDiv) {
         try {
           // Show loading state

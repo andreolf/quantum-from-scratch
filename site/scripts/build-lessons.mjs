@@ -76,6 +76,52 @@ function buildLesson(lessonPath) {
     lesson[currentSection] = buffer.join('\n').trim();
   }
   
+  // Extract labs from all sections and ensure they appear in every section
+  const labPattern = /<div[^>]*class="lab-embed"[^>]*id="([^"]+)"[^>]*>[\s\S]*?<\/div>/g;
+  const allLabsMap = new Map(); // labId -> labHtml
+  
+  ['standard', 'like5', 'deeper'].forEach(section => {
+    if (lesson[section]) {
+      const matches = [...lesson[section].matchAll(labPattern)];
+      matches.forEach(match => {
+        const labId = match[1];
+        if (!allLabsMap.has(labId)) {
+          allLabsMap.set(labId, match[0]);
+        }
+      });
+    }
+  });
+  
+  // Inject missing labs into each section
+  ['like5', 'deeper'].forEach(section => {
+    if (lesson[section]) {
+      allLabsMap.forEach((labHtml, labId) => {
+        if (!lesson[section].includes(`id="${labId}"`)) {
+          // Insert after first paragraph (after first blank line or after first heading)
+          // This puts lab near the top, within 300px of the section heading
+          const lines = lesson[section].split('\n');
+          let insertLineIndex = 0;
+          
+          // Skip past the first paragraph or heading to find a good insertion point
+          for (let i = 0; i < lines.length; i++) {
+            if (i > 0 && lines[i] === '' && lines[i-1] !== '') {
+              insertLineIndex = i + 1;
+              break;
+            }
+          }
+          
+          // If no good spot found, insert at beginning
+          if (insertLineIndex === 0) {
+            insertLineIndex = Math.min(3, lines.length);
+          }
+          
+          lines.splice(insertLineIndex, 0, '', labHtml, '');
+          lesson[section] = lines.join('\n');
+        }
+      });
+    }
+  });
+  
   return lesson;
 }
 
