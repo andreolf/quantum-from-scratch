@@ -1,0 +1,106 @@
+{
+  "phase": 15,
+  "title": "Phase 15 Capstone Test",
+  "passingScore": 8,
+  "questions": [
+    {
+      "question": "What is quantum teleportation?",
+      "options": [
+        "Sending a qubit state using entanglement + 2 classical bits (the qubit never physically travels)",
+        "Faster-than-light communication",
+        "Measuring a qubit"
+      ],
+      "correct": 0,
+      "explanation": "Teleportation: Alice and Bob share entanglement. Alice performs a Bell measurement on her qubit + her half of the pair. She sends 2 classical bits to Bob. Bob applies X/Z corrections. His qubit is now in Alice's original state."
+    },
+    {
+      "question": "In Grover's algorithm for 3 qubits, how many iterations are needed?",
+      "options": [
+        "2 iterations (oracle + diffusion, repeated twice)",
+        "1 iteration",
+        "3 iterations"
+      ],
+      "correct": 0,
+      "explanation": "For N=8 items (3 qubits), optimal iterations ≈ π√N/4 ≈ 2.2, so 2 iterations. Each iteration: oracle (marks target) + diffusion (amplifies amplitude)."
+    },
+    {
+      "question": "What does the oracle in Grover's algorithm do?",
+      "options": [
+        "Flips the phase of the target state: |x⟩ → -|x⟩ if x is the target",
+        "Measures all qubits",
+        "Creates entanglement"
+      ],
+      "correct": 0,
+      "explanation": "Oracle: applies a phase flip to the target state. Implemented as a circuit that marks the target with a -1 phase. The diffusion operator then amplifies this marked state."
+    },
+    {
+      "question": "What is a quantum-readiness assessment for crypto?",
+      "options": [
+        "Inventory all public-key crypto (RSA, ECDSA, ECDH), assess risk timeline, plan migration to post-quantum algorithms",
+        "Buy a quantum computer",
+        "Delete all encryption"
+      ],
+      "correct": 0,
+      "explanation": "Quantum readiness: (1) Find where you use RSA/ECC (TLS, code signing, SSH keys, etc.), (2) Assess when quantum computers threaten it (~2030s for RSA-2048), (3) Plan migration to NIST PQC (ML-KEM, ML-DSA, SLH-DSA)."
+    },
+    {
+      "question": "Which classical cryptographic primitives are safe from quantum attacks?",
+      "options": [
+        "Symmetric encryption (AES-256) and hash functions (SHA-256) remain secure with larger key sizes",
+        "RSA and ECDSA remain secure",
+        "Nothing is safe"
+      ],
+      "correct": 0,
+      "explanation": "Symmetric crypto (AES, SHA) is safe. Grover's algorithm gives only √N speedup, so AES-256 → 2^128 security (still safe). Public-key crypto (RSA, ECC) is broken by Shor's algorithm (exponential speedup)."
+    },
+    {
+      "question": "What are NIST's post-quantum cryptography standards?",
+      "options": [
+        "ML-KEM (lattice key exchange), ML-DSA (lattice signatures), SLH-DSA (hash-based signatures)",
+        "RSA-4096 and ECDSA",
+        "Quantum key distribution (QKD)"
+      ],
+      "correct": 0,
+      "explanation": "NIST PQC (2024): ML-KEM-768/1024 (lattice-based key encapsulation, replaces RSA/ECDH), ML-DSA-65/87 (lattice signatures, replaces RSA/ECDSA), SLH-DSA (stateless hash signatures, backup). These resist both classical and quantum attacks."
+    },
+    {
+      "question": "What is the teleportation protocol's classical communication requirement?",
+      "options": [
+        "2 classical bits (Alice's Bell measurement result: 00, 01, 10, or 11)",
+        "0 bits (entanglement is enough)",
+        "1 classical bit"
+      ],
+      "correct": 0,
+      "explanation": "Alice measures her qubit + her half of the entangled pair in the Bell basis. She gets one of 4 outcomes (Φ⁺, Φ⁻, Ψ⁺, Ψ⁻), encoded as 2 classical bits. Bob uses these to apply the correct Pauli correction (I, X, Z, XZ)."
+    },
+    {
+      "question": "What is the success probability of Grover's algorithm after optimal iterations?",
+      "options": [
+        "~100% (or >99% for practical N)",
+        "50%",
+        "25%"
+      ],
+      "correct": 0,
+      "explanation": "After π√N/4 iterations, the target state's amplitude is ~1 (probability ~100%). For N=8 (3 qubits), 2 iterations give ~95% success. This is a quadratic speedup over classical random search (which needs ~N/2 tries on average)."
+    },
+    {
+      "question": "What does a 3-qubit circuit look like for quantum teleportation?",
+      "options": [
+        "Alice's qubit (q0), entangled pair (q1, q2), Bell measurement on q0+q1, then X/Z corrections on q2",
+        "Three H gates",
+        "CNOT only"
+      ],
+      "correct": 0,
+      "explanation": "Setup: Bell pair |Φ⁺⟩ on q1, q2 (H + CNOT). Alice has q0 in state |ψ⟩. Alice: CNOT(q0,q1), H(q0), measure q0 and q1. Bob: apply X on q2 if q1=1, apply Z on q2 if q0=1. Result: q2 is now |ψ⟩."
+    },
+    {
+      "question": "True or false: Quantum teleportation can be used for faster-than-light communication.",
+      "options": [
+        "False (Alice must send 2 classical bits at light speed or slower)",
+        "True"
+      ],
+      "correct": 0,
+      "explanation": "False. Without Alice's 2 classical bits, Bob's qubit looks random (mixed state). No measurement Bob can do reveals anything about Alice's original state until he receives the classical bits. No FTL communication."
+    }
+  ]
+}
