@@ -5,6 +5,7 @@ import { renderQuiz } from '../quiz.js';
 import { mountPhasorLab } from '../labs/phasor.js';
 import { mountBlochLab } from '../labs/bloch.js';
 import { mountCircuitBuilder } from '../labs/circuit.js';
+import { mountQFTClockLab } from '../labs/qft-clock.js';
 
 // Lab registry: maps div IDs to mount functions
 // Add new labs here for automatic mounting (parallel PRs merge cleanly)
@@ -12,6 +13,7 @@ const LAB_REGISTRY = {
   'phasor-playground-lab': mountPhasorLab,
   'bloch-sphere-lab': mountBlochLab,
   'circuit-builder-lab': mountCircuitBuilder,
+  'qft-clock-lab': mountQFTClockLab,
   // Add future labs here:
   // 'interference-lab': mountInterferenceLab,
   // 'chsh-game-lab': mountCHSHLab,
