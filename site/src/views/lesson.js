@@ -83,6 +83,29 @@ marked.use({
   }
 });
 
+function renderMarkdown(md) {
+  return restoreMath(marked.parse(preprocessMath(md || '')));
+}
+
+// Lab placeholders live in every section of the source. Advanced mode shows
+// the Standard text with the Go deeper text folded underneath, so the deeper
+// copy of a lab is dropped (the lab is already on the page, above).
+export function stripLabs(md) {
+  return (md || '').replace(/<div[^>]*\bid="[a-z0-9-]+-lab"[^>]*>[\s\S]*?<\/div>\s*/g, '');
+}
+
+// Advanced = Standard text plus the Go deeper material in a collapsible box.
+function buildAdvancedHtml(lesson, openDeeper) {
+  const main = renderMarkdown(lesson.standard || lesson.deeper || '');
+  const deeper = lesson.standard ? stripLabs(lesson.deeper).trim() : '';
+  if (!deeper) return main;
+  return `${main}
+    <details class="go-deeper" id="go-deeper"${openDeeper ? ' open' : ''}>
+      <summary><span class="go-deeper-label">Go deeper</span><span class="go-deeper-hint">Full derivations, proofs and original papers</span></summary>
+      <div class="go-deeper-body">${renderMarkdown(deeper)}</div>
+    </details>`;
+}
+
 // Store cleanup functions for labs, abort controller, and rail observer
 let labCleanups = [];
 let lessonAbortController = null;
@@ -95,6 +118,7 @@ function buildLessonRail(lessonId, lesson, container) {
   if (lessonBody) {
     const headings = lessonBody.querySelectorAll('h2, h3');
     headings.forEach((h, idx) => {
+      if (h.closest('.go-deeper')) return; // folded material: one TOC entry below
       const level = h.tagName.toLowerCase();
       
       // Strip KaTeX from TOC labels: get the text content without math annotations
@@ -108,6 +132,9 @@ function buildLessonRail(lessonId, lesson, container) {
       if (!h.id) h.id = id;
       toc.push({ level, text, id });
     });
+    if (lessonBody.querySelector('details.go-deeper')) {
+      toc.push({ level: 'h3', text: 'Go deeper', id: 'go-deeper' });
+    }
   }
   
   // Get lesson progress
@@ -189,6 +216,7 @@ function setupLessonRail(container, lessonId) {
       const targetId = link.getAttribute('data-toc-id');
       const targetEl = document.getElementById(targetId);
       if (targetEl) {
+        if (targetEl.tagName === 'DETAILS') targetEl.open = true;
         const depthSwitcher = document.querySelector('.depth-switcher');
         const offset = depthSwitcher ? depthSwitcher.offsetHeight : 60;
         const targetTop = targetEl.getBoundingClientRect().top + window.scrollY - offset - 8;
@@ -251,8 +279,10 @@ export async function renderLesson(lessonId, container) {
     // Show loading state
     container.setAttribute('aria-busy', 'true');
     
-    const depthLevel = store.getDepthLevel();
-    let content = lesson[depthLevel] || lesson.standard;
+    const mode = store.getMode();
+    const bodyHtml = mode === 'beginner'
+      ? renderMarkdown(lesson.beginner || lesson.like5 || lesson.standard)
+      : buildAdvancedHtml(lesson, !!store.get('openDeeper'));
     
     // No lab extraction/injection needed here - labs are already in the JSON from build-lessons.mjs
     
@@ -264,16 +294,15 @@ export async function renderLesson(lessonId, container) {
           </div>
         </div>
         <div class="depth-switcher">
-          <div class="wrap">
-            <button class="${depthLevel === 'like5' ? 'active' : ''}" data-depth="like5">Like I'm 5</button>
-            <button class="${depthLevel === 'standard' ? 'active' : ''}" data-depth="standard">Standard</button>
-            <button class="${depthLevel === 'deeper' ? 'active' : ''}" data-depth="deeper">Go deeper</button>
+          <div class="wrap" role="group" aria-label="Reading mode">
+            <button class="${mode === 'beginner' ? 'active' : ''}" data-mode="beginner" aria-pressed="${mode === 'beginner'}">Beginner</button>
+            <button class="${mode === 'advanced' ? 'active' : ''}" data-mode="advanced" aria-pressed="${mode === 'advanced'}">Advanced</button>
           </div>
         </div>
         <div class="wrap">
           <div class="lesson-body-wrapper">
             <div class="lesson-body">
-              ${restoreMath(marked.parse(preprocessMath(content)))}
+              ${bodyHtml}
             </div>
             <div class="lesson-quiz-container"></div>
             <div class="lesson-nav">
@@ -378,10 +407,18 @@ export async function renderLesson(lessonId, container) {
       navContainer.parentElement.insertBefore(testButton, navContainer);
     }
     
-    container.querySelectorAll('[data-depth]').forEach(btn => {
+    // Remember whether the learner keeps Go deeper boxes open
+    container.querySelectorAll('details.go-deeper').forEach(box => {
+      box.addEventListener('toggle', () => {
+        if (store.get('openDeeper') !== box.open) store.set('openDeeper', box.open);
+      }, { signal: lessonAbortController.signal });
+    });
+
+    container.querySelectorAll('.depth-switcher [data-mode]').forEach(btn => {
       btn.addEventListener('click', () => {
-        const newDepth = btn.getAttribute('data-depth');
-        store.setDepthLevel(newDepth);
+        const newMode = btn.getAttribute('data-mode');
+        if (newMode === store.getMode()) return;
+        store.setMode(newMode);
         
         // Re-render will rebuild rail TOC
         renderLesson(lessonId, container);

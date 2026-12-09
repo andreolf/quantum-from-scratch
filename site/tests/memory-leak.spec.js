@@ -24,10 +24,10 @@ test.describe('Memory Leak Tests', () => {
     
     // Perform 20 depth switches
     for (let i = 0; i < 20; i++) {
-      const depths = ['like5', 'standard', 'deeper'];
-      const targetDepth = depths[i % 3];
+      const modes = ['beginner', 'advanced'];
+      const targetMode = modes[i % 2];
       
-      await page.click(`.depth-switcher button[data-depth="${targetDepth}"]`);
+      await page.click(`.depth-switcher button[data-mode="${targetMode}"]`);
       await page.waitForTimeout(300);
     }
     

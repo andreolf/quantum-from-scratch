@@ -22,7 +22,7 @@ export function renderHome() {
   }
   
   // Set up depth card buttons
-  const currentDepth = store.getDepthLevel();
+  const currentDepth = store.getMode();
   document.querySelectorAll('.depth-card').forEach(card => {
     const depth = card.getAttribute('data-level');
     if (depth === currentDepth) {
@@ -34,7 +34,7 @@ export function renderHome() {
     if (card.dataset.bound) return; // renderHome runs on every visit to #/
     card.dataset.bound = '1';
     card.addEventListener('click', () => {
-      store.setDepthLevel(depth);
+      store.setMode(depth);
       window.location.hash = '#/learn/p00-l01';
     });
   });
