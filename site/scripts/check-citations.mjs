@@ -115,11 +115,21 @@ function extractCitedTitle(context, linkPosition) {
 
 async function checkDOI(doi, context, linkPosition) {
   const url = `https://api.crossref.org/works/${doi}`;
-  try {
-    const response = await fetch(url);
-    if (!response.ok) {
-      return { doi, status: response.status, error: `HTTP ${response.status}` };
-    }
+  const maxRetries = 3;
+  let lastError = null;
+  
+  for (let attempt = 0; attempt < maxRetries; attempt++) {
+    try {
+      const response = await fetch(url);
+      if (!response.ok) {
+        // Retry on 5xx server errors
+        if (response.status >= 500 && response.status < 600 && attempt < maxRetries - 1) {
+          lastError = { doi, status: response.status, error: `HTTP ${response.status}` };
+          await sleep(1000 * (attempt + 1)); // Exponential backoff
+          continue;
+        }
+        return { doi, status: response.status, error: `HTTP ${response.status}` };
+      }
     const data = await response.json();
     const work = data.message;
     
@@ -127,58 +137,82 @@ async function checkDOI(doi, context, linkPosition) {
     const year = work.published?.['date-parts']?.[0]?.[0] || work.created?.['date-parts']?.[0]?.[0] || '';
     const firstAuthor = work.author?.[0]?.family || '';
     
-    return {
-      doi,
-      status: 200,
-      title,
-      year,
-      firstAuthor,
-      context,
-      linkPosition,
-      ok: true
-    };
-  } catch (error) {
-    return { doi, error: error.message };
+      return {
+        doi,
+        status: 200,
+        title,
+        year,
+        firstAuthor,
+        context,
+        linkPosition,
+        ok: true
+      };
+    } catch (error) {
+      if (attempt < maxRetries - 1) {
+        lastError = { doi, error: error.message };
+        await sleep(1000 * (attempt + 1));
+        continue;
+      }
+      return { doi, error: error.message };
+    }
   }
+  return lastError || { doi, error: 'All retry attempts failed' };
 }
 
 async function checkArxiv(arxivId, context, linkPosition) {
   const url = `http://export.arxiv.org/api/query?id_list=${arxivId}`;
-  try {
-    const response = await fetch(url);
-    if (!response.ok) {
-      return { arxivId, status: response.status, error: `HTTP ${response.status}` };
+  const maxRetries = 3;
+  let lastError = null;
+  
+  for (let attempt = 0; attempt < maxRetries; attempt++) {
+    try {
+      const response = await fetch(url);
+      if (!response.ok) {
+        // Retry on 5xx server errors
+        if (response.status >= 500 && response.status < 600 && attempt < maxRetries - 1) {
+          lastError = { arxivId, status: response.status, error: `HTTP ${response.status}` };
+          await sleep(1000 * (attempt + 1)); // Exponential backoff
+          continue;
+        }
+        return { arxivId, status: response.status, error: `HTTP ${response.status}` };
+      }
+      const text = await response.text();
+      
+      // Parse XML - get the entry title (not feed title)
+      const entryMatch = text.match(/<entry>([\s\S]*?)<\/entry>/);
+      if (!entryMatch) {
+        return { arxivId, error: 'No entry found in arXiv response' };
+      }
+      const entry = entryMatch[1];
+      
+      const titleMatch = entry.match(/<title>([^<]+)<\/title>/);
+      const authorMatch = entry.match(/<name>([^<]+)<\/name>/);
+      const publishedMatch = entry.match(/<published>(\d{4})-/);
+      
+      const title = titleMatch?.[1]?.replace(/\s+/g, ' ').trim() || '';
+      const firstAuthor = authorMatch?.[1]?.split(' ').pop() || ''; // Last name
+      const year = publishedMatch?.[1] || '';
+      
+      return {
+        arxivId,
+        status: 200,
+        title,
+        year,
+        firstAuthor,
+        context,
+        linkPosition,
+        ok: true
+      };
+    } catch (error) {
+      if (attempt < maxRetries - 1) {
+        lastError = { arxivId, error: error.message };
+        await sleep(1000 * (attempt + 1));
+        continue;
+      }
+      return { arxivId, error: error.message };
     }
-    const text = await response.text();
-    
-    // Parse XML - get the entry title (not feed title)
-    const entryMatch = text.match(/<entry>([\s\S]*?)<\/entry>/);
-    if (!entryMatch) {
-      return { arxivId, error: 'No entry found in arXiv response' };
-    }
-    const entry = entryMatch[1];
-    
-    const titleMatch = entry.match(/<title>([^<]+)<\/title>/);
-    const authorMatch = entry.match(/<name>([^<]+)<\/name>/);
-    const publishedMatch = entry.match(/<published>(\d{4})-/);
-    
-    const title = titleMatch?.[1]?.replace(/\s+/g, ' ').trim() || '';
-    const firstAuthor = authorMatch?.[1]?.split(' ').pop() || ''; // Last name
-    const year = publishedMatch?.[1] || '';
-    
-    return {
-      arxivId,
-      status: 200,
-      title,
-      year,
-      firstAuthor,
-      context,
-      linkPosition,
-      ok: true
-    };
-  } catch (error) {
-    return { arxivId, error: error.message };
   }
+  return lastError || { arxivId, error: 'All retry attempts failed' };
 }
 
 function extractCitations(content, filename) {
