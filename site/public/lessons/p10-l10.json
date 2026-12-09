@@ -51,8 +51,8 @@
         "95%",
         "92%"
       ],
-      "correct": 2,
-      "explanation": "F ≈ (0.999)^50 × (0.995)^10 ≈ 0.951 × 0.951 ≈ 0.90. Actually, using the product: 0.999^50 ≈ 0.951, 0.995^10 ≈ 0.951, so F ≈ 0.90 (90%). Closest is 92% due to rounding."
+      "correct": 0,
+      "explanation": "F ≈ (0.999)^50 × (0.995)^10 ≈ 0.951 × 0.951 ≈ 0.90, so about 90%."
     },
     {
       "question": "Problem 6: How many times do you expect to measure 0 (out of 1000) if the state is |1⟩ with 5% readout error?",

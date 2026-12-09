@@ -66,12 +66,12 @@
     {
       "question": "How many physical qubits does Shor's algorithm need for RSA-2048 (with error correction)?",
       "options": [
-        "2048",
-        "~20 million (surface code with distance ~1000)",
-        "100"
+        "2,048",
+        "Under a million noisy qubits (Gidney 2025; the 2019 estimate was about 20 million)",
+        "About 100"
       ],
       "correct": 1,
-      "explanation": "RSA-2048 needs ~20 million physical qubits (surface code, distance ~1000). This assumes 0.1% physical error (10× below threshold). Logical qubits: ~2000. Each logical qubit needs ~10,000 physical qubits."
+      "explanation": "Gidney and Ekerå (2019) estimated 20 million noisy qubits for 8 hours, with surface codes around distance 27. Gidney (2025, arXiv:2505.15917) cut that to under a million qubits for under a week, assuming 0.1% gate error."
     },
     {
       "question": "True or false: Increasing code distance always reduces logical error.",
