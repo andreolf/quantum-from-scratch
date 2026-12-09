@@ -1,4 +1,5 @@
 import { store } from './store.js';
+import { TOTAL_LESSONS, allLessonIds } from './course.js';
 
 async function generateVerificationCode(name, completed, points) {
   const data = `${name}|${completed}|${points}`;
@@ -28,7 +29,7 @@ export function canUnlockCertificate() {
     .filter(([id, t]) => id.startsWith('phase-') && t.passed)
     .length;
   
-  const totalLessonsRequired = store.data.manifest?.lessons?.length || 195;
+  const totalLessonsRequired = TOTAL_LESSONS;
   
   // Require all lessons + all 16 phase tests (00-15)
   return completed >= totalLessonsRequired && 
@@ -78,14 +79,8 @@ export function verifyCertificate(code) {
 
 function findNextIncompleteLesson() {
   const completedLessons = store.get('completedLessons') || {};
-  const manifest = store.data.manifest;
-  
-  if (manifest?.lessons) {
-    for (const lesson of manifest.lessons) {
-      if (!completedLessons[lesson.id]) {
-        return lesson.id;
-      }
-    }
+ for (const id of allLessonIds()) {
+    if (!completedLessons[id]) return id;
   }
   
   return 'p00-l01'; // Fallback
@@ -98,7 +93,7 @@ export async function renderCertificate(container) {
     const phaseTestsPassed = Object.entries(tests)
       .filter(([id, t]) => id.startsWith('phase-') && t.passed)
       .length;
-    const totalLessons = store.data.manifest?.lessons?.length || 195;
+    const totalLessons = TOTAL_LESSONS;
     const nextLesson = findNextIncompleteLesson();
     
     container.innerHTML = `

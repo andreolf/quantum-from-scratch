@@ -1,4 +1,5 @@
 import { store } from '../store.js';
+import { TOTAL_LESSONS } from '../course.js';
 
 function escapeHtml(text) {
   const div = document.createElement('div');
@@ -10,7 +11,7 @@ export async function renderCourse(container) {
   container.innerHTML = `
     <div class="wrap page-wrap">
       <h1>Course</h1>
-      <p class="lede course-intro">All 16 phases and 195 lessons. Tap a phase to expand its lesson list.</p>
+      <p class="lede course-intro">All 16 phases and ${TOTAL_LESSONS} lessons. Tap a phase to expand its lesson list.</p>
       <div id="course-list"><p class="course-loading" aria-live="polite" aria-atomic="true">Loading course data...</p></div>
     </div>
   `;
@@ -51,7 +52,7 @@ export async function renderCourse(container) {
               <p class="course-phase-desc">${escapeHtml(phase.desc)}</p>
               <div class="course-phase-meta">
                 <span>${phase.lessonCount} lessons</span>
-                ${isSkipped ? `<span class="phase-skipped">Skipped (self-check passed)</span>` : completedCount > 0 ? `<span>${completedCount} of ${phase.lessonCount} completed</span>` : ''}
+                ${isSkipped ? `<span class="phase-skipped">Skipped (test-out passed)</span>` : completedCount > 0 ? `<span>${completedCount} of ${phase.lessonCount} completed</span>` : ''}
               </div>
               <span class="course-phase-hint" aria-hidden="true">
                 <span class="toggle-text">Show lessons</span>
@@ -62,6 +63,7 @@ export async function renderCourse(container) {
             </button>
           </h2>
           <div class="course-phase-lessons" id="phase-${phase.id}-lessons" hidden>
+            ${phase.testOut ? `<p class="test-out-entry"><a class="test-out-link" href="${phase.testOut.href}">Already know this? Test out</a></p>` : ''}
             <ul class="course-lesson-list">
               ${lessonListHtml}
             </ul>

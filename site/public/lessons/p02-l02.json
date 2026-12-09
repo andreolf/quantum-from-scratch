@@ -54,7 +54,7 @@
       "explanation": "True. Component-wise: (1+0, 0+1) = (1,1)."
     }
   ],
-  "prev": "p02-l01",
+  "prev": "p01-l11",
   "next": "p02-l03",
   "id": "p02-l02"
 }

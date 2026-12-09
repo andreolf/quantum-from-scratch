@@ -455,7 +455,7 @@ test.describe('Course page (#/course)', () => {
         completedLessons: {
           'p00-l01': { completedAt: Date.now(), points: 10 },
           'p00-l02': { completedAt: Date.now(), points: 10 },
-          'p01-l01': { completedAt: Date.now(), points: 10 }
+          'p01-l02': { completedAt: Date.now(), points: 10 }
         },
         totalPoints: 30,
         phaseTests: {}

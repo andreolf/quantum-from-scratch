@@ -93,9 +93,9 @@ test.describe('Skip Gates', () => {
     // Click skip button (force: true because it may be under sticky header)
     await page.click('.skip-phase-btn', { force: true });
     
-    // Should navigate to p02-l01
-    await page.waitForURL('**/#/learn/p02-l01');
-    expect(page.url()).toContain('#/learn/p02-l01');
+    // Should navigate to the first theory lesson of Phase 2
+    await page.waitForURL('**/#/learn/p02-l02');
+    expect(page.url()).toContain('#/learn/p02-l02');
   });
 
   test('skipped phase shows in course view', async ({ page }) => {
@@ -126,7 +126,7 @@ test.describe('Skip Gates', () => {
     
     // Should show skipped status
     await expect(page.locator('.phase-skipped')).toBeVisible();
-    await expect(page.locator('.phase-skipped')).toContainText('Skipped (self-check passed)');
+    await expect(page.locator('.phase-skipped')).toContainText('Skipped (test-out passed)');
   });
 
   test('skipped phase shows in roadmap', async ({ page }) => {
@@ -270,7 +270,7 @@ test.describe('Skip Gates', () => {
     await expect(skipBtn).toBeVisible();
     await expect(skipBtn).toContainText('Phase 2');
     
-    expect(await skipBtn.getAttribute('data-next')).toBe('p02-l01');
+    expect(await skipBtn.getAttribute('data-next')).toBe('p02-l02');
     expect(await skipBtn.getAttribute('data-phase')).toBe('1');
   });
 });

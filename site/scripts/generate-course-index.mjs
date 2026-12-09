@@ -8,6 +8,8 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const lessonsDir = path.resolve(__dirname, '../../lessons');
 const outputPath = path.resolve(__dirname, '../public/course-index.json');
 
+const TEST_OUT_IDS = ['p01-l01', 'p02-l01'];
+
 const phases = [
   { id: 0, title: 'Orientation', desc: 'What quantum computers are, how the course works, the roadmap' },
   { id: 1, title: 'Complex numbers', desc: "Polar form, Euler's formula, phases and the unit circle" },
@@ -65,12 +67,17 @@ const courseIndex = {
       return { id: basename, title };
     });
     
+    // Optional test-outs (the old self-checks) are not numbered lessons
+    const testOut = lessons.find(l => TEST_OUT_IDS.includes(l.id));
+    const numbered = lessons.filter(l => !TEST_OUT_IDS.includes(l.id));
     return {
       id: phase.id,
       title: phase.title,
       desc: phase.desc,
-      lessonCount: lessons.length,
-      lessons
+      lessonCount: numbered.length,
+      firstLesson: numbered[0].id,
+      ...(testOut ? { testOut: { id: testOut.id, href: `#/test-out/${phase.id}` } } : {}),
+      lessons: numbered
     };
   })
 };

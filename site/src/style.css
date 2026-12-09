@@ -3981,3 +3981,17 @@ input[type="range"].mz-slider:focus-visible {
   .lesson-body details.go-deeper > summary { padding: 0.8rem 0.85rem; }
   .go-deeper-body { padding: 0 0.85rem 0.9rem; }
 }
+
+/* Optional test-outs (theory first, test out if you already know it) */
+.test-out-entry { margin: 0.75rem 0 0; }
+.lesson-head .test-out-btn { font-size: 0.85rem; padding: 0.4rem 0.8rem; border: 1px dashed var(--gray-4); }
+.test-out-link { display: inline-block; margin-top: 0.5rem; font-size: 0.9rem; color: var(--white); opacity: 0.85; }
+.test-out-page { max-width: 760px; padding-top: 2rem; padding-bottom: 3rem; }
+.test-out-intro { line-height: 1.55; opacity: 0.9; }
+.test-out-gate { margin: 1.5rem 0; padding: 1.1rem 1.25rem; border: 1px dashed var(--gray-4); border-radius: 10px; background: var(--gray-1); }
+.test-out-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.25rem; }
+.beginner-quiz-gate { margin: 2rem 0 0.75rem; border: 1px dashed var(--gray-4); border-radius: 10px; background: var(--gray-1); }
+.beginner-quiz-gate > summary { cursor: pointer; padding: 1rem 1.1rem; display: flex; flex-direction: column; gap: 0.3rem; }
+.beginner-quiz-gate .gate-title { font-weight: 800; color: var(--highlight); }
+.beginner-quiz-gate .gate-hint { font-size: 0.9rem; opacity: 0.85; }
+.beginner-quiz-gate .gated-quiz { padding: 0 0.5rem 0.5rem; }

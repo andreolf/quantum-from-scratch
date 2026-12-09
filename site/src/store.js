@@ -1,3 +1,5 @@
+import { TOTAL_LESSONS, countsTowardCourse } from './course.js';
+
 const STORE_KEY = 'quantum-from-scratch';
 
 class Store {
@@ -142,8 +144,9 @@ class Store {
   }
   
   getProgress() {
-    const total = 195;
-    const completed = Object.keys(this.data.completedLessons).length;
+    // Optional test-outs are not lessons, so old self-check completions don't count
+    const total = TOTAL_LESSONS;
+    const completed = Object.keys(this.data.completedLessons).filter(countsTowardCourse).length;
     return { total, completed, percent: Math.round((completed / total) * 100) };
   }
 }

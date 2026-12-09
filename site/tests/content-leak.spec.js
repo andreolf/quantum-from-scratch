@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { phaseLessonIds } from '../src/course.js';
 
 test.describe('Content Leak Prevention', () => {
   const leakPatterns = [
@@ -17,13 +18,22 @@ test.describe('Content Leak Prevention', () => {
     { pattern: /this lesson should/i, description: 'this lesson should' }
   ];
   
-  // All 120 R1 lessons (phases 0-9)
-  const phaseLessonCounts = [7, 11, 15, 14, 12, 12, 13, 10, 11, 15];
+  // All 118 numbered lessons in phases 0-9 (the optional test-outs are checked below)
   const lessonsToCheck = [];
-  for (let p = 0; p <= 9; p++) {
-    for (let l = 1; l <= phaseLessonCounts[p]; l++) {
-      lessonsToCheck.push(`p${String(p).padStart(2, '0')}-l${String(l).padStart(2, '0')}`);
-    }
+  for (let p = 0; p <= 9; p++) lessonsToCheck.push(...phaseLessonIds(p));
+
+  for (const slug of ['1', '2']) {
+    test(`test-out ${slug} has no spec leaks`, async ({ page }) => {
+      await page.addInitScript(() => {
+        localStorage.setItem('quantum-from-scratch', JSON.stringify({ hasSeenOnboarding: true, mode: 'advanced' }));
+      });
+      await page.goto(`#/test-out/${slug}`);
+      await page.waitForSelector('.test-out-page .quiz-question');
+      const text = await page.locator('.test-out-page').textContent();
+      for (const { pattern, description } of leakPatterns) {
+        expect(text.match(pattern), `test-out ${slug}: ${description}`).toBeNull();
+      }
+    });
   }
   
   for (const lessonId of lessonsToCheck) {

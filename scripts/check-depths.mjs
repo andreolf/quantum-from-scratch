@@ -103,7 +103,7 @@ function main() {
     
     process.exit(1);
   } else {
-    console.log('✓ All lessons in phases 9-15 (195 total) have non-empty depth sections');
+    console.log('✓ All lessons in phases 9-15 (193 lessons plus 2 optional test-outs) have non-empty depth sections');
   }
 }
 

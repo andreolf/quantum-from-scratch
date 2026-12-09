@@ -1,4 +1,5 @@
 import { verifyCertificate } from '../certificate.js';
+import { PHASE_LESSON_COUNTS, LEGACY_MAX_LESSONS, LEGACY_TEST_OUT_POINTS } from '../course.js';
 
 function escapeHtml(unsafe) {
   return unsafe
@@ -59,20 +60,21 @@ export async function renderVerify(container) {
     const completed = parseInt(urlCompleted, 10);
     const points = parseInt(urlPoints, 10);
     
-    // Derive from course structure: [7, 11, 15, 14, 12, 12, 13, 10, 11, 15, 10, 12, 14, 15, 18, 6]
-    const phaseLessonCounts = [7, 11, 15, 14, 12, 12, 13, 10, 11, 15, 10, 12, 14, 15, 18, 6];
-    const COURSE_MAX_LESSONS = phaseLessonCounts.reduce((sum, count) => sum + count, 0);
-    const NUM_PHASES = phaseLessonCounts.length;
+    // Links made before the self-checks became optional test-outs counted
+    // 195 lessons; they must keep verifying, so the ceiling is the legacy one.
+    const COURSE_MAX_LESSONS = LEGACY_MAX_LESSONS;
+    const NUM_PHASES = PHASE_LESSON_COUNTS.length;
     const MAX_POINTS_PER_LESSON = 10;
     const PHASE_TEST_POINTS = 50;
     const MAX_PHASE_TEST_POINTS = NUM_PHASES * PHASE_TEST_POINTS;
     const COURSE_MAX_POINTS = COURSE_MAX_LESSONS * MAX_POINTS_PER_LESSON + MAX_PHASE_TEST_POINTS;
+    // Old self-check passes may have added up to 20 points on top of the lessons
     
     // Reject impossible values and inconsistent counts
     if (completed < 0 || completed > COURSE_MAX_LESSONS || 
         points < 0 || points > COURSE_MAX_POINTS ||
         urlName.length === 0 || urlName.length > 100 ||
-        points > (completed * MAX_POINTS_PER_LESSON + MAX_PHASE_TEST_POINTS)) {
+        points > (completed * MAX_POINTS_PER_LESSON + MAX_PHASE_TEST_POINTS + LEGACY_TEST_OUT_POINTS)) {
       container.innerHTML = `
         <div class="wrap page-wrap">
           <h1>✗ Invalid Data</h1>
