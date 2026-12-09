@@ -70,7 +70,7 @@ for (const { lesson, lab, name } of testCases) {
           await page.waitForTimeout(2000);
           
           // Switch to target depth
-          const depthBtn = page.locator(`button[data-depth="${depth}"]`);
+          const depthBtn = page.locator(`.depth-switcher button[data-depth="${depth}"]`);
           await depthBtn.click();
           await page.waitForTimeout(1000);
           

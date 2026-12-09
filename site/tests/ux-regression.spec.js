@@ -157,10 +157,10 @@ test.describe('UX Regression Tests - Quiz and Test Results Below Sticky', () => 
     });
     await page.waitForTimeout(500);
     
-    // Answer quiz questions (all first option)
-    const options = await page.locator('.quiz-option input[type="radio"]').all();
-    for (let i = 0; i < Math.min(5, options.length); i++) {
-      await options[i].check();
+    // Answer quiz questions (all first option per question)
+    const questionCount = await page.locator('.quiz-question').count();
+    for (let i = 0; i < questionCount; i++) {
+      await page.locator(`input[name="q${i}"]`).first().check();
     }
     
     // Submit
@@ -185,27 +185,44 @@ test.describe('UX Regression Tests - Quiz and Test Results Below Sticky', () => 
     await page.waitForLoadState('networkidle');
     await page.waitForTimeout(1000);
     
-    // Answer questions (all first option)
-    const options = await page.locator('.quiz-option input[type="radio"]').all();
-    for (let i = 0; i < Math.min(10, options.length); i += 4) {
-      if (options[i]) await options[i].check();
+    // Answer questions (all first option per question)
+    const questionCount = await page.locator('.test-question').count();
+    console.log(`Found ${questionCount} test questions`);
+    for (let i = 0; i < questionCount; i++) {
+      await page.locator(`input[name="q${i}"]`).first().check();
     }
+    
+    // Check for validation alert
+    page.on('dialog', async dialog => {
+      console.log('Alert appeared:', dialog.message());
+      await dialog.accept();
+    });
     
     // Submit
     await page.locator('button:has-text("Submit Test")').click();
+    
+    // Wait for result to appear and be scrolled into view
+    const result = page.locator('.test-result');
+    await expect(result).toBeVisible({ timeout: 10000 });
+    
+    // Wait for scroll-into-view animation to complete
     await page.waitForTimeout(1000);
     
-    // Check if result is below sticky depth switcher (if any)
-    const result = page.locator('.test-result');
-    await expect(result).toBeVisible();
-    
-    const stickyBottom = await page.evaluate(() => {
+    // Verify result is in viewport and below any sticky elements
+    const positions = await page.evaluate(() => {
+      const result = document.querySelector('.test-result');
       const sticky = document.querySelector('.depth-switcher');
-      return sticky ? sticky.getBoundingClientRect().bottom : 0;
+      return {
+        resultTop: result ? result.getBoundingClientRect().top : null,
+        stickyBottom: sticky ? sticky.getBoundingClientRect().bottom : 0,
+        viewportHeight: window.innerHeight
+      };
     });
     
-    const resultTop = await result.evaluate(el => el.getBoundingClientRect().top);
-    expect(resultTop).toBeGreaterThanOrEqual(stickyBottom);
+    // Result should be in viewport and below sticky element
+    expect(positions.resultTop).toBeGreaterThanOrEqual(0);
+    expect(positions.resultTop).toBeLessThan(positions.viewportHeight);
+    expect(positions.resultTop).toBeGreaterThanOrEqual(positions.stickyBottom);
   });
 });
 
@@ -429,7 +446,7 @@ test.describe('UX Regression Tests - Depth Switch', () => {
     await page.waitForTimeout(500);
     
     // Switch depth
-    await page.locator('button[data-depth="deeper"]').click();
+    await page.locator('.depth-switcher button[data-depth="deeper"]').click();
     await page.waitForTimeout(1000);
     
     // Lesson body should be near top of viewport
