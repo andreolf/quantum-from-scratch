@@ -875,7 +875,8 @@ h1[tabindex="-1"]:focus {
 }
 
 .page-wrap h1 {
-  font-size: 3rem;
+  font-size: clamp(2.25rem, 8vw, 3rem);
+  line-height: 1.1;
   margin-bottom: 1.5rem;
 }
 
@@ -3887,4 +3888,10 @@ input[type="range"].mz-slider:focus-visible {
   .hero-state-readout {
     font-size: 0.95rem;
   }
+}
+
+/* Resources: the intro lines up with the left-aligned headings above it */
+.resources-page .lede {
+  text-align: left;
+  margin-bottom: 2rem;
 }

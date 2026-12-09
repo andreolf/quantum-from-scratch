@@ -232,8 +232,8 @@ export function mountIonTrapLab(container) {
 
     // Fit the scene both ways: whichever of width or height is tighter decides the zoom
     const halfW = mode === 'ions' ? 4.75 : tweezerSpacing + 0.25 + 0.75;
-    const halfH = mode === 'ions' ? 1.9 : 2.3;
-    const targetY = mode === 'ions' ? 0 : 1.0;
+    const halfH = mode === 'ions' ? 1.9 : 2.6;
+    const targetY = mode === 'ions' ? 0 : 1.35;
     const aspect = viewW / viewH;
     const hh = Math.max(halfH, halfW / aspect);
     const hw = hh * aspect;
