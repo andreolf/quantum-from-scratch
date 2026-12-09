@@ -445,8 +445,8 @@ test.describe('UX Regression Tests - Depth Switch', () => {
     await page.evaluate(() => window.scrollTo(0, 1500));
     await page.waitForTimeout(500);
     
-    // Switch depth
-    await page.locator('.depth-switcher button[data-depth="deeper"]').click();
+    // Switch mode
+    await page.locator('.depth-switcher button[data-mode="beginner"]').click();
     await page.waitForTimeout(1000);
     
     // Lesson body should be near top of viewport

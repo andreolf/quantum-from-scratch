@@ -15,7 +15,7 @@
 
 ## What is this?
 
-A free quantum computing course with no paywall, no signup, and no tracking. 195 lessons across 16 phases, from complex numbers to Shor's algorithm, then on to noise, error correction, real hardware, the software stack and post-quantum cryptography. Every lesson has three depth levels (like you're 5, standard, go deeper), so you can skim or dive deep. Interactive 3D labs you can break, quizzes, phase tests, and a free certificate when you finish. MIT license: fork it, teach it, translate it.
+A free quantum computing course with no paywall, no signup, and no tracking. 195 lessons across 16 phases, from complex numbers to Shor's algorithm, then on to noise, error correction, real hardware, the software stack and post-quantum cryptography. Every lesson comes in two modes, Beginner and Advanced (with optional Go deeper boxes), so you can skim or dive deep. Interactive 3D labs you can break, quizzes, phase tests, and a free certificate when you finish. MIT license: fork it, teach it, translate it.
 
 For software developers who want to understand quantum computing from first principles, with real maths and working code. Not the pop-sci version. Not the "trust me, it's magic" version. The version where you derive it by hand and implement it from scratch.
 
@@ -24,7 +24,7 @@ You progress at your own pace. Everything stays in your browser. No server, no s
 ## Features
 
 - **195 lessons** across 16 phases: from complex numbers to Shor's algorithm, then noise, error correction, hardware, software and cryptography
-- **Three depth levels** per lesson: "Like I'm 5", "Standard" (friendly maths), "Go deeper" (full derivations)
+- **Two modes** per lesson: Beginner (everyday pictures, no equations) and Advanced (friendly maths, with collapsible "Go deeper" boxes for full derivations)
 - **16 interactive labs**: Bloch sphere, circuit builder, Grover, QFT clock, teleportation, surface code, dilution fridge, ion trap, and more
 - **Quizzes and phase tests**: check your understanding as you go
 - **Certificate**: free certificate of completion when you pass all phase tests
@@ -513,9 +513,9 @@ Lessons are stored as JSON files in `site/public/lessons/`. Each lesson has:
 ```json
 {
   "title": "Lesson title",
-  "like5": "Content for 'Like I'm 5' depth level (Markdown with KaTeX)",
-  "standard": "Content for 'Standard' depth level",
-  "deeper": "Content for 'Go deeper' depth level",
+  "like5": "Beginner mode text (Markdown with KaTeX)",
+  "standard": "Advanced mode text",
+  "deeper": "Advanced mode 'Go deeper' box (collapsible, shown under the Advanced text)",
   "quiz": [
     {
       "question": "Question text",

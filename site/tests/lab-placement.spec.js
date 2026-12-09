@@ -5,7 +5,7 @@ import path from 'path';
 /**
  * Lab Placement Test
  * Verifies that labs render at their placeholder position, near their heading,
- * at every depth level (Standard, Like I'm 5, Go deeper) and viewport (1280, 390).
+ * in both modes (Advanced, Beginner) and viewport (1280, 390).
  * Derives lesson-to-lab mapping from actual lesson files.
  */
 
@@ -37,7 +37,7 @@ function getLessonLabMapping() {
 }
 
 const testCases = getLessonLabMapping();
-const depths = ['standard', 'like5', 'deeper'];
+const depths = ['advanced', 'beginner'];
 const viewports = [
   { width: 1280, height: 800, name: '1280' },
   { width: 390, height: 844, name: '390' }
@@ -46,7 +46,7 @@ const viewports = [
 test.beforeEach(async ({ page }) => {
   await page.addInitScript(() => {
     localStorage.setItem('quantum-from-scratch', JSON.stringify({
-      depthLevel: 'standard',
+      mode: 'advanced',
       hasSeenOnboarding: true,
       completedLessons: {},
       totalPoints: 0,
@@ -61,7 +61,7 @@ for (const { lesson, lab, name } of testCases) {
       test.use({ viewport: { width, height } });
       
       for (const depth of depths) {
-        test(`Lab renders in correct depth section at ${depth}`, async ({ page }) => {
+        test(`Lab renders in the lesson body in ${depth} mode`, async ({ page }) => {
           test.setTimeout(60000);
           
           // Navigate to lesson
@@ -69,8 +69,8 @@ for (const { lesson, lab, name } of testCases) {
           await page.waitForLoadState('networkidle');
           await page.waitForTimeout(2000);
           
-          // Switch to target depth
-          const depthBtn = page.locator(`.depth-switcher button[data-depth="${depth}"]`);
+          // Switch to target mode
+          const depthBtn = page.locator(`.depth-switcher button[data-mode="${depth}"]`);
           await depthBtn.click();
           await page.waitForTimeout(1000);
           
@@ -81,6 +81,8 @@ for (const { lesson, lab, name } of testCases) {
           // Verify exactly one instance of this lab in DOM
           const labCount = await page.locator(`#${lab}`).count();
           expect(labCount).toBe(1);
+          // The lab is in the main text, never folded inside a Go deeper box
+          expect(await page.locator(`.go-deeper #${lab}`).count()).toBe(0);
           
           // Verify the lab is within the lesson body/content area (not in header/footer)
           const isInLessonContent = await page.evaluate((labId) => {

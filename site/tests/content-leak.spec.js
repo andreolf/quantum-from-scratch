@@ -27,7 +27,7 @@ test.describe('Content Leak Prevention', () => {
   }
   
   for (const lessonId of lessonsToCheck) {
-    test(`${lessonId} has no spec leaks in any depth level`, async ({ page }) => {
+    test(`${lessonId} has no spec leaks in either mode`, async ({ page }) => {
       await page.addInitScript(() => {
         localStorage.setItem('quantum-from-scratch', JSON.stringify({
           hasSeenOnboarding: true,
@@ -37,15 +37,15 @@ test.describe('Content Leak Prevention', () => {
         }));
       });
       
-      // Check all three depth levels
-      const depths = ['like5', 'standard', 'deeper'];
+      // Check both modes (Advanced includes the folded Go deeper text)
+      const depths = ['beginner', 'advanced'];
       
       for (const depth of depths) {
         await page.goto(`#/learn/${lessonId}`);
         await page.waitForSelector('.lesson-body', { state: 'visible' });
         
-        // Switch to this depth level
-        const depthButton = page.locator(`.depth-switcher button[data-depth="${depth}"]`);
+        // Switch to this mode
+        const depthButton = page.locator(`.depth-switcher button[data-mode="${depth}"]`);
         if (await depthButton.isVisible()) {
           await depthButton.click();
           await page.waitForTimeout(500);

@@ -40,25 +40,26 @@ test.describe('Run 12 New Tests', () => {
     expect(scrollY).toBeLessThan(600);
   });
 
-  test('depth card click sets depth and opens p00-l01', async ({ page }) => {
+  test('mode card click sets the mode and opens p00-l01', async ({ page }) => {
     await page.goto('/#/');
     await page.waitForLoadState('networkidle');
     await page.waitForTimeout(500);
     
-    // Click the "Go deeper" depth card
-    await page.locator('.depth-card[data-level="deeper"]').click();
+    // Click the "Beginner" mode card
+    await page.locator('.depth-card[data-level="beginner"]').click();
     await page.waitForLoadState('networkidle');
     await page.waitForTimeout(500);
     
     // Should be on p00-l01
     expect(page.url()).toContain('#/learn/p00-l01');
     
-    // Depth should be set to deeper
-    const depthLevel = await page.evaluate(() => {
+    // Mode should be set to beginner
+    const mode = await page.evaluate(() => {
       const data = JSON.parse(localStorage.getItem('quantum-from-scratch') || '{}');
-      return data.depthLevel;
+      return data.mode;
     });
-    expect(depthLevel).toBe('deeper');
+    expect(mode).toBe('beginner');
+    await expect(page.locator('.depth-switcher button[data-mode="beginner"]')).toHaveClass(/active/);
   });
 
   test('phase card click opens that phase', async ({ page }) => {
@@ -147,7 +148,8 @@ test.describe('Run 12 New Tests', () => {
     const labEmbed = page.locator('#phasor-playground-lab');
     
     // Check if there's text after the lab that should be visible
-    const nextParagraph = page.locator('.lesson-body p').filter({ 
+    // (paragraphs folded in a closed Go deeper box are hidden on purpose)
+    const nextParagraph = page.locator('.lesson-body > p').filter({ 
       hasText: /Try|Example|Note|Where the analogy breaks/i 
     }).first();
     

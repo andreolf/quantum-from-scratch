@@ -3938,3 +3938,46 @@ input[type="range"].mz-slider:focus-visible {
   flex-direction: column;
   gap: 0.35rem;
 }
+
+/* Go deeper boxes (Advanced mode) */
+.lesson-body details.go-deeper {
+  margin: 2.5rem 0 1rem;
+  border: 2px solid var(--highlight);
+  border-radius: 8px;
+  background: var(--gray-1);
+  scroll-margin-top: calc(var(--switcher-h, 60px) + 16px);
+}
+.lesson-body details.go-deeper > summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.75rem;
+  padding: 0.9rem 1.1rem;
+  min-height: 44px;
+}
+.lesson-body details.go-deeper > summary::-webkit-details-marker { display: none; }
+.lesson-body details.go-deeper > summary::before {
+  content: '+';
+  font-weight: 700;
+  color: var(--highlight);
+  width: 1ch;
+}
+.lesson-body details.go-deeper[open] > summary::before { content: '\2212'; }
+.lesson-body details.go-deeper > summary:focus-visible { outline: 2px solid var(--error); outline-offset: 2px; }
+.go-deeper-label { font-weight: 700; color: var(--highlight); }
+.go-deeper-hint { font-size: 0.9rem; opacity: 0.75; }
+.go-deeper-body { padding: 0 1.1rem 1rem; border-top: 1px solid var(--gray-2); }
+.go-deeper-body > :first-child { margin-top: 1rem; }
+.go-deeper-body { overflow-wrap: anywhere; }
+.go-deeper-body .katex-display { overflow-x: auto; overflow-y: hidden; }
+
+/* Lesson figures (inline SVG diagrams) */
+.lesson-body figure.qfs-figure { margin: 1.75rem 0; }
+.lesson-body figure.qfs-figure svg { display: block; width: 100%; height: auto; max-width: 640px; margin: 0 auto; background: #000; border: 1px solid var(--gray-2); border-radius: 8px; }
+.lesson-body figure.qfs-figure figcaption { font-size: 0.9rem; opacity: 0.8; text-align: center; margin-top: 0.5rem; }
+@media (max-width: 600px) {
+  .lesson-body details.go-deeper > summary { padding: 0.8rem 0.85rem; }
+  .go-deeper-body { padding: 0 0.85rem 0.9rem; }
+}

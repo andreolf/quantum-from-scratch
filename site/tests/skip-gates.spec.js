@@ -220,16 +220,17 @@ test.describe('Skip Gates', () => {
     // Onboarding modal should appear
     await expect(page.locator('.onboarding-overlay')).toBeVisible();
     
-    // Select "Go deeper"
-    await page.locator('.onboarding-opt[data-level="deeper"]').click();
+    // Select "Beginner"
+    await page.locator('.onboarding-opt[data-level="beginner"]').click();
     
     // Modal should close
     await expect(page.locator('.onboarding-overlay')).not.toBeVisible();
     
-    // Depth switcher should show "Go deeper" as active
-    await expect(page.locator('.depth-switcher button[data-depth="deeper"]')).toHaveClass(/active/);
+    // Mode switch should show "Beginner" as active
+    await expect(page.locator('.depth-switcher button[data-mode="beginner"]')).toHaveClass(/active/);
+    await expect(page.locator('.lesson-body details.go-deeper')).toHaveCount(0);
     
-    // Content should be Go deeper level
+    // Content should be the Beginner version
     await expect(page.locator('.lesson-body')).toBeVisible();
   });
 

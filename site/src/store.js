@@ -3,6 +3,11 @@ const STORE_KEY = 'quantum-from-scratch';
 class Store {
   constructor() {
     this.data = this.load();
+    // Persist a migrated old depth level straight away
+    try {
+      const raw = localStorage.getItem(STORE_KEY);
+      if (raw && !/"mode":/.test(raw)) this.save();
+    } catch { /* storage unavailable */ }
   }
   
   load() {
@@ -12,7 +17,7 @@ class Store {
       
       const parsed = JSON.parse(json);
       // Deep merge with defaults to handle old/partial data
-      return this.deepMerge(this.getDefaults(), parsed);
+      return Store.migrate(this.deepMerge(this.getDefaults(), parsed), parsed);
     } catch {
       return this.getDefaults();
     }
@@ -32,9 +37,25 @@ class Store {
     return result;
   }
   
+  // Two reading modes replaced the old three depth levels (Dec 2026).
+  // like5 -> beginner; standard -> advanced; deeper -> advanced with the
+  // Go deeper boxes opened. Progress, scores and points are untouched.
+  static migrate(data, raw) {
+    if (raw && (raw.mode === 'beginner' || raw.mode === 'advanced')) {
+      delete data.depthLevel;
+      return data;
+    }
+    const old = raw && raw.depthLevel;
+    data.mode = old === 'like5' ? 'beginner' : 'advanced';
+    if (old === 'deeper') data.openDeeper = true;
+    delete data.depthLevel;
+    return data;
+  }
+
   getDefaults() {
     return {
-      depthLevel: 'standard',
+      mode: 'advanced',
+      openDeeper: false,
       completedLessons: {},
       quizScores: {},
       totalPoints: 0,
@@ -95,9 +116,13 @@ class Store {
     this.save();
   }
   
-  setDepthLevel(level) {
-    this.data.depthLevel = level;
+  setMode(mode) {
+    this.data.mode = mode === 'beginner' ? 'beginner' : 'advanced';
     this.save();
+  }
+
+  getMode() {
+    return this.data.mode === 'beginner' ? 'beginner' : 'advanced';
   }
   
   skipPhase(phaseNum, lessonId) {
@@ -110,10 +135,6 @@ class Store {
   
   isPhaseSkipped(phaseNum) {
     return !!this.data.skippedPhases[phaseNum];
-  }
-  
-  getDepthLevel() {
-    return this.data.depthLevel || 'standard';
   }
   
   isCompleted(lessonId) {
