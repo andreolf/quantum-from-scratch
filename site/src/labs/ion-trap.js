@@ -9,7 +9,7 @@ export function mountIonTrapLab(container) {
     <div class="lab-container" style="max-width: 100%; margin: 0 auto; padding: 1rem;">
       <h3 style="margin-bottom: 1rem;">Lab L13: Ion Chain & Atom Tweezers</h3>
       
-      <div id="ion-canvas" style="width: 100%; height: 400px; background: #000; border-radius: 4px; position: relative; touch-action: none; margin-bottom: 1rem;"></div>
+      <div id="ion-canvas" style="width: 100%; height: min(400px, 75vw); background: #000; border-radius: 4px; position: relative; touch-action: none; margin-bottom: 1rem;"></div>
       
       <div class="lab-controls" style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin-bottom: 1rem;">
         <button id="show-ions" style="min-height: 44px; padding: 0.75rem; background: #EEFF41; color: #000; border: none; border-radius: 4px; cursor: pointer; font-weight: bold; font-family: Archivo, sans-serif;">Ion Chain</button>
@@ -78,7 +78,7 @@ export function mountIonTrapLab(container) {
   }
 
   // Trap electrodes (simple representation)
-  const trapGeometry = new THREE.CylinderGeometry(0.1, 0.1, 10, 16);
+  const trapGeometry = new THREE.CylinderGeometry(0.1, 0.1, 8, 16);
   const trapMaterial = new THREE.MeshPhongMaterial({ color: 0x444444 });
   const topElectrode = new THREE.Mesh(trapGeometry, trapMaterial);
   topElectrode.rotation.z = Math.PI / 2;
@@ -97,8 +97,8 @@ export function mountIonTrapLab(container) {
       // Atom
       const atomGeometry = new THREE.SphereGeometry(0.25, 32, 32);
       const atomMaterial = new THREE.MeshPhongMaterial({ 
-        color: 0x00CED1, 
-        emissive: 0x00CED1, 
+        color: 0xFFFFFF, 
+        emissive: 0xFFFFFF, 
         emissiveIntensity: 0.3 
       });
       const atom = new THREE.Mesh(atomGeometry, atomMaterial);
@@ -110,9 +110,9 @@ export function mountIonTrapLab(container) {
       // Laser beam (cone from above)
       const beamGeometry = new THREE.CylinderGeometry(0.1, 0.05, 2, 16);
       const beamMaterial = new THREE.MeshBasicMaterial({ 
-        color: 0xFF6B81, 
+        color: 0xEEFF41, 
         transparent: true, 
-        opacity: 0.3 
+        opacity: 0.22 
       });
       const beam = new THREE.Mesh(beamGeometry, beamMaterial);
       beam.position.x = atom.position.x;
@@ -227,8 +227,12 @@ export function mountIonTrapLab(container) {
       });
     }
 
-    // Update camera orbit
-    const radius = 8;
+    // Fit the camera to what's on screen, so all 5 ions (or all 9 atoms) show on a narrow phone too
+    const halfW = mode === 'ions' ? 2 * ionSpacing + 0.3 + 0.6 : tweezerSpacing + 0.25 + 0.8;
+    const halfH = mode === 'ions' ? 1.5 + 0.4 : tweezerSpacing + 0.25 + 0.8;
+    const tanV = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+    const tanH = tanV * camera.aspect;
+    const radius = Math.max(halfW / tanH, halfH / tanV, 5) + 1;
     camera.position.x = radius * Math.sin(rotationX) * Math.sin(rotationY);
     camera.position.y = radius * Math.cos(rotationX);
     camera.position.z = radius * Math.sin(rotationX) * Math.cos(rotationY);

@@ -238,15 +238,15 @@ window.addEventListener('load', () => {
   }
   
   // Handle logo click on home page - scroll to top
-  const logoLink = document.getElementById('logo-link');
-  if (logoLink) {
+  // Header and footer logos: on the home page, scroll back to the top instead of doing nothing
+  document.querySelectorAll('#logo-link, .foot-brand').forEach((logoLink) => {
     logoLink.addEventListener('click', (e) => {
       if (location.hash === '' || location.hash === '#' || location.hash === '#/') {
         e.preventDefault();
         window.scrollTo({ top: 0, behavior: scrollBehavior() });
       }
     });
-  }
+  });
   
   route();
   showOnboarding();

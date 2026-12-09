@@ -31,7 +31,7 @@ export function mountRSAECCLab(container) {
             <button class="crypto-btn prime-btn" data-p="13">13</button>
             <button class="crypto-btn prime-btn" data-p="11">11</button>
           </div>
-          <div class="crypto-status" id="rsa-status"></div>
+          <div class="crypto-status" id="rsa-status">Tap a prime for p, then another for q.</div>
         </div>
 
         <div class="crypto-section" id="rsa-encrypt-section" style="display:none;">

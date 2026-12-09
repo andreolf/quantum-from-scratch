@@ -128,7 +128,7 @@ h1[tabindex="-1"]:focus {
 .hero {
   min-height: 60vh;
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: space-between;
   gap: 4rem;
   padding: 4rem 2rem;
@@ -272,14 +272,18 @@ h1[tabindex="-1"]:focus {
 .hero-canvas {
   width: 100%;
   aspect-ratio: 1;
-  background: var(--gray-1);
+  background:
+    radial-gradient(circle at 50% 46%, rgba(238, 255, 65, 0.08) 0%, rgba(238, 255, 65, 0) 42%),
+    radial-gradient(circle at 50% 50%, #171717 0%, #0b0b0b 72%);
+  border: 1px solid var(--gray-2);
   border-radius: 1rem;
   position: relative;
+  overflow: hidden;
   touch-action: pan-y;
 }
 
 .hero-caption {
-  margin-top: 1.5rem;
+  margin-top: 1.25rem;
   display: flex;
   justify-content: center;
 }
@@ -297,7 +301,7 @@ h1[tabindex="-1"]:focus {
 
 .hero-state-readout {
   position: absolute;
-  bottom: 1rem;
+  top: 1rem;
   left: 1rem;
   background: rgba(0, 0, 0, 0.8);
   color: var(--highlight);
@@ -363,15 +367,48 @@ h1[tabindex="-1"]:focus {
   outline-offset: 2px;
 }
 
-.levels .depth-card[data-level="like5"].selected {
-  border-color: var(--highlight);
+.levels .depth-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
 }
 
-.levels .depth-card[data-level="like5"].selected::after {
-  content: " (selected)";
+.depth-go {
+  margin-top: auto;
+  padding-top: 1.25rem;
+  font-size: 0.9rem;
+  font-weight: 600;
   color: var(--highlight);
-  font-size: 0.875rem;
-  margin-left: 0.5rem;
+}
+
+.depth-go-arrow {
+  display: inline-block;
+  transition: transform 0.2s;
+}
+
+.levels .depth-card:hover .depth-go-arrow,
+.levels .depth-card:focus-visible .depth-go-arrow {
+  transform: translateX(4px);
+}
+
+/* The level you're on now */
+.levels .depth-card.selected {
+  border-color: rgba(238, 255, 65, 0.5);
+}
+
+.levels .depth-card.selected::after {
+  content: "Your level";
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--black);
+  background: var(--highlight);
+  padding: 0.15rem 0.5rem;
+  border-radius: 3px;
 }
 
 .levels h3 {
@@ -381,9 +418,85 @@ h1[tabindex="-1"]:focus {
 
 .phase-list {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: 2rem;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
   margin-top: 2rem;
+}
+
+/* Three columns on wide screens: 15 phases fill five rows exactly,
+   and the capstone closes the grid at full width */
+@media (min-width: 900px) {
+  .phase-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2rem;
+  }
+}
+
+.phase-card .phase-cta {
+  margin-top: auto;
+  align-self: flex-start;
+}
+
+.phase-card .phase-progress {
+  margin-top: auto;
+}
+
+.phase-card .phase-progress + .phase-cta {
+  margin-top: 0.5rem;
+}
+
+.phase-card-capstone {
+  grid-column: 1 / -1;
+  background: linear-gradient(135deg, #1d1f0f 0%, var(--gray-1) 55%);
+  border-color: rgba(238, 255, 65, 0.45);
+  gap: 1.5rem;
+}
+
+.capstone-kicker {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--black);
+  background: var(--highlight);
+  padding: 0.2rem 0.55rem;
+  border-radius: 3px;
+  margin-bottom: 0.75rem;
+}
+
+.phase-card-capstone .phase-desc {
+  margin-bottom: 0;
+}
+
+.phase-list .capstone-side .phase-progress {
+  margin-top: 0;
+}
+
+.capstone-side {
+  display: flex;
+  flex-direction: column;
+}
+
+.capstone-side .phase-meta {
+  gap: 1rem;
+}
+
+@media (min-width: 900px) {
+  /* .phase-list prefix: .phase-card (declared below) sets column direction */
+  .phase-list .phase-card-capstone {
+    flex-direction: row;
+    align-items: center;
+    padding: 2rem;
+  }
+
+  .capstone-main {
+    flex: 1 1 auto;
+  }
+
+  .capstone-side {
+    flex: 0 0 280px;
+  }
 }
 
 .phase-card {
@@ -394,7 +507,8 @@ h1[tabindex="-1"]:focus {
   transition: border-color 0.2s;
   text-decoration: none;
   color: inherit;
-  display: block;
+  display: flex;
+  flex-direction: column;
   cursor: pointer;
 }
 
@@ -712,11 +826,36 @@ h1[tabindex="-1"]:focus {
 
 .foot-bottom {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem 2rem;
   font-size: 0.875rem;
-  opacity: 0.6;
+  color: #a8a8a8;
   padding-top: 2rem;
   border-top: 1px solid var(--gray-2);
+}
+
+.foot-bottom p {
+  margin: 0;
+}
+
+.foot-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0;
+}
+
+.foot-meta span + span::before {
+  content: "";
+  display: inline-block;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--highlight);
+  margin: 0 0.75rem;
+  vertical-align: middle;
 }
 
 .sr {
@@ -1197,8 +1336,78 @@ h1[tabindex="-1"]:focus {
   padding-left: 1rem;
 }
 
+/* Phase test: its own single column, no lesson rail */
 .phase-test {
-  padding: 2rem 0;
+  padding-bottom: 4rem;
+}
+
+.phase-test-col {
+  max-width: 760px;
+  margin: 0 auto;
+  padding-inline: 20px;
+}
+
+.phase-test-head {
+  background: var(--gray-1);
+  border-bottom: 2px solid var(--highlight);
+  padding: 2.5rem 0 2rem;
+  margin-bottom: 2.5rem;
+}
+
+.phase-test-head h1 {
+  font-size: clamp(1.75rem, 1rem + 3vw, 2.5rem);
+  line-height: 1.15;
+  margin: 0 0 0.75rem;
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: manual;
+  text-wrap: balance;
+}
+
+.phase-test-kicker {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--highlight);
+  margin-bottom: 0.6rem;
+}
+
+.phase-test-desc {
+  margin: 0;
+  color: #bbb;
+}
+
+.phase-test-body .test-question {
+  margin-bottom: 2rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--gray-2);
+}
+
+.phase-test-body .test-question h4 {
+  margin: 0 0 0.5rem;
+  color: var(--highlight);
+  font-size: 0.85rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.phase-test-body .test-submit,
+.phase-test-body .test-retake {
+  margin-top: 0.5rem;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 .test-result {
@@ -2712,26 +2921,46 @@ h1[tabindex="-1"]:focus {
   outline: none;
 }
 
-/* Links styled in brand colors */
-a:not(.btn):not([class*="foot"]):not(.lesson-next-link) {
+/* Links in page content: white with a thin yellow underline.
+   Scoped to <main> so the header nav, the footer and card links keep their own styles. */
+main a:not(.btn):not(.lesson-next-link):not(.phase-card):not(.skip) {
   color: #fff;
   text-decoration-line: underline;
   text-decoration-color: var(--highlight);
   text-decoration-thickness: 1px;
 }
 
-a:not(.btn):not([class*="foot"]):not(.lesson-next-link):hover {
+main a:not(.btn):not(.lesson-next-link):not(.phase-card):not(.skip):hover {
   color: var(--highlight);
 }
 
 /* Range slider styling */
+/* The track is drawn by the pseudo-elements, so a 44px touch target doesn't turn into a fat grey bar */
 input[type="range"] {
   -webkit-appearance: none;
   appearance: none;
-  background: var(--gray-3);
-  height: 6px;
+  background: transparent;
+  min-height: 24px;
   border-radius: 3px;
   outline: none;
+}
+
+input[type="range"]::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--gray-3);
+}
+
+input[type="range"]::-moz-range-track {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--gray-3);
+}
+
+input[type="range"]::-moz-range-progress {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--highlight);
 }
 
 input[type="range"]:focus {
@@ -2744,6 +2973,7 @@ input[type="range"]::-webkit-slider-thumb {
   appearance: none;
   width: 18px;
   height: 18px;
+  margin-top: -6px;
   border-radius: 50%;
   background: var(--highlight);
   cursor: pointer;
@@ -3007,6 +3237,22 @@ input[type="range"]::-moz-range-thumb {
   min-height: 44px;
 }
 
+/* Two-digit primes: keep the number on one line and let the grid size the tile */
+.crypto-btn.prime-btn {
+  padding: 0.5rem 0;
+  white-space: nowrap;
+  overflow-wrap: normal;
+  font-variant-numeric: tabular-nums;
+  font-size: 1rem;
+}
+
+/* No empty output bars before there's anything to show */
+.crypto-status:empty,
+.crypto-keys:empty,
+.crypto-result:empty {
+  display: none;
+}
+
 .crypto-btn:hover:not(:disabled) {
   background: var(--gray-3);
   border-color: var(--highlight);
@@ -3106,6 +3352,46 @@ input[type="range"]::-moz-range-thumb {
   touch-action: none;
 }
 
+.crypto-canvas.lattice-canvas {
+  width: 100%;
+  max-width: 420px;
+  height: auto;
+  aspect-ratio: 1;
+  margin-bottom: 0.75rem;
+}
+
+.lattice-legend {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  font-size: 0.85rem;
+  color: #bdbdbd;
+  margin-bottom: 1rem;
+}
+
+.lattice-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.lattice-legend i {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+.lattice-legend .lg-secret {
+  background: #fff;
+  box-shadow: 0 0 0 2px var(--highlight);
+}
+
+.lattice-legend .lg-sample {
+  background: var(--highlight);
+}
+
 .crypto-chart {
   margin: 1rem 0;
 }
@@ -3188,4 +3474,240 @@ input[type="range"]::-moz-range-thumb {
     max-width: 350px;
     height: auto;
   }
+}
+
+/* Dilution fridge lab: 3D stack plus a temperature ladder you can tap */
+.fridge-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+@media (min-width: 640px) {
+  .fridge-layout {
+    grid-template-columns: minmax(0, 1fr) 220px;
+    align-items: center;
+  }
+}
+
+.fridge-ladder {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.375rem;
+}
+
+.fridge-ladder li {
+  margin: 0;
+}
+
+.fridge-ladder button {
+  width: 100%;
+  min-height: 44px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 0.75rem;
+  background: var(--gray-1);
+  border: 1px solid var(--gray-2);
+  border-left: 3px solid var(--gray-3);
+  border-radius: 4px;
+  color: var(--white);
+  font-family: Archivo, sans-serif;
+  font-size: 0.85rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.fridge-ladder button:hover {
+  border-color: var(--gray-3);
+}
+
+.fridge-ladder button.active {
+  border-left-color: var(--highlight);
+  background: #1f2108;
+}
+
+.fridge-ladder .fl-temp {
+  font-family: 'Courier New', monospace;
+  color: var(--highlight);
+  white-space: nowrap;
+}
+
+/* Transpiler lab: circuit and coupling graph side by side, stacked on phones */
+.transpiler-top {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+@media (min-width: 640px) {
+  .transpiler-top {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  }
+}
+
+/* ASCII circuits only line up if whitespace survives and every glyph is one cell wide */
+.ascii-circuit,
+.lesson-body pre.ascii-circuit {
+  margin: 0.5rem 0 0;
+  padding: 0;
+  background: none;
+  border: 0;
+  white-space: pre;
+  overflow-x: auto;
+  overflow-wrap: normal;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace;
+  font-size: 0.85rem;
+  line-height: 1.15;
+  color: var(--white);
+  font-variant-ligatures: none;
+}
+
+/* Mach-Zehnder lab: lit optical table, filled slider, detector meters */
+.mz-stage {
+  margin: 0 0 1.25rem;
+  border-radius: 0.75rem;
+  overflow: hidden;
+  border: 1px solid var(--gray-2);
+  box-shadow: 0 0 0 1px rgba(238, 255, 65, 0.04), 0 18px 40px rgba(0, 0, 0, 0.45);
+  line-height: 0;
+  display: flex;
+  justify-content: center;
+  background: #0a0a0a;
+}
+
+.mz-stage canvas {
+  display: block;
+  max-width: 100%;
+}
+
+.mz-controls {
+  margin-top: 0;
+}
+
+.mz-slider-row label {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-weight: 600;
+  opacity: 1;
+}
+
+.mz-phase-val {
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  color: var(--highlight);
+  font-size: 1rem;
+}
+
+input[type="range"].mz-slider {
+  --fill: 0%;
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  min-height: 44px;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"].mz-slider::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(to right, var(--highlight) 0%, var(--highlight) var(--fill), var(--gray-3) var(--fill), var(--gray-3) 100%);
+}
+
+input[type="range"].mz-slider::-moz-range-track {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--gray-3);
+}
+
+input[type="range"].mz-slider::-moz-range-progress {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--highlight);
+}
+
+input[type="range"].mz-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 22px;
+  height: 22px;
+  margin-top: -8px;
+  border-radius: 50%;
+  background: var(--highlight);
+  border: 3px solid #0a0a0a;
+  box-shadow: 0 0 0 1px var(--highlight), 0 0 14px rgba(238, 255, 65, 0.55);
+}
+
+input[type="range"].mz-slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--highlight);
+  border: 3px solid #0a0a0a;
+  box-shadow: 0 0 0 1px var(--highlight), 0 0 14px rgba(238, 255, 65, 0.55);
+}
+
+input[type="range"].mz-slider:focus-visible {
+  outline: 2px solid var(--highlight);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+.mz-ticks {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  color: #8a8a8a;
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  margin-top: -0.25rem;
+}
+
+.mz-meters {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+  padding: 1rem;
+  background: var(--black);
+  border: 1px solid var(--gray-2);
+  border-radius: 0.5rem;
+}
+
+@media (min-width: 560px) {
+  .mz-meters {
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+}
+
+.mz-meter-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  margin-bottom: 0.4rem;
+}
+
+.mz-meter-head span:last-child {
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  color: var(--highlight);
+}
+
+.mz-meter-track {
+  height: 8px;
+  background: var(--gray-2);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.mz-meter-fill {
+  height: 100%;
+  width: 0;
+  background: var(--highlight);
+  border-radius: 999px;
+  box-shadow: 0 0 10px rgba(238, 255, 65, 0.5);
+  transition: width 0.15s ease-out;
 }

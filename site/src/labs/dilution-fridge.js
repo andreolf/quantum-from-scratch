@@ -9,16 +9,19 @@ export function mountDilutionFridgeLab(container) {
     <div class="lab-container" style="max-width: 100%; margin: 0 auto; padding: 1rem;">
       <h3 style="margin-bottom: 1rem;">Lab L12: Take-Apart Dilution Refrigerator</h3>
       
-      <div id="fridge-canvas" style="width: 100%; height: 400px; background: #000; border-radius: 4px; position: relative; touch-action: none; margin-bottom: 1rem;"></div>
+      <div class="fridge-layout">
+        <div id="fridge-canvas" style="width: 100%; height: 400px; background: #000; border-radius: 4px; position: relative; touch-action: none;"></div>
+        <ol class="fridge-ladder" aria-label="Stages, warmest to coldest"></ol>
+      </div>
       
       <div class="lab-controls" style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin-bottom: 1rem;">
         <button id="explode-btn" style="min-height: 44px; padding: 0.75rem; background: #EEFF41; color: #000; border: none; border-radius: 4px; cursor: pointer; font-weight: bold; font-family: Archivo, sans-serif;">Explode View</button>
-        <button id="collapse-btn" style="min-height: 44px; padding: 0.75rem; background: #333; color: #EEFF41; border: 1px solid #555; border-radius: 4px; cursor: pointer; font-family: Archivo, sans-serif;">Collapse</button>
+        <button id="collapse-btn" style="min-height: 44px; padding: 0.75rem; background: #333; color: #EEFF41; border: 1px solid #555; border-radius: 4px; cursor: pointer; font-family: Archivo, sans-serif;" disabled>Collapse</button>
       </div>
       
       <div class="lab-output" style="font-family: 'Courier New', monospace; font-size: 0.85rem;">
         <div id="stage-info" style="margin-bottom: 0.5rem;">
-          <strong>Stage:</strong> <span id="stage-name">300 K (Room Temperature)</span><br>
+          <strong>Stage:</strong> <span id="stage-name">300 K Shield</span><br>
           <strong>Temp:</strong> <span id="stage-temp">~300 K (~27°C)</span>
         </div>
         <div style="color: #aaa; font-size: 0.8rem; line-height: 1.4;">
@@ -90,7 +93,7 @@ export function mountDilutionFridgeLab(container) {
   // Orbit controls (mouse/touch)
   let isDragging = false;
   let lastX = 0, lastY = 0;
-  let rotationY = 0, rotationX = 1.2; // Start at a more side-on angle (was 0.3)
+  let rotationY = 0, rotationX = 1.05; // About 30° above side-on, so you see each plate's top face
 
   canvas.addEventListener('mousedown', e => {
     isDragging = true;
@@ -147,8 +150,27 @@ export function mountDilutionFridgeLab(container) {
     }
   });
 
+  // Temperature ladder: the same six stages as buttons, warmest at the top
+  const ladder = container.querySelector('.fridge-ladder');
+  ladder.innerHTML = stages.map((st, i) =>
+    `<li><button type="button" data-stage="${i}"><span class="fl-name">${st.name}</span><span class="fl-temp">${st.temp.split(' (')[0]}</span></button></li>`
+  ).join('');
+  ladder.addEventListener('click', e => {
+    const b = e.target.closest('button[data-stage]');
+    if (!b) return;
+    selectedStage = Number(b.dataset.stage);
+    updateStageInfo();
+  });
+
   function updateStageInfo() {
     const stage = stages[selectedStage];
+    ladder.querySelectorAll('button').forEach((b, i) => {
+      b.classList.toggle('active', i === selectedStage);
+      b.setAttribute('aria-pressed', String(i === selectedStage));
+    });
+    stageMeshes.forEach((m, i) => {
+      m.material.emissive.setHex(i === selectedStage ? 0x262600 : 0x000000);
+    });
     stageName.textContent = stage.name;
     stageTemp.textContent = stage.temp;
   }
@@ -185,12 +207,19 @@ export function mountDilutionFridgeLab(container) {
       mesh.position.y += (targetY - mesh.position.y) * 0.1;
     });
 
-    // Update camera orbit
-    const radius = 10;
+    // Frame the whole stack: aim at its middle and back off just enough to fit its height
+    const top = stageMeshes[0].position.y + 0.6;
+    const bottom = stageMeshes[stageMeshes.length - 1].position.y - 0.6;
+    const centerY = (top + bottom) / 2;
+    const halfH = (top - bottom) / 2 + 1.2;
+    const halfW = 1.5 + 0.4;
+    const tanV = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+    const tanH = tanV * camera.aspect;
+    const radius = Math.max(halfH / tanV, halfW / tanH) + 1.5;
     camera.position.x = radius * Math.sin(rotationX) * Math.sin(rotationY);
-    camera.position.y = radius * Math.cos(rotationX) + 2;
+    camera.position.y = centerY + radius * Math.cos(rotationX);
     camera.position.z = radius * Math.sin(rotationX) * Math.cos(rotationY);
-    camera.lookAt(0, 0, 0);
+    camera.lookAt(0, centerY, 0);
 
     renderer.render(scene, camera);
   }

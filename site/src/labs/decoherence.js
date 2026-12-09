@@ -13,21 +13,21 @@ export function mountDecoherenceLab(container) {
       <div class="lab-controls" style="margin-top: 1rem;">
         <div style="margin-bottom: 1rem;">
           <label style="display: block; margin-bottom: 0.5rem;">T₁ (amplitude damping): <span id="t1-value">100</span> μs</label>
-          <input type="range" id="t1-slider" min="10" max="200" value="100" step="10" style="width: 100%; accent-color: #FF6B81;">
+          <input type="range" id="t1-slider" min="10" max="200" value="100" step="10" style="width: 100%; accent-color: #EEFF41;">
         </div>
         
         <div style="margin-bottom: 1rem;">
           <label style="display: block; margin-bottom: 0.5rem;">T₂ (phase damping): <span id="t2-value">70</span> μs <span id="t2-warning" style="color: #FF6B81; display: none;">⚠ T₂ > 2T₁</span></label>
-          <input type="range" id="t2-slider" min="10" max="200" value="70" step="10" style="width: 100%; accent-color: #FF6B81;">
+          <input type="range" id="t2-slider" min="10" max="200" value="70" step="10" style="width: 100%; accent-color: #EEFF41;">
         </div>
         
         <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.5rem; margin-bottom: 1rem;">
           <button id="init-plus" style="padding: 0.5rem; background: #333; color: #EEFF41; border: 1px solid #555; border-radius: 4px; cursor: pointer;">|+⟩</button>
-          <button id="init-iy" style="padding: 0.5rem; background: #333; color: #EEFF41; border: 1px solid #555; border-radius: 4px; cursor: pointer;">|iY⟩</button>
+          <button id="init-iy" style="padding: 0.5rem; background: #333; color: #EEFF41; border: 1px solid #555; border-radius: 4px; cursor: pointer;">|+i⟩</button>
           <button id="init-zero" style="padding: 0.5rem; background: #333; color: #EEFF41; border: 1px solid #555; border-radius: 4px; cursor: pointer;">|0⟩</button>
         </div>
         
-        <button id="start-decay" style="width: 100%; padding: 0.75rem; background: #FF6B81; color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: bold;">Start Decoherence</button>
+        <button id="start-decay" style="width: 100%; padding: 0.75rem; background: #EEFF41; color: #000; border: none; border-radius: 4px; cursor: pointer; font-weight: bold;">Start Decoherence</button>
         <button id="reset-decay" style="width: 100%; padding: 0.5rem; margin-top: 0.5rem; background: #222; color: #aaa; border: 1px solid #555; border-radius: 4px; cursor: pointer;">Reset</button>
       </div>
       

@@ -286,12 +286,14 @@ export async function renderPhaseTest(container, phaseId, questions, title = nul
   }
   
   const displayTitle = title || `Phase ${phaseId} Test`;
-  const displayDesc = description || `Pass with ${Math.round(passThreshold * 100)}% or better.`;
   
-  let html = `<div class="wrap"><article class="lesson">
-    <div class="lesson-head"><div class="wrap"><h1>${displayTitle}</h1></div></div>
-    <div class="lesson-body wrap">
-    <p class="lede">${displayDesc}</p>`;
+  // Phase tests get their own single-column layout (not the lesson grid with its rail)
+  let html = `<article class="phase-test">
+    <header class="phase-test-head"><div class="phase-test-col">
+      <h1><span class="phase-test-kicker">Phase ${phaseId} test<span class="sr-only">: </span></span>${displayTitle.replace(/^Phase \d+ (Test:\s*)?/, '')}</h1>
+      <p class="phase-test-desc">${questions.length} questions. Pass with ${Math.round(passThreshold * 100)}% or better.</p>
+    </div></header>
+    <div class="phase-test-body phase-test-col">`;
   
   if (attempt && attempt.submitted) {
     const pct = Math.round((attempt.score / questions.length) * 100);
@@ -375,7 +377,7 @@ export async function renderPhaseTest(container, phaseId, questions, title = nul
     html += `<button class="btn btn-quiet test-retake" data-test="${testId}">Retake Test</button>`;
   }
   
-  html += '</div></article></div>';
+  html += '</div></article>';
   container.innerHTML = html;
   
   const submitBtn = container.querySelector('.test-submit');

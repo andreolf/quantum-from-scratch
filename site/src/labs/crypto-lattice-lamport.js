@@ -16,7 +16,8 @@ export function mountLatticeLamportLab(container) {
         <div class="crypto-section">
           <h3>2D Lattice with noise</h3>
           <p>Secret: s = (2, 3). Samples: b = ⟨a, s⟩ + e (mod q=13), where e is small noise.</p>
-          <canvas id="lattice-canvas" width="300" height="300" class="crypto-canvas"></canvas>
+          <canvas id="lattice-canvas" width="600" height="600" class="crypto-canvas lattice-canvas" role="img" aria-label="Lattice of points mod 13 with the secret s and your noisy samples"></canvas>
+          <div class="lattice-legend"><span><i class="lg-secret"></i>Secret s</span><span><i class="lg-sample"></i>Sample vectors a</span></div>
           <div class="crypto-buttons">
             <button class="crypto-btn" id="lattice-sample">Add sample</button>
             <button class="crypto-btn" id="lattice-solve">Try to solve</button>
@@ -92,39 +93,73 @@ export function mountLatticeLamportLab(container) {
   const secret = { x: 2, y: 3 };
   let samples = [];
   
+  // Draw on a 2x backing store so the grid stays crisp; CSS scales it to the column width
+  const S = 600;
+  const PAD = 44;
+  const cell = (S - PAD * 1.5) / (q - 1);
+  const px = x => PAD + x * cell;
+  const py = y => S - PAD - y * cell;
+
   function drawLattice() {
-    ctx.clearRect(0, 0, 300, 300);
-    ctx.strokeStyle = '#333';
-    ctx.lineWidth = 0.5;
-    
-    // Grid
-    for (let i = 0; i <= q; i++) {
-      const pos = i * (300 / q);
-      ctx.beginPath();
-      ctx.moveTo(pos, 0);
-      ctx.lineTo(pos, 300);
-      ctx.stroke();
-      ctx.beginPath();
-      ctx.moveTo(0, pos);
-      ctx.lineTo(300, pos);
-      ctx.stroke();
+    ctx.clearRect(0, 0, S, S);
+
+    // Lattice points (every integer pair mod q)
+    ctx.fillStyle = '#3a3a3a';
+    for (let i = 0; i < q; i++) {
+      for (let j = 0; j < q; j++) {
+        ctx.beginPath();
+        ctx.arc(px(i), py(j), 2.5, 0, 2 * Math.PI);
+        ctx.fill();
+      }
     }
-    
-    // Secret point (red)
-    ctx.fillStyle = '#FF6B81';
+
+    // Axes and tick labels
+    ctx.strokeStyle = '#555';
+    ctx.lineWidth = 1.5;
     ctx.beginPath();
-    ctx.arc(secret.x * (300 / q), 300 - secret.y * (300 / q), 5, 0, 2 * Math.PI);
-    ctx.fill();
-    
-    // Samples (yellow)
-    ctx.fillStyle = '#EEFF41';
-    samples.forEach(s => {
+    ctx.moveTo(px(0), py(0));
+    ctx.lineTo(px(q - 1), py(0));
+    ctx.moveTo(px(0), py(0));
+    ctx.lineTo(px(0), py(q - 1));
+    ctx.stroke();
+    ctx.fillStyle = '#8a8a8a';
+    ctx.font = '20px Archivo, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'top';
+    for (let i = 0; i < q; i += 3) ctx.fillText(String(i), px(i), py(0) + 10);
+    ctx.textAlign = 'right';
+    ctx.textBaseline = 'middle';
+    for (let j = 0; j < q; j += 3) ctx.fillText(String(j), px(0) - 12, py(j));
+
+    // Samples a, drawn as yellow vectors from the origin
+    samples.forEach(sm => {
+      ctx.strokeStyle = 'rgba(238, 255, 65, 0.25)';
+      ctx.lineWidth = 2;
       ctx.beginPath();
-      ctx.arc(s.ax * (300 / q), 300 - s.ay * (300 / q), 3, 0, 2 * Math.PI);
+      ctx.moveTo(px(0), py(0));
+      ctx.lineTo(px(sm.ax), py(sm.ay));
+      ctx.stroke();
+      ctx.fillStyle = '#EEFF41';
+      ctx.beginPath();
+      ctx.arc(px(sm.ax), py(sm.ay), 7, 0, 2 * Math.PI);
       ctx.fill();
     });
+
+    // Secret point: white with a yellow ring, so it stands out from the yellow samples
+    ctx.fillStyle = '#FFFFFF';
+    ctx.strokeStyle = '#EEFF41';
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.arc(px(secret.x), py(secret.y), 10, 0, 2 * Math.PI);
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = '600 22px Archivo, sans-serif';
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'bottom';
+    ctx.fillText('s', px(secret.x) + 14, py(secret.y) - 6);
   }
-  
+
   drawLattice();
   
   container.querySelector('#lattice-sample').addEventListener('click', () => {
@@ -153,7 +188,7 @@ export function mountLatticeLamportLab(container) {
     container.querySelector('#lattice-result').innerHTML = `
       <strong>Brute-force search:</strong> Try all (x, y) in [0, ${q})...<br>
       Secret is (${secret.x}, ${secret.y}), but noise makes it hard to find!<br>
-      <span class="crypto-error">With noise, need exponential-time lattice reduction (CVP/SVP).</span>
+      <strong style="color: #EEFF41;">With noise, you need exponential-time lattice reduction (CVP/SVP).</strong>
     `;
   });
   
@@ -164,6 +199,9 @@ export function mountLatticeLamportLab(container) {
     container.querySelector('#lattice-result').innerHTML = '';
   });
   
+  // Start with a few samples so the plot has something to read on first view
+  for (let k = 0; k < 3; k++) container.querySelector('#lattice-sample').click();
+
   // ========== Lamport tab ==========
   let lamportKey = null;
   let lamportSig = null;

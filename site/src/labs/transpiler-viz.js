@@ -8,25 +8,25 @@ export function mountTranspilerVizLab(container) {
     <div class="lab-container" style="max-width: 800px; margin: 2rem auto;">
       <h3>Lab L14: Transpiler Visualizer</h3>
       
-      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem;">
+      <div class="transpiler-top">
         <div>
           <h4 style="margin-bottom: 0.5rem;">Logical Circuit</h4>
-          <div id="logical-circuit" style="background: #111; padding: 1rem; border-radius: 4px; font-family: monospace; font-size: 0.85rem; min-height: 150px;">
-            <div>q0: ───H───●───────────M</div>
-            <div>           │</div>
-            <div>q1: ───────┼───●───────M</div>
-            <div>           │   │</div>
-            <div>q2: ───────X───┼───●───M</div>
-            <div>               │   │</div>
-            <div>q3: ───────────X───┼───M</div>
-            <div>                   │</div>
-            <div>q4: ───────────────X───M</div>
+          <div id="logical-circuit" style="background: #111; padding: 1rem; border-radius: 4px;">
+            <pre class="ascii-circuit">q0: ───H───●───────────M─
+           │
+q1: ───────┼───●───────M─
+           │   │
+q2: ───────X───┼───●───M─
+               │   │
+q3: ───────────X───┼───M─
+                   │
+q4: ───────────────X───M─</pre>
           </div>
         </div>
         
         <div>
           <h4 style="margin-bottom: 0.5rem;">Coupling Graph</h4>
-          <svg id="coupling-graph" viewBox="-50 -50 300 300" style="width: 100%; background: #111; border-radius: 4px; height: 200px;">
+          <svg id="coupling-graph" viewBox="8 8 234 184" style="width: 100%; max-height: 260px; background: #111; border-radius: 4px; display: block;">
             <!-- Heavy-hex-inspired 5-qubit graph -->
             <line x1="50" y1="50" x2="150" y2="50" stroke="#555" stroke-width="2"/>
             <line x1="150" y1="50" x2="200" y2="100" stroke="#555" stroke-width="2"/>
@@ -54,7 +54,7 @@ export function mountTranspilerVizLab(container) {
       
       <div class="lab-controls" style="margin-bottom: 1rem;">
         <button id="step-layout" style="width: 100%; padding: 0.75rem; background: #EEFF41; color: #000; border: none; border-radius: 4px; cursor: pointer; font-weight: bold; margin-bottom: 0.5rem;">Step 1: Layout (Qubit Mapping)</button>
-        <button id="step-routing" style="width: 100%; padding: 0.75rem; background: #FF6B81; color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: bold; margin-bottom: 0.5rem;" disabled>Step 2: Routing (SWAP Insertion)</button>
+        <button id="step-routing" style="width: 100%; padding: 0.75rem; background: #333; color: #aaa; border: none; border-radius: 4px; cursor: pointer; font-weight: bold; margin-bottom: 0.5rem;" disabled>Step 2: Routing (SWAP Insertion)</button>
         <button id="step-optimize" style="width: 100%; padding: 0.75rem; background: #333; color: #aaa; border: 1px solid #555; border-radius: 4px; cursor: pointer; margin-bottom: 0.5rem;" disabled>Step 3: Optimization</button>
         <button id="reset-viz" style="width: 100%; padding: 0.5rem; background: #222; color: #aaa; border: 1px solid #555; border-radius: 4px; cursor: pointer;">Reset</button>
       </div>
@@ -66,7 +66,7 @@ export function mountTranspilerVizLab(container) {
       <div class="lab-output" style="font-family: 'Courier New', monospace; font-size: 0.9rem;">
         <div><strong>Step:</strong> <span id="current-step">Ready</span></div>
         <div><strong>Mapping:</strong> <span id="qubit-mapping">-</span></div>
-        <div><strong>Gates added:</strong> <span id="gates-added">0</span> (original: 4 CNOTs + 1 H + 5 M)</div>
+        <div><strong>Gates added:</strong> <span id="gates-added">0</span> (original: 3 CNOTs + 1 H + 5 M)</div>
         <div><strong>SWAPs inserted:</strong> <span id="swaps-count">0</span></div>
         <div style="margin-top: 0.5rem; color: #aaa; font-size: 0.85rem;">
           Tap a node to see which logical qubit it holds
@@ -118,27 +118,30 @@ export function mountTranspilerVizLab(container) {
     step = 2;
     
     // Check connectivity for each CNOT
-    // CX(q0,q2): Q0-Q2 not connected → need SWAP(Q1,Q2)
-    // CX(q1,q3): Q1-Q3 not connected → need SWAP path
-    // CX(q2,q4): Q2-Q4 not connected → need SWAP path
+    // The coupling graph is a 5-ring: Q0-Q1-Q2-Q3-Q4-Q0.
+    // CX(q0,q2): Q0 and Q2 aren't neighbours, so SWAP(Q0,Q1) moves q0 next to q2.
+    // CX(q1,q3): q1 now sits on Q0, q3 on Q3; SWAP(Q3,Q4) puts q3 on Q4, next to Q0.
+    // CX(q2,q4): q4 is now on Q3, next to Q2, so no extra SWAP.
+    mapping = { 0: 'Q1', 1: 'Q0', 2: 'Q2', 3: 'Q4', 4: 'Q3' };
+    qubitMapping.textContent = 'q0→Q1, q1→Q0, q2→Q2, q3→Q4, q4→Q3';
     
     transpiledCircuit.innerHTML = `
       <div style="color: #EEFF41;">Physical circuit (after routing):</div>
-      <div style="margin-top: 0.5rem;">Q0: ───H───────────SWAP───●─────────M</div>
-      <div>                          │    │</div>
-      <div>Q1: ──────────────────────SWAP─┼─────────M</div>
-      <div>                               │</div>
-      <div>Q2: ───────────────────────────X───SWAP──M</div>
-      <div>                                    │</div>
-      <div>Q3: ────────────●────────────────SWAP───M</div>
-      <div>              │</div>
-      <div>Q4: ──────────X──────────────────────────M</div>
-      <div style="margin-top: 0.5rem; color: #FF6B81;">↑ 2 SWAPs inserted (each SWAP = 3 CNOTs)</div>
+      <pre class="ascii-circuit">Q0: ───H───x───────────●───────M─
+           │           │
+Q1: ───────x───●───────┼───────M─
+               │       │
+Q2: ───────────X───────┼───●───M─
+                       │   │
+Q3: ───────────────x───┼───X───M─
+                   │   │
+Q4: ───────────────x───X───────M─</pre>
+      <div style="margin-top: 0.5rem; color: #EEFF41;">2 SWAPs inserted (each SWAP costs 3 CNOTs). q0 and q1 trade places, then q3 and q4.</div>
     `;
     
     swaps = 2;
     swapsCount.textContent = swaps;
-    gatesAdded.textContent = `${4 + swaps * 3} CNOTs + 1 H + 5 M (original: 4 CNOTs)`;
+    gatesAdded.textContent = `${3 + swaps * 3} CNOTs + 1 H + 5 M (original: 3 CNOTs)`;
     currentStep.textContent = 'Routing complete (2 SWAPs inserted for connectivity)';
     
     optimizeBtn.disabled = false;
@@ -152,20 +155,20 @@ export function mountTranspilerVizLab(container) {
     
     transpiledCircuit.innerHTML = `
       <div style="color: #EEFF41;">Optimized circuit:</div>
-      <div style="margin-top: 0.5rem;">Q0: ───H───SWAP───●───M</div>
-      <div>                  │    │</div>
-      <div>Q1: ──────────SWAP─┼───M</div>
-      <div>                   │</div>
-      <div>Q2: ───────────────X───SWAP──M</div>
-      <div>                        │</div>
-      <div>Q3: ───●───────────SWAP────M</div>
-      <div>       │</div>
-      <div>Q4: ───X────────────────────M</div>
-      <div style="margin-top: 0.5rem; color: #aaa;">No gates canceled (this circuit is already optimal)</div>
+      <pre class="ascii-circuit">Q0: ───H───x───────●───────M─
+           │       │
+Q1: ───────x───●───┼───────M─
+               │   │
+Q2: ───────────X───┼───●───M─
+                   │   │
+Q3: ───x───────────┼───X───M─
+       │           │
+Q4: ───x───────────X───────M─</pre>
+      <div style="margin-top: 0.5rem; color: #aaa;">No gates cancel here, but the second SWAP now runs alongside H, so depth drops from 7 moments to 6.</div>
     `;
     
-    gatesAdded.textContent = `10 CNOTs + 1 H + 5 M (after optimization: same, no cancellations)`;
-    currentStep.textContent = 'Optimization complete (no cancellations possible here)';
+    gatesAdded.textContent = `9 CNOTs + 1 H + 5 M (same count, shallower circuit)`;
+    currentStep.textContent = 'Optimization complete (depth 7 to 6, no cancellations)';
     optimizeBtn.textContent = '✓ Done';
     optimizeBtn.disabled = true;
   });
@@ -188,8 +191,8 @@ export function mountTranspilerVizLab(container) {
     
     layoutBtn.disabled = false;
     routingBtn.disabled = true;
-    routingBtn.style.background = '#FF6B81';
-    routingBtn.style.color = 'white';
+    routingBtn.style.background = '#333';
+    routingBtn.style.color = '#aaa';
     optimizeBtn.disabled = true;
     optimizeBtn.style.background = '#333';
     optimizeBtn.style.color = '#aaa';
@@ -203,9 +206,9 @@ export function mountTranspilerVizLab(container) {
     node.addEventListener('click', () => {
       if (Object.keys(mapping).length > 0) {
         const logicalQubit = Object.keys(mapping).find(k => mapping[k] === `Q${i}`);
-        alert(`Q${i} holds logical qubit q${logicalQubit}`);
+        currentStep.textContent = `Q${i} holds logical qubit q${logicalQubit}`;
       } else {
-        alert(`Q${i} (not mapped yet)`);
+        currentStep.textContent = `Q${i} isn't mapped yet. Run Step 1 first.`;
       }
     });
   }

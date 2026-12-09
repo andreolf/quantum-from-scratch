@@ -29,14 +29,16 @@ export function mountBlochHero(container) {
   const canvas = container.firstElementChild;
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(45, container.clientWidth / container.clientHeight, 0.1, 1000);
-  camera.position.set(2.2, 2.2, -3.8);
+  // Closer camera so the sphere fills the framed stage instead of floating in it
+  camera.position.set(1.65, 1.65, -2.85);
   camera.lookAt(0, 0, 0);
 
-  const renderer = new THREE.WebGLRenderer({ antialias: true });
+  // Transparent so the stage's CSS glow shows through
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
   renderer.setPixelRatio(dpr);
   renderer.setSize(container.clientWidth, container.clientHeight);
-  renderer.setClearColor(0x000000);
+  renderer.setClearColor(0x000000, 0);
   canvas.appendChild(renderer.domElement);
 
   const resizeObserver = new ResizeObserver(() => {
@@ -290,15 +292,16 @@ export function mountBlochHero(container) {
   canvas.addEventListener('touchend', handlePointerUp);
 
   // Auto-rotation and animation
-  let time = Math.PI;
+  let time = Math.PI * 1.25; // start in the same quadrant as the static camera
   function animate() {
     animationId = requestAnimationFrame(animate);
     
     if (autoRotationEnabled && !prefersReducedMotion) {
       time += 0.003;
-      camera.position.x = 1.8 * Math.cos(time);
-      camera.position.z = -3.8 + 1.5 * Math.sin(time);
-      camera.position.y = 2.2;
+      // Steady circular orbit at a fixed distance, so the sphere keeps filling the stage
+      camera.position.x = 3.2 * Math.cos(time);
+      camera.position.z = 3.2 * Math.sin(time);
+      camera.position.y = 1.6;
       camera.lookAt(0, 0, 0);
     }
     

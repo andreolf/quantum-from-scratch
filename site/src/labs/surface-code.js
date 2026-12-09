@@ -9,7 +9,7 @@ export function mountSurfaceCodeLab(container) {
       <h3 style="margin-bottom: 1rem;">Lab L11: Surface Code Decoder</h3>
       
       <div id="surface-grid-container" style="width: 100%; margin-bottom: 1rem; overflow: hidden;">
-        <svg id="surface-grid" viewBox="0 0 400 400" style="width: 100%; height: auto; background: #000; border-radius: 4px; display: block; touch-action: none;">
+        <svg id="surface-grid" viewBox="62 62 276 276" style="width: 100%; max-width: 480px; margin: 0 auto; height: auto; background: #000; border-radius: 4px; display: block; touch-action: none;">
           <!-- Distance-3 surface code: 9 data qubits + 8 ancilla (4 Z-type, 4 X-type) -->
         </svg>
       </div>
@@ -29,7 +29,7 @@ export function mountSurfaceCodeLab(container) {
           <div id="syndrome-bits" style="font-family: 'Courier New', monospace; color: #EEFF41;"></div>
         </div>
         <div style="margin-top: 0.5rem; color: #aaa; font-size: 0.85rem;">
-          Black circles: data qubits • Yellow squares: Z-stabilizers • Cyan diamonds: X-stabilizers
+          Black circles: data qubits • Yellow squares: Z-stabilizers • Grey diamonds: X-stabilizers • Red marks a flagged check or an error
         </div>
       </div>
     </div>
@@ -132,7 +132,7 @@ export function mountSurfaceCodeLab(container) {
       const diamond = document.createElementNS('http://www.w3.org/2000/svg', 'path');
       const d = `M ${stab.x},${stab.y - 15} L ${stab.x + 15},${stab.y} L ${stab.x},${stab.y + 15} L ${stab.x - 15},${stab.y} Z`;
       diamond.setAttribute('d', d);
-      diamond.setAttribute('fill', syndrome.includes(stab.id) ? '#FF6B81' : '#00CED1');
+      diamond.setAttribute('fill', syndrome.includes(stab.id) ? '#FF6B81' : '#BBBBBB');
       diamond.setAttribute('stroke', '#000');
       diamond.setAttribute('stroke-width', '2');
       diamond.setAttribute('data-stab', stab.id);
@@ -265,14 +265,6 @@ export function mountSurfaceCodeLab(container) {
     drawGrid();
   });
 
-  // Handle resize
-  const resizeObserver = new ResizeObserver(() => {
-    const containerWidth = container.clientWidth;
-    if (containerWidth < 420) {
-      svg.setAttribute('viewBox', '0 0 400 400');
-    }
-  });
-  resizeObserver.observe(container);
-
+  // The SVG scales with its viewBox, so it needs no resize handling
   drawGrid();
 }

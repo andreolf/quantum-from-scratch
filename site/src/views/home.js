@@ -93,6 +93,27 @@ async function renderPhaseList(container) {
     const lessonsCompleted = countCompletedInPhase(p.id);
     const pct = Math.round((lessonsCompleted / p.lessonCount) * 100);
     const phaseLink = `#/learn/p${String(p.id).padStart(2, '0')}-l01`;
+    // The last phase is the capstone: a full-width card that closes the grid
+    const isCapstone = p.id === index.phases.length - 1;
+    if (isCapstone) {
+      return `
+      <a href="${phaseLink}" class="phase-card phase-card-capstone" data-phase="${p.id}">
+        <div class="capstone-main">
+          <span class="capstone-kicker">Capstone</span>
+          <h3>Phase ${p.id}: ${p.title}</h3>
+          <p class="phase-desc">${p.desc}</p>
+        </div>
+        <div class="capstone-side">
+          <div class="phase-meta">
+            <span>${p.lessonCount} lessons</span>
+            <span>${lessonsCompleted} completed</span>
+          </div>
+          <div class="phase-progress"><div style="width:${pct}%"></div></div>
+          <span class="phase-cta">Start phase ${p.id}</span>
+        </div>
+      </a>
+    `;
+    }
     return `
       <a href="${phaseLink}" class="phase-card" data-phase="${p.id}">
         <h3>Phase ${p.id}: ${p.title}</h3>
