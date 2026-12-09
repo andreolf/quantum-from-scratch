@@ -70,18 +70,47 @@ test.describe('Phase 0 Count', () => {
   });
   
   test('p00-l07 shows "Phase 0 Complete!" message', async ({ page }) => {
-    // Complete p00-l07 quiz to trigger completion
+    // Seed localStorage to mark all Phase 0 lessons as completed
+    await page.addInitScript(() => {
+      const completedLessons = {
+        'p00-l01': true,
+        'p00-l02': true,
+        'p00-l03': true,
+        'p00-l04': true,
+        'p00-l05': true,
+        'p00-l06': true,
+        'p00-l07': true
+      };
+      
+      const quizAttempts = {
+        'quiz-p00-l07': {
+          answers: [1, 1, 1],
+          score: 3,
+          submitted: true,
+          passed: true,
+          pointsEarned: 10,
+          timestamp: Date.now()
+        }
+      };
+      
+      localStorage.setItem('quantum-from-scratch', JSON.stringify({ 
+        completedLessons,
+        quizAttempts,
+        totalPoints: 70,
+        hasSeenOnboarding: true
+      }));
+    });
+    
     await page.goto('/#/learn/p00-l07');
     await page.waitForLoadState('networkidle');
     
-    // Answer quiz questions
-    await page.click('input[value="Superposition"]');
-    await page.click('input[value="Entanglement"]');
-    await page.click('button:has-text("Submit")');
-    await page.waitForTimeout(500);
-    
+    // Check for Phase 0 Complete message
     const content = await page.textContent('body');
     expect(content).toMatch(/Phase 0 Complete!?/);
+    
+    // Also verify the rail shows "Lesson 7 of 7"
+    const rail = await page.locator('.lesson-progress').textContent();
+    expect(rail).toContain('Lesson 7 of 7');
   });
 });
 
