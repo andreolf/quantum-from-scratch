@@ -9,11 +9,11 @@ export function mountIonTrapLab(container) {
     <div class="lab-container" style="max-width: 100%; margin: 0 auto; padding: 1rem;">
       <h3 style="margin-bottom: 1rem;">Lab L13: Ion Chain & Atom Tweezers</h3>
       
-      <div id="ion-canvas" style="width: 100%; height: min(400px, 75vw); background: #000; border-radius: 4px; position: relative; touch-action: none; margin-bottom: 1rem;"></div>
+      <div id="ion-canvas" class="ion-stage" role="img" aria-label="3D view of a trapped ion chain or an array of neutral atoms in optical tweezers. Drag to rotate."></div>
       
-      <div class="lab-controls" style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin-bottom: 1rem;">
-        <button id="show-ions" style="min-height: 44px; padding: 0.75rem; background: #EEFF41; color: #000; border: none; border-radius: 4px; cursor: pointer; font-weight: bold; font-family: Archivo, sans-serif;">Ion Chain</button>
-        <button id="show-tweezers" style="min-height: 44px; padding: 0.75rem; background: #333; color: #EEFF41; border: 1px solid #555; border-radius: 4px; cursor: pointer; font-family: Archivo, sans-serif;">Atom Tweezers</button>
+      <div class="lab-controls seg-toggle" role="group" aria-label="Choose a platform">
+        <button type="button" id="show-ions" class="seg-btn" aria-pressed="true">Ion Chain</button>
+        <button type="button" id="show-tweezers" class="seg-btn" aria-pressed="false">Atom Tweezers</button>
       </div>
       
       <div class="lab-output" style="font-family: 'Courier New', monospace; font-size: 0.85rem;">
@@ -41,24 +41,25 @@ export function mountIonTrapLab(container) {
 
   // Three.js setup
   const scene = new THREE.Scene();
-  const aspect = canvas.clientWidth / canvas.clientHeight;
-  const camera = new THREE.PerspectiveCamera(45, aspect, 0.1, 1000);
-  camera.position.set(0, 3, 8);
-  camera.lookAt(0, 0, 0);
+  // Orthographic camera: no perspective stretch, so the ions stay round at any aspect ratio
+  const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 100);
+  let viewW = Math.max(canvas.clientWidth, 1);
+  let viewH = Math.max(canvas.clientHeight, 1);
 
-  const renderer = new THREE.WebGLRenderer({ antialias: true });
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
   renderer.setPixelRatio(dpr);
-  renderer.setSize(canvas.clientWidth, canvas.clientHeight);
-  renderer.setClearColor(0x000000);
+  renderer.setSize(viewW, viewH);
+  renderer.setClearColor(0x000000, 0);
+  renderer.domElement.style.display = 'block';
   canvas.appendChild(renderer.domElement);
 
   // Lighting
   const ambientLight = new THREE.AmbientLight(0xffffff, 0.5);
   scene.add(ambientLight);
-  const pointLight = new THREE.PointLight(0xffffff, 0.8);
-  pointLight.position.set(5, 5, 5);
-  scene.add(pointLight);
+  const keyLight = new THREE.DirectionalLight(0xffffff, 1.6);
+  keyLight.position.set(4, 6, 5);
+  scene.add(keyLight);
 
   // Ion chain: 5 ions in a line
   const ions = [];
@@ -77,17 +78,25 @@ export function mountIonTrapLab(container) {
     ions.push(ion);
   }
 
-  // Trap electrodes (simple representation)
-  const trapGeometry = new THREE.CylinderGeometry(0.1, 0.1, 8, 16);
-  const trapMaterial = new THREE.MeshPhongMaterial({ color: 0x444444 });
-  const topElectrode = new THREE.Mesh(trapGeometry, trapMaterial);
-  topElectrode.rotation.z = Math.PI / 2;
-  topElectrode.position.y = 1.5;
-  scene.add(topElectrode);
-  const bottomElectrode = new THREE.Mesh(trapGeometry, trapMaterial);
-  bottomElectrode.rotation.z = Math.PI / 2;
-  bottomElectrode.position.y = -1.5;
-  scene.add(bottomElectrode);
+  // Linear Paul trap: four RF rods around the chain axis, plus a DC end cap at each end
+  const trap = new THREE.Group();
+  const rodMaterial = new THREE.MeshPhongMaterial({ color: 0x9a9a9a, specular: 0x666666, shininess: 60 });
+  const rodGeometry = new THREE.CylinderGeometry(0.14, 0.14, 7.6, 24);
+  [[1, 1], [1, -1], [-1, 1], [-1, -1]].forEach(([y, z]) => {
+    const rod = new THREE.Mesh(rodGeometry, rodMaterial);
+    rod.rotation.z = Math.PI / 2;
+    rod.position.set(0, y * 0.95, z * 0.95);
+    trap.add(rod);
+  });
+  const capMaterial = new THREE.MeshPhongMaterial({ color: 0x6a6a6a, specular: 0x444444, shininess: 40 });
+  const capGeometry = new THREE.TorusGeometry(0.55, 0.12, 12, 32);
+  [-4.1, 4.1].forEach(x => {
+    const cap = new THREE.Mesh(capGeometry, capMaterial);
+    cap.rotation.y = Math.PI / 2;
+    cap.position.x = x;
+    trap.add(cap);
+  });
+  scene.add(trap);
 
   // Atom tweezers: 2D array (3x3)
   const tweezers = [];
@@ -107,8 +116,8 @@ export function mountIonTrapLab(container) {
       atom.visible = false;
       scene.add(atom);
 
-      // Laser beam (cone from above)
-      const beamGeometry = new THREE.CylinderGeometry(0.1, 0.05, 2, 16);
+      // Laser beam, focused down onto the atom
+      const beamGeometry = new THREE.CylinderGeometry(0.2, 0.04, 2.6, 16);
       const beamMaterial = new THREE.MeshBasicMaterial({ 
         color: 0xEEFF41, 
         transparent: true, 
@@ -117,7 +126,7 @@ export function mountIonTrapLab(container) {
       const beam = new THREE.Mesh(beamGeometry, beamMaterial);
       beam.position.x = atom.position.x;
       beam.position.z = atom.position.z;
-      beam.position.y = 2;
+      beam.position.y = 1.55;
       beam.visible = false;
       scene.add(beam);
 
@@ -128,7 +137,7 @@ export function mountIonTrapLab(container) {
   // Orbit controls
   let isDragging = false;
   let lastX = 0, lastY = 0;
-  let rotationY = 0, rotationX = 0.3;
+  let rotationY = 0.35, rotationX = 1.15;
 
   canvas.addEventListener('mousedown', e => {
     isDragging = true;
@@ -142,7 +151,7 @@ export function mountIonTrapLab(container) {
       const dy = e.clientY - lastY;
       rotationY += dx * 0.01;
       rotationX += dy * 0.01;
-      rotationX = Math.max(-Math.PI / 2, Math.min(Math.PI / 2, rotationX));
+      rotationX = Math.max(0.1, Math.min(Math.PI / 2, rotationX));
       lastX = e.clientX;
       lastY = e.clientY;
     }
@@ -163,7 +172,7 @@ export function mountIonTrapLab(container) {
       const dy = e.touches[0].clientY - lastY;
       rotationY += dx * 0.01;
       rotationX += dy * 0.01;
-      rotationX = Math.max(-Math.PI / 2, Math.min(Math.PI / 2, rotationX));
+      rotationX = Math.max(0.1, Math.min(Math.PI / 2, rotationX));
       lastX = e.touches[0].clientX;
       lastY = e.touches[0].clientY;
     }
@@ -173,14 +182,11 @@ export function mountIonTrapLab(container) {
 
   ionsBtn.addEventListener('click', () => {
     mode = 'ions';
-    ionsBtn.style.background = '#EEFF41';
-    ionsBtn.style.color = '#000';
-    tweezersBtn.style.background = '#333';
-    tweezersBtn.style.color = '#EEFF41';
+    ionsBtn.setAttribute('aria-pressed', 'true');
+    tweezersBtn.setAttribute('aria-pressed', 'false');
     
     ions.forEach(ion => ion.visible = true);
-    topElectrode.visible = true;
-    bottomElectrode.visible = true;
+    trap.visible = true;
     tweezers.forEach(t => {
       t.atom.visible = false;
       t.beam.visible = false;
@@ -194,14 +200,11 @@ export function mountIonTrapLab(container) {
 
   tweezersBtn.addEventListener('click', () => {
     mode = 'tweezers';
-    ionsBtn.style.background = '#333';
-    ionsBtn.style.color = '#EEFF41';
-    tweezersBtn.style.background = '#EEFF41';
-    tweezersBtn.style.color = '#000';
+    ionsBtn.setAttribute('aria-pressed', 'false');
+    tweezersBtn.setAttribute('aria-pressed', 'true');
     
     ions.forEach(ion => ion.visible = false);
-    topElectrode.visible = false;
-    bottomElectrode.visible = false;
+    trap.visible = false;
     tweezers.forEach(t => {
       t.atom.visible = true;
       t.beam.visible = true;
@@ -227,27 +230,34 @@ export function mountIonTrapLab(container) {
       });
     }
 
-    // Fit the camera to what's on screen, so all 5 ions (or all 9 atoms) show on a narrow phone too
-    const halfW = mode === 'ions' ? 2 * ionSpacing + 0.3 + 0.6 : tweezerSpacing + 0.25 + 0.8;
-    const halfH = mode === 'ions' ? 1.5 + 0.4 : tweezerSpacing + 0.25 + 0.8;
-    const tanV = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
-    const tanH = tanV * camera.aspect;
-    const radius = Math.max(halfW / tanH, halfH / tanV, 5) + 1;
+    // Fit the scene both ways: whichever of width or height is tighter decides the zoom
+    const halfW = mode === 'ions' ? 4.75 : tweezerSpacing + 0.25 + 0.75;
+    const halfH = mode === 'ions' ? 1.9 : 2.3;
+    const targetY = mode === 'ions' ? 0 : 1.0;
+    const aspect = viewW / viewH;
+    const hh = Math.max(halfH, halfW / aspect);
+    const hw = hh * aspect;
+    if (camera.top !== hh || camera.right !== hw) {
+      camera.left = -hw;
+      camera.right = hw;
+      camera.top = hh;
+      camera.bottom = -hh;
+      camera.updateProjectionMatrix();
+    }
+    const radius = 20;
     camera.position.x = radius * Math.sin(rotationX) * Math.sin(rotationY);
-    camera.position.y = radius * Math.cos(rotationX);
+    camera.position.y = targetY + radius * Math.cos(rotationX);
     camera.position.z = radius * Math.sin(rotationX) * Math.cos(rotationY);
-    camera.lookAt(0, 0, 0);
+    camera.lookAt(0, targetY, 0);
 
     renderer.render(scene, camera);
   }
 
   // Handle resize
   const resizeObserver = new ResizeObserver(() => {
-    const width = canvas.clientWidth;
-    const height = canvas.clientHeight;
-    camera.aspect = width / height;
-    camera.updateProjectionMatrix();
-    renderer.setSize(width, height);
+    viewW = Math.max(canvas.clientWidth, 1);
+    viewH = Math.max(canvas.clientHeight, 1);
+    renderer.setSize(viewW, viewH);
   });
   resizeObserver.observe(canvas);
 

@@ -92,7 +92,7 @@ export function renderResources(container, phaseId) {
       <div class="resource-list">
         ${data.resources.map(r => `
           <div class="resource-card">
-            <h3><a href="${r.url}" target="_blank" rel="noopener">${r.title}</a></h3>
+            <h3><a href="${r.url}" target="_blank" rel="noopener">${r.title}<span class="ext" aria-hidden="true">↗</span></a></h3>
             <p>${r.desc}</p>
           </div>
         `).join('')}

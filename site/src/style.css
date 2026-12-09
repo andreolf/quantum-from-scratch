@@ -886,12 +886,14 @@ h1[tabindex="-1"]:focus {
   margin: 3rem 0;
 }
 
+/* Stat tiles are read-only numbers, so they're drawn as a flat strip, not as tappable cards */
 .stat-card {
-  padding: 2rem;
-  background: var(--gray-1);
-  border-radius: 0.5rem;
+  padding: 1.25rem 0.5rem 0.5rem;
+  background: transparent;
+  border-radius: 0;
   text-align: center;
-  border: 2px solid var(--gray-2);
+  border: none;
+  border-top: 2px solid var(--gray-2);
 }
 
 .stat-value {
@@ -1706,11 +1708,32 @@ h1[tabindex="-1"]:focus {
   margin: 3rem 0;
 }
 
+/* The whole resource card is the link: the title's link stretches over the card */
 .resource-card {
+  position: relative;
   padding: 2rem;
   background: var(--gray-1);
   border-left: 4px solid var(--highlight);
   border-radius: 0.5rem;
+  transition: background 0.2s;
+}
+
+.resource-card:hover,
+.resource-card:focus-within {
+  background: var(--gray-2);
+}
+
+.resource-card h3 a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.resource-card h3 a .ext {
+  font-size: 0.8em;
+  margin-left: 0.35rem;
+  opacity: 0.7;
 }
 
 .resource-card h3 {
@@ -3710,4 +3733,158 @@ input[type="range"].mz-slider:focus-visible {
   border-radius: 999px;
   box-shadow: 0 0 10px rgba(238, 255, 65, 0.5);
   transition: width 0.15s ease-out;
+}
+
+/* Transpiler lab step buttons: the site's quiet secondary style, with the next step outlined */
+.tv-steps {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.5rem;
+  margin: 0 0 1rem;
+}
+
+@media (min-width: 560px) {
+  .tv-steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+  }
+}
+
+.tv-step,
+.tv-reset {
+  min-height: 44px;
+  padding: 0.5rem 0.9rem;
+  border-radius: 0.5rem;
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  background: var(--gray-2);
+  color: var(--white);
+  border: 1px solid var(--gray-3);
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.tv-step:disabled {
+  cursor: default;
+  color: #8a8a8a;
+}
+
+.tv-step.is-next {
+  border-color: var(--highlight);
+  color: var(--highlight);
+  background: var(--black);
+}
+
+.tv-step.is-next:hover {
+  background: #1f2108;
+}
+
+.tv-step.is-done {
+  color: #bdbdbd;
+  background: var(--gray-1);
+}
+
+.tv-reset {
+  background: transparent;
+  color: #bdbdbd;
+}
+
+.tv-reset:hover {
+  color: var(--white);
+  border-color: var(--gray-5);
+}
+
+/* Roadmap: the subtitle and buttons are centred, so the title is too */
+.roadmap-page > h1 {
+  text-align: center;
+}
+
+/* Footer meta on phones: the licence gets its own line, so no separator dot dangles at a line start */
+@media (max-width: 600px) {
+  .foot-meta span:last-child {
+    flex-basis: 100%;
+  }
+
+  .foot-meta span:last-child::before {
+    display: none;
+  }
+}
+
+/* Ion trap lab: a bounded stage the scene is fitted to */
+.ion-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: 440px;
+  margin: 0 0 1rem;
+  border-radius: 0.75rem;
+  overflow: hidden;
+  border: 1px solid var(--gray-2);
+  box-shadow: 0 0 0 1px rgba(238, 255, 65, 0.04), 0 18px 40px rgba(0, 0, 0, 0.45);
+  background: radial-gradient(ellipse at 50% 40%, #1b1d12 0%, #0d0d0d 55%, #070707 100%);
+  touch-action: none;
+  cursor: grab;
+}
+
+.ion-stage:active {
+  cursor: grabbing;
+}
+
+.ion-stage canvas {
+  display: block;
+}
+
+/* Two-way view toggles (ion trap, fridge): yellow marks the current state, not the next action */
+.seg-toggle {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+  margin: 0 0 1rem;
+}
+
+.seg-btn {
+  min-height: 44px;
+  padding: 0.5rem 0.9rem;
+  border-radius: 0.5rem;
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  background: var(--gray-2);
+  color: var(--white);
+  border: 1px solid var(--gray-3);
+}
+
+.seg-btn:disabled {
+  cursor: default;
+}
+
+.seg-btn[aria-pressed="true"] {
+  background: var(--black);
+  color: var(--highlight);
+  border-color: var(--highlight);
+}
+
+/* Phase test: the question itself reads at body size or a touch larger on wide screens */
+.phase-test-body .test-question > p {
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  margin: 0 0 1rem;
+}
+
+@media (min-width: 900px) {
+  .phase-test-body .test-question > p {
+    font-size: 1.15rem;
+  }
+}
+
+/* Hero Bloch readout: big enough to read without zooming */
+.hero-state-readout {
+  font-size: 0.875rem;
+}
+
+@media (min-width: 900px) {
+  .hero-state-readout {
+    font-size: 0.95rem;
+  }
 }

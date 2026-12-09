@@ -1,6 +1,6 @@
 /**
  * L14: Transpiler visualizer
- * Map a 5-qubit circuit onto a heavy-hex coupling graph, show SWAP insertion
+ * Map a 5-qubit circuit onto a 5-qubit ring coupling graph, show SWAP insertion
  */
 
 export function mountTranspilerVizLab(container) {
@@ -27,7 +27,7 @@ q4: ───────────────X───M─</pre>
         <div>
           <h4 style="margin-bottom: 0.5rem;">Coupling Graph</h4>
           <svg id="coupling-graph" viewBox="8 8 234 184" style="width: 100%; max-height: 260px; background: #111; border-radius: 4px; display: block;">
-            <!-- Heavy-hex-inspired 5-qubit graph -->
+            <!-- 5-qubit ring: each qubit has 2 neighbours -->
             <line x1="50" y1="50" x2="150" y2="50" stroke="#555" stroke-width="2"/>
             <line x1="150" y1="50" x2="200" y2="100" stroke="#555" stroke-width="2"/>
             <line x1="50" y1="50" x2="50" y2="150" stroke="#555" stroke-width="2"/>
@@ -52,11 +52,11 @@ q4: ───────────────X───M─</pre>
         </div>
       </div>
       
-      <div class="lab-controls" style="margin-bottom: 1rem;">
-        <button id="step-layout" style="width: 100%; padding: 0.75rem; background: #EEFF41; color: #000; border: none; border-radius: 4px; cursor: pointer; font-weight: bold; margin-bottom: 0.5rem;">Step 1: Layout (Qubit Mapping)</button>
-        <button id="step-routing" style="width: 100%; padding: 0.75rem; background: #333; color: #aaa; border: none; border-radius: 4px; cursor: pointer; font-weight: bold; margin-bottom: 0.5rem;" disabled>Step 2: Routing (SWAP Insertion)</button>
-        <button id="step-optimize" style="width: 100%; padding: 0.75rem; background: #333; color: #aaa; border: 1px solid #555; border-radius: 4px; cursor: pointer; margin-bottom: 0.5rem;" disabled>Step 3: Optimization</button>
-        <button id="reset-viz" style="width: 100%; padding: 0.5rem; background: #222; color: #aaa; border: 1px solid #555; border-radius: 4px; cursor: pointer;">Reset</button>
+      <div class="lab-controls tv-steps">
+        <button type="button" id="step-layout" class="tv-step">Step 1: Layout</button>
+        <button type="button" id="step-routing" class="tv-step" disabled>Step 2: Routing</button>
+        <button type="button" id="step-optimize" class="tv-step" disabled>Step 3: Optimization</button>
+        <button type="button" id="reset-viz" class="tv-reset">Reset</button>
       </div>
       
       <div id="transpiled-circuit" style="background: #111; padding: 1rem; border-radius: 4px; font-family: monospace; font-size: 0.85rem; min-height: 100px; margin-bottom: 1rem;">
@@ -66,7 +66,7 @@ q4: ───────────────X───M─</pre>
       <div class="lab-output" style="font-family: 'Courier New', monospace; font-size: 0.9rem;">
         <div><strong>Step:</strong> <span id="current-step">Ready</span></div>
         <div><strong>Mapping:</strong> <span id="qubit-mapping">-</span></div>
-        <div><strong>Gates added:</strong> <span id="gates-added">0</span> (original: 3 CNOTs + 1 H + 5 M)</div>
+        <div><strong>Gate count:</strong> <span id="gates-added">3 CNOTs + 1 H + 5 M (before transpiling)</span></div>
         <div><strong>SWAPs inserted:</strong> <span id="swaps-count">0</span></div>
         <div style="margin-top: 0.5rem; color: #aaa; font-size: 0.85rem;">
           Tap a node to see which logical qubit it holds
@@ -86,11 +86,25 @@ q4: ───────────────X───M─</pre>
   const swapsCount = container.querySelector('#swaps-count');
 
   let step = 0;
+
+  // One place decides how the step buttons look: done, next, or not yet
+  const stepBtns = [layoutBtn, routingBtn, optimizeBtn];
+  const stepLabels = ['Step 1: Layout', 'Step 2: Routing', 'Step 3: Optimization'];
+  function syncButtons() {
+    stepBtns.forEach((btn, i) => {
+      const done = i < step;
+      const next = i === step;
+      btn.disabled = !next;
+      btn.classList.toggle('is-done', done);
+      btn.classList.toggle('is-next', next);
+      btn.textContent = (done ? '✓ ' : '') + stepLabels[i];
+    });
+  }
   let mapping = {};
   let swaps = 0;
 
   // Logical circuit: q0-H, CX(q0,q2), CX(q1,q3), CX(q2,q4)
-  // Physical graph: Q0-Q1, Q1-Q2, Q0-Q4, Q4-Q3, Q3-Q2 (heavy-hex-like)
+  // Physical graph: a 5-ring, Q0-Q1, Q1-Q2, Q2-Q3, Q3-Q4, Q4-Q0
 
   layoutBtn.addEventListener('click', () => {
     if (step !== 0) return;
@@ -108,9 +122,7 @@ q4: ───────────────X───M─</pre>
     currentStep.textContent = 'Layout complete (trivial: q0→Q0, q1→Q1, ...)';
     qubitMapping.textContent = 'q0→Q0, q1→Q1, q2→Q2, q3→Q3, q4→Q4';
     
-    routingBtn.disabled = false;
-    routingBtn.style.background = '#EEFF41';
-    routingBtn.style.color = '#000';
+    syncButtons();
   });
 
   routingBtn.addEventListener('click', () => {
@@ -141,12 +153,10 @@ Q4: ───────────────x───X──────�
     
     swaps = 2;
     swapsCount.textContent = swaps;
-    gatesAdded.textContent = `${3 + swaps * 3} CNOTs + 1 H + 5 M (original: 3 CNOTs)`;
+    gatesAdded.textContent = `${3 + swaps * 3} CNOTs + 1 H + 5 M (the ${swaps} SWAPs added ${swaps * 3} CNOTs)`;
     currentStep.textContent = 'Routing complete (2 SWAPs inserted for connectivity)';
     
-    optimizeBtn.disabled = false;
-    optimizeBtn.style.background = '#EEFF41';
-    optimizeBtn.style.color = '#000';
+    syncButtons();
   });
 
   optimizeBtn.addEventListener('click', () => {
@@ -167,10 +177,9 @@ Q4: ───x───────────X───────M─</pre>
       <div style="margin-top: 0.5rem; color: #aaa;">No gates cancel here, but the second SWAP now runs alongside H, so depth drops from 7 moments to 6.</div>
     `;
     
-    gatesAdded.textContent = `9 CNOTs + 1 H + 5 M (same count, shallower circuit)`;
+    gatesAdded.textContent = '9 CNOTs + 1 H + 5 M (same count, depth 7 to 6)';
     currentStep.textContent = 'Optimization complete (depth 7 to 6, no cancellations)';
-    optimizeBtn.textContent = '✓ Done';
-    optimizeBtn.disabled = true;
+    syncButtons();
   });
 
   resetBtn.addEventListener('click', () => {
@@ -181,7 +190,7 @@ Q4: ───x───────────X───────M─</pre>
     transpiledCircuit.innerHTML = '<div style="color: #aaa;">Transpiled circuit will appear here...</div>';
     currentStep.textContent = 'Ready';
     qubitMapping.textContent = '-';
-    gatesAdded.textContent = '0';
+    gatesAdded.textContent = '3 CNOTs + 1 H + 5 M (before transpiling)';
     swapsCount.textContent = '0';
     
     for (let i = 0; i < 5; i++) {
@@ -189,15 +198,10 @@ Q4: ───x───────────X───────M─</pre>
       node.setAttribute('fill', '#333');
     }
     
-    layoutBtn.disabled = false;
-    routingBtn.disabled = true;
-    routingBtn.style.background = '#333';
-    routingBtn.style.color = '#aaa';
-    optimizeBtn.disabled = true;
-    optimizeBtn.style.background = '#333';
-    optimizeBtn.style.color = '#aaa';
-    optimizeBtn.textContent = 'Step 3: Optimization';
+    syncButtons();
   });
+
+  syncButtons();
 
   // Node tap events
   for (let i = 0; i < 5; i++) {

@@ -14,9 +14,9 @@ export function mountDilutionFridgeLab(container) {
         <ol class="fridge-ladder" aria-label="Stages, warmest to coldest"></ol>
       </div>
       
-      <div class="lab-controls" style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin-bottom: 1rem;">
-        <button id="explode-btn" style="min-height: 44px; padding: 0.75rem; background: #EEFF41; color: #000; border: none; border-radius: 4px; cursor: pointer; font-weight: bold; font-family: Archivo, sans-serif;">Explode View</button>
-        <button id="collapse-btn" style="min-height: 44px; padding: 0.75rem; background: #333; color: #EEFF41; border: 1px solid #555; border-radius: 4px; cursor: pointer; font-family: Archivo, sans-serif;" disabled>Collapse</button>
+      <div class="lab-controls seg-toggle" role="group" aria-label="View">
+        <button type="button" id="explode-btn" class="seg-btn" aria-pressed="false">Exploded view</button>
+        <button type="button" id="collapse-btn" class="seg-btn" aria-pressed="true" disabled>Collapsed</button>
       </div>
       
       <div class="lab-output" style="font-family: 'Courier New', monospace; font-size: 0.85rem;">
@@ -178,21 +178,17 @@ export function mountDilutionFridgeLab(container) {
   explodeBtn.addEventListener('click', () => {
     exploded = true;
     explodeBtn.disabled = true;
-    explodeBtn.style.background = '#333';
-    explodeBtn.style.color = '#EEFF41';
+    explodeBtn.setAttribute('aria-pressed', 'true');
     collapseBtn.disabled = false;
-    collapseBtn.style.background = '#EEFF41';
-    collapseBtn.style.color = '#000';
+    collapseBtn.setAttribute('aria-pressed', 'false');
   });
 
   collapseBtn.addEventListener('click', () => {
     exploded = false;
     explodeBtn.disabled = false;
-    explodeBtn.style.background = '#EEFF41';
-    explodeBtn.style.color = '#000';
+    explodeBtn.setAttribute('aria-pressed', 'false');
     collapseBtn.disabled = true;
-    collapseBtn.style.background = '#333';
-    collapseBtn.style.color = '#EEFF41';
+    collapseBtn.setAttribute('aria-pressed', 'true');
   });
 
   // Animation loop

@@ -92,6 +92,7 @@ export function mountLatticeLamportLab(container) {
   const q = 13;
   const secret = { x: 2, y: 3 };
   let samples = [];
+  const MAX_SAMPLES = 6;
   
   // Draw on a 2x backing store so the grid stays crisp; CSS scales it to the column width
   const S = 600;
@@ -131,8 +132,8 @@ export function mountLatticeLamportLab(container) {
     ctx.textBaseline = 'middle';
     for (let j = 0; j < q; j += 3) ctx.fillText(String(j), px(0) - 12, py(j));
 
-    // Samples a, drawn as yellow vectors from the origin
-    samples.forEach(sm => {
+    // Samples a, drawn as yellow vectors from the origin, numbered to match the equations
+    samples.forEach((sm, idx) => {
       ctx.strokeStyle = 'rgba(238, 255, 65, 0.25)';
       ctx.lineWidth = 2;
       ctx.beginPath();
@@ -143,6 +144,11 @@ export function mountLatticeLamportLab(container) {
       ctx.beginPath();
       ctx.arc(px(sm.ax), py(sm.ay), 7, 0, 2 * Math.PI);
       ctx.fill();
+      ctx.fillStyle = '#EEFF41';
+      ctx.font = '600 18px Archivo, sans-serif';
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(String(idx + 1), px(sm.ax) + 11, py(sm.ay) - 11);
     });
 
     // Secret point: white with a yellow ring, so it stands out from the yellow samples
@@ -163,7 +169,15 @@ export function mountLatticeLamportLab(container) {
   drawLattice();
   
   container.querySelector('#lattice-sample').addEventListener('click', () => {
-    const a = { x: Math.floor(Math.random() * q), y: Math.floor(Math.random() * q) };
+    if (samples.length >= MAX_SAMPLES) {
+      container.querySelector('#lattice-result').innerHTML = `That's ${MAX_SAMPLES} samples, enough to see the pattern. Tap Reset to start again.`;
+      return;
+    }
+    // Pick a fresh vector a: never (0, 0), never one we already have, so every sample is visible on the plot
+    let a;
+    do {
+      a = { x: Math.floor(Math.random() * q), y: Math.floor(Math.random() * q) };
+    } while ((a.x === 0 && a.y === 0) || samples.some(sm => sm.ax === a.x && sm.ay === a.y));
     const dotProduct = (a.x * secret.x + a.y * secret.y) % q;
     const noise = Math.random() < 0.5 ? -1 : 1;
     const b = (dotProduct + noise + q) % q;
@@ -172,11 +186,12 @@ export function mountLatticeLamportLab(container) {
     
     drawLattice();
     
-    let statusHTML = `Samples: ${samples.length}<br>`;
-    samples.slice(-3).forEach((s, i) => {
-      statusHTML += `b = ⟨(${s.ax}, ${s.ay}), s⟩ + e ≡ ${s.b} (mod ${q})<br>`;
+    let statusHTML = `Samples: ${samples.length} of ${MAX_SAMPLES}<br>`;
+    samples.forEach((s, i) => {
+      statusHTML += `${i + 1}. ⟨(${s.ax}, ${s.ay}), s⟩ + e ≡ ${s.b} (mod ${q})<br>`;
     });
     container.querySelector('#lattice-status').innerHTML = statusHTML;
+    container.querySelector('#lattice-result').innerHTML = '';
   });
   
   container.querySelector('#lattice-solve').addEventListener('click', () => {
@@ -185,10 +200,21 @@ export function mountLatticeLamportLab(container) {
       return;
     }
     
+    // Honest brute force: which (x, y) fit every sample if the noise is ±1?
+    const fits = [];
+    for (let x = 0; x < q; x++) {
+      for (let y = 0; y < q; y++) {
+        const ok = samples.every(sm => {
+          const r = ((sm.ax * x + sm.ay * y - sm.b) % q + q) % q;
+          return r === 1 || r === q - 1;
+        });
+        if (ok) fits.push(`(${x}, ${y})`);
+      }
+    }
+    const shown = fits.slice(0, 6).join(', ') + (fits.length > 6 ? ', …' : '');
     container.querySelector('#lattice-result').innerHTML = `
-      <strong>Brute-force search:</strong> Try all (x, y) in [0, ${q})...<br>
-      Secret is (${secret.x}, ${secret.y}), but noise makes it hard to find!<br>
-      <strong style="color: #EEFF41;">With noise, you need exponential-time lattice reduction (CVP/SVP).</strong>
+      <strong>Brute force:</strong> I tried all ${q * q} candidates. ${fits.length} of them fit every sample with noise ±1: ${shown}.<br>
+      At this toy size, brute force wins. Real LWE uses hundreds of dimensions and a much larger q, so there are far too many candidates to try, and the best known attacks (lattice reduction) still take exponential time, even on a quantum computer.
     `;
   });
   
