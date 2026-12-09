@@ -45,7 +45,7 @@ test.describe('Content Leak Prevention', () => {
         await page.waitForSelector('.lesson-body', { state: 'visible' });
         
         // Switch to this depth level
-        const depthButton = page.locator(`button[data-depth="${depth}"]`);
+        const depthButton = page.locator(`.depth-switcher button[data-depth="${depth}"]`);
         if (await depthButton.isVisible()) {
           await depthButton.click();
           await page.waitForTimeout(500);

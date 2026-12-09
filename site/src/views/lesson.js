@@ -151,7 +151,7 @@ function buildLessonRail(lessonId, lesson, container) {
       <h3>Key terms</h3>
       <ul>
         ${lesson.keyTerms.map(term => `
-          <li><a href="#/glossary/${term.toLowerCase().replace(/\s+/g, '-')}">${term}</a></li>
+          <li>${term}</li>
         `).join('')}
       </ul>
     </div>
