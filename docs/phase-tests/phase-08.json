@@ -1,5 +1,5 @@
 {
-  "title": "Phase 8 Test: Quantum Algorithms",
+  "title": "Phase 8 Test: Grover's Algorithm",
   "description": "10 questions from Phase 8 lessons. Pass mark: 80% (8/10).",
   "passThreshold": 0.8,
   "questions": [
@@ -58,40 +58,44 @@
       "correct": 0
     },
     {
-      "question": "What is the Deutsch-Jozsa algorithm?",
+      "question": "What happens if you run more Grover iterations than the optimum?",
       "options": [
-        "Determines if a function is constant or balanced in one query",
-        "Searches a database",
-        "Factors numbers"
+        "The success probability keeps rising",
+        "The state rotates past the answer and the success probability drops",
+        "Nothing changes after the optimum"
       ],
-      "correct": 0
+      "correct": 1,
+      "explanation": "Grover is a rotation. Past about (π/4)√N iterations the arrow overshoots and the chance of the right answer falls (Lesson 8.6)."
     },
     {
-      "question": "What does the oracle in Deutsch-Jozsa compute?",
+      "question": "With M marked items out of N, roughly how many iterations does Grover need?",
       "options": [
-        "f(x) for all x in superposition",
-        "One specific f(x)",
-        "The factorization"
+        "About (π/4)√(N/M)",
+        "About (π/4)√(N·M)",
+        "About N/M"
       ],
-      "correct": 0
+      "correct": 0,
+      "explanation": "More solutions means a bigger starting overlap, so fewer iterations: about (π/4)√(N/M) (Lesson 8.8)."
     },
     {
-      "question": "What is quantum parallelism?",
+      "question": "What does Grover do to the security of AES-256?",
       "options": [
-        "Evaluating f(x) on all x simultaneously via superposition",
-        "Using multiple quantum computers",
-        "Running gates in parallel"
+        "Breaks it completely",
+        "Cuts it to about 2^128 steps, still far out of reach",
+        "Leaves it at 2^256"
       ],
-      "correct": 0
+      "correct": 1,
+      "explanation": "Grover's square-root speedup turns 2^256 key guesses into about 2^128 steps. That's why 256-bit keys are considered safe (Lesson 8.10)."
     },
     {
       "question": "Is Grover's speedup optimal for unstructured search?",
       "options": [
-        "Yes, proven by the Zalka-Bennett bound",
-        "No, exponential is possible",
-        "Unknown"
+        "Yes: no quantum algorithm can do better than about √N queries",
+        "No, an exponential speedup is possible",
+        "Nobody knows"
       ],
-      "correct": 0
+      "correct": 0,
+      "explanation": "Bennett, Bernstein, Brassard and Vazirani (1997) proved you need on the order of √N queries, and Zalka (1999) showed Grover is exactly optimal (Lesson 8.9)."
     }
   ]
 }

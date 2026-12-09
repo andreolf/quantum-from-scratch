@@ -30,8 +30,8 @@
         "True",
         "False"
       ],
-      "correct": 1,
-      "explanation": "False. T₂ ≤ 2T₁ always, because amplitude damping also causes dephasing. Pure dephasing can shorten T₂ further."
+      "correct": 0,
+      "explanation": "True. The rule is T₂ ≤ 2T₁, so T₂ can be longer than T₁ (up to twice as long) when there is little pure dephasing. What T₂ can never do is exceed 2T₁."
     },
     {
       "question": "What was Google Willow's T₁ (Nature 2024)?",

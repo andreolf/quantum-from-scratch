@@ -1,97 +1,106 @@
 {
-  "title": "Phase 4 Test: Multi-Qubit Systems",
+  "title": "Phase 4 Test: Single-Qubit Gates",
   "description": "10 questions from Phase 4 lessons. Pass mark: 80% (8/10).",
   "passThreshold": 0.8,
   "questions": [
     {
-      "question": "What is the tensor product |0⟩ ⊗ |1⟩?",
+      "question": "What property must every quantum gate have?",
       "options": [
-        "|01⟩ = [0, 1, 0, 0]",
-        "|10⟩ = [0, 0, 1, 0]",
-        "|11⟩"
+        "It must be Hermitian",
+        "It must be unitary (U†U = I)",
+        "It must have real entries"
       ],
-      "correct": 0
+      "correct": 1,
+      "explanation": "Gates are unitary: they preserve length, so probabilities still add up to 1, and they can be undone with U† (Lesson 4.1)."
     },
     {
-      "question": "How many basis states does a 3-qubit system have?",
+      "question": "What is X|0⟩?",
       "options": [
-        "3",
-        "6",
-        "8"
+        "|1⟩",
+        "|0⟩",
+        "−|0⟩"
       ],
-      "correct": 2
+      "correct": 0,
+      "explanation": "X is the quantum NOT: it swaps |0⟩ and |1⟩ (Lesson 4.2)."
     },
     {
-      "question": "What is a separable state?",
+      "question": "What does Z do to |1⟩?",
       "options": [
-        "A state that can be written as a tensor product",
-        "An entangled state",
-        "A measured state"
+        "Turns it into |0⟩",
+        "Multiplies it by −1",
+        "Leaves it alone"
       ],
-      "correct": 0
+      "correct": 1,
+      "explanation": "Z|0⟩ = |0⟩ and Z|1⟩ = −|1⟩. It flips the relative phase (Lesson 4.3)."
     },
     {
-      "question": "What does CNOT do?",
+      "question": "What is H|0⟩?",
       "options": [
-        "Flips the target if control is |1⟩",
-        "Always flips both qubits",
-        "Measures the control qubit"
+        "|1⟩",
+        "(|0⟩ − |1⟩)/√2",
+        "(|0⟩ + |1⟩)/√2 = |+⟩"
       ],
-      "correct": 0
+      "correct": 2,
+      "explanation": "The Hadamard turns |0⟩ into |+⟩ and |1⟩ into |−⟩ (Lesson 4.5)."
     },
     {
-      "question": "Which gate creates entanglement?",
+      "question": "What is H applied twice (H²)?",
       "options": [
-        "Hadamard alone",
-        "CNOT applied to a superposition",
-        "Pauli X"
+        "The identity I",
+        "Z",
+        "X"
       ],
-      "correct": 1
+      "correct": 0,
+      "explanation": "H is its own inverse: H² = I, so H|+⟩ = |0⟩ (Lesson 4.5)."
     },
     {
-      "question": "What is a Bell state?",
+      "question": "How are S and T related to Z?",
       "options": [
-        "A maximally entangled 2-qubit state",
-        "A single-qubit superposition",
-        "A classical bit pair"
+        "S = Z² and T = Z³",
+        "S² = Z and T² = S",
+        "They are unrelated"
       ],
-      "correct": 0
+      "correct": 1,
+      "explanation": "S adds a phase of i to |1⟩ and T adds e^(iπ/4). Two S gates make Z, two T gates make S (Lesson 4.6)."
     },
     {
-      "question": "What is |Φ⁺⟩?",
+      "question": "What is HZH?",
       "options": [
-        "(|00⟩ + |11⟩)/√2",
-        "(|01⟩ + |10⟩)/√2",
-        "|00⟩"
+        "X",
+        "Z",
+        "I"
       ],
-      "correct": 0
+      "correct": 0,
+      "explanation": "Conjugating Z by H swaps the X and Z axes, so HZH = X (Lesson 4.10)."
     },
     {
-      "question": "Can you clone an arbitrary quantum state?",
+      "question": "On the Bloch sphere, what does the X gate do?",
       "options": [
-        "Yes, with CNOT",
-        "No, the no-cloning theorem forbids it",
-        "Only if measured first"
+        "Moves the state to the centre",
+        "Rotates it by π around the x-axis",
+        "Rotates it by π/2 around the z-axis"
       ],
-      "correct": 1
+      "correct": 1,
+      "explanation": "Every single-qubit gate is a rotation of the Bloch sphere; X is a half turn around the x-axis (Lesson 4.8)."
     },
     {
-      "question": "What is the dimension of a 4-qubit state space?",
+      "question": "True or false: measurement is a unitary gate.",
       "options": [
-        "4",
-        "8",
-        "16"
+        "True",
+        "False"
       ],
-      "correct": 2
+      "correct": 1,
+      "explanation": "False. Measurement collapses the state and can't be undone, so it isn't unitary (Lesson 4.1)."
     },
     {
-      "question": "What does the SWAP gate do?",
+      "question": "How many rotation angles do you need to build any single-qubit gate (up to global phase)?",
       "options": [
-        "Exchanges two qubits",
-        "Creates entanglement",
-        "Measures both qubits"
+        "1",
+        "2",
+        "3"
       ],
-      "correct": 0
+      "correct": 2,
+      "explanation": "Any single-qubit unitary can be written as Rz(α)Ry(β)Rz(γ): three angles (Lesson 4.11)."
     }
   ]
 }

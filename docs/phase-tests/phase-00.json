@@ -76,13 +76,14 @@
       "correct": 1
     },
     {
-      "question": "What is the final phase (Phase 9) of this course about?",
+      "question": "What is the final phase (Phase 15) of this course about?",
       "options": [
         "Machine learning on quantum computers",
-        "Factoring and cryptography (Shor's algorithm)",
+        "A capstone: build teleportation and Grover yourself and plan a real crypto migration",
         "Quantum error correction"
       ],
-      "correct": 1
+      "correct": 1,
+      "explanation": "The course runs from Phase 0 to Phase 15. Phase 15 is the capstone: teleportation, Grover on 3 qubits, a quantum-readiness assessment, and where to go next."
     },
     {
       "question": "Which company built the Sycamore quantum processor?",

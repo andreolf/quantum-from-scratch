@@ -33,11 +33,12 @@
     {
       "question": "What is the Tsirelson bound?",
       "options": [
-        "The maximum CHSH value quantum mechanics allows (~0.85)",
+        "The maximum CHSH value quantum mechanics allows: 2√2 ≈ 2.83",
         "The speed of light",
         "The error rate threshold"
       ],
-      "correct": 0
+      "correct": 0,
+      "explanation": "Classical (local hidden-variable) models give |S| ≤ 2. Quantum mechanics can reach, but never exceed, 2√2 ≈ 2.83 (Tsirelson, 1980). In the CHSH game that maximum shows up as a win rate of about 85%."
     },
     {
       "question": "What is quantum teleportation?",
