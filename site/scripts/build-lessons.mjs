@@ -104,6 +104,51 @@ function buildLesson(lessonPath) {
     });
   }
   
+  // Validate lab-embed divs are closed and balanced
+  ['standard', 'like5', 'deeper'].forEach(section => {
+    if (!lesson[section]) return;
+    
+    const content = lesson[section];
+    
+    // Count opening lab-embed divs
+    const openMatches = content.match(/<div[^>]*class="lab-embed"[^>]*>/g) || [];
+    const openCount = openMatches.length;
+    
+    if (openCount > 0) {
+      // For each opening div, check if it's immediately followed by </div> (self-closing on same line)
+      // or if there's a matching standalone </div> somewhere after it
+      let unclosed = [];
+      
+      openMatches.forEach((openTag, idx) => {
+        // Check if this open tag is self-closing (has ></div> immediately after)
+        const selfClosing = openTag.match(/<div[^>]*class="lab-embed"[^>]*><\/div>/);
+        if (!selfClosing) {
+          // Not self-closing, check if there's content after this tag
+          const tagPos = content.indexOf(openTag);
+          const afterTag = content.substring(tagPos + openTag.length);
+          
+          // Look for the closing </div> - it should be standalone (not part of the opening tag)
+          // Extract the lab ID to make error messages clearer
+          const labIdMatch = openTag.match(/id="([^"]*-lab)"/);
+          const labId = labIdMatch ? labIdMatch[1] : `lab ${idx + 1}`;
+          
+          // Check if there's a standalone </div> after this opening tag
+          // This is a simplified check: we look for </div> that's not on the same line as the opening
+          if (!afterTag.includes('</div>')) {
+            unclosed.push(labId);
+          }
+        }
+      });
+      
+      if (unclosed.length > 0) {
+        throw new Error(
+          `BUILD FAILED: Lesson ${path.basename(lessonPath, '.md')} ${section} section has unclosed lab-embed div(s): ${unclosed.join(', ')}. ` +
+          `Each <div class="lab-embed" id="..."> must have a matching </div> (use self-closing <div ...></div> for empty placeholders).`
+        );
+      }
+    }
+  });
+  
   // Validate lab placement: not immediately after ':' or inside list
   ['standard', 'like5', 'deeper'].forEach(section => {
     if (!lesson[section]) return;
