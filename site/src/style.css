@@ -2606,6 +2606,10 @@ h1[tabindex="-1"]:focus {
 
 /* Mobile responsive styling (360px-390px) */
 @media (max-width: 450px) {
+  body {
+    overflow-x: hidden;
+  }
+  
   .site-head {
     padding: 1rem;
     padding-left: 1rem;

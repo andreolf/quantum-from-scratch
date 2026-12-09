@@ -125,6 +125,7 @@ export function renderQuiz(container, questions, lessonId) {
   });
   
   if (!attempt || !attempt.submitted) {
+    html += `<div id="quiz-validation-${quizId}" class="quiz-validation-message" role="alert" aria-live="assertive" style="display: none; color: var(--error); margin: 1rem 0; font-weight: 600;"></div>`;
     html += `<button class="btn btn-primary quiz-submit" data-quiz="${quizId}">Submit Quiz</button>`;
   } else if (!attempt.passed) {
     html += `<button class="btn btn-quiet quiz-retry" data-quiz="${quizId}">Try Again</button>`;
@@ -362,6 +363,7 @@ export async function renderPhaseTest(container, phaseId, questions, title = nul
   });
   
   if (!attempt || !attempt.submitted) {
+    html += `<div id="test-validation-${testId}" class="test-validation-message" role="alert" aria-live="assertive" style="display: none; color: var(--error); margin: 1rem 0; font-weight: 600;"></div>`;
     html += `<button class="btn btn-primary test-submit" data-test="${testId}">Submit Test</button>`;
   } else {
     html += `<button class="btn btn-quiet test-retake" data-test="${testId}">Retake Test</button>`;
@@ -380,7 +382,12 @@ export async function renderPhaseTest(container, phaseId, questions, title = nul
       
       // Validate all questions answered
       if (answers.includes(-1)) {
-        alert('Please answer all questions before submitting.');
+        const validationMsg = container.querySelector(`#test-validation-${testId}`);
+        if (validationMsg) {
+          validationMsg.textContent = 'Please answer all questions before submitting.';
+          validationMsg.style.display = 'block';
+          validationMsg.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
         return;
       }
       

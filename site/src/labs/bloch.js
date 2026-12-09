@@ -526,7 +526,12 @@ export function mountBlochLab(container) {
         const sign = c.im >= 0 ? '+' : '';
         return `${c.re.toFixed(2)}${sign}${c.im.toFixed(2)}i`;
       };
-      stateDisplay.textContent = `${formatC(alpha)}|0⟩ + ${formatC(beta)}|1⟩`;
+      const alphaStr = formatC(alpha);
+      const betaStr = formatC(beta);
+      // Handle sign for beta term properly (don't show "+ -", show "- " instead)
+      const betaSign = betaStr.startsWith('-') ? ' - ' : ' + ';
+      const betaAbs = betaStr.startsWith('-') ? betaStr.slice(1) : betaStr;
+      stateDisplay.textContent = `${alphaStr}|0⟩${betaSign}${betaAbs}|1⟩`;
     }
   }
 
