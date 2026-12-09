@@ -6,7 +6,7 @@ import * as THREE from 'three';
 
 export function mountIonTrapLab(container) {
   container.innerHTML = `
-    <div class="lab-container" style="max-width: 100%; margin: 0 auto; padding: 1rem;">
+    <div class="lab-container ion-lab">
       <h3 style="margin-bottom: 1rem;">Lab L13: Ion Chain & Atom Tweezers</h3>
       
       <div id="ion-canvas" class="ion-stage" role="img" aria-label="3D view of a trapped ion chain or an array of neutral atoms in optical tweezers. Drag to rotate."></div>

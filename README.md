@@ -428,7 +428,7 @@ What Shor breaks, what Grover doesn't, harvest now decrypt later, ML-KEM and ML-
 | [p14-l14](https://andreolf.github.io/quantum-from-scratch/#/learn/p14-l14) | How hash-based signatures work (Lamport, then SPHINCS+, then SLH-DSA) |
 | [p14-l15](https://andreolf.github.io/quantum-from-scratch/#/learn/p14-l15) | The NIST standards: FIPS 203 ML-KEM, FIPS 204 ML-DSA, FIPS 205 SLH-DSA (Aug 2024), HQC selected (Mar 2025) |
 | [p14-l16](https://andreolf.github.io/quantum-from-scratch/#/learn/p14-l16) | Migration and crypto-agility for software teams (inventory, hybrid key exchange such as X25519MLKEM768 in TLS, library choices, NIST IR 8547 timeline) |
-| [p14-l17](https://andreolf.github.io/quantum-from-scratch/#/learn/p14-l17) | QKD vs PQC: physics vs maths, and what security agencies recommend (NCSC UK, NSA CNSA 2.0, ANSSI, BSI; quote their actual positions) |
+| [p14-l17](https://andreolf.github.io/quantum-from-scratch/#/learn/p14-l17) | QKD vs PQC: physics vs maths, and what security agencies recommend |
 | [p14-l18](https://andreolf.github.io/quantum-from-scratch/#/learn/p14-l18) | Practice set: Post-quantum cryptography |
 
 </details>

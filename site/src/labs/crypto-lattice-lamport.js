@@ -31,7 +31,7 @@ export function mountLatticeLamportLab(container) {
           <h3>Why LWE is hard</h3>
           <p><strong>Without noise:</strong> b = ⟨a, s⟩ is a linear equation. Solve with Gaussian elimination (easy).</p>
           <p><strong>With noise:</strong> b ≈ ⟨a, s⟩ (off by small e). The noise masks the secret. Best attack: solve CVP on a lattice (exponential time).</p>
-          <p><strong>Quantum resistance:</strong> No known quantum algorithm solves LWE faster than classical (beyond Grover's quadratic speedup).</p>
+          <p><strong>Quantum resistance:</strong> No known quantum algorithm breaks LWE. Quantum sieving only trims the best lattice attack from about 2<sup>0.292d</sup> to about 2<sup>0.257d</sup> steps in dimension d (<a href="https://arxiv.org/abs/2105.05608" target="_blank" rel="noopener">Chailloux and Loyer, 2021</a>), a modest saving that real parameter choices take into account.</p>
         </div>
       </div>
 

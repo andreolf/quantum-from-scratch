@@ -3896,3 +3896,16 @@ input[type="range"].mz-slider:focus-visible {
   text-align: left;
   margin-bottom: 2rem;
 }
+
+/* Ion trap lab: side padding on wider screens; on phones the stage runs the full width of the lesson column */
+.ion-lab {
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+@media (max-width: 600px) {
+  .ion-lab {
+    padding: 1rem 0;
+  }
+}
