@@ -191,6 +191,8 @@ function buildLesson(lessonPath) {
   return lesson;
 }
 
+const TEST_OUT_IDS = ['p01-l01', 'p02-l01'];
+
 function getAllLessons() {
   const lessons = [];
   
@@ -209,9 +211,15 @@ function getAllLessons() {
     lessons.push(lesson);
   }
   
-  for (let i = 0; i < lessons.length; i++) {
-    if (i > 0) lessons[i].prev = lessons[i - 1].id;
-    if (i < lessons.length - 1) lessons[i].next = lessons[i + 1].id;
+  // Every phase starts with theory: the old self-checks (p01-l01, p02-l01) are
+  // optional test-outs, so they sit outside the Previous/Next order.
+  const ordered = lessons.filter(l => !TEST_OUT_IDS.includes(l.id));
+  for (let i = 0; i < ordered.length; i++) {
+    if (i > 0) ordered[i].prev = ordered[i - 1].id;
+    if (i < ordered.length - 1) ordered[i].next = ordered[i + 1].id;
+  }
+  for (const l of lessons) {
+    if (TEST_OUT_IDS.includes(l.id)) l.testOut = true;
   }
   
   return lessons;

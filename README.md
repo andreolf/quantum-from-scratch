@@ -9,13 +9,13 @@
 <p align="center">
   <a href="https://quantumfromscratch.com/"><img src="https://img.shields.io/badge/🚀_Live_Site-Visit-EEFF41?style=for-the-badge" alt="Live Site"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-EEFF41?style=for-the-badge" alt="MIT License"></a>
-  <a href="https://quantumfromscratch.com/#/course"><img src="https://img.shields.io/badge/Lessons-195-EEFF41?style=for-the-badge" alt="195 Lessons"></a>
+  <a href="https://quantumfromscratch.com/#/course"><img src="https://img.shields.io/badge/Lessons-193-EEFF41?style=for-the-badge" alt="193 Lessons"></a>
   <a href="https://quantumfromscratch.com/#/course"><img src="https://img.shields.io/badge/Phases-16-EEFF41?style=for-the-badge" alt="16 Phases"></a>
 </p>
 
 ## What is this?
 
-A free quantum computing course with no paywall, no signup, and no tracking. 195 lessons across 16 phases, from complex numbers to Shor's algorithm, then on to noise, error correction, real hardware, the software stack and post-quantum cryptography. Every lesson comes in two modes, Beginner and Advanced (with optional Go deeper boxes), so you can skim or dive deep. Interactive 3D labs you can break, quizzes, phase tests, and a free certificate when you finish. MIT license: fork it, teach it, translate it.
+A free quantum computing course with no paywall, no signup, and no tracking. 193 lessons across 16 phases, from complex numbers to Shor's algorithm, then on to noise, error correction, real hardware, the software stack and post-quantum cryptography. Every lesson comes in two modes, Beginner and Advanced (with optional Go deeper boxes), so you can skim or dive deep. Interactive 3D labs you can break, quizzes, phase tests, and a free certificate when you finish. MIT license: fork it, teach it, translate it.
 
 For software developers who want to understand quantum computing from first principles, with real maths and working code. Not the pop-sci version. Not the "trust me, it's magic" version. The version where you derive it by hand and implement it from scratch.
 
@@ -23,7 +23,7 @@ You progress at your own pace. Everything stays in your browser. No server, no s
 
 ## Features
 
-- **195 lessons** across 16 phases: from complex numbers to Shor's algorithm, then noise, error correction, hardware, software and cryptography
+- **193 lessons** across 16 phases: from complex numbers to Shor's algorithm, then noise, error correction, hardware, software and cryptography
 - **Two modes** per lesson: Beginner (everyday pictures, no equations) and Advanced (friendly maths, with collapsible "Go deeper" boxes for full derivations)
 - **16 interactive labs**: Bloch sphere, circuit builder, Grover, QFT clock, teleportation, surface code, dilution fridge, ion trap, and more
 - **Quizzes and phase tests**: check your understanding as you go
@@ -60,8 +60,8 @@ You progress at your own pace. Everything stays in your browser. No server, no s
 
 ```mermaid
 graph TD
-    P0[Phase 0: Orientation<br/>7 lessons] --> P1[Phase 1: Complex numbers<br/>11 lessons]
-    P1 --> P2[Phase 2: Linear algebra<br/>15 lessons]
+    P0[Phase 0: Orientation<br/>7 lessons] --> P1[Phase 1: Complex numbers<br/>10 lessons]
+    P1 --> P2[Phase 2: Linear algebra<br/>14 lessons]
     P2 --> P3[Phase 3: One qubit<br/>14 lessons]
     P3 --> P4[Phase 4: Single-qubit gates<br/>12 lessons]
     P4 --> P5[Phase 5: Many qubits and circuits<br/>12 lessons]
@@ -118,7 +118,7 @@ Polar form, Euler's formula, phases and the unit circle
 
 | Lesson | Title |
 |--------|-------|
-| [p01-l01](https://quantumfromscratch.com/#/learn/p01-l01) | Can I skip this? Complex numbers self-check |
+| [test-out](https://quantumfromscratch.com/#/test-out/1) | Optional: already know complex numbers? Test out (not a numbered lesson) |
 | [p01-l02](https://quantumfromscratch.com/#/learn/p01-l02) | Why we need √−1 |
 | [p01-l03](https://quantumfromscratch.com/#/learn/p01-l03) | The complex plane |
 | [p01-l04](https://quantumfromscratch.com/#/learn/p01-l04) | Adding and multiplying |
@@ -139,7 +139,7 @@ Vectors, matrices, unitaries, Hermitians, tensor products, bra-ket
 
 | Lesson | Title |
 |--------|-------|
-| [p02-l01](https://quantumfromscratch.com/#/learn/p02-l01) | Can I skip this? Linear algebra self-check |
+| [test-out](https://quantumfromscratch.com/#/test-out/2) | Optional: already know linear algebra? Test out (not a numbered lesson) |
 | [p02-l02](https://quantumfromscratch.com/#/learn/p02-l02) | Vectors as arrows and lists |
 | [p02-l03](https://quantumfromscratch.com/#/learn/p02-l03) | Complex vectors |
 | [p02-l04](https://quantumfromscratch.com/#/learn/p02-l04) | Inner products and length |
@@ -489,7 +489,7 @@ node scripts/check-internal-links.mjs
 quantum-from-scratch/
 ├── site/                    # Vite-based frontend
 │   ├── public/
-│   │   ├── lessons/         # 195 lesson JSON files (p00-l01.json, etc.)
+│   │   ├── lessons/         # 195 lesson JSON files (193 lessons plus 2 optional test-outs) (p00-l01.json, etc.)
 │   │   ├── phase-tests/     # 16 phase test JSON files
 │   │   └── course-index.json
 │   ├── src/

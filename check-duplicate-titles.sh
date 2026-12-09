@@ -52,7 +52,7 @@ for title in "${!titles[@]}"; do
 done
 
 if [ "$duplicates_found" = false ]; then
-  echo "✓ No duplicate H1 titles found (195 lessons checked)"
+  echo "✓ No duplicate H1 titles found (193 lessons and 2 test-outs checked)"
   exit 0
 else
   exit 1

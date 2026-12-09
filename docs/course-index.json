@@ -5,6 +5,7 @@
       "title": "Orientation",
       "desc": "What quantum computers are, how the course works, the roadmap",
       "lessonCount": 7,
+      "firstLesson": "p00-l01",
       "lessons": [
         {
           "id": "p00-l01",
@@ -40,12 +41,13 @@
       "id": 1,
       "title": "Complex numbers",
       "desc": "Polar form, Euler's formula, phases and the unit circle",
-      "lessonCount": 11,
+      "lessonCount": 10,
+      "firstLesson": "p01-l02",
+      "testOut": {
+        "id": "p01-l01",
+        "href": "#/test-out/1"
+      },
       "lessons": [
-        {
-          "id": "p01-l01",
-          "title": "Can I skip this? Complex numbers self-check"
-        },
         {
           "id": "p01-l02",
           "title": "Why we need √−1"
@@ -92,12 +94,13 @@
       "id": 2,
       "title": "Linear algebra",
       "desc": "Vectors, matrices, unitaries, Hermitians, tensor products, bra-ket",
-      "lessonCount": 15,
+      "lessonCount": 14,
+      "firstLesson": "p02-l02",
+      "testOut": {
+        "id": "p02-l01",
+        "href": "#/test-out/2"
+      },
       "lessons": [
-        {
-          "id": "p02-l01",
-          "title": "Can I skip this? Linear algebra self-check"
-        },
         {
           "id": "p02-l02",
           "title": "Vectors as arrows and lists"
@@ -161,6 +164,7 @@
       "title": "One qubit",
       "desc": "Amplitudes, superposition, measurement, the Bloch sphere",
       "lessonCount": 14,
+      "firstLesson": "p03-l01",
       "lessons": [
         {
           "id": "p03-l01",
@@ -225,6 +229,7 @@
       "title": "Single-qubit gates",
       "desc": "X, Z, Y, Hadamard, S, T, rotations",
       "lessonCount": 12,
+      "firstLesson": "p04-l01",
       "lessons": [
         {
           "id": "p04-l01",
@@ -281,6 +286,7 @@
       "title": "Many qubits and circuits",
       "desc": "CNOT, controlled gates, universal sets, circuit depth",
       "lessonCount": 12,
+      "firstLesson": "p05-l01",
       "lessons": [
         {
           "id": "p05-l01",
@@ -337,6 +343,7 @@
       "title": "Entanglement",
       "desc": "Bell states, no-cloning, the CHSH game, teleportation, QKD",
       "lessonCount": 13,
+      "firstLesson": "p06-l01",
       "lessons": [
         {
           "id": "p06-l01",
@@ -397,6 +404,7 @@
       "title": "Interference and first algorithms",
       "desc": "Oracles, phase kickback, Deutsch-Jozsa, Bernstein-Vazirani, Simon",
       "lessonCount": 10,
+      "firstLesson": "p07-l01",
       "lessons": [
         {
           "id": "p07-l01",
@@ -445,6 +453,7 @@
       "title": "Grover's search",
       "desc": "Unstructured search, inversion about the mean, √N speedup",
       "lessonCount": 11,
+      "firstLesson": "p08-l01",
       "lessons": [
         {
           "id": "p08-l01",
@@ -497,6 +506,7 @@
       "title": "QFT, phase estimation and Shor",
       "desc": "The quantum Fourier transform, factoring, discrete logs",
       "lessonCount": 15,
+      "firstLesson": "p09-l01",
       "lessons": [
         {
           "id": "p09-l01",
@@ -565,6 +575,7 @@
       "title": "Noise and decoherence",
       "desc": "T₁ and T₂, density matrices, noise channels, gate and readout errors, error mitigation",
       "lessonCount": 10,
+      "firstLesson": "p10-l01",
       "lessons": [
         {
           "id": "p10-l01",
@@ -613,6 +624,7 @@
       "title": "Error correction",
       "desc": "Surface codes, syndrome measurement, decoders, Google Willow",
       "lessonCount": 12,
+      "firstLesson": "p11-l01",
       "lessons": [
         {
           "id": "p11-l01",
@@ -669,6 +681,7 @@
       "title": "Hardware",
       "desc": "Transmons, dilution fridges, trapped ions, photonics, neutral atoms, reading roadmaps",
       "lessonCount": 14,
+      "firstLesson": "p12-l01",
       "lessons": [
         {
           "id": "p12-l01",
@@ -733,6 +746,7 @@
       "title": "The quantum software stack",
       "desc": "Qiskit, PennyLane, Cirq, Q#, transpilation, simulators",
       "lessonCount": 15,
+      "firstLesson": "p13-l01",
       "lessons": [
         {
           "id": "p13-l01",
@@ -801,6 +815,7 @@
       "title": "Quantum and cryptography",
       "desc": "What Shor breaks, what Grover doesn't, harvest now decrypt later, ML-KEM and ML-DSA",
       "lessonCount": 18,
+      "firstLesson": "p14-l01",
       "lessons": [
         {
           "id": "p14-l01",
@@ -881,6 +896,7 @@
       "title": "Capstone",
       "desc": "Teleportation and Grover builds, a quantum-readiness note, the final test, your certificate",
       "lessonCount": 6,
+      "firstLesson": "p15-l01",
       "lessons": [
         {
           "id": "p15-l01",

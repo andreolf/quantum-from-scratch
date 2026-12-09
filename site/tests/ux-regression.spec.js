@@ -671,7 +671,7 @@ test.describe('UX Regression Tests - Rail Button Contrast', () => {
   test.use({ viewport: { width: 1280, height: 800 } });
   
   test('Next lesson button has sufficient contrast ratio', async ({ page }) => {
-    await page.goto('#/learn/p01-l01');
+    await page.goto('#/learn/p01-l02');
     await page.waitForLoadState('networkidle');
     await page.waitForTimeout(1000);
     

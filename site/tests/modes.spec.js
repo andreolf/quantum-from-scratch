@@ -72,15 +72,18 @@ for (const vp of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
       expect(geo.right).toBeGreaterThanOrEqual(12);
       expect(geo.overflow).toBeLessThanOrEqual(0);
 
-      // Beginner: like5 text, no box, same quiz
+      // Beginner: like5 text, no box, same quiz. Its questions use Advanced
+      // notation, so the quiz is folded until opened.
       // Option order is shuffled per render, so compare the sorted lines
-      const quizLines = async () => (await page.locator('.lesson-quiz-container').innerText()).split('\n').map(s => s.trim()).filter(Boolean).sort();
-      const quizBefore = await quizLines();
+      const quizLines = async (sel) => (await page.locator(sel).innerText()).split('\n').map(s => s.trim()).filter(Boolean).sort();
+      const quizBefore = await quizLines('.lesson-quiz-container .quiz');
       await page.locator('.depth-switcher button[data-mode="beginner"]').click();
       await expect(page.locator('.depth-switcher button[data-mode="beginner"]')).toHaveClass(/active/);
       await expect(page.locator('.lesson-body')).toContainText('treasure');
       await expect(page.locator('details.go-deeper')).toHaveCount(0);
-      expect(await quizLines()).toEqual(quizBefore);
+      await expect(page.locator('.lesson-quiz-container .quiz-question').first()).toBeHidden();
+      await page.locator('.beginner-quiz-gate summary').click();
+      expect(await quizLines('.lesson-quiz-container .quiz')).toEqual(quizBefore);
       expect((await saved(page)).mode).toBe('beginner');
 
       // Reload keeps the choice

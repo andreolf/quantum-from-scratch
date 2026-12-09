@@ -3,6 +3,7 @@ import { marked } from 'marked';
 import katex from 'katex';
 import { renderQuiz } from '../quiz.js';
 import { scrollBehavior } from '../main.js';
+import { PHASE_LESSON_COUNTS, TEST_OUT_BY_PHASE, TEST_OUTS, countsTowardCourse, firstLessonOf, lessonPosition } from '../course.js';
 
 // Lab registry: maps div IDs to dynamic import paths (code-split for performance)
 // Add new labs here for automatic mounting (parallel PRs merge cleanly)
@@ -106,6 +107,21 @@ function buildAdvancedHtml(lesson, openDeeper) {
     </details>`;
 }
 
+// Optional "test out" entry, only on the first lesson of a phase that has one
+function testOutHtml(lessonId) {
+  const { phase } = lessonPosition(lessonId);
+  const id = TEST_OUT_BY_PHASE[phase];
+  if (!id || firstLessonOf(phase) !== lessonId) return '';
+  const t = TEST_OUTS[id];
+  return `<p class="test-out-entry"><a class="btn btn-quiet btn-small test-out-btn" href="#/test-out/${t.slug}">Already know ${t.subject}? Test out</a></p>`;
+}
+
+// Questions written in Advanced notation: bra-kets, tensor products, matrices, LaTeX
+const ADVANCED_NOTATION = /[⟨⟩⊗†ℂℝ∑∫√‖]|\$|\\[a-zA-Z]+|\[\[|\b(matrix|matrices|eigen\w*|unitar\w*|hermitian|tensor product|inner product|bra-?ket|Hilbert|density operator)\b/i;
+export function usesAdvancedNotation(q) {
+  return ADVANCED_NOTATION.test([q.question, ...(q.options || [])].join(' '));
+}
+
 // Store cleanup functions for labs, abort controller, and rail observer
 let labCleanups = [];
 let lessonAbortController = null;
@@ -138,13 +154,8 @@ function buildLessonRail(lessonId, lesson, container) {
   }
   
   // Get lesson progress
-  const phaseMatch = lessonId.match(/p(\d+)-l(\d+)/);
-  const phaseNum = phaseMatch ? parseInt(phaseMatch[1]) : 0;
-  const lessonNum = phaseMatch ? parseInt(phaseMatch[2]) : 1;
-  
-  // Phase lesson counts (from course structure)
-  const phaseLessonCounts = [7, 11, 15, 14, 12, 12, 13, 10, 11, 15, 10, 12, 14, 15, 18, 6];
-  const totalInPhase = phaseLessonCounts[phaseNum] || 10;
+  // Position among the numbered lessons (optional test-outs are not counted)
+  const { phase: phaseNum, num: lessonNum, total: totalInPhase } = lessonPosition(lessonId);
   const points = store.get('totalPoints') || 0;
   
   // Build TOC HTML (wrapped in card)
@@ -291,6 +302,7 @@ export async function renderLesson(lessonId, container) {
         <div class="lesson-head">
           <div class="wrap">
             <h1>${lesson.title}</h1>
+            ${testOutHtml(lessonId)}
           </div>
         </div>
         <div class="depth-switcher">
@@ -370,7 +382,23 @@ export async function renderLesson(lessonId, container) {
     
     // Render quiz if present
     if (lesson.quiz && lesson.quiz.length > 0) {
-      const quizContainer = container.querySelector('.lesson-quiz-container');
+      let quizContainer = container.querySelector('.lesson-quiz-container');
+      // Beginner mode never opens with maths it hasn't taught: a quiz written
+      // in the Advanced notation stays folded until the learner asks for it.
+      if (mode === 'beginner' && !lesson.beginnerQuiz && lesson.quiz.some(usesAdvancedNotation)) {
+        quizContainer.innerHTML = `
+          <details class="beginner-quiz-gate">
+            <summary><span class="gate-title">Quiz</span><span class="gate-hint">These questions use the maths from the Advanced version of this lesson. Read that first, then open the quiz.</span></summary>
+            <div class="gated-quiz"></div>
+          </details>
+          <button type="button" class="btn btn-quiet gate-advanced">Read the Advanced version</button>`;
+        quizContainer.querySelector('.gate-advanced').addEventListener('click', () => {
+          store.setMode('advanced');
+          renderLesson(lessonId, container);
+          requestAnimationFrame(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+        }, { signal: lessonAbortController.signal });
+        quizContainer = quizContainer.querySelector('.gated-quiz');
+      }
       renderQuiz(quizContainer, lesson.quiz, lessonId);
     }
     
@@ -381,7 +409,7 @@ export async function renderLesson(lessonId, container) {
       'p10-l10': 10, 'p11-l12': 11, 'p12-l14': 12, 'p13-l15': 13, 'p14-l18': 14, 'p15-l06': 15
     };
     
-    const phaseLessonCounts = [7, 11, 15, 14, 12, 12, 13, 10, 11, 15, 10, 12, 14, 15, 18, 6];
+    const phaseLessonCounts = PHASE_LESSON_COUNTS;
     
     if (phaseLastLessons[lessonId] !== undefined) {
       const phaseNum = phaseLastLessons[lessonId];
@@ -390,7 +418,7 @@ export async function renderLesson(lessonId, container) {
       const phaseIdStr = `p${phaseNum.toString().padStart(2, '0')}`;
       const completedLessons = store.get('completedLessons') || {};
       const phaseLessonsCompleted = Object.keys(completedLessons).filter(id => 
-        id.startsWith(phaseIdStr + '-')
+        id.startsWith(phaseIdStr + '-') && countsTowardCourse(id)
       ).length;
       const allPhaseComplete = phaseLessonsCompleted === phaseLessonCounts[phaseNum];
       
@@ -446,9 +474,9 @@ export async function renderLesson(lessonId, container) {
           const phaseIdStr = `p${phaseNum.toString().padStart(2, '0')}`;
           const completedLessons = store.get('completedLessons') || {};
           const phaseLessonsCompleted = Object.keys(completedLessons).filter(id => 
-            id.startsWith(phaseIdStr + '-')
+            id.startsWith(phaseIdStr + '-') && countsTowardCourse(id)
           ).length;
-          const phaseLessonCounts = [7, 11, 15, 14, 12, 12, 13, 10, 11, 15, 10, 12, 14, 15, 18, 6];
+          const phaseLessonCounts = PHASE_LESSON_COUNTS;
           const allPhaseComplete = phaseLessonsCompleted === phaseLessonCounts[phaseNum];
           
           // Find and update the existing phase test button

@@ -1,4 +1,5 @@
 import { store } from '../store.js';
+import { firstLessonOf, countsTowardCourse } from '../course.js';
 
 let heroBlochMounted = false;
 let heroBlochCleanup = null;
@@ -92,7 +93,7 @@ async function renderPhaseList(container) {
   const html = index.phases.map(p => {
     const lessonsCompleted = countCompletedInPhase(p.id);
     const pct = Math.round((lessonsCompleted / p.lessonCount) * 100);
-    const phaseLink = `#/learn/p${String(p.id).padStart(2, '0')}-l01`;
+    const phaseLink = `#/learn/${p.firstLesson || firstLessonOf(p.id)}`;
     // The last phase is the capstone: a full-width card that closes the grid
     const isCapstone = p.id === index.phases.length - 1;
     if (isCapstone) {
@@ -134,7 +135,7 @@ async function renderPhaseList(container) {
 function countCompletedInPhase(phaseId) {
   const completed = store.get('completedLessons') || {};
   const prefix = `p${String(phaseId).padStart(2, '0')}-`;
-  return Object.keys(completed).filter(k => k.startsWith(prefix)).length;
+  return Object.keys(completed).filter(k => k.startsWith(prefix) && countsTowardCourse(k)).length;
 }
 
 export function cleanupHome() {

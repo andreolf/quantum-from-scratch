@@ -12,6 +12,8 @@ import { renderCertificate } from './certificate.js';
 import { showOnboarding } from './onboarding.js';
 import { renderPhaseTestView } from './views/phase-test.js';
 import { render404 } from './views/404.js';
+import { renderTestOut } from './views/test-out.js';
+import { TEST_OUTS } from './course.js';
 
 // Utility: Get scroll behavior based on user preference
 export function scrollBehavior() {
@@ -75,6 +77,14 @@ async function route() {
   if (hash.startsWith('#/lesson/')) {
     const lessonId = hash.replace('#/lesson/', '');
     const newHash = `#/learn/${lessonId}`;
+    history.replaceState(history.state, '', newHash);
+    hash = newHash;
+  }
+  
+  // The old self-check lessons are optional test-outs now
+  const selfCheck = /^#\/learn\/(p0[12]-l01)$/.exec(hash);
+  if (selfCheck && TEST_OUTS[selfCheck[1]]) {
+    const newHash = `#/test-out/${TEST_OUTS[selfCheck[1]].slug}`;
     history.replaceState(history.state, '', newHash);
     hash = newHash;
   }
@@ -143,6 +153,10 @@ async function route() {
     homeView.hidden = true;
     pageView.hidden = false;
     await renderVerify(pageView);
+  } else if (path.startsWith('/test-out/')) {
+    homeView.hidden = true;
+    pageView.hidden = false;
+    await renderTestOut(pageView, path.split('/')[2]);
   } else if (path === '/certificate') {
     homeView.hidden = true;
     pageView.hidden = false;
