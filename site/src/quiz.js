@@ -144,6 +144,12 @@ export function renderQuiz(container, questions, lessonId) {
         return selected ? parseInt(selected.value) : -1;
       });
       
+      // Validate all questions answered
+      if (answers.includes(-1)) {
+        alert('Please answer all questions before submitting.');
+        return;
+      }
+      
       const score = answers.filter((a, idx) => a === questions[idx].correct).length;
       const passed = score >= Math.ceil(questions.length * 0.7);
       const points = passed ? 10 : 0;
@@ -371,6 +377,12 @@ export async function renderPhaseTest(container, phaseId, questions, title = nul
         const selected = container.querySelector(`input[name="q${idx}"]:checked`);
         return selected ? parseInt(selected.value) : -1;
       });
+      
+      // Validate all questions answered
+      if (answers.includes(-1)) {
+        alert('Please answer all questions before submitting.');
+        return;
+      }
       
       const score = answers.filter((a, idx) => a === questions[idx].correct).length;
       const passed = score >= Math.ceil(questions.length * passThreshold);
