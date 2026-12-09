@@ -1,106 +1,106 @@
 {
   "phase": 12,
-  "title": "Phase 12 Test: Quantum Information Theory",
+  "title": "Phase 12 Test: Hardware",
   "passingScore": 8,
   "questions": [
     {
-      "question": "What does the no-cloning theorem state?",
+      "question": "What is a transmon qubit?",
       "options": [
-        "You cannot create an identical copy of an arbitrary unknown quantum state",
-        "Qubits cannot be measured",
-        "Entanglement is impossible"
+        "A superconducting qubit (Josephson junction + capacitor, anharmonic oscillator)",
+        "An ion trap qubit",
+        "A topological qubit"
       ],
       "correct": 0,
-      "explanation": "No-cloning: you cannot build a unitary U that copies an arbitrary unknown state (U|ψ⟩|0⟩ = |ψ⟩|ψ⟩). Proof: linearity + unitarity forbid it. This is why quantum teleportation destroys the original state."
+      "explanation": "Transmon: superconducting qubit. Josephson junction (nonlinear inductor) + capacitor = anharmonic oscillator. Frequencies: ω₀₁ ≈ 5 GHz, ω₁₂ ≈ 4.7 GHz (anharmonicity prevents leakage to |2⟩)."
     },
     {
-      "question": "What is quantum teleportation?",
+      "question": "What is the typical T₁ time for superconducting qubits (2024)?",
       "options": [
-        "Send a qubit state using entanglement + 2 classical bits (the qubit never physically travels)",
-        "Faster-than-light communication",
-        "Measuring a qubit"
+        "1 μs",
+        "100 μs",
+        "10 seconds"
+      ],
+      "correct": 1,
+      "explanation": "T₁ ≈ 100 μs for state-of-the-art superconducting qubits (IBM Heron, Google Willow). This is amplitude damping (|1⟩ → |0⟩). T₂ ≈ 50–100 μs (phase damping)."
+    },
+    {
+      "question": "What is the native two-qubit gate for ion traps?",
+      "options": [
+        "CNOT",
+        "XX(θ) = exp(-iθ XX/2) (Mølmer-Sørensen gate)",
+        "CZ"
+      ],
+      "correct": 1,
+      "explanation": "Ion traps use XX(θ) = exp(-iθ XX/2), the Mølmer-Sørensen gate. It couples two ions via shared motional modes (all-to-all connectivity). Gate time: ~100 μs."
+    },
+    {
+      "question": "What is the main advantage of ion traps over superconducting qubits?",
+      "options": [
+        "Faster gates (200 ns vs 100 μs)",
+        "All-to-all connectivity (zero SWAPs) and long T₂ (seconds)",
+        "Cheaper fabrication"
+      ],
+      "correct": 1,
+      "explanation": "Ion traps: all-to-all connectivity (any ion pair can interact via motional modes, zero SWAPs) and T₂ ≈ seconds (1000× longer than superconducting). Trade-off: 500× slower gates."
+    },
+    {
+      "question": "Roughly what two-qubit gate fidelity do IBM Heron processors reach?",
+      "options": [
+        "About 90%",
+        "About 99.5% (roughly 0.3% to 0.6% error, depending on the device)",
+        "About 99.999%"
+      ],
+      "correct": 1,
+      "explanation": "Heron two-qubit gates typically have 0.3% to 0.6% error, so about 99.4% to 99.7% fidelity. IBM publishes live per-device numbers. The best trapped-ion systems reach about 99.9%."
+    },
+    {
+      "question": "How do you read out a superconducting qubit?",
+      "options": [
+        "Dispersive readout (readout pulse shifts resonator frequency, measure transmitted signal)",
+        "Measure fluorescence",
+        "Direct voltage measurement"
       ],
       "correct": 0,
-      "explanation": "Teleportation: Alice and Bob share entanglement (Bell pair). Alice performs a Bell measurement on her qubit + her half of the pair. She sends 2 classical bits to Bob. Bob applies X/Z corrections. His qubit is now in Alice's original state."
+      "explanation": "Dispersive readout: qubit's state (|0⟩ or |1⟩) shifts the resonator frequency. Send a readout pulse at the resonator frequency, measure the transmitted signal (phase shift tells you the state)."
     },
     {
-      "question": "What is superdense coding?",
+      "question": "What causes T₁ decay?",
       "options": [
-        "Send 2 classical bits using 1 qubit (via shared entanglement)",
-        "Send 1 classical bit using 1 qubit",
-        "Compress data"
+        "Amplitude damping (|1⟩ → |0⟩, energy loss to environment)",
+        "Phase damping (|+⟩ → |0⟩, no energy loss)",
+        "Measurement errors"
       ],
       "correct": 0,
-      "explanation": "Superdense coding: Alice and Bob share entanglement. Alice encodes 2 classical bits (00, 01, 10, 11) by applying I, X, Z, or XZ to her qubit. She sends her qubit to Bob. Bob measures both qubits in Bell basis → 2 bits from 1 qubit."
+      "explanation": "T₁: amplitude damping (energy relaxation, |1⟩ → |0⟩). The qubit loses energy to the environment (phonons, photons). T₂: phase damping (dephasing, loses coherence but not energy)."
     },
     {
-      "question": "What is the CHSH inequality?",
+      "question": "What is a dilution refrigerator for?",
       "options": [
-        "|S| ≤ 2 for local hidden variables; quantum mechanics can reach |S| = 2√2 (Tsirelson bound)",
-        "A gate decomposition",
-        "A measurement technique"
+        "Cooling superconducting qubits to 10 mK (reduces thermal noise)",
+        "Cooling ion traps",
+        "Cooling room-temperature qubits"
       ],
       "correct": 0,
-      "explanation": "CHSH: |S| ≤ 2 for any local hidden-variable model. Quantum mechanics predicts |S| = 2√2 ≈ 2.828 (Tsirelson bound) for maximally entangled states. This proves quantum correlations exceed classical."
+      "explanation": "Dilution fridge: cools superconducting qubits to ~10 mK (mixing chamber). At 10 mK, thermal noise k_B T ≈ 1 μeV << ℏω ≈ 20 μeV (qubit energy). This prevents thermal excitation."
     },
     {
-      "question": "What is entanglement entropy?",
-      "options": [
-        "S = -Tr(ρ_A log ρ_A), measures how entangled subsystem A is with the rest",
-        "The energy of entanglement",
-        "A type of gate"
-      ],
-      "correct": 0,
-      "explanation": "Entanglement entropy: S = -Tr(ρ_A log ρ_A) where ρ_A is the reduced density matrix of subsystem A. For |Φ⁺⟩ (Bell state), S = 1 (maximally entangled). For |0⟩⊗|0⟩, S = 0 (not entangled)."
-    },
-    {
-      "question": "What was Google's quantum advantage claim (2019)?",
-      "options": [
-        "53-qubit Sycamore ran random circuit sampling in 200 seconds (classical: 10,000 years)",
-        "Factored RSA-2048",
-        "Ran Shor's algorithm"
-      ],
-      "correct": 0,
-      "explanation": "Google Sycamore (2019): 53-qubit chip ran random circuit sampling (53-qubit, depth-20 circuit) in 200 seconds. Best classical algorithm (at the time): 10,000 years on Summit supercomputer. This was the first quantum advantage claim."
-    },
-    {
-      "question": "True or false: Quantum teleportation allows faster-than-light communication.",
+      "question": "True or false: Ion traps need dilution refrigerators.",
       "options": [
         "True",
         "False"
       ],
       "correct": 1,
-      "explanation": "False. Alice must send 2 classical bits to Bob (at light speed or slower). Without those bits, Bob can't decode his qubit (it's random). No FTL communication."
+      "explanation": "False. Ions are held in an ultra-high vacuum and laser-cooled (Doppler cooling brings their motion down to about 1 mK). Some systems add modest cryogenics to improve the vacuum, but none need the ~10 mK dilution refrigerators that superconducting qubits do."
     },
     {
-      "question": "What is the difference between classical and quantum correlations?",
+      "question": "What is the main bottleneck for superconducting qubit fidelity?",
       "options": [
-        "Quantum correlations can violate Bell inequalities (stronger than any local hidden-variable model)",
-        "No difference",
-        "Classical correlations are stronger"
+        "Two-qubit gates (~0.5% error, vs ~0.05% for single-qubit gates)",
+        "Single-qubit gates",
+        "Measurement"
       ],
       "correct": 0,
-      "explanation": "Quantum correlations (entanglement) violate Bell inequalities: CHSH |S| = 2√2 (quantum) vs |S| ≤ 2 (classical). This proves quantum correlations are stronger than any local hidden-variable model."
-    },
-    {
-      "question": "What is a Bell state?",
-      "options": [
-        "Maximally entangled two-qubit state (e.g., |Φ⁺⟩ = (|00⟩ + |11⟩)/√2)",
-        "A type of gate",
-        "A measurement technique"
-      ],
-      "correct": 0,
-      "explanation": "Bell states: four maximally entangled two-qubit states: |Φ⁺⟩ = (|00⟩+|11⟩)/√2, |Φ⁻⟩ = (|00⟩-|11⟩)/√2, |Ψ⁺⟩ = (|01⟩+|10⟩)/√2, |Ψ⁻⟩ = (|01⟩-|10⟩)/√2. Used in teleportation, superdense coding."
-    },
-    {
-      "question": "What did IBM's 127-qubit Eagle processor demonstrate?",
-      "options": [
-        "Utility-scale quantum computing (trotterized Ising model, beat classical exact solver)",
-        "Error correction",
-        "Shor's algorithm"
-      ],
-      "correct": 0,
-      "explanation": "IBM Eagle (2022): 127-qubit utility-scale experiment (trotterized Ising model simulation, beat classical exact solver). Not error-corrected (NISQ), but showed quantum systems can tackle classically hard problems."
+      "explanation": "Two-qubit gates (CNOT, ECR) have ~0.5% error (99.5% fidelity). Single-qubit gates: ~0.05% error (99.95%). Measurement: ~1–2% error. Two-qubit gates are the bottleneck."
     }
   ]
 }

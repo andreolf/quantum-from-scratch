@@ -19,12 +19,12 @@ const phases = [
   { id: 7, title: 'Interference and first algorithms', desc: 'Oracles, phase kickback, Deutsch-Jozsa, Bernstein-Vazirani, Simon' },
   { id: 8, title: "Grover's search", desc: 'Unstructured search, inversion about the mean, √N speedup' },
   { id: 9, title: 'QFT, phase estimation and Shor', desc: 'The quantum Fourier transform, factoring, discrete logs' },
-  { id: 10, title: 'Quantum hardware: qubits', desc: 'Superconducting and ion qubits, coherence times, dilution fridges' },
+  { id: 10, title: 'Noise and decoherence', desc: 'T₁ and T₂, density matrices, noise channels, gate and readout errors, error mitigation' },
   { id: 11, title: 'Error correction', desc: 'Surface codes, syndrome measurement, decoders, Google Willow' },
-  { id: 12, title: 'Quantum information', desc: 'No-cloning, teleportation, Bell inequalities, entropy, quantum vs classical' },
+  { id: 12, title: 'Hardware', desc: 'Transmons, dilution fridges, trapped ions, photonics, neutral atoms, reading roadmaps' },
   { id: 13, title: 'The quantum software stack', desc: 'Qiskit, PennyLane, Cirq, Q#, transpilation, simulators' },
-  { id: 14, title: 'Quantum-safe cryptography', desc: "Post-quantum crypto, NIST standards, Shor's threat timeline" },
-  { id: 15, title: 'Capstone', desc: 'Build Grover, final exam, quantum readiness, resources, certificate' },
+  { id: 14, title: 'Quantum and cryptography', desc: "What Shor breaks, what Grover doesn't, harvest now decrypt later, ML-KEM and ML-DSA" },
+  { id: 15, title: 'Capstone', desc: 'Teleportation and Grover builds, a quantum-readiness note, the final test, your certificate' },
 ];
 
 function getLessonTitle(lessonPath) {

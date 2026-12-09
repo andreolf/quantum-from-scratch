@@ -2,9 +2,9 @@ import { store } from '../store.js';
 
 function findNextIncompleteLesson() {
   const completedLessons = store.get('completedLessons') || {};
-  // Check all lessons from p00-l01 to p09-l15
-  for (let phase = 0; phase <= 9; phase++) {
-    const lessonCounts = [7, 11, 15, 14, 12, 12, 13, 10, 11, 15];
+  // Check every lesson in the course, Phase 0 through the Phase 15 capstone
+  const lessonCounts = [7, 11, 15, 14, 12, 12, 13, 10, 11, 15, 10, 12, 14, 15, 18, 6];
+  for (let phase = 0; phase < lessonCounts.length; phase++) {
     for (let lesson = 1; lesson <= lessonCounts[phase]; lesson++) {
       const lessonId = `p${phase.toString().padStart(2, '0')}-l${lesson.toString().padStart(2, '0')}`;
       if (!completedLessons[lessonId]) {
@@ -134,23 +134,70 @@ export function renderRoadmap(container) {
           </div>
         </div>
         
+        <div class="roadmap-step">
+          <div class="roadmap-week">Week 12–13</div>
+          <div class="roadmap-phase">
+            <h3>Phase 10: Noise and Decoherence</h3>
+            <p>10 lessons</p>
+            <p class="roadmap-desc">T₁ and T₂, density matrices, noise channels, gate and readout errors, error mitigation</p>
+            <a href="#/learn/p10-l01" class="btn btn-small" style="margin-top: 0.5rem;">Start Phase 10</a>
+          </div>
+        </div>
+        
+        <div class="roadmap-step">
+          <div class="roadmap-week">Week 14–15</div>
+          <div class="roadmap-phase">
+            <h3>Phase 11: Quantum Error Correction</h3>
+            <p>12 lessons</p>
+            <p class="roadmap-desc">Repetition codes, stabilisers, the surface code, thresholds, decoding</p>
+            <a href="#/learn/p11-l01" class="btn btn-small" style="margin-top: 0.5rem;">Start Phase 11</a>
+          </div>
+        </div>
+        
+        <div class="roadmap-step">
+          <div class="roadmap-week">Week 16–17</div>
+          <div class="roadmap-phase">
+            <h3>Phase 12: Hardware</h3>
+            <p>14 lessons</p>
+            <p class="roadmap-desc">Transmons, dilution fridges, trapped ions, photonics, neutral atoms, reading hardware roadmaps</p>
+            <a href="#/learn/p12-l01" class="btn btn-small" style="margin-top: 0.5rem;">Start Phase 12</a>
+          </div>
+        </div>
+        
+        <div class="roadmap-step">
+          <div class="roadmap-week">Week 18–19</div>
+          <div class="roadmap-phase">
+            <h3>Phase 13: Quantum Software</h3>
+            <p>15 lessons</p>
+            <p class="roadmap-desc">Qiskit, Cirq, PennyLane, Q#, CUDA-Q, transpilation, VQE and QAOA, real hardware runs</p>
+            <a href="#/learn/p13-l01" class="btn btn-small" style="margin-top: 0.5rem;">Start Phase 13</a>
+          </div>
+        </div>
+        
+        <div class="roadmap-step">
+          <div class="roadmap-week">Week 20–22</div>
+          <div class="roadmap-phase">
+            <h3>Phase 14: Quantum and Cryptography</h3>
+            <p>18 lessons</p>
+            <p class="roadmap-desc">RSA and ECC under Shor, Grover and keys, post-quantum cryptography, migration</p>
+            <a href="#/learn/p14-l01" class="btn btn-small" style="margin-top: 0.5rem;">Start Phase 14</a>
+          </div>
+        </div>
+        
+        <div class="roadmap-step">
+          <div class="roadmap-week">Week 23–24</div>
+          <div class="roadmap-phase">
+            <h3>Phase 15: Capstone</h3>
+            <p>6 lessons</p>
+            <p class="roadmap-desc">Teleportation and Grover builds, a quantum-readiness note, your certificate</p>
+            <a href="#/learn/p15-l01" class="btn btn-small" style="margin-top: 0.5rem;">Start Phase 15</a>
+          </div>
+        </div>
+        
         <div class="roadmap-milestone">
           <strong>🎓 Certificate Unlocked</strong>
           <p>Complete all 195 lessons and pass all 16 phase tests</p>
         </div>
-      </div>
-      
-      <div class="roadmap-release2">
-        <h2>Release 2 (Coming Later)</h2>
-        <p>Phases 10–15 will cover:</p>
-        <ul>
-          <li><strong>Phase 10:</strong> Noise and decoherence (10 lessons)</li>
-          <li><strong>Phase 11:</strong> Quantum error correction (12 lessons)</li>
-          <li><strong>Phase 12:</strong> Hardware (14 lessons)</li>
-          <li><strong>Phase 13:</strong> Quantum software (15 lessons)</li>
-          <li><strong>Phase 14:</strong> Quantum and cryptography (18 lessons)</li>
-          <li><strong>Phase 15:</strong> Capstone (6 lessons)</li>
-        </ul>
       </div>
     </div>
   `;

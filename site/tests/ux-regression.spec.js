@@ -500,14 +500,15 @@ test.describe('UX Regression Tests - Document Title and Focus', () => {
 test.describe('UX Regression Tests - Roadmap Links', () => {
   test.use({ viewport: { width: 390, height: 844 }, hasTouch: true });
   
-  test('roadmap has 10 start phase links', async ({ page }) => {
+  test('roadmap has a start link for all 16 phases', async ({ page }) => {
     await page.goto('#/roadmap');
     await page.waitForLoadState('networkidle');
     await page.waitForTimeout(1000);
     
     // Count "Start Phase N" links
     const startLinks = await page.locator('a.btn-small:has-text("Start Phase")').count();
-    expect(startLinks).toBe(10);
+    expect(startLinks).toBe(16);
+    await expect(page.locator('a.btn-small[href="#/learn/p15-l01"]')).toBeVisible();
     
     // Also check for main CTA
     const mainCTA = page.locator('a.btn-primary:has-text("Start Phase 0"), a.btn-primary:has-text("Continue Learning")');
