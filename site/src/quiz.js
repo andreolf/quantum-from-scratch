@@ -162,6 +162,9 @@ export function renderQuiz(container, questions, lessonId) {
           const totalPts = store.get('totalPoints') || 0;
           railProgress.textContent = `Total: ${totalPts} points`;
         }
+        
+        // Dispatch event so lesson view can re-render if this completed a phase
+        window.dispatchEvent(new CustomEvent('lessonCompleted', { detail: { lessonId } }));
       }
       
       renderQuiz(container, questions, lessonId);

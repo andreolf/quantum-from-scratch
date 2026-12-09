@@ -398,6 +398,31 @@ export async function renderLesson(lessonId, container) {
       }, { signal: lessonAbortController.signal });
     });
     
+    // Listen for lesson completion events (from quiz) to update phase-complete box
+    const handleLessonCompleted = (e) => {
+      if (e.detail.lessonId === lessonId) {
+        // Check if this completed a phase and update the phase-complete box
+        if (phaseLastLessons[lessonId] !== undefined) {
+          const phaseNum = phaseLastLessons[lessonId];
+          const phaseIdStr = `p${phaseNum.toString().padStart(2, '0')}`;
+          const completedLessons = store.get('completedLessons') || {};
+          const phaseLessonsCompleted = Object.keys(completedLessons).filter(id => 
+            id.startsWith(phaseIdStr + '-')
+          ).length;
+          const phaseLessonCounts = [7, 11, 15, 14, 12, 12, 13, 10, 11, 15, 10, 12, 14, 15, 18, 6];
+          const allPhaseComplete = phaseLessonsCompleted === phaseLessonCounts[phaseNum];
+          
+          // Find and update the existing phase test button
+          const existingButton = container.querySelector('[style*="EEFF41"]');
+          if (existingButton && allPhaseComplete) {
+            existingButton.querySelector('h3').textContent = `Phase ${phaseNum} Complete!`;
+            existingButton.querySelector('p').textContent = 'Test your knowledge with 10 questions.';
+          }
+        }
+      }
+    };
+    window.addEventListener('lessonCompleted', handleLessonCompleted, { signal: lessonAbortController.signal });
+    
     renderMath(container);
   } catch (e) {
     console.error('Error rendering lesson:', e);
