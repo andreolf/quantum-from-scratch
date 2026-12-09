@@ -9,17 +9,44 @@ const __dirname = path.dirname(__filename);
 
 // Citation patterns
 const ARXIV_PATTERN = /arXiv:(\d{4}\.\d{4,5}|[a-z\-]+\/\d{7})/gi;
-const DOI_PATTERN = /doi:(10\.\d{4,}\/[^\s\)]+)/gi;
+// DOI pattern: handle parentheses by balancing them
+const DOI_PATTERN = /doi:(10\.\d{4,}\/[^\s\]]+?)(?=\s|$|\])/gi;
 const TITLE_PATTERN = /"([^"]+)"/g;
 
 let matched = 0;
 let mismatched = 0;
 let unchecked = 0;
 let errors = 0;
+const citationMap = new Map(); // Map ID to file:line
+
+async function sleep(ms) {
+  return new Promise(resolve => setTimeout(resolve, ms));
+}
+
+async function fetchWithRetry(url, maxRetries = 5, baseDelay = 3000) {
+  for (let attempt = 1; attempt <= maxRetries; attempt++) {
+    try {
+      const response = await fetch(url);
+      // Retry on 429, 500, 503
+      if ((response.status === 429 || response.status === 500 || response.status === 503) && attempt < maxRetries) {
+        const delay = baseDelay * Math.pow(2, attempt - 1); // Exponential backoff
+        console.log(`  [RETRY ${attempt}/${maxRetries}] HTTP ${response.status}, waiting ${delay}ms...`);
+        await sleep(delay);
+        continue;
+      }
+      return response;
+    } catch (err) {
+      if (attempt === maxRetries) throw err;
+      const delay = baseDelay * Math.pow(2, attempt - 1);
+      console.log(`  [RETRY ${attempt}/${maxRetries}] Error: ${err.message}, waiting ${delay}ms...`);
+      await sleep(delay);
+    }
+  }
+}
 
 async function checkArxiv(arxivId, context) {
   try {
-    const response = await fetch(`https://export.arxiv.org/api/query?id_list=${arxivId}`);
+    const response = await fetchWithRetry(`https://export.arxiv.org/api/query?id_list=${arxivId}`);
     const xml = await response.text();
     
     const titleMatch = xml.match(/<title[^>]*>([^<]+)<\/title>/);
@@ -44,7 +71,7 @@ async function checkArxiv(arxivId, context) {
 
 async function checkDoi(doi, context) {
   try {
-    const response = await fetch(`https://api.crossref.org/works/${doi}`);
+    const response = await fetchWithRetry(`https://api.crossref.org/works/${doi}`);
     const data = await response.json();
     
     if (!data.message) {
@@ -102,6 +129,7 @@ function extractAuthorFromContext(content, index) {
 async function checkFile(filepath) {
   const content = fs.readFileSync(filepath, 'utf-8');
   const filename = path.basename(filepath);
+  const lines = content.split('\n');
   
   console.log(`\nChecking ${filename}...`);
   
@@ -111,15 +139,28 @@ async function checkFile(filepath) {
     const arxivId = match[1];
     const index = match.index;
     
+    // Find line number
+    let lineNum = 1;
+    let charCount = 0;
+    for (let i = 0; i < lines.length; i++) {
+      charCount += lines[i].length + 1; // +1 for newline
+      if (charCount > index) {
+        lineNum = i + 1;
+        break;
+      }
+    }
+    const citationKey = `arXiv:${arxivId}`;
+    citationMap.set(citationKey, `${filename}:${lineNum}`);
+    
     if (!hasNearbyTitle(content, index)) {
-      console.log(`  [UNCHECKED] arXiv:${arxivId} - no quoted title nearby`);
+      console.log(`  [UNCHECKED] ${filename}:${lineNum} arXiv:${arxivId} - no quoted title nearby`);
       unchecked++;
       continue;
     }
     
     const info = await checkArxiv(arxivId, content);
     if (!info) {
-      console.log(`  [ERROR] arXiv:${arxivId} - could not fetch metadata`);
+      console.log(`  [ERROR] ${filename}:${lineNum} arXiv:${arxivId} - could not fetch metadata`);
       errors++;
       continue;
     }
@@ -128,36 +169,61 @@ async function checkFile(filepath) {
     if (contextAuthor && info.firstAuthor) {
       if (info.firstAuthor.toLowerCase().includes(contextAuthor.toLowerCase()) ||
           contextAuthor.toLowerCase().includes(info.firstAuthor.toLowerCase())) {
-        console.log(`  [OK] arXiv:${arxivId} - ${info.firstAuthor}: "${info.title.slice(0, 60)}..."`);
+        console.log(`  [OK] ${filename}:${lineNum} arXiv:${arxivId} - ${info.firstAuthor}: "${info.title.slice(0, 60)}..."`);
         matched++;
       } else {
-        console.log(`  [MISMATCH] arXiv:${arxivId} - context says "${contextAuthor}", paper is by ${info.firstAuthor}`);
+        console.log(`  [MISMATCH] ${filename}:${lineNum} arXiv:${arxivId} - context says "${contextAuthor}", paper is by ${info.firstAuthor}`);
         mismatched++;
       }
     } else {
-      console.log(`  [OK] arXiv:${arxivId} - "${info.title.slice(0, 60)}..."`);
+      console.log(`  [OK] ${filename}:${lineNum} arXiv:${arxivId} - "${info.title.slice(0, 60)}..."`);
       matched++;
     }
     
-    // Rate limiting
-    await new Promise(resolve => setTimeout(resolve, 300));
+    // Rate limiting: 3s delay
+    await sleep(3000);
   }
   
   // Check DOI citations
   const doiMatches = [...content.matchAll(DOI_PATTERN)];
   for (const match of doiMatches) {
-    const doi = match[1];
+    let doi = match[1];
     const index = match.index;
     
+    // Balance parentheses in DOI
+    let openParens = 0;
+    let i = 0;
+    for (; i < doi.length; i++) {
+      if (doi[i] === '(') openParens++;
+      else if (doi[i] === ')') {
+        if (openParens > 0) openParens--;
+        else break; // Unmatched closing paren, truncate here
+      }
+    }
+    doi = doi.slice(0, i);
+    
+    // Find line number
+    let lineNum = 1;
+    let charCount = 0;
+    for (let j = 0; j < lines.length; j++) {
+      charCount += lines[j].length + 1;
+      if (charCount > index) {
+        lineNum = j + 1;
+        break;
+      }
+    }
+    const citationKey = `doi:${doi}`;
+    citationMap.set(citationKey, `${filename}:${lineNum}`);
+    
     if (!hasNearbyTitle(content, index)) {
-      console.log(`  [UNCHECKED] doi:${doi} - no quoted title nearby`);
+      console.log(`  [UNCHECKED] ${filename}:${lineNum} doi:${doi} - no quoted title nearby`);
       unchecked++;
       continue;
     }
     
     const info = await checkDoi(doi, content);
     if (!info) {
-      console.log(`  [ERROR] doi:${doi} - could not fetch metadata`);
+      console.log(`  [ERROR] ${filename}:${lineNum} doi:${doi} - could not fetch metadata`);
       errors++;
       continue;
     }
@@ -166,19 +232,19 @@ async function checkFile(filepath) {
     if (contextAuthor && info.firstAuthor) {
       if (info.firstAuthor.toLowerCase().includes(contextAuthor.toLowerCase()) ||
           contextAuthor.toLowerCase().includes(info.firstAuthor.toLowerCase())) {
-        console.log(`  [OK] doi:${doi} - ${info.firstAuthor}: "${info.title?.slice(0, 60) || 'N/A'}..."`);
+        console.log(`  [OK] ${filename}:${lineNum} doi:${doi} - ${info.firstAuthor}: "${info.title?.slice(0, 60) || 'N/A'}..."`);
         matched++;
       } else {
-        console.log(`  [MISMATCH] doi:${doi} - context says "${contextAuthor}", paper is by ${info.firstAuthor}`);
+        console.log(`  [MISMATCH] ${filename}:${lineNum} doi:${doi} - context says "${contextAuthor}", paper is by ${info.firstAuthor}`);
         mismatched++;
       }
     } else {
-      console.log(`  [OK] doi:${doi} - "${info.title?.slice(0, 60) || 'N/A'}..."`);
+      console.log(`  [OK] ${filename}:${lineNum} doi:${doi} - "${info.title?.slice(0, 60) || 'N/A'}..."`);
       matched++;
     }
     
-    // Rate limiting
-    await new Promise(resolve => setTimeout(resolve, 300));
+    // Rate limiting: 3s delay
+    await sleep(3000);
   }
 }
 
@@ -209,7 +275,15 @@ async function main() {
   console.log(`  Mismatched: ${mismatched}`);
   console.log(`  Unchecked:  ${unchecked}`);
   console.log(`  Errors:     ${errors}`);
+  console.log(`  Total:      ${matched + mismatched + unchecked + errors}`);
   console.log('='.repeat(60));
+  
+  if (errors > 0 || mismatched > 0) {
+    console.log('\n⚠️  Found errors or mismatches. Review above output.');
+    process.exit(1);
+  } else {
+    console.log('\n✅ All checked citations are valid.');
+  }
 }
 
 main().catch(console.error);

@@ -22,8 +22,17 @@ async function generateVerificationCode(name, completed, points) {
 export function canUnlockCertificate() {
   const { completed } = store.getProgress();
   const tests = store.get('phaseTests') || {};
-  const passedTests = Object.values(tests).filter(t => t.passed).length;
-  return completed >= 120 && passedTests >= 10;
+  
+  // Count passed tests: only phases 00-15
+  const phaseTestsPassed = Object.entries(tests)
+    .filter(([id, t]) => id.startsWith('phase-') && t.passed)
+    .length;
+  
+  const totalLessonsRequired = store.data.manifest?.lessons?.length || 195;
+  
+  // Require all lessons + all 16 phase tests (00-15)
+  return completed >= totalLessonsRequired && 
+         phaseTestsPassed >= 16;
 }
 
 export function getCertificate() {
@@ -38,15 +47,21 @@ export function getCertificate() {
 
 export async function generateCertificate(learnerName) {
   const totalPoints = store.get('totalPoints');
-  const code = await generateVerificationCode(learnerName, 120, totalPoints);
+  const { completed } = store.getProgress();
+  const tests = store.get('phaseTests') || {};
+  const phaseTestsPassed = Object.entries(tests)
+    .filter(([id, t]) => id !== 'final-exam' && t.passed)
+    .length;
+  
+  const code = await generateVerificationCode(learnerName, completed, totalPoints);
   const cert = {
     code,
     learnerName,
-    courseName: 'Quantum from Scratch - Part 1',
+    courseName: 'Quantum from Scratch - Complete',
     completedAt: Date.now(),
     totalPoints,
-    lessonsCompleted: 120,
-    phasesPassed: 10
+    lessonsCompleted: completed,
+    phasesPassed: phaseTestsPassed
   };
   
   const certs = store.get('certificates') || [];
@@ -63,33 +78,37 @@ export function verifyCertificate(code) {
 
 function findNextIncompleteLesson() {
   const completedLessons = store.get('completedLessons') || {};
-  // Check all lessons from p00-l01 to p09-l15
-  for (let phase = 0; phase <= 9; phase++) {
-    const lessonCounts = [7, 11, 15, 14, 12, 12, 13, 10, 11, 15];
-    for (let lesson = 1; lesson <= lessonCounts[phase]; lesson++) {
-      const lessonId = `p${phase.toString().padStart(2, '0')}-l${lesson.toString().padStart(2, '0')}`;
-      if (!completedLessons[lessonId]) {
-        return lessonId;
+  const manifest = store.data.manifest;
+  
+  if (manifest?.lessons) {
+    for (const lesson of manifest.lessons) {
+      if (!completedLessons[lesson.id]) {
+        return lesson.id;
       }
     }
   }
+  
   return 'p00-l01'; // Fallback
 }
 
 export async function renderCertificate(container) {
   if (!canUnlockCertificate()) {
     const progress = store.getProgress();
-    const passedTests = Object.values(store.get('phaseTests') || {}).filter(t => t.passed).length;
+    const tests = store.get('phaseTests') || {};
+    const phaseTestsPassed = Object.entries(tests)
+      .filter(([id, t]) => id.startsWith('phase-') && t.passed)
+      .length;
+    const totalLessons = store.data.manifest?.lessons?.length || 195;
     const nextLesson = findNextIncompleteLesson();
     
     container.innerHTML = `
       <div class="wrap page-wrap">
         <h1>Certificate Not Yet Available</h1>
         <div class="cert-locked">
-          <p>Complete all 120 lessons and pass all 10 phase tests to unlock your certificate.</p>
+          <p>Complete all requirements to unlock your certificate:</p>
           <div class="cert-progress">
-            <div>Lessons: ${progress.completed} / 120</div>
-            <div>Phase tests passed: ${passedTests} / 10</div>
+            <div>Lessons: ${progress.completed} / ${totalLessons}</div>
+            <div>Phase tests (00-15): ${phaseTestsPassed} / 16 (80% required)</div>
           </div>
           <div style="margin-top: 2rem; display: flex; gap: 0.5rem; flex-wrap: wrap;">
             <a href="#/progress" class="btn btn-primary">View Your Progress</a>
@@ -150,12 +169,12 @@ export async function renderCertificate(container) {
           <h1>Certificate of Completion</h1>
           <div class="cert-learner">${escapeName(cert.learnerName)}</div>
           <div class="cert-title">Quantum from Scratch</div>
-          <div class="cert-subtitle">Part 1: Phases 0–9</div>
+          <div class="cert-subtitle">Complete Course (Phases 0–15)</div>
           <div class="cert-body">
             <p>This certifies that ${escapeName(cert.learnerName)} has successfully completed:</p>
             <ul>
-              <li>120 lessons across 10 phases</li>
-              <li>10 phase tests (passed with ≥80%)</li>
+              <li>${cert.lessonsCompleted} lessons across 16 phases</li>
+              <li>16 phase tests (passed with ≥80%)</li>
               <li>Earned ${cert.totalPoints} points</li>
             </ul>
             <p class="cert-date">Completed on ${date}</p>

@@ -10,7 +10,7 @@ export async function renderCourse(container) {
   container.innerHTML = `
     <div class="wrap page-wrap">
       <h1>Course</h1>
-      <p class="lede course-intro">All 10 phases and 120 lessons. Tap a phase to expand its lesson list.</p>
+      <p class="lede course-intro">All 16 phases and 195 lessons. Tap a phase to expand its lesson list.</p>
       <div id="course-list"><p class="course-loading" aria-live="polite" aria-atomic="true">Loading course data...</p></div>
     </div>
   `;

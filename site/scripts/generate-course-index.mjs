@@ -19,6 +19,12 @@ const phases = [
   { id: 7, title: 'Interference and first algorithms', desc: 'Oracles, phase kickback, Deutsch-Jozsa, Bernstein-Vazirani, Simon' },
   { id: 8, title: "Grover's search", desc: 'Unstructured search, inversion about the mean, √N speedup' },
   { id: 9, title: 'QFT, phase estimation and Shor', desc: 'The quantum Fourier transform, factoring, discrete logs' },
+  { id: 10, title: 'Noise and decoherence', desc: 'T₁ and T₂, density matrices, noise channels, gate and readout errors, error mitigation' },
+  { id: 11, title: 'Error correction', desc: 'Surface codes, syndrome measurement, decoders, Google Willow' },
+  { id: 12, title: 'Hardware', desc: 'Transmons, dilution fridges, trapped ions, photonics, neutral atoms, reading roadmaps' },
+  { id: 13, title: 'The quantum software stack', desc: 'Qiskit, PennyLane, Cirq, Q#, transpilation, simulators' },
+  { id: 14, title: 'Quantum and cryptography', desc: "What Shor breaks, what Grover doesn't, harvest now decrypt later, ML-KEM and ML-DSA" },
+  { id: 15, title: 'Capstone', desc: 'Teleportation and Grover builds, a quantum-readiness note, the final test, your certificate' },
 ];
 
 function getLessonTitle(lessonPath) {
@@ -40,7 +46,9 @@ const courseIndex = {
   phases: phases.map(phase => {
     const phaseIdStr = String(phase.id).padStart(2, '0');
     const pattern = path.join(lessonsDir, `p${phaseIdStr}-l*.md`);
-    const lessonFiles = globSync(pattern).sort();
+    const allFiles = globSync(pattern).sort();
+    // Filter to only pNN-lMM.md format (ignore backups like p13-l03-old.md)
+    const lessonFiles = allFiles.filter(f => path.basename(f).match(/^p\d{2}-l\d{2}\.md$/));
     
     if (lessonFiles.length === 0) {
       console.error(`ERROR: Phase ${phase.id} has no lessons!`);

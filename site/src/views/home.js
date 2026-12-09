@@ -21,6 +21,24 @@ export function renderHome() {
     updateCourseButton(heroBtn);
   }
   
+  // Set up depth card buttons
+  const currentDepth = store.getDepthLevel();
+  document.querySelectorAll('.depth-card').forEach(card => {
+    const depth = card.getAttribute('data-level');
+    if (depth === currentDepth) {
+      card.classList.add('selected');
+    } else {
+      card.classList.remove('selected');
+    }
+    
+    if (card.dataset.bound) return; // renderHome runs on every visit to #/
+    card.dataset.bound = '1';
+    card.addEventListener('click', () => {
+      store.setDepthLevel(depth);
+      window.location.hash = '#/learn/p00-l01';
+    });
+  });
+  
   // Mount hero Bloch sphere (once)
   const heroCanvas = document.getElementById('hero-canvas');
   if (heroCanvas && !heroBlochMounted) {
@@ -74,8 +92,30 @@ async function renderPhaseList(container) {
   const html = index.phases.map(p => {
     const lessonsCompleted = countCompletedInPhase(p.id);
     const pct = Math.round((lessonsCompleted / p.lessonCount) * 100);
+    const phaseLink = `#/learn/p${String(p.id).padStart(2, '0')}-l01`;
+    // The last phase is the capstone: a full-width card that closes the grid
+    const isCapstone = p.id === index.phases.length - 1;
+    if (isCapstone) {
+      return `
+      <a href="${phaseLink}" class="phase-card phase-card-capstone" data-phase="${p.id}">
+        <div class="capstone-main">
+          <span class="capstone-kicker">Capstone</span>
+          <h3>Phase ${p.id}: ${p.title}</h3>
+          <p class="phase-desc">${p.desc}</p>
+        </div>
+        <div class="capstone-side">
+          <div class="phase-meta">
+            <span>${p.lessonCount} lessons</span>
+            <span>${lessonsCompleted} completed</span>
+          </div>
+          <div class="phase-progress"><div style="width:${pct}%"></div></div>
+          <span class="phase-cta">Start phase ${p.id}</span>
+        </div>
+      </a>
+    `;
+    }
     return `
-      <div class="phase-card" data-phase="${p.id}">
+      <a href="${phaseLink}" class="phase-card" data-phase="${p.id}">
         <h3>Phase ${p.id}: ${p.title}</h3>
         <p class="phase-desc">${p.desc}</p>
         <div class="phase-meta">
@@ -83,8 +123,8 @@ async function renderPhaseList(container) {
           <span>${lessonsCompleted} completed</span>
         </div>
         <div class="phase-progress"><div style="width:${pct}%"></div></div>
-        <a href="#/learn/p${String(p.id).padStart(2, '0')}-l01" class="btn btn-small">Start phase ${p.id}</a>
-      </div>
+        <span class="phase-cta">Start phase ${p.id}</span>
+      </a>
     `;
   }).join('');
   

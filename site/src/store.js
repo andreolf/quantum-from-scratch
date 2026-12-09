@@ -121,7 +121,7 @@ class Store {
   }
   
   getProgress() {
-    const total = 120;
+    const total = 195;
     const completed = Object.keys(this.data.completedLessons).length;
     return { total, completed, percent: Math.round((completed / total) * 100) };
   }

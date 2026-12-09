@@ -1,0 +1,107 @@
+{
+  "phase": 14,
+  "title": "Quantum and Cryptography",
+  "passThreshold": 0.8,
+  "questions": [
+    {
+      "question": "What is the mathematical problem that makes RSA secure classically?",
+      "options": [
+        "Discrete logarithm",
+        "Factoring large integers (finding p and q given N = pq)",
+        "Solving polynomial equations"
+      ],
+      "correct": 1,
+      "explanation": "RSA security relies on the hardness of factoring: given N = pq, finding p and q is hard classically. The best algorithm (GNFS) takes exponential time."
+    },
+    {
+      "question": "How does Shor's algorithm break RSA?",
+      "options": [
+        "It factors N = pq in polynomial time by finding the period of a^x mod N",
+        "It searches all possible keys in parallel",
+        "It uses Grover's algorithm to find the private key"
+      ],
+      "correct": 0,
+      "explanation": "Shor reduces factoring to period finding: find the period r of a^x mod N. Once you know r, you can extract p and q using gcd(a^(r/2) ± 1, N)."
+    },
+    {
+      "question": "How many physical qubits does it take to factor RSA-2048 (2025 estimate)?",
+      "options": [
+        "1,000 qubits (we have them today)",
+        "Under 1 million qubits (Gidney 2025)",
+        "20 million qubits (Gidney & Ekerå 2019)"
+      ],
+      "correct": 1,
+      "explanation": "Gidney (2025): under 1 million physical qubits with surface-code error correction. Down from 20 million (2019). We're ~1,000× short today."
+    },
+    {
+      "question": "What is the quantum security of AES-256?",
+      "options": [
+        "0 bits (completely broken)",
+        "128 bits (Grover reduces it from 256 to 128)",
+        "256 bits (unchanged)"
+      ],
+      "correct": 1,
+      "explanation": "Grover reduces AES-256 from 256-bit to 128-bit security. 128-bit security is still safe (infeasible to break even with quantum computers)."
+    },
+    {
+      "question": "What is 'harvest now, decrypt later' (HNDL)?",
+      "options": [
+        "An attacker decrypts traffic in real time using a quantum computer",
+        "An attacker records encrypted traffic today and decrypts it in 10–30 years when quantum computers exist",
+        "An attacker harvests encryption keys from servers"
+      ],
+      "correct": 1,
+      "explanation": "HNDL: record encrypted traffic today (cheap storage), wait for quantum computers (2035–2050), decrypt with Shor's algorithm. Present-day risk for long-lived secrets."
+    },
+    {
+      "question": "What are the three NIST post-quantum standards (Aug 2024)?",
+      "options": [
+        "RSA-4096, ECDSA-512, AES-512",
+        "ML-KEM (FIPS 203), ML-DSA (FIPS 204), SLH-DSA (FIPS 205)",
+        "X25519, Ed25519, AES-256"
+      ],
+      "correct": 1,
+      "explanation": "NIST standardized ML-KEM (key encapsulation), ML-DSA (signatures, lattice-based), SLH-DSA (signatures, hash-based) in Aug 2024."
+    },
+    {
+      "question": "What is ML-KEM based on?",
+      "options": [
+        "Factoring large integers",
+        "Module-LWE (learning with errors over polynomial rings)",
+        "Discrete logarithms"
+      ],
+      "correct": 1,
+      "explanation": "ML-KEM is based on Module-LWE (a variant of LWE over polynomial rings). Security relies on hard lattice problems (CVP, SVP), believed to be quantum-resistant."
+    },
+    {
+      "question": "What is hybrid key exchange (e.g., X25519MLKEM768)?",
+      "options": [
+        "Using two different encryption algorithms",
+        "Running both X25519 (classical) and ML-KEM-768 (post-quantum), concatenating the shared secrets",
+        "Using ML-KEM-768 only"
+      ],
+      "correct": 1,
+      "explanation": "Hybrid: run both X25519 and ML-KEM-768, concatenate the secrets. An attacker must break both. Protects against classical and quantum attacks during the transition."
+    },
+    {
+      "question": "What do security agencies (NCSC UK, NSA, ANSSI, BSI) recommend for protecting against quantum attacks?",
+      "options": [
+        "Quantum key distribution (QKD)",
+        "Post-quantum cryptography (PQC)",
+        "Longer RSA keys"
+      ],
+      "correct": 1,
+      "explanation": "All major security agencies recommend PQC (ML-KEM, ML-DSA, SLH-DSA). QKD is not recommended for general use due to cost, range limits, and authentication issues."
+    },
+    {
+      "question": "When does NIST recommend disallowing RSA-2048 for new systems?",
+      "options": [
+        "2025 (immediately)",
+        "2035 (deprecate by 2030, disallow new systems by 2035)",
+        "2050 (never)"
+      ],
+      "correct": 1,
+      "explanation": "NIST IR 8547: deprecate RSA-2048 by 2030 (discourage), disallow by 2035 for new systems. Begin migration 2025–2030 to protect against harvest-now-decrypt-later."
+    }
+  ]
+}

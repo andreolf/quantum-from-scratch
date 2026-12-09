@@ -157,10 +157,10 @@ test.describe('UX Regression Tests - Quiz and Test Results Below Sticky', () => 
     });
     await page.waitForTimeout(500);
     
-    // Answer quiz questions (all first option)
-    const options = await page.locator('.quiz-option input[type="radio"]').all();
-    for (let i = 0; i < Math.min(5, options.length); i++) {
-      await options[i].check();
+    // Answer quiz questions (all first option per question)
+    const questionCount = await page.locator('.quiz-question').count();
+    for (let i = 0; i < questionCount; i++) {
+      await page.locator(`input[name="q${i}"]`).first().check();
     }
     
     // Submit
@@ -185,27 +185,44 @@ test.describe('UX Regression Tests - Quiz and Test Results Below Sticky', () => 
     await page.waitForLoadState('networkidle');
     await page.waitForTimeout(1000);
     
-    // Answer questions (all first option)
-    const options = await page.locator('.quiz-option input[type="radio"]').all();
-    for (let i = 0; i < Math.min(10, options.length); i += 4) {
-      if (options[i]) await options[i].check();
+    // Answer questions (all first option per question)
+    const questionCount = await page.locator('.test-question').count();
+    console.log(`Found ${questionCount} test questions`);
+    for (let i = 0; i < questionCount; i++) {
+      await page.locator(`input[name="q${i}"]`).first().check();
     }
+    
+    // Check for validation alert
+    page.on('dialog', async dialog => {
+      console.log('Alert appeared:', dialog.message());
+      await dialog.accept();
+    });
     
     // Submit
     await page.locator('button:has-text("Submit Test")').click();
+    
+    // Wait for result to appear and be scrolled into view
+    const result = page.locator('.test-result');
+    await expect(result).toBeVisible({ timeout: 10000 });
+    
+    // Wait for scroll-into-view animation to complete
     await page.waitForTimeout(1000);
     
-    // Check if result is below sticky depth switcher (if any)
-    const result = page.locator('.test-result');
-    await expect(result).toBeVisible();
-    
-    const stickyBottom = await page.evaluate(() => {
+    // Verify result is in viewport and below any sticky elements
+    const positions = await page.evaluate(() => {
+      const result = document.querySelector('.test-result');
       const sticky = document.querySelector('.depth-switcher');
-      return sticky ? sticky.getBoundingClientRect().bottom : 0;
+      return {
+        resultTop: result ? result.getBoundingClientRect().top : null,
+        stickyBottom: sticky ? sticky.getBoundingClientRect().bottom : 0,
+        viewportHeight: window.innerHeight
+      };
     });
     
-    const resultTop = await result.evaluate(el => el.getBoundingClientRect().top);
-    expect(resultTop).toBeGreaterThanOrEqual(stickyBottom);
+    // Result should be in viewport and below sticky element
+    expect(positions.resultTop).toBeGreaterThanOrEqual(0);
+    expect(positions.resultTop).toBeLessThan(positions.viewportHeight);
+    expect(positions.resultTop).toBeGreaterThanOrEqual(positions.stickyBottom);
   });
 });
 
@@ -429,7 +446,7 @@ test.describe('UX Regression Tests - Depth Switch', () => {
     await page.waitForTimeout(500);
     
     // Switch depth
-    await page.locator('button[data-depth="deeper"]').click();
+    await page.locator('.depth-switcher button[data-depth="deeper"]').click();
     await page.waitForTimeout(1000);
     
     // Lesson body should be near top of viewport
@@ -450,8 +467,9 @@ test.describe('UX Regression Tests - Document Title and Focus', () => {
     let title = await page.title();
     expect(title).toContain('Quantum from Scratch');
     
-    // Navigate to lesson
-    await page.goto('#/learn/p00-l01');
+    // Navigate to lesson in-app (page.goto would be a full load from '/', and focus
+    // intentionally stays put on initial load so "Skip to content" is the first Tab stop)
+    await page.evaluate(() => { location.hash = '#/learn/p00-l01'; });
     await page.waitForLoadState('networkidle');
     await page.waitForTimeout(1000);
     
@@ -482,14 +500,15 @@ test.describe('UX Regression Tests - Document Title and Focus', () => {
 test.describe('UX Regression Tests - Roadmap Links', () => {
   test.use({ viewport: { width: 390, height: 844 }, hasTouch: true });
   
-  test('roadmap has 10 start phase links', async ({ page }) => {
+  test('roadmap has a start link for all 16 phases', async ({ page }) => {
     await page.goto('#/roadmap');
     await page.waitForLoadState('networkidle');
     await page.waitForTimeout(1000);
     
     // Count "Start Phase N" links
     const startLinks = await page.locator('a.btn-small:has-text("Start Phase")').count();
-    expect(startLinks).toBe(10);
+    expect(startLinks).toBe(16);
+    await expect(page.locator('a.btn-small[href="#/learn/p15-l01"]')).toBeVisible();
     
     // Also check for main CTA
     const mainCTA = page.locator('a.btn-primary:has-text("Start Phase 0"), a.btn-primary:has-text("Continue Learning")');
@@ -603,8 +622,11 @@ test.describe('UX Regression Tests - Rail Points Display', () => {
     
     // Answer quiz correctly (correct answers for p01-l02: would need actual answers)
     // For now, just submit to trigger the update
-    const firstOption = page.locator('input[name="q0"]').first();
-    await firstOption.check();
+    const correct = await page.evaluate(async () =>
+      (await (await fetch('lessons/p01-l02.json')).json()).quiz.map(q => q.correct));
+    for (let i = 0; i < correct.length; i++) {
+      await page.locator(`input[name="q${i}"][value="${correct[i]}"]`).check();
+    }
     await page.click('.quiz-submit');
     await page.waitForSelector('.quiz-result');
     
@@ -612,9 +634,9 @@ test.describe('UX Regression Tests - Rail Points Display', () => {
     const updatedRailText = await page.locator('.lesson-progress p:last-child').textContent();
     const headerPoints = await page.locator('#pts-pill').textContent();
     
-    // Both should show the same total
-    expect(updatedRailText).toContain('Total:');
-    expect(updatedRailText).toContain('points');
+    // Both should show the same total (200 seeded + 10 for the pass)
+    expect(updatedRailText).toContain('Total: 210 points');
+    expect(headerPoints).toContain('210');
   });
 });
 

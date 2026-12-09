@@ -1,0 +1,61 @@
+{
+  "title": "Refresher: Diffie-Hellman key exchange",
+  "like5": "Imagine Alice and Bob each pick a **secret color**. They want to agree on a **shared secret color** without revealing their own secrets.\n\n**Diffie-Hellman protocol:**\n1. They agree on a **public color** (yellow).\n2. Alice picks her secret color (blue), mixes it with yellow, and sends the mixture (green) to Bob.\n3. Bob picks his secret color (red), mixes it with yellow, and sends the mixture (orange) to Alice.\n4. Alice adds her secret (blue) to Bob's mixture (orange) → brown.\n5. Bob adds his secret (red) to Alice's mixture (green) → brown.\n\n**Result:** They both have brown (the shared secret). An eavesdropper sees yellow, green, and orange, but can't figure out brown without knowing the secret colors (blue or red). Unmixing paint is hard (like solving the discrete log problem).\n\n**Quantum threat:** A quantum computer can \"unmix\" the paint (solve discrete log in polynomial time) and find Alice's or Bob's secret color.",
+  "standard": "**Diffie-Hellman key exchange** (1976) lets two parties establish a **shared secret** over a public channel without ever transmitting the secret itself. It's the foundation of modern TLS (the ECDHE in `TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256`) and Signal's encrypted messaging.\n\nThis lesson walks through the **discrete logarithm problem** (DLP), how Diffie-Hellman works, and why it's vulnerable to Shor's algorithm.\n\n### The discrete logarithm problem\n\n**Setup:** Fix a prime $p$ and a **generator** $g$ (a number whose powers $g^1, g^2, g^3, \\ldots$ modulo $p$ cycle through (almost) all numbers from 1 to $p-1$).\n\n**Easy direction (exponentiation):** Given $g$, $x$, and $p$, compute $y = g^x \\mod p$. Fast (using repeated squaring): $O(\\log x)$ multiplications.\n\n**Hard direction (discrete log):** Given $g$, $y$, and $p$, find $x$ such that $g^x \\equiv y \\pmod{p}$. Write: $x = \\log_g y$.\n\n**Example:** Let $p = 23$, $g = 5$.\n- Compute $5^6 \\mod 23$: $5^2 = 25 \\equiv 2$, $5^4 \\equiv 4$, $5^6 \\equiv 4 \\times 2 = 8 \\pmod{23}$. Easy.\n- Given $y = 8$, find $x$ such that $5^x \\equiv 8 \\pmod{23}$: Try $x = 1, 2, 3, \\ldots$ until you find $x = 6$. Hard (brute force).\n\nFor large $p$ (e.g., 2048 bits), the best classical algorithm is the **General Number Field Sieve** (same as for factoring RSA). It runs in roughly $\\exp(1.9 \\cdot (\\ln p)^{1/3} (\\ln \\ln p)^{2/3})$ time. For 2048-bit $p$, this is infeasible classically.\n\n### Diffie-Hellman protocol\n\n**Goal:** Alice and Bob want to agree on a shared secret $K$ (which they'll use as an AES key). They've never met and can only communicate over a public channel (everyone can eavesdrop).\n\n**Public parameters:** A large prime $p$ and a generator $g$ (agreed beforehand or sent in the clear).\n\n**Protocol:**\n1. **Alice picks a random secret** $a$ (e.g., a 256-bit random number). Computes $A = g^a \\mod p$. Sends $A$ to Bob (public).\n2. **Bob picks a random secret** $b$. Computes $B = g^b \\mod p$. Sends $B$ to Alice (public).\n3. **Alice computes** $K = B^a \\mod p = (g^b)^a = g^{ab} \\mod p$.\n4. **Bob computes** $K = A^b \\mod p = (g^a)^b = g^{ab} \\mod p$.\n\n**Result:** Alice and Bob now share the secret $K = g^{ab} \\mod p$. They use this as an AES key (or derive one with a KDF like HKDF).\n\n**Why it's secure:** An eavesdropper sees $g$, $p$, $A = g^a$, and $B = g^b$. To compute $K = g^{ab}$, they'd need to know either $a$ or $b$. But recovering $a$ from $A = g^a$ requires solving the discrete log problem (hard classically).\n\n### Toy example\n\nLet $p = 23$, $g = 5$ (toy parameters; real Diffie-Hellman uses 2048-bit primes).\n\n1. **Alice:** Picks $a = 6$. Computes $A = 5^6 \\mod 23 = 8$. Sends $A = 8$ (public).\n2. **Bob:** Picks $b = 15$. Computes $B = 5^{15} \\mod 23 = 19$. Sends $B = 19$ (public).\n3. **Alice:** Computes $K = 19^6 \\mod 23 = 2$.\n4. **Bob:** Computes $K = 8^{15} \\mod 23 = 2$.\n\n**Shared secret:** $K = 2$. ✓\n\n**Eavesdropper (Eve):** Sees $g = 5$, $p = 23$, $A = 8$, $B = 19$. To compute $K$, Eve needs to find $a$ (discrete log of 8 base 5 mod 23) or $b$ (discrete log of 19 base 5 mod 23). With $p = 23$, brute force works (try all $a$ from 1 to 22). With 2048-bit $p$, brute force is impossible.\n\n### Elliptic-curve Diffie-Hellman (ECDH)\n\nModern TLS uses **ECDH** (elliptic-curve Diffie-Hellman) instead of classic DH. The idea is the same, but instead of modular exponentiation ($g^a \\mod p$), you do **point multiplication** on an elliptic curve ($a \\cdot G$, where $G$ is a base point on the curve).\n\n**Advantages:**\n- **Shorter keys:** ECDH with a 256-bit curve (e.g., P-256 or Curve25519) is as secure as classic DH with a 3072-bit prime.\n- **Faster:** Point multiplication on elliptic curves is faster than modular exponentiation with huge primes.\n\n**Curves used in practice:**\n- **P-256** (NIST secp256r1): Used in TLS, SSH, etc. 128-bit security (equivalent to AES-128).\n- **Curve25519** (X25519): Designed by Daniel J. Bernstein. Faster and simpler than P-256. Used in Signal, WireGuard, TLS 1.3.\n- **P-384**, **P-521**: Stronger curves for higher security levels.\n\n**Quantum threat:** Shor's algorithm breaks ECDH just as easily as classic DH (Lesson 14.8 covers the details). The key exchange can be recorded and broken later.\n\n### Ephemeral Diffie-Hellman (perfect forward secrecy)\n\n**Problem with static keys:** If Alice and Bob reuse the same secrets $a$ and $b$ for multiple sessions, an attacker who eventually recovers $a$ or $b$ can decrypt all past sessions.\n\n**Solution: Ephemeral DH (DHE or ECDHE).** Generate fresh random $a$ and $b$ for every session. After the session ends, delete them. Even if the server's long-term private key (used for authentication) is stolen later, past sessions remain secure.\n\n**TLS 1.3:** Requires ECDHE for all cipher suites. No more static RSA key exchange (which lacked forward secrecy).\n\n### Diffie-Hellman groups\n\n**RFC 7919** defines standardized Diffie-Hellman groups (primes and generators) for TLS. Common groups:\n- **ffdhe2048:** 2048-bit prime. Used in TLS 1.3.\n- **ffdhe3072, ffdhe4096:** Stronger groups for high-security environments.\n\n**Security note:** The generator $g$ and prime $p$ must be chosen carefully. A weak prime or small subgroup can leak bits of the secret. NIST and IETF provide safe primes (primes $p$ where $(p-1)/2$ is also prime).\n\n### Why Shor's algorithm breaks Diffie-Hellman\n\nShor's algorithm solves the **discrete logarithm problem** in polynomial time on a quantum computer: given $g$, $y$, and $p$, find $x$ such that $g^x \\equiv y \\pmod{p}$ in $O((\\log p)^3)$ operations.\n\n**Attack:** An eavesdropper records $A = g^a$ and $B = g^b$. Run Shor's algorithm to find $a$ (or $b$). Compute $K = g^{ab}$ and decrypt the session.\n\n**Timeline:** Breaking ECDH with a 256-bit curve requires fewer qubits than breaking RSA-2048 (resource estimate: under 500,000 physical qubits, Roetteler et al. 2017). We're not there yet, but the gap is shrinking.",
+  "deeper": "**Discrete log algorithms (classical):**\n- **Brute force:** Try all $x$ from 1 to $p-1$. Time: $O(p)$ (infeasible for large $p$).\n- **Baby-step giant-step:** Precompute a table of $g^j \\mod p$ for $j = 0, 1, \\ldots, \\sqrt{p}$. Time: $O(\\sqrt{p})$, space: $O(\\sqrt{p})$.\n- **Pollard's rho:** Probabilistic algorithm. Time: $O(\\sqrt{p})$, space: $O(1)$.\n- **Index calculus / General Number Field Sieve:** Subexponential. Time: roughly $\\exp(1.9 \\cdot (\\ln p)^{1/3} (\\ln \\ln p)^{2/3})$. Best classical algorithm for large $p$.\n\nFor a 2048-bit prime, GNFS takes roughly $2^{112}$ operations (infeasible).\n\n**Diffie-Hellman security assumptions:**\n1. **Computational DH (CDH):** Given $g^a$ and $g^b$, it's hard to compute $g^{ab}$ without knowing $a$ or $b$.\n2. **Decisional DH (DDH):** Given $g^a$, $g^b$, and $Z$, it's hard to tell whether $Z = g^{ab}$ or $Z$ is random.\n\nCDH is believed to be as hard as the discrete log problem. DDH is weaker (some groups have efficient DDH solvers but hard discrete log).\n\n**Man-in-the-middle attack:** Diffie-Hellman alone doesn't authenticate the parties. An attacker (Mallory) can intercept Alice's $A$ and Bob's $B$, replace them with her own values, and perform two separate key exchanges (one with Alice, one with Bob). To prevent this, real protocols (TLS, SSH) **authenticate** the exchange using signatures (RSA, ECDSA, or EdDSA).\n\n**TLS 1.3 key schedule:** After ECDHE, TLS derives multiple keys (handshake traffic key, application traffic key) using HKDF (HMAC-based Key Derivation Function, [RFC 5869](https://datatracker.ietf.org/doc/html/rfc5869)). This provides **key separation**: different keys for different purposes (encryption, authentication).\n\n**Further reading:** \n- Diffie & Hellman, \"New directions in cryptography\" ([IEEE Transactions on Information Theory 22(6), 1976](https://doi.org/10.1109/TIT.1976.1055638))\n- RFC 7919, \"Negotiated Finite Field Diffie-Hellman Ephemeral Parameters for Transport Layer Security\" ([RFC 7919](https://datatracker.ietf.org/doc/html/rfc7919))\n- Bernstein, \"Curve25519: new Diffie-Hellman speed records\" ([PKC 2006](https://doi.org/10.1007/11745853_14))\n\n### Try it\n1. Verify the toy Diffie-Hellman example: $p = 23$, $g = 5$, $a = 6$, $b = 15$. Compute $A$, $B$, and $K$ from both sides. (Answers: $A = 8$, $B = 19$, $K = 2$.)\n2. Why is Diffie-Hellman vulnerable to man-in-the-middle attacks? (Answer: No authentication. Mallory can intercept and replace Alice's and Bob's messages.)\n3. What is the advantage of ECDH over classic Diffie-Hellman? (Answer: Shorter keys for the same security level. ECDH-256 is as secure as DH-3072.)",
+  "quiz": [
+    {
+      "question": "What problem does Diffie-Hellman solve?",
+      "options": [
+        "Encrypting large files",
+        "Establishing a shared secret over a public channel without transmitting it",
+        "Factoring large numbers"
+      ],
+      "correct": 1,
+      "explanation": "Diffie-Hellman lets Alice and Bob agree on a shared secret $K$ over a public channel. An eavesdropper sees $g^a$ and $g^b$ but can't compute $g^{ab}$ (discrete log is hard)."
+    },
+    {
+      "question": "What is the discrete logarithm problem?",
+      "options": [
+        "Given $g$ and $y$, find $x$ such that $g^x \\equiv y \\pmod{p}$",
+        "Multiply two primes",
+        "Find the inverse of a number modulo $p$"
+      ],
+      "correct": 0,
+      "explanation": "The discrete log problem: given $g$ and $y = g^x \\mod p$, find $x$. Easy in one direction (compute $g^x$), hard in the other (find $x$ from $g^x$)."
+    },
+    {
+      "question": "What is ephemeral Diffie-Hellman (DHE / ECDHE)?",
+      "options": [
+        "Using the same key for multiple sessions",
+        "Generating fresh random secrets for every session, providing perfect forward secrecy",
+        "Encrypting the key exchange"
+      ],
+      "correct": 1,
+      "explanation": "Ephemeral DH generates fresh secrets $a$ and $b$ for every session and deletes them afterward. Even if the long-term private key is stolen, past sessions remain secure."
+    },
+    {
+      "question": "Why is ECDH preferred over classic Diffie-Hellman today?",
+      "options": [
+        "Shorter keys for the same security (256-bit ECDH ≈ 3072-bit DH)",
+        "ECDH is immune to quantum attacks",
+        "ECDH is easier to implement"
+      ],
+      "correct": 0,
+      "explanation": "ECDH uses shorter keys: a 256-bit elliptic curve is as secure as a 3072-bit classic DH prime. Faster and more efficient. (But still vulnerable to Shor's algorithm.)"
+    },
+    {
+      "question": "How does Shor's algorithm break Diffie-Hellman?",
+      "options": [
+        "It factors the prime $p$",
+        "It solves the discrete log problem in polynomial time (finds $a$ from $g^a$)",
+        "It searches all possible secrets"
+      ],
+      "correct": 1,
+      "explanation": "Shor's algorithm solves discrete log in polynomial time. An attacker can compute $a$ from $A = g^a$ and then compute $K = g^{ab}$, breaking the key exchange."
+    }
+  ],
+  "prev": "p14-l02",
+  "next": "p14-l04",
+  "id": "p14-l03"
+}

@@ -15,6 +15,14 @@ const LAB_REGISTRY = {
   'teleportation-lab': () => import('../labs/teleportation.js').then(m => m.mountTeleportationLab),
   'grover-lab': () => import('../labs/grover.js').then(m => m.mountGroverLab),
   'qft-clock-lab': () => import('../labs/qft-clock.js').then(m => m.mountQFTClockLab),
+  'shor-15-lab': () => import('../labs/shor-15.js').then(m => m.initShorOn15),
+  'decoherence-lab': () => import('../labs/decoherence.js').then(m => m.mountDecoherenceLab),
+  'transpiler-viz-lab': () => import('../labs/transpiler-viz.js').then(m => m.mountTranspilerVizLab),
+  'surface-code-lab': () => import('../labs/surface-code.js').then(m => m.mountSurfaceCodeLab),
+  'dilution-fridge-lab': () => import('../labs/dilution-fridge.js').then(m => m.mountDilutionFridgeLab),
+  'ion-trap-lab': () => import('../labs/ion-trap.js').then(m => m.mountIonTrapLab),
+  'crypto-toy-rsa-ecc-lab': () => import('../labs/crypto-toy-rsa-ecc.js').then(m => m.mountRSAECCLab),
+  'crypto-lattice-lamport-lab': () => import('../labs/crypto-lattice-lamport.js').then(m => m.mountLatticeLamportLab),
   // Add future labs here as needed
 };
 
@@ -107,8 +115,8 @@ function buildLessonRail(lessonId, lesson, container) {
   const phaseNum = phaseMatch ? parseInt(phaseMatch[1]) : 0;
   const lessonNum = phaseMatch ? parseInt(phaseMatch[2]) : 1;
   
-  // Phase lesson counts (from course-index.json)
-  const phaseLessonCounts = [7, 11, 15, 14, 12, 12, 13, 10, 11, 15];
+  // Phase lesson counts (from course structure)
+  const phaseLessonCounts = [7, 11, 15, 14, 12, 12, 13, 10, 11, 15, 10, 12, 14, 15, 18, 6];
   const totalInPhase = phaseLessonCounts[phaseNum] || 10;
   const points = store.get('totalPoints') || 0;
   
@@ -143,7 +151,7 @@ function buildLessonRail(lessonId, lesson, container) {
       <h3>Key terms</h3>
       <ul>
         ${lesson.keyTerms.map(term => `
-          <li><a href="#/glossary/${term.toLowerCase().replace(/\s+/g, '-')}">${term}</a></li>
+          <li>${term}</li>
         `).join('')}
       </ul>
     </div>
@@ -244,7 +252,9 @@ export async function renderLesson(lessonId, container) {
     container.setAttribute('aria-busy', 'true');
     
     const depthLevel = store.getDepthLevel();
-    const content = lesson[depthLevel] || lesson.standard;
+    let content = lesson[depthLevel] || lesson.standard;
+    
+    // No lab extraction/injection needed here - labs are already in the JSON from build-lessons.mjs
     
     const html = `
       <article class="lesson">
@@ -298,7 +308,14 @@ export async function renderLesson(lessonId, container) {
     
     // Mount labs if present (data-driven from LAB_REGISTRY, code-split)
     Object.entries(LAB_REGISTRY).forEach(async ([divId, importFn]) => {
-      const labDiv = container.querySelector(`#${divId}`);
+      const labDivs = container.querySelectorAll(`#${divId}`);
+      
+      // Assert: exactly one instance per lab
+      if (labDivs.length > 1) {
+        console.error(`Lab ${divId} appears ${labDivs.length} times in the DOM (should be exactly 1)`);
+      }
+      
+      const labDiv = labDivs[0];
       if (labDiv) {
         try {
           // Show loading state
@@ -331,10 +348,11 @@ export async function renderLesson(lessonId, container) {
     // Add phase test button for last lesson of each phase
     const phaseLastLessons = {
       'p00-l07': 0, 'p01-l11': 1, 'p02-l15': 2, 'p03-l14': 3, 'p04-l12': 4,
-      'p05-l12': 5, 'p06-l13': 6, 'p07-l10': 7, 'p08-l11': 8, 'p09-l15': 9
+      'p05-l12': 5, 'p06-l13': 6, 'p07-l10': 7, 'p08-l11': 8, 'p09-l15': 9,
+      'p10-l10': 10, 'p11-l12': 11, 'p12-l14': 12, 'p13-l15': 13, 'p14-l18': 14, 'p15-l06': 15
     };
     
-    const phaseLessonCounts = [7, 11, 15, 14, 12, 12, 13, 10, 11, 15];
+    const phaseLessonCounts = [7, 11, 15, 14, 12, 12, 13, 10, 11, 15, 10, 12, 14, 15, 18, 6];
     
     if (phaseLastLessons[lessonId] !== undefined) {
       const phaseNum = phaseLastLessons[lessonId];
@@ -349,10 +367,12 @@ export async function renderLesson(lessonId, container) {
       
       const navContainer = container.querySelector('.lesson-nav');
       const testButton = document.createElement('div');
+      testButton.className = 'phase-complete-box';
+      testButton.dataset.phaseNum = phaseNum;
       testButton.style.cssText = 'margin-top: 2rem; padding: 1rem; background: #222; border: 2px solid #EEFF41; border-radius: 8px; text-align: center; max-width: 100%; box-sizing: border-box;';
       testButton.innerHTML = `
-        <h3 style="margin: 0 0 0.5rem 0; color: #EEFF41; font-size: 1.1rem;">${allPhaseComplete ? `Phase ${phaseNum} Complete!` : `Ready for the Phase ${phaseNum} test?`}</h3>
-        <p style="margin: 0 0 1rem 0; opacity: 0.9; font-size: 0.9rem;">${allPhaseComplete ? 'Test your knowledge with 10 questions.' : 'You can take the test anytime. Pass with 80% or better.'}</p>
+        <h3 class="phase-complete-title" style="margin: 0 0 0.5rem 0; color: #EEFF41; font-size: 1.1rem;">${allPhaseComplete ? `Phase ${phaseNum} Complete!` : `Ready for the Phase ${phaseNum} test?`}</h3>
+        <p class="phase-complete-desc" style="margin: 0 0 1rem 0; opacity: 0.9; font-size: 0.9rem;">${allPhaseComplete ? 'Test your knowledge with 10 questions.' : 'You can take the test anytime. Pass with 80% or better.'}</p>
         <a href="#/test/p${phaseNum.toString().padStart(2, '0')}" class="btn btn-primary" style="display: inline-block; max-width: 100%; word-wrap: break-word;">Take Phase ${phaseNum} Test</a>
       `;
       navContainer.parentElement.insertBefore(testButton, navContainer);
@@ -379,6 +399,37 @@ export async function renderLesson(lessonId, container) {
         });
       }, { signal: lessonAbortController.signal });
     });
+    
+    // Listen for lesson completion events (from quiz) to update phase-complete box
+    const handleLessonCompleted = (e) => {
+      if (e.detail.lessonId === lessonId) {
+        // Check if this completed a phase and update the phase-complete box
+        if (phaseLastLessons[lessonId] !== undefined) {
+          const phaseNum = phaseLastLessons[lessonId];
+          const phaseIdStr = `p${phaseNum.toString().padStart(2, '0')}`;
+          const completedLessons = store.get('completedLessons') || {};
+          const phaseLessonsCompleted = Object.keys(completedLessons).filter(id => 
+            id.startsWith(phaseIdStr + '-')
+          ).length;
+          const phaseLessonCounts = [7, 11, 15, 14, 12, 12, 13, 10, 11, 15, 10, 12, 14, 15, 18, 6];
+          const allPhaseComplete = phaseLessonsCompleted === phaseLessonCounts[phaseNum];
+          
+          // Find and update the existing phase test button
+          const existingButton = container.querySelector('.phase-complete-box');
+          if (existingButton && allPhaseComplete) {
+            const titleEl = existingButton.querySelector('.phase-complete-title');
+            const descEl = existingButton.querySelector('.phase-complete-desc');
+            if (titleEl) {
+              titleEl.textContent = `Phase ${phaseNum} Complete!`;
+            }
+            if (descEl) {
+              descEl.textContent = 'Test your knowledge with 10 questions.';
+            }
+          }
+        }
+      }
+    };
+    window.addEventListener('lessonCompleted', handleLessonCompleted, { signal: lessonAbortController.signal });
     
     renderMath(container);
   } catch (e) {

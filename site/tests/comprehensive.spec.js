@@ -62,11 +62,14 @@ test.describe('Circuit lab L03 (p05-l11)', () => {
     await page.waitForTimeout(3000);
     
     // Set to 2 qubits
-    await page.click('button:has-text("2 qubits")');
+    // Scope to the lab: the hidden home view's depth-card <button>s also contain "h"
+    // (has-text is a case-insensitive substring match), so a page-wide selector picks them.
+    const lab = page.locator('#circuit-builder-lab');
+    await lab.getByRole('button', { name: '2 qubits', exact: true }).click();
     await page.waitForTimeout(500);
     
     // Place H on q0 by clicking H button, then clicking canvas near q0 wire
-    await page.click('button:has-text("H")');
+    await lab.getByRole('button', { name: 'H', exact: true }).click();
     await page.waitForTimeout(300);
     
     // Click on the canvas - circuit builder should place gate on q0
@@ -75,13 +78,13 @@ test.describe('Circuit lab L03 (p05-l11)', () => {
     await page.waitForTimeout(300);
     
     // Place CNOT
-    await page.click('button:has-text("CNOT")');
+    await lab.getByRole('button', { name: 'CNOT', exact: true }).click();
     await page.waitForTimeout(300);
     await canvas.click({ position: { x: 230, y: 50 } });
     await page.waitForTimeout(500);
     
     // Run circuit
-    await page.click('button:has-text("Run")');
+    await lab.getByRole('button', { name: /^Run/ }).click();
     await page.waitForTimeout(1500);
     
     // Check state amplitudes show |00⟩ and |11⟩
@@ -216,7 +219,8 @@ test.describe('Mobile 360px - no overflow', () => {
   test('documentElement.scrollWidth <= 360 (sample lessons)', async ({ page }) => {
     test.setTimeout(120000);
     
-    const sampleLessons = ['p01-l01', 'p03-l05', 'p05-l07', 'p07-l04', 'p09-l10'];
+    // p10-l08/p13-l03/p13-l15: long bare-URL links; p14-l16: long token in the h1
+    const sampleLessons = ['p01-l01', 'p03-l05', 'p05-l07', 'p07-l04', 'p09-l10', 'p10-l08', 'p13-l03', 'p13-l15', 'p14-l16'];
     
     for (const lessonId of sampleLessons) {
       await page.goto(`#/learn/${lessonId}`);
@@ -239,17 +243,21 @@ test.describe('Mobile 360px - no overflow', () => {
 });
 
 test.describe('Phase tests', () => {
-  test('Submit, fail, retake, check shuffle', async ({ page }) => {
+  test('Submit, fail, retake, check shuffle (deterministic)', async ({ page }) => {
     test.setTimeout(45000);
     
     await page.goto(`#/test/p00`);
     await page.waitForLoadState('networkidle');
     await page.waitForTimeout(1500);
     
-    // Record first question's option order
-    const firstOptionsBefore = await page.locator('input[name="q0"]').evaluateAll(inputs => 
-      inputs.map(inp => inp.value)
-    );
+    // Record all questions' option orders
+    const optionOrdersBefore = [];
+    for (let i = 0; i < 10; i++) {
+      const options = await page.locator(`input[name="q${i}"]`).evaluateAll(inputs => 
+        inputs.map(inp => inp.value)
+      );
+      optionOrdersBefore.push(options);
+    }
     
     // Answer all wrong (last option for each)
     for (let i = 0; i < 10; i++) {
@@ -272,12 +280,35 @@ test.describe('Phase tests', () => {
     const submitBtn = page.locator('button.test-submit');
     await expect(submitBtn).toBeVisible();
     
-    // Check options are shuffled
-    const firstOptionsAfter = await page.locator('input[name="q0"]').evaluateAll(inputs => 
-      inputs.map(inp => inp.value)
-    );
+    // Record all questions' option orders after retake
+    const optionOrdersAfter = [];
+    for (let i = 0; i < 10; i++) {
+      const options = await page.locator(`input[name="q${i}"]`).evaluateAll(inputs => 
+        inputs.map(inp => inp.value)
+      );
+      optionOrdersAfter.push(options);
+    }
     
-    expect(firstOptionsBefore.join(',')).not.toBe(firstOptionsAfter.join(','));
+    // Check that options are shuffled (verify multiset property: same elements, different order for at least one question)
+    // This is deterministic because if shuffling works, at least one question must have a different order
+    let hasShuffledQuestion = false;
+    for (let i = 0; i < 10; i++) {
+      const before = optionOrdersBefore[i];
+      const after = optionOrdersAfter[i];
+      
+      // Check multiset equality (same elements)
+      const beforeSorted = [...before].sort();
+      const afterSorted = [...after].sort();
+      expect(beforeSorted).toEqual(afterSorted);
+      
+      // Check if order differs
+      if (before.join(',') !== after.join(',')) {
+        hasShuffledQuestion = true;
+      }
+    }
+    
+    // At least one question should have shuffled options
+    expect(hasShuffledQuestion).toBe(true);
   });
 });
 
@@ -332,7 +363,7 @@ test.describe('All labs render at 360px', () => {
 });
 
 test.describe('Course page (#/course)', () => {
-  test('Shows all 10 phases and 120 lesson links with correct titles', async ({ page }) => {
+  test('Shows all phases and lesson links with correct titles', async ({ page }) => {
     let requestCount = 0;
     page.on('request', request => {
       const url = request.url();
@@ -345,9 +376,15 @@ test.describe('Course page (#/course)', () => {
     await page.waitForLoadState('networkidle');
     await page.waitForTimeout(1000);
     
-    // Check for 10 phases
+    // Load course index to get expected counts
+    const indexResponse = await page.request.get('/quantum-from-scratch/course-index.json');
+    const courseIndex = await indexResponse.json();
+    const expectedPhases = courseIndex.phases.length;
+    const expectedLessons = courseIndex.phases.reduce((sum, p) => sum + p.lessonCount, 0);
+    
+    // Check for expected phases
     const phases = page.locator('.course-phase');
-    await expect(phases).toHaveCount(10);
+    await expect(phases).toHaveCount(expectedPhases);
     
     // Expand all phases to see lessons
     const toggleButtons = page.locator('.course-phase-header');
@@ -357,9 +394,9 @@ test.describe('Course page (#/course)', () => {
       await page.waitForTimeout(100);
     }
     
-    // Check for 120 lesson links
+    // Check for expected lesson links
     const lessonLinks = page.locator('.course-lesson a');
-    await expect(lessonLinks).toHaveCount(120);
+    await expect(lessonLinks).toHaveCount(expectedLessons);
     
     // Verify all lesson links resolve
     for (let i = 0; i < 120; i++) {
@@ -369,13 +406,10 @@ test.describe('Course page (#/course)', () => {
     
     // Check that phase test links exist
     const testLinks = page.locator('a[href^="#/test/p"]');
-    await expect(testLinks).toHaveCount(10);
+    await expect(testLinks).toHaveCount(expectedPhases);
     
-    // Verify ALL 120 lesson titles match the JSON files
-    const courseIndex = await page.evaluate(async () => {
-      const response = await fetch('course-index.json');
-      return await response.json();
-    });
+    // Verify lesson titles match the JSON files
+    // (courseIndex already loaded above)
     
     for (const phase of courseIndex.phases) {
       for (const lesson of phase.lessons) {

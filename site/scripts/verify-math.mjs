@@ -316,6 +316,123 @@ test(
   `Phase k=1: ${(phase1Norm / Math.PI).toFixed(4)}π (3π ≡ π mod 2π)`
 );
 
+// R2 Checks
+console.log('\n===== Release 2 Checks =====');
+
+// R2 Check 1: Shor-15 period finding (from p09-l11)
+// Really compute the period by modular exponentiation
+console.log('Testing: Shor N=15, a=7 period finding');
+const N_shor = 15;
+const a_shor = 7;
+
+function gcd(a, b) {
+  a = Math.abs(Math.round(a));
+  b = Math.abs(Math.round(b));
+  while (b) {
+    [a, b] = [b, a % b];
+  }
+  return a;
+}
+
+// Find period by modular exponentiation
+function findPeriod(a, N) {
+  let val = a;
+  for (let r = 1; r <= N; r++) {
+    if (val === 1) return r;
+    val = (val * a) % N;
+  }
+  return -1; // No period found
+}
+
+const period_shor = findPeriod(a_shor, N_shor);
+const factor1 = gcd(Math.pow(a_shor, period_shor/2) - 1, N_shor);
+const factor2 = gcd(Math.pow(a_shor, period_shor/2) + 1, N_shor);
+test(
+  'Shor N=15, a=7: period=4 (computed), factors 3×5',
+  period_shor === 4 && factor1 === 3 && factor2 === 5 && factor1 * factor2 === N_shor,
+  `Computed: 7^1=${7%N_shor}, 7^2=${49%N_shor}, 7^3=${343%N_shor}, 7^4=${2401%N_shor}\n  period=${period_shor}, gcd(7^2-1,15)=${factor1}, gcd(7^2+1,15)=${factor2}\n  factors=${factor1}×${factor2}=15`
+);
+
+// R2 Check 2: Surface code with Willow suppression factor (from p11-l11)
+// Willow reports Λ ≈ 2.14 (suppression per +2 distance) and ε_7 ≈ 0.143% per cycle
+// Check: ε_d / ε_{d+2} ≈ Λ, so ε_5 ≈ ε_7 * Λ, ε_3 ≈ ε_5 * Λ
+console.log('\nTesting: Surface code Willow suppression Λ ≈ 2.14');
+const eps_7 = 0.00143; // 0.143% per cycle at d=7 (from p11-l11)
+const Lambda = 2.14; // Suppression factor per +2 distance (from p11-l11)
+
+// Compute ε_5 and ε_3 from ε_7 and Λ
+const eps_5_computed = eps_7 * Lambda; // ε_5 ≈ ε_7 * Λ
+const eps_3_computed = eps_5_computed * Lambda; // ε_3 ≈ ε_5 * Λ
+
+test(
+  'Willow Λ ≈ 2.14: suppression per +2 distance',
+  Math.abs(Lambda - 2.14) < 0.01,
+  `Λ = ${Lambda.toFixed(2)} (stated in p11-l11)`
+);
+
+test(
+  'Willow d=7: ε_7 ≈ 0.143% per cycle',
+  Math.abs(eps_7 - 0.00143) < 0.00001,
+  `ε_7 = ${(eps_7*100).toFixed(3)}% (stated in p11-l11)`
+);
+
+test(
+  'Willow d=5: ε_5 ≈ ε_7 * Λ ≈ 0.31%',
+  Math.abs(eps_5_computed - 0.00306) < 0.0005, // 0.143% * 2.14 ≈ 0.306%
+  `ε_5 = ε_7 * Λ = ${(eps_7*100).toFixed(3)}% * ${Lambda.toFixed(2)} = ${(eps_5_computed*100).toFixed(2)}%`
+);
+
+test(
+  'Willow d=3: ε_3 ≈ ε_5 * Λ ≈ 0.65%',
+  Math.abs(eps_3_computed - 0.00655) < 0.001, // 0.306% * 2.14 ≈ 0.655%
+  `ε_3 = ε_5 * Λ = ${(eps_5_computed*100).toFixed(2)}% * ${Lambda.toFixed(2)} = ${(eps_3_computed*100).toFixed(2)}%`
+);
+
+// Separately: check the textbook formula p_L ≈ c * (p/p_th)^((d+1)/2)
+// Use lesson's example values: p=0.001, p_th=0.005, d=3, c=0.1
+console.log('\nTesting: Textbook surface code formula');
+const p_example = 0.005; // at threshold (from p11-l07:19 updated example)
+const p_th_example = 0.005; // 0.5% threshold
+const d_example = 3;
+const c_example = 0.1;
+const exponent_example = (d_example + 1) / 2;
+const pL_formula = c_example * Math.pow(p_example / p_th_example, exponent_example);
+
+test(
+  'Textbook formula: p_L ≈ 0.1 * (p/p_th)^((d+1)/2) at threshold',
+  Math.abs(pL_formula - 0.1) < 0.001, // (1)^2 = 1, so p_L ≈ 0.1
+  `p=${(p_example*100).toFixed(1)}%, p_th=${(p_th_example*100).toFixed(1)}%, d=${d_example}, c=${c_example}\n  p_L = ${c_example} * (${(p_example*100).toFixed(1)}%/${(p_th_example*100).toFixed(1)}%)^${exponent_example} = ${pL_formula.toFixed(2)} (10% at threshold)`
+);
+
+// R2 Check 3: Dilution fridge thermal energy (from p12-l03)
+// At T=20 mK, thermal energy k_B*T/h ≈ 417 MHz
+console.log('\nTesting: Dilution fridge thermal energy at 20 mK');
+const T_mK = 20; // millikelvins
+const k_B = 1.380649e-23; // Boltzmann constant (J/K)
+const h = 6.62607015e-34; // Planck constant (J·s)
+const T_K = T_mK * 1e-3; // Convert mK to K
+const thermal_freq_MHz = (k_B * T_K / h) / 1e6; // in MHz
+
+// p12-l03 states: "At 20 mK, thermal energy k_B T ≈ 417 MHz"
+const stated_freq_MHz = 417;
+test(
+  'Thermal energy at 20 mK: k_B*T/h ≈ 417 MHz',
+  Math.abs(thermal_freq_MHz - stated_freq_MHz) < 10, // Within 10 MHz
+  `Computed: k_B*${T_mK}mK/h = ${thermal_freq_MHz.toFixed(1)} MHz\n  Stated in p12-l03: ${stated_freq_MHz} MHz\n  Match within ${Math.abs(thermal_freq_MHz - stated_freq_MHz).toFixed(1)} MHz`
+);
+
+// Negative test: verify checks can fail
+console.log('\n===== Negative Test =====');
+console.log('Testing: Verify checks can detect wrong values');
+const wrong_Lambda = 3.0; // Wrong value (should be 2.14)
+const wrong_eps_5 = eps_7 * wrong_Lambda;
+const check_fails = Math.abs(wrong_eps_5 - 0.00306) >= 0.0005;
+test(
+  'Negative test: wrong Λ=3.0 should fail ε_5 check',
+  check_fails,
+  `With wrong Λ=${wrong_Lambda}: ε_5 = ${(wrong_eps_5*100).toFixed(2)}% (should be 0.31%)\n  Difference: ${Math.abs(wrong_eps_5 - 0.00306).toFixed(5)} >= 0.0005 tolerance`
+);
+
 // Summary
 console.log('\n=== Summary ===');
 console.log(`Passed: ${passed}`);

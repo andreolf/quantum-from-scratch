@@ -53,7 +53,10 @@ test.describe('Reduced Motion', () => {
     // Fill out quiz and submit
     const quizSection = await page.locator('.quiz-question').first();
     if (await quizSection.isVisible()) {
-      await page.locator('input[type="radio"]').first().check();
+      const qCount = await page.locator('.quiz-question').count();
+      for (let i = 0; i < qCount; i++) {
+        await page.locator(`input[name="q${i}"]`).first().check();
+      }
       await page.click('.quiz-submit');
       
       // Wait for result

@@ -84,7 +84,7 @@
         },
         {
           "id": "p01-l11",
-          "title": "Practice set"
+          "title": "Practice set: Complex numbers"
         }
       ]
     },
@@ -216,7 +216,7 @@
         },
         {
           "id": "p03-l14",
-          "title": "Practice set"
+          "title": "Practice set: One qubit"
         }
       ]
     },
@@ -272,7 +272,7 @@
         },
         {
           "id": "p04-l12",
-          "title": "Practice set"
+          "title": "Practice set: Single-qubit gates"
         }
       ]
     },
@@ -328,7 +328,7 @@
         },
         {
           "id": "p05-l12",
-          "title": "Practice set"
+          "title": "Practice set: Many qubits and circuits"
         }
       ]
     },
@@ -388,7 +388,7 @@
         },
         {
           "id": "p06-l13",
-          "title": "Practice set"
+          "title": "Practice set: Entanglement"
         }
       ]
     },
@@ -436,7 +436,7 @@
         },
         {
           "id": "p07-l10",
-          "title": "Practice set"
+          "title": "Practice set: Interference"
         }
       ]
     },
@@ -557,6 +557,354 @@
         {
           "id": "p09-l15",
           "title": "Practice set: QFT and Shor"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "title": "Noise and decoherence",
+      "desc": "T₁ and T₂, density matrices, noise channels, gate and readout errors, error mitigation",
+      "lessonCount": 10,
+      "lessons": [
+        {
+          "id": "p10-l01",
+          "title": "Why qubits are fragile"
+        },
+        {
+          "id": "p10-l02",
+          "title": "T₁ and T₂"
+        },
+        {
+          "id": "p10-l03",
+          "title": "Mixed states and density matrices (light)"
+        },
+        {
+          "id": "p10-l04",
+          "title": "Bit-flip, phase-flip and depolarising noise"
+        },
+        {
+          "id": "p10-l05",
+          "title": "Gate and readout errors"
+        },
+        {
+          "id": "p10-l06",
+          "title": "Fidelity"
+        },
+        {
+          "id": "p10-l07",
+          "title": "NISQ and what it can do"
+        },
+        {
+          "id": "p10-l08",
+          "title": "Error mitigation vs correction"
+        },
+        {
+          "id": "p10-l09",
+          "title": "Benchmarks and the 'quantum supremacy' debate"
+        },
+        {
+          "id": "p10-l10",
+          "title": "Practice set: Decoherence"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "title": "Error correction",
+      "desc": "Surface codes, syndrome measurement, decoders, Google Willow",
+      "lessonCount": 12,
+      "lessons": [
+        {
+          "id": "p11-l01",
+          "title": "The classical repetition code"
+        },
+        {
+          "id": "p11-l02",
+          "title": "Why you can't just copy qubits"
+        },
+        {
+          "id": "p11-l03",
+          "title": "The 3-qubit bit-flip code"
+        },
+        {
+          "id": "p11-l04",
+          "title": "The phase-flip code"
+        },
+        {
+          "id": "p11-l05",
+          "title": "Shor's 9-qubit code"
+        },
+        {
+          "id": "p11-l06",
+          "title": "Syndromes and stabilisers"
+        },
+        {
+          "id": "p11-l07",
+          "title": "Logical vs physical qubits"
+        },
+        {
+          "id": "p11-l08",
+          "title": "The surface code"
+        },
+        {
+          "id": "p11-l09",
+          "title": "Thresholds"
+        },
+        {
+          "id": "p11-l10",
+          "title": "ETH Zurich's distance-3 surface code (2022)"
+        },
+        {
+          "id": "p11-l11",
+          "title": "Google Willow: below threshold (2024/25)"
+        },
+        {
+          "id": "p11-l12",
+          "title": "Practice set: Error correction"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "title": "Hardware",
+      "desc": "Transmons, dilution fridges, trapped ions, photonics, neutral atoms, reading roadmaps",
+      "lessonCount": 14,
+      "lessons": [
+        {
+          "id": "p12-l01",
+          "title": "What every platform must do (a DiVincenzo-style checklist)"
+        },
+        {
+          "id": "p12-l02",
+          "title": "Superconducting qubits: transmons"
+        },
+        {
+          "id": "p12-l03",
+          "title": "Inside a dilution refrigerator (take-apart lab)"
+        },
+        {
+          "id": "p12-l04",
+          "title": "Control electronics and wiring"
+        },
+        {
+          "id": "p12-l05",
+          "title": "Zurich angle: ETH Quantum Device Lab"
+        },
+        {
+          "id": "p12-l06",
+          "title": "Trapped ions"
+        },
+        {
+          "id": "p12-l07",
+          "title": "Zurich angle: ETH Trapped Ion Quantum Information group"
+        },
+        {
+          "id": "p12-l08",
+          "title": "Photonics"
+        },
+        {
+          "id": "p12-l09",
+          "title": "Neutral atoms in optical tweezers"
+        },
+        {
+          "id": "p12-l10",
+          "title": "Spin and other qubits (overview)"
+        },
+        {
+          "id": "p12-l11",
+          "title": "Comparing platforms honestly"
+        },
+        {
+          "id": "p12-l12",
+          "title": "IBM Research Zurich and the Swiss ecosystem"
+        },
+        {
+          "id": "p12-l13",
+          "title": "Roadmaps vs results: reading a hardware announcement"
+        },
+        {
+          "id": "p12-l14",
+          "title": "Practice set: Hardware"
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "title": "The quantum software stack",
+      "desc": "Qiskit, PennyLane, Cirq, Q#, transpilation, simulators",
+      "lessonCount": 15,
+      "lessons": [
+        {
+          "id": "p13-l01",
+          "title": "The tool list, honestly"
+        },
+        {
+          "id": "p13-l02",
+          "title": "Qiskit: writing your first circuit"
+        },
+        {
+          "id": "p13-l03",
+          "title": "Qiskit primitives: Sampler and Estimator"
+        },
+        {
+          "id": "p13-l04",
+          "title": "The same circuit in Cirq"
+        },
+        {
+          "id": "p13-l05",
+          "title": "PennyLane and differentiable circuits"
+        },
+        {
+          "id": "p13-l06",
+          "title": "Q# and the Katas"
+        },
+        {
+          "id": "p13-l07",
+          "title": "The compilation stack: from circuit to pulses"
+        },
+        {
+          "id": "p13-l08",
+          "title": "Transpilation: gate sets, layout, routing, optimization"
+        },
+        {
+          "id": "p13-l09",
+          "title": "Intermediate representations: OpenQASM 3, QIR, MLIR dialects"
+        },
+        {
+          "id": "p13-l10",
+          "title": "GPUs and simulation with CUDA-Q"
+        },
+        {
+          "id": "p13-l11",
+          "title": "Where Rust and C++ show up"
+        },
+        {
+          "id": "p13-l12",
+          "title": "Variational algorithms: VQE"
+        },
+        {
+          "id": "p13-l13",
+          "title": "QAOA (Quantum Approximate Optimization Algorithm)"
+        },
+        {
+          "id": "p13-l14",
+          "title": "Running on real hardware: queues, shots, costs, free tiers"
+        },
+        {
+          "id": "p13-l15",
+          "title": "Practice set: The quantum software stack"
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "title": "Quantum and cryptography",
+      "desc": "What Shor breaks, what Grover doesn't, harvest now decrypt later, ML-KEM and ML-DSA",
+      "lessonCount": 18,
+      "lessons": [
+        {
+          "id": "p14-l01",
+          "title": "What public-key cryptography does for you every day (HTTPS/TLS, SSH, software signing)"
+        },
+        {
+          "id": "p14-l02",
+          "title": "Refresher: modular arithmetic and RSA"
+        },
+        {
+          "id": "p14-l03",
+          "title": "Refresher: Diffie-Hellman key exchange"
+        },
+        {
+          "id": "p14-l04",
+          "title": "Elliptic curves I: the shape and point addition"
+        },
+        {
+          "id": "p14-l05",
+          "title": "Elliptic curves II: scalar multiplication and the discrete log problem (ECDLP)"
+        },
+        {
+          "id": "p14-l06",
+          "title": "Where ECC runs today (ECDHE in TLS, ECDSA/EdDSA signatures, SSH keys)"
+        },
+        {
+          "id": "p14-l07",
+          "title": "Shor for factoring, revisited: what breaks RSA"
+        },
+        {
+          "id": "p14-l08",
+          "title": "Shor for discrete logs: what breaks Diffie-Hellman and ECC"
+        },
+        {
+          "id": "p14-l09",
+          "title": "Resource estimates for RSA-2048 and ECDLP-256, and why they keep dropping"
+        },
+        {
+          "id": "p14-l10",
+          "title": "Grover vs symmetric keys and hashes (AES-256, SHA-256)"
+        },
+        {
+          "id": "p14-l11",
+          "title": "Common misconceptions: quantum and crypto"
+        },
+        {
+          "id": "p14-l12",
+          "title": "Harvest now, decrypt later"
+        },
+        {
+          "id": "p14-l13",
+          "title": "How lattices work (learning with errors, intuition), leading to ML-KEM and ML-DSA"
+        },
+        {
+          "id": "p14-l14",
+          "title": "How hash-based signatures work (Lamport, then SPHINCS+, then SLH-DSA)"
+        },
+        {
+          "id": "p14-l15",
+          "title": "The NIST standards: FIPS 203 ML-KEM, FIPS 204 ML-DSA, FIPS 205 SLH-DSA (Aug 2024), HQC selected (Mar 2025)"
+        },
+        {
+          "id": "p14-l16",
+          "title": "Migration and crypto-agility for software teams (inventory, hybrid key exchange such as X25519MLKEM768 in TLS, library choices, NIST IR 8547 timeline)"
+        },
+        {
+          "id": "p14-l17",
+          "title": "QKD vs PQC: physics vs maths, and what security agencies recommend (NCSC UK, NSA CNSA 2.0, ANSSI, BSI; quote their actual positions)"
+        },
+        {
+          "id": "p14-l18",
+          "title": "Practice set: Post-quantum cryptography"
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "title": "Capstone",
+      "desc": "Teleportation and Grover builds, a quantum-readiness note, the final test, your certificate",
+      "lessonCount": 6,
+      "lessons": [
+        {
+          "id": "p15-l01",
+          "title": "Capstone: build and explain a 3-qubit circuit"
+        },
+        {
+          "id": "p15-l02",
+          "title": "Grover on 3 qubits in the simulator (and optionally on real hardware)"
+        },
+        {
+          "id": "p15-l03",
+          "title": "A one-page quantum-readiness note for a software system"
+        },
+        {
+          "id": "p15-l04",
+          "title": "Optional capstone practice review"
+        },
+        {
+          "id": "p15-l05",
+          "title": "Where to go next"
+        },
+        {
+          "id": "p15-l06",
+          "title": "Certificate"
         }
       ]
     }

@@ -11,6 +11,7 @@ import { renderResources } from './views/resources.js';
 import { renderCertificate } from './certificate.js';
 import { showOnboarding } from './onboarding.js';
 import { renderPhaseTestView } from './views/phase-test.js';
+import { render404 } from './views/404.js';
 
 // Utility: Get scroll behavior based on user preference
 export function scrollBehavior() {
@@ -157,9 +158,9 @@ async function route() {
     const phaseNum = path.split('/')[2].replace('p', '');
     await renderPhaseTestView(pageView, parseInt(phaseNum));
   } else {
-    homeView.hidden = false;
-    pageView.hidden = true;
-    renderHome();
+    // 404: unknown route
+    pageView.hidden = false;
+    render404(pageView);
   }
   
   // Wait for content to settle
@@ -172,12 +173,20 @@ async function route() {
   currentKey = key;
   
   // Focus h1 and set page title - use visible view
+  // Skip focus on initial page load to allow "Skip to content" to be first
+  const isInitialLoad = !document.body.hasAttribute('data-routed');
+  
   const visibleView = document.querySelector('#app .view:not([hidden])');
   const h1 = visibleView?.querySelector('h1');
   
   if (h1 && h1.offsetParent !== null) {
-    h1.setAttribute('tabindex', '-1');
-    h1.focus({ preventScroll: true });
+    // Only move focus on navigation, not initial load
+    if (!isInitialLoad) {
+      h1.setAttribute('tabindex', '-1');
+      h1.focus({ preventScroll: true });
+    }
+    // Mark that we've routed at least once
+    document.body.setAttribute('data-routed', 'true');
     let title = h1.innerHTML.replace(/<br\s*\/?>/gi, ' ').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
     if (title !== 'Quantum from Scratch') {
       document.title = title + ' · Quantum from Scratch';
@@ -227,6 +236,17 @@ window.addEventListener('load', () => {
     };
     skipLink.addEventListener('click', handleSkip);
   }
+  
+  // Handle logo click on home page - scroll to top
+  // Header and footer logos: on the home page, scroll back to the top instead of doing nothing
+  document.querySelectorAll('#logo-link, .foot-brand').forEach((logoLink) => {
+    logoLink.addEventListener('click', (e) => {
+      if (location.hash === '' || location.hash === '#' || location.hash === '#/') {
+        e.preventDefault();
+        window.scrollTo({ top: 0, behavior: scrollBehavior() });
+      }
+    });
+  });
   
   route();
   showOnboarding();

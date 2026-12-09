@@ -1,0 +1,60 @@
+{
+  "title": "Benchmarks and the 'quantum supremacy' debate",
+  "like5": "**Quantum advantage** means: the quantum computer wins the race against the classical computer.\n\nGoogle (2019) and China (2020) claimed they won. But the classical computer got better shoes (better algorithms) and caught up. So the race is still on.\n\nThe quantum computer will really win when it solves a **useful** problem (like breaking encryption or designing a drug). We're not there yet.",
+  "standard": "**Quantum advantage** (formerly \"quantum supremacy\") is the point where a quantum computer solves a problem faster than any classical computer. It's a milestone, not a finish line. The debate: has it been achieved, and does it matter?\n\n### Google's 2019 claim\n\nIn October 2019, Google announced they'd achieved quantum advantage using their 53-qubit Sycamore processor ([Nature](https://doi.org/10.1038/s41586-019-1666-5)). The task: **random circuit sampling** (RCS). Sample from the output distribution of a random quantum circuit.\n\n**Google's claim:** Sycamore sampled from a 53-qubit, 20-cycle random circuit in 200 seconds. The same task would take 10,000 years on Summit (the world's fastest supercomputer at the time).\n\n**IBM's rebuttal:** IBM argued the classical runtime was closer to 2.5 days, not 10,000 years, using a smarter algorithm and disk storage ([arXiv:1910.09534](https://arxiv.org/abs/1910.09534)). Google's estimate assumed the classical algorithm stored the full wavefunction in RAM (2⁵³ amplitudes × 8 bytes = 72 PB, which doesn't fit). IBM's algorithm uses disk I/O and tensor network contraction (slower but feasible).\n\n**Later:** In 2021, researchers at the Chinese Academy of Sciences simulated the Sycamore circuit in ~15 hours on a 512-GPU cluster ([arXiv:2103.03074](https://arxiv.org/abs/2103.03074), Pan & Zhang). By 2024, improved tensor network methods could simulate it on larger GPU clusters ([arXiv:2406.18889](https://arxiv.org/abs/2406.18889), Zhao et al., \"Leapfrogging Sycamore: 1432 GPUs...\").\n\n**Verdict:** The classical–quantum gap closed. Google's 2019 claim was oversold. But Sycamore **did** show that NISQ devices can sample from distributions that are hard (but not impossible) to simulate classically.\n\n### China's photonic boson sampling\n\nIn 2020, the University of Science and Technology of China (USTC) announced **Jiuzhang**, a photonic quantum computer that performs **Gaussian boson sampling** ([Science 2020](https://doi.org/10.1126/science.abe8770)). They claimed a 100 trillion × speedup over classical (200 seconds vs $10^{14}$ years).\n\n**What is boson sampling?** Send $n$ photons through an $m$-mode linear optical network (beam splitters and phase shifters). Measure where the photons exit. The output distribution is hard to compute classically (involves computing the permanent of an $n \\times n$ matrix, which is \\#P-hard).\n\n**Skepticism:** Classical algorithms (using rejection sampling and approximate permanents) can sample from the distribution much faster than $10^{14}$ years. The claimed speedup is again based on a worst-case classical runtime. But Jiuzhang **is** impressive: 76 photons, 100+ modes, low loss.\n\n**Update (2023):** A Canadian photonic quantum computer, **Borealis** (Xanadu), demonstrated programmable Gaussian boson sampling with 216 squeezed modes ([Nature 2022](https://doi.org/10.1038/s41586-022-04725-x)). No classical simulation yet, but the gap is narrowing.\n\n### What these experiments prove\n\n**Not useful computation.** Random circuit sampling and boson sampling are **contrived problems** designed to be hard for classical computers but easy for quantum. They have no practical application (you can't use the output for anything useful).\n\n**Yes, quantum devices work.** Google and USTC showed that you can build and control 50+ qubits (or 100+ photons) with low enough noise to produce output that matches the quantum prediction. This is a hardware milestone.\n\n**The classical–quantum race continues.** Every time a quantum device sets a new record, classical algorithms improve and close the gap. This is healthy: it forces both sides to get better.\n\n### Quantum volume and other benchmarks\n\n**Quantum volume (QV):** Introduced by IBM in 2019 ([arXiv:1811.12926](https://arxiv.org/abs/1811.12926)). It's a single-number metric: $\\text{QV} = 2^n$, where $n$ is the size of the largest random circuit you can run with >50% success rate. IBM's Heron processor (2023) has QV = 4096 ($n = 12$). Google Willow (2024): QV not disclosed, but estimated >10,000.\n\n**CLOPS (Circuit Layer Operations Per Second):** IBM's metric for throughput. How many layers of gates can you execute per second, including compilation and control overhead? IBM measures it on a 100×100 hardware-aware circuit and lists each QPU's current CLOPS on its platform ([IBM Quantum docs: QPU information](https://quantum.cloud.ibm.com/docs/en/ibm-quantum-compute/qpu-information)).\n\n**Algorithmic qubits:** IonQ's metric. How many qubits can you use in a **useful algorithm** (like VQE or QAOA)? IonQ Forte Enterprise: #AQ 36 on 36 physical qubits ([IonQ Forte Enterprise specs](https://ionq.com/quantum-systems/forte-enterprise)).\n\n**None of these metrics are perfect.** QV favors high-fidelity systems (IonQ) over large-qubit systems (IBM). CLOPS favors fast systems (superconducting) over slow (ions). Algorithmic qubits depend on the algorithm. The best metric is: **Can you solve a real problem?** So far, the answer is no (for all platforms).\n\n### My take\n\nThe 2019–2020 \"quantum advantage\" claims were important for morale and funding, but they didn't cross the usefulness threshold. We're still in the NISQ era. The real milestone will be: **run Shor's algorithm on a 2048-bit number** or **simulate a drug molecule better than classical**. That's at least 10 years away.\n\nTreat \"quantum advantage\" papers with skepticism. Ask: (1) Is the problem useful? (2) Has the classical runtime been verified independently? (3) Can the quantum output be verified (or is it just sampling noise)?",
+  "deeper": "**Random circuit sampling (RCS):** Sample from the output distribution of a random $n$-qubit, $d$-layer circuit. The output is a bit-string $x \\in \\{0,1\\}^n$, sampled with probability $P(x) = |\\langle x|\\psi\\rangle|^2$. Computing $P(x)$ classically requires simulating the circuit (storing $2^n$ amplitudes). For $n = 53$, that's $2^{53} \\approx 9 \\times 10^{15}$ complex numbers (72 PB in double precision).\n\n**Tensor network simulation:** Represent the circuit as a tensor network. Contract the network using dynamic programming or Monte Carlo sampling. For shallow circuits ($d \\lesssim 20$), this is feasible. For deep circuits, the runtime grows exponentially. See Pan et al., \"Solving the sampling problem of the Sycamore quantum circuits\" ([Phys. Rev. Lett. 2022](https://doi.org/10.1103/PhysRevLett.129.090502)) and the 2023 improvement ([Science 2023](https://doi.org/10.1126/science.abn7293)).\n\n**Gaussian boson sampling:** Send $n$ photons into an $m$-mode interferometer. The output distribution is proportional to the **permanent** of an $n \\times n$ submatrix of the unitary $U$. Computing the permanent is \\#P-hard (Valiant 1979). But **approximate** sampling can be done classically in polynomial time (Aaronson & Arkhipov, [STOC 2011](https://doi.org/10.1145/1993636.1993682)). The classical–quantum gap depends on how close the approximation must be.\n\n**Verification problem:** How do you check that the quantum device produced the correct output? For RCS, you can compute $P(x)$ for a few samples and check that the frequencies match (this is called **cross-entropy benchmarking**). But if the device is in a regime where classical simulation is impossible, you can't verify the full output. This is the **verification bottleneck**. See Bouland et al., \"On the complexity and verification of quantum random circuit sampling\" ([Nat. Phys. 2019](https://doi.org/10.1038/s41567-018-0318-2)).\n\n**Quantum volume definition:** $\\text{QV} = 2^n$, where $n$ is the largest circuit depth such that a random $n \\times n$ square circuit (with $n$ qubits and $n$ layers) can be executed with success rate > 2/3 (measured via heavy-output generation). See IBM's QV paper ([arXiv:1811.12926](https://arxiv.org/abs/1811.12926)) and the critique by Blume-Kohout & Young ([arXiv:1904.05546](https://arxiv.org/abs/1904.05546)).\n\n**Further reading:** Google \"quantum supremacy\" paper ([Nature 2019](https://doi.org/10.1038/s41586-019-1666-5)); IBM's rebuttal ([arXiv:1910.09534](https://arxiv.org/abs/1910.09534)); Jiuzhang boson sampling ([Science 2020](https://doi.org/10.1126/science.abe8770)); Preskill's \"Quantum computing and the entanglement frontier\" ([arXiv:1203.5813](https://arxiv.org/abs/1203.5813)); Aaronson's blog on quantum supremacy ([scottaaronson.blog](https://scottaaronson.blog/?p=4372)).\n\n### Try it\n\n1. What was Google's claimed speedup in 2019? (Answer: 10,000 years on Summit vs 200 seconds on Sycamore. But classical algorithms improved to ~15 seconds by 2023.)\n2. Is random circuit sampling useful? (Answer: No, it's a benchmark, not a useful algorithm.)",
+  "quiz": [
+    {
+      "question": "What is 'quantum advantage' (formerly 'quantum supremacy')?",
+      "options": [
+        "A quantum computer solves a problem faster than any classical computer",
+        "A quantum computer has 1 million qubits",
+        "A quantum computer can break all encryption"
+      ],
+      "correct": 0,
+      "explanation": "Quantum advantage: the quantum computer wins the speed race on some problem. It's a milestone, not a claim that quantum is better at everything."
+    },
+    {
+      "question": "What was Google's 2019 task?",
+      "options": [
+        "Factor a 100-digit number",
+        "Random circuit sampling (RCS)",
+        "Simulate a drug molecule"
+      ],
+      "correct": 1,
+      "explanation": "Google sampled from the output distribution of a 53-qubit random circuit. This is a contrived benchmark, not a useful algorithm."
+    },
+    {
+      "question": "What was IBM's critique of Google's claim?",
+      "options": [
+        "The classical runtime was 2.5 days, not 10,000 years (using better algorithms)",
+        "The quantum circuit had errors",
+        "The task was too easy"
+      ],
+      "correct": 0,
+      "explanation": "IBM argued the classical runtime was ~2.5 days using smarter algorithms (tensor networks + disk I/O), not 10,000 years."
+    },
+    {
+      "question": "What is Gaussian boson sampling?",
+      "options": [
+        "Send photons through a linear optical network and measure the output distribution",
+        "Sample from a Gaussian wavefunction",
+        "A quantum chemistry algorithm"
+      ],
+      "correct": 0,
+      "explanation": "Gaussian boson sampling: photons through beam splitters and phase shifters. The output distribution is hard to compute classically (involves matrix permanents)."
+    },
+    {
+      "question": "True or false: Random circuit sampling has practical applications.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "correct": 1,
+      "explanation": "False. RCS is a benchmark designed to show quantum advantage. It has no known practical use. The output is just random samples."
+    }
+  ],
+  "prev": "p10-l08",
+  "next": "p10-l10",
+  "id": "p10-l09"
+}

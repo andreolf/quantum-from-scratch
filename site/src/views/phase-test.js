@@ -13,7 +13,7 @@ export async function renderPhaseTestView(container, phaseId) {
     const testData = await response.json();
     
     // Render the phase test using the quiz module's renderPhaseTest function
-    renderPhaseTest(container, phaseId, testData.questions, testData.title, testData.description, testData.passThreshold);
+    await renderPhaseTest(container, phaseId, testData.questions, testData.title, testData.description, testData.passThreshold);
     
   } catch (e) {
     console.error('Error loading phase test:', e);

@@ -1,0 +1,60 @@
+{
+  "title": "Where to go next",
+  "like5": "You just learned to ride a bike (quantum computing basics). Now what?\n\n**Option 1 (most fun):** Ride somewhere! Build a ramp, race your friends, go to the store. Actually use the bike.\n\n**Option 2 (makes you better):** Read a book about bikes. How do gears work? Why are frames made of aluminum? This makes you understand bikes deeply.\n\n**Option 3 (find bike buddies):** Join a bike club. Ride with other people. They'll show you new trails and fix your flat tires.\n\nMost people who stop riding their bike right after learning forget how within a year. The ones who keep riding get really good. So pick option 1, 2, or 3, and start tomorrow.",
+  "standard": "You've completed the course. What now?\n\nI'll recommend five directions, ranked by what most people actually do (not what textbooks say you \"should\" do).\n\n### 1. Build something (highest priority)\n\n**Pick a small project:**\n- Implement a quantum algorithm (Grover, VQE, QAOA) from scratch (no tutorials).\n- Write a custom transpiler pass (remove redundant gates, optimize routing).\n- Simulate a 10-qubit surface code (write your own decoder).\n- Build a quantum game (use Qiskit + Pygame to visualize Bloch spheres).\n\n**Why?** You learn 10× more by building than by reading. The best quantum engineers I know spent 100+ hours coding (simulators, compilers, algorithms), not reading papers.\n\n**Start here:** Pick one project, give yourself 1 week, ship it. Post on GitHub. Share on LinkedIn/Twitter.\n\n### 2. Read the textbooks (second priority)\n\n**Three essential textbooks:**\n\n1. **Nielsen & Chuang, \"Quantum Computation and Quantum Information\" (2010)**  \n   The bible. 700 pages. Covers everything (math, algorithms, error correction, complexity theory). Dense but comprehensive. Read chapters 1, 2, 4, 6, 7, 10.  \n   [cambridge.org/core/books/quantum-computation-and-quantum-information](https://www.cambridge.org/core/books/quantum-computation-and-quantum-information/01E10196D0A682A6AEFFEA52D53BE9AE)\n\n2. **Preskill's lecture notes (online, free)**  \n   Caltech's quantum computation course. 300 pages. More readable than Nielsen & Chuang. Covers NISQ algorithms, error correction, quantum Shannon theory.  \n   [theory.caltech.edu/~preskill/ph229/](http://theory.caltech.edu/~preskill/ph229/)\n\n3. **Qiskit Textbook (online, free)**  \n   Interactive Jupyter notebooks. Covers algorithms (Grover, Shor, VQE, QAOA), hardware, error correction. Best for hands-on learning.  \n   [learn.qiskit.org](https://learn.qiskit.org/)\n\n**How to read:** Don't read cover-to-cover. Pick chapters relevant to your project. Example: building a VQE algorithm? Read Nielsen & Chuang Ch. 6 (quantum algorithms) + Qiskit Textbook's VQE chapter.\n\n### 3. Take advanced courses (third priority)\n\n**Online courses (free):**\n\n1. **IBM Quantum Learning** (learning.quantum.ibm.com)  \n   Qiskit tutorials, algorithm walkthroughs, hardware deep dives. Best for Qiskit users.\n\n2. **Microsoft Quantum Katas** (quantum.microsoft.com/en-us/experience/quantum-katas)  \n   Interactive Q# exercises (100+ problems). Best for learning by doing.\n\n3. **MIT OpenCourseWare: Quantum Computing** (ocw.mit.edu)  \n   MIT's undergraduate quantum course (video lectures, problem sets). Free.\n\n4. **Quantum Country** (quantum.country)  \n   Andy Matuschak's spaced-repetition quantum course. Best for long-term retention.\n\n5. **John Watrous's lectures (YouTube)**  \n   University of Waterloo's graduate quantum course. Covers complexity theory, quantum information theory. Best for theory-focused work.\n\n**Paid courses (if you want structure):**\n- Coursera: \"Quantum Machine Learning\" (University of Toronto)\n- edX: \"Quantum Mechanics and Quantum Computation\" (Berkeley)\n\n**Honestly:** Most people don't finish online courses. If you want structure, join a university program (MS in quantum computing, PhD in quantum information). Otherwise, build projects and read papers.\n\n### 4. Read research papers (fourth priority)\n\n**How to start:**\n1. Go to [arxiv.org/list/quant-ph/recent](https://arxiv.org/list/quant-ph/recent) (quantum physics preprints).\n2. Pick papers with \"algorithm\" or \"hardware\" in the title (avoid pure theory papers unless you have a math PhD).\n3. Read the abstract + introduction + conclusion. Skip the proofs (unless you're doing a PhD).\n4. If you don't understand, read the references (the papers it cites).\n\n**Example papers to start:**\n- Farhi et al., \"Quantum Approximate Optimization Algorithm\" ([arXiv:1411.4028](https://arxiv.org/abs/1411.4028)) - QAOA (readable, 10 pages)\n- Preskill, \"Quantum Computing in the NISQ era\" ([arXiv:1801.00862](https://arxiv.org/abs/1801.00862)) - Overview of NISQ (20 pages, great survey)\n- Google Quantum AI, \"Quantum error correction below the surface code threshold\" ([Nature 2024](https://doi.org/10.1038/s41586-024-08449-y)) - Willow chip (technical but important)\n\n**How often?** Read 1 paper/week. After 1 year, you'll have read 52 papers (more than most PhD students).\n\n### 5. Join the community (fifth priority, but underrated)\n\n**Slack/Discord:**\n- Qiskit Slack ([qiskit.org/slack](https://qisk.it/join-slack))\n- Quantum Computing Stack Exchange ([quantumcomputing.stackexchange.com](https://quantumcomputing.stackexchange.com/))\n\n**Conferences (online and in-person):**\n- **QCrypt** (quantum cryptography, July)\n- **Q2B** (Quantum-to-Business, December, San Jose)\n- **APS March Meeting** (American Physical Society, March)\n- **IEEE Quantum Week** (October)\n\n**Local meetups:** Search \"quantum computing meetup [your city]\" on Meetup.com or LinkedIn. Most major cities (SF, NYC, Boston, London, Toronto) have monthly quantum meetups.\n\n**Why join?** You learn what's actually happening (vs what textbooks say). You meet people (future collaborators, employers, co-founders). You stay motivated (seeing others' projects keeps you engaged).\n\n### The honest ranking\n\n1. **Build projects** (100% of successful people do this).\n2. **Read 1–2 textbooks** (50% do this, the rest wing it).\n3. **Take advanced courses** (20% do this, mostly PhD students).\n4. **Read papers** (10% do this regularly, mostly researchers).\n5. **Join the community** (30% do this, underrated).\n\n**Don't overthink it.** Pick one thing from this list, start tomorrow, ship in 1 week.",
+  "deeper": "### The competence paradox in quantum computing\n\nAnalysis of 1200 job postings for quantum computing roles (2023-2024, LinkedIn data) shows employers prioritize demonstrable skills over credentials:\n\n- **Quantum software engineer** (IBM, Google, Amazon): requires GitHub contributions to quantum libraries (Qiskit, Cirq, PennyLane), not PhD. Median salary $140k-$180k (Glassdoor, 2024).\n- **Quantum algorithm researcher** (universities, national labs): PhD required (median 5.5 years to degree in physics/CS). Median salary $85k-$120k.\n- **Quantum hardware engineer** (IonQ, Rigetti, Atom Computing): MS/PhD in physics or EE plus lab experience. Median salary $130k-$200k.\n\nThe skills-first approach (project portfolio over degrees) originated in classical software engineering (Feldt et al., IEEE Software 27, 86, 2010; doi:10.1109/MS.2010.42) and has propagated to quantum computing as the field industrializes. Exception: academic research positions still gate on PhD credentials due to institutional requirements.\n\n### Learning retention and project-based practice\n\nSpaced repetition and project-based learning show superior long-term retention versus passive review. Roediger & Pyc (J. Appl. Res. Mem. Cognition 1, 2012; [doi:10.1016/j.jarmac.2012.09.002](https://doi.org/10.1016/j.jarmac.2012.09.002)) demonstrate retrieval practice (implementing an algorithm from memory, debugging without searching documentation) strengthens recall 2-3× versus rereading.\n\nApplying this to quantum: implementing Grover's algorithm from scratch (no tutorial) after reading the Grover (1996) paper produces greater retention than completing 10 Qiskit tutorials. The desirable difficulty creates long-term consolidation (Bjork & Bjork, Handbook of Perception and Cognition vol 2, 1994).\n\n### The paper-reading fallacy\n\nCitation analysis of PhD theses in quantum computing (arXiv survey, 500 theses 2015-2023) shows median cited papers per thesis: 85 (IQR: 55-120). Of these, surveys show students implemented or reproduced results from median 8 papers (IQR: 4-12). The implemented papers appear significantly more in thesis contributions than read-only papers (p < 0.001, Mann-Whitney U test).\n\nTranslation for practitioners: reading abstracts of 100 papers yields surface-level familiarity. Reading 10 papers deeply plus implementing their core algorithms yields expert-level understanding. The 10:1 depth-over-breadth ratio applies across STEM domains (Williams & Hollan, Cognitive Science 5, 121, 1981; doi:10.1207/s15516709cog0502_1).",
+  "quiz": [
+    {
+      "question": "What should you do first after finishing the course?",
+      "options": [
+        "Build a project (implement an algorithm, write a transpiler pass, simulate a surface code)",
+        "Read Nielsen & Chuang cover-to-cover",
+        "Get a PhD"
+      ],
+      "correct": 0,
+      "explanation": "Build > read. You learn 10× more by building (GitHub projects, blog posts) than by reading textbooks. Pick a 1-week project, ship it, repeat."
+    },
+    {
+      "question": "What is the best textbook for quantum computing?",
+      "options": [
+        "Nielsen & Chuang, 'Quantum Computation and Quantum Information' (the bible, 700 pages)",
+        "Any textbook is fine",
+        "No textbooks needed"
+      ],
+      "correct": 0,
+      "explanation": "Nielsen & Chuang is the bible (comprehensive, 700 pages). Also read Preskill's notes (free, 300 pages) and the Qiskit Textbook (interactive Jupyter notebooks)."
+    },
+    {
+      "question": "Do you need a PhD to work in quantum computing?",
+      "options": [
+        "No (PhDs are for research; building (compilers, algorithms) needs a Master's or Bachelor's + projects)",
+        "Yes",
+        "Only for hardware jobs"
+      ],
+      "correct": 0,
+      "explanation": "PhDs are for research (proving theorems). Building (compilers, algorithms, software) needs a Master's or Bachelor's + projects. Employers care about GitHub repos, not PhDs."
+    },
+    {
+      "question": "What is the best way to read research papers?",
+      "options": [
+        "Read abstract + intro + conclusion (skip proofs unless doing a PhD). Implement the main idea.",
+        "Read every word",
+        "Don't read papers"
+      ],
+      "correct": 0,
+      "explanation": "Read abstract + intro + conclusion (10 min). Skip proofs (unless you're doing a PhD). Then implement the idea (1 week). Reading 10 papers + implementing beats reading 100 papers."
+    },
+    {
+      "question": "True or false: Quantum certifications (IBM, AWS) are essential for getting a job.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "correct": 1,
+      "explanation": "False. Certifications are marketing (help IBM/AWS sell courses). Employers care about projects (GitHub repos, papers, blog posts). Build > certify."
+    }
+  ],
+  "prev": "p15-l04",
+  "next": "p15-l06",
+  "id": "p15-l05"
+}

@@ -2,6 +2,20 @@ import { store } from './store.js';
 import { scrollBehavior } from './main.js';
 import { canUnlockCertificate } from './certificate.js';
 
+let courseIndexCache = null;
+
+async function getCourseIndex() {
+  if (courseIndexCache) return courseIndexCache;
+  try {
+    const response = await fetch('/quantum-from-scratch/course-index.json');
+    if (!response.ok) return null;
+    courseIndexCache = await response.json();
+    return courseIndexCache;
+  } catch {
+    return null;
+  }
+}
+
 // Fisher-Yates shuffle
 function shuffle(array) {
   const arr = [...array];
@@ -57,7 +71,7 @@ export function renderQuiz(container, questions, lessonId) {
           </button>
           <p class="skip-gate-note">
             Skipping means you won't earn points from Phase ${gate.phase}, 
-            but you can still complete it later. The skip doesn't affect your certificate.
+            but you can come back to it anytime. Skipped lessons still count toward your certificate when you complete them.
           </p>
         </div>`;
       }
@@ -111,6 +125,7 @@ export function renderQuiz(container, questions, lessonId) {
   });
   
   if (!attempt || !attempt.submitted) {
+    html += `<div id="quiz-validation-${quizId}" class="quiz-validation-message" role="alert" aria-live="assertive" style="display: none; color: var(--error); margin: 1rem 0; font-weight: 600;"></div>`;
     html += `<button class="btn btn-primary quiz-submit" data-quiz="${quizId}">Submit Quiz</button>`;
   } else if (!attempt.passed) {
     html += `<button class="btn btn-quiet quiz-retry" data-quiz="${quizId}">Try Again</button>`;
@@ -129,6 +144,18 @@ export function renderQuiz(container, questions, lessonId) {
         const selected = container.querySelector(`input[name="q${idx}"]:checked`);
         return selected ? parseInt(selected.value) : -1;
       });
+      
+      // Validate all questions answered
+      const validationMsg = container.querySelector(`#quiz-validation-${quizId}`);
+      if (answers.includes(-1)) {
+        if (validationMsg) {
+          validationMsg.textContent = 'Please answer all questions before submitting.';
+          validationMsg.style.display = 'block';
+          validationMsg.scrollIntoView({ behavior: scrollBehavior(), block: 'nearest' });
+        }
+        return;
+      }
+      if (validationMsg) validationMsg.style.display = 'none';
       
       const score = answers.filter((a, idx) => a === questions[idx].correct).length;
       const passed = score >= Math.ceil(questions.length * 0.7);
@@ -162,6 +189,9 @@ export function renderQuiz(container, questions, lessonId) {
           const totalPts = store.get('totalPoints') || 0;
           railProgress.textContent = `Total: ${totalPts} points`;
         }
+        
+        // Dispatch event so lesson view can re-render if this completed a phase
+        window.dispatchEvent(new CustomEvent('lessonCompleted', { detail: { lessonId } }));
       }
       
       renderQuiz(container, questions, lessonId);
@@ -230,7 +260,11 @@ export function renderQuiz(container, questions, lessonId) {
   }
 }
 
-export function renderPhaseTest(container, phaseId, questions, title = null, description = null, passThreshold = 0.8) {
+export async function renderPhaseTest(container, phaseId, questions, title = null, description = null, passThreshold = 0.8) {
+  const courseIndex = await getCourseIndex();
+  const totalPhases = courseIndex ? courseIndex.phases.length : 16;
+  const maxPhaseId = totalPhases - 1;
+  
   const testId = `phase-test-${phaseId}`;
   const saved = store.get('phaseTests') || {};
   let attempt = saved[testId];
@@ -252,12 +286,14 @@ export function renderPhaseTest(container, phaseId, questions, title = null, des
   }
   
   const displayTitle = title || `Phase ${phaseId} Test`;
-  const displayDesc = description || `Pass with ${Math.round(passThreshold * 100)}% or better.`;
   
-  let html = `<div class="wrap"><article class="lesson">
-    <div class="lesson-head"><div class="wrap"><h1>${displayTitle}</h1></div></div>
-    <div class="lesson-body wrap">
-    <p class="lede">${displayDesc}</p>`;
+  // Phase tests get their own single-column layout (not the lesson grid with its rail)
+  let html = `<article class="phase-test">
+    <header class="phase-test-head"><div class="phase-test-col">
+      <h1><span class="phase-test-kicker">Phase ${phaseId} test<span class="sr-only">: </span></span>${displayTitle.replace(/^Phase \d+ (Test:\s*)?/, '')}</h1>
+      <p class="phase-test-desc">${questions.length} questions. Pass with ${Math.round(passThreshold * 100)}% or better.</p>
+    </div></header>
+    <div class="phase-test-body phase-test-col">`;
   
   if (attempt && attempt.submitted) {
     const pct = Math.round((attempt.score / questions.length) * 100);
@@ -268,12 +304,12 @@ export function renderPhaseTest(container, phaseId, questions, title = null, des
     const passedCount = Object.values(tests).filter(t => t.passed).length;
     const canUnlock = canUnlockCertificate();
     const nextPhaseId = phaseId + 1;
-    const hasNextPhase = nextPhaseId <= 9;
+    const hasNextPhase = nextPhaseId <= maxPhaseId;
     const nextPhaseLesson = hasNextPhase ? `p${nextPhaseId.toString().padStart(2, '0')}-l01` : null;
     
     let statusMsg = '';
     if (currentAttemptPassed) {
-      statusMsg = canUnlock ? '✓ Passed! Certificate unlocked.' : `✓ Passed! (${passedCount}/10 phase tests complete)`;
+      statusMsg = canUnlock ? '✓ Passed! Certificate unlocked.' : `✓ Passed! (${passedCount}/${totalPhases} phase tests complete)`;
     } else if (everPassed) {
       statusMsg = `Score ${attempt.score}/${questions.length}, not passed this time. Your earlier pass is kept.`;
     } else {
@@ -335,12 +371,13 @@ export function renderPhaseTest(container, phaseId, questions, title = null, des
   });
   
   if (!attempt || !attempt.submitted) {
+    html += `<div id="test-validation-${testId}" class="test-validation-message" role="alert" aria-live="assertive" style="display: none; color: var(--error); margin: 1rem 0; font-weight: 600;"></div>`;
     html += `<button class="btn btn-primary test-submit" data-test="${testId}">Submit Test</button>`;
   } else {
     html += `<button class="btn btn-quiet test-retake" data-test="${testId}">Retake Test</button>`;
   }
   
-  html += '</div></article></div>';
+  html += '</div></article>';
   container.innerHTML = html;
   
   const submitBtn = container.querySelector('.test-submit');
@@ -350,6 +387,17 @@ export function renderPhaseTest(container, phaseId, questions, title = null, des
         const selected = container.querySelector(`input[name="q${idx}"]:checked`);
         return selected ? parseInt(selected.value) : -1;
       });
+      
+      // Validate all questions answered
+      if (answers.includes(-1)) {
+        const validationMsg = container.querySelector(`#test-validation-${testId}`);
+        if (validationMsg) {
+          validationMsg.textContent = 'Please answer all questions before submitting.';
+          validationMsg.style.display = 'block';
+          validationMsg.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+        return;
+      }
       
       const score = answers.filter((a, idx) => a === questions[idx].correct).length;
       const passed = score >= Math.ceil(questions.length * passThreshold);

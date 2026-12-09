@@ -29,14 +29,16 @@ export function mountBlochHero(container) {
   const canvas = container.firstElementChild;
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(45, container.clientWidth / container.clientHeight, 0.1, 1000);
-  camera.position.set(2.2, 2.2, -3.8);
+  // Closer camera so the sphere fills the framed stage instead of floating in it
+  camera.position.set(1.65, 1.65, -2.85);
   camera.lookAt(0, 0, 0);
 
-  const renderer = new THREE.WebGLRenderer({ antialias: true });
+  // Transparent so the stage's CSS glow shows through
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
   renderer.setPixelRatio(dpr);
   renderer.setSize(container.clientWidth, container.clientHeight);
-  renderer.setClearColor(0x000000);
+  renderer.setClearColor(0x000000, 0);
   canvas.appendChild(renderer.domElement);
 
   const resizeObserver = new ResizeObserver(() => {
@@ -290,15 +292,16 @@ export function mountBlochHero(container) {
   canvas.addEventListener('touchend', handlePointerUp);
 
   // Auto-rotation and animation
-  let time = Math.PI;
+  let time = Math.PI * 1.25; // start in the same quadrant as the static camera
   function animate() {
     animationId = requestAnimationFrame(animate);
     
     if (autoRotationEnabled && !prefersReducedMotion) {
       time += 0.003;
-      camera.position.x = 1.8 * Math.cos(time);
-      camera.position.z = -3.8 + 1.5 * Math.sin(time);
-      camera.position.y = 2.2;
+      // Steady circular orbit at a fixed distance, so the sphere keeps filling the stage
+      camera.position.x = 3.2 * Math.cos(time);
+      camera.position.z = 3.2 * Math.sin(time);
+      camera.position.y = 1.6;
       camera.lookAt(0, 0, 0);
     }
     
@@ -381,6 +384,7 @@ export function mountBlochLab(container) {
         <div>|ψ⟩ = <span id="bloch-state">|0⟩</span></div>
         <div>Bloch: (<span id="bloch-x">0.00</span>, <span id="bloch-y">0.00</span>, <span id="bloch-z">1.00</span>)</div>
       </div>
+      <p class="bloch-hint" id="bloch-hint" role="status" aria-live="polite" hidden style="margin: 0.75rem 0 0; font-size: 0.9rem; color: #ccc;"></p>
     </div>
   `;
 
@@ -389,6 +393,7 @@ export function mountBlochLab(container) {
   const blochX = container.querySelector('#bloch-x');
   const blochY = container.querySelector('#bloch-y');
   const blochZ = container.querySelector('#bloch-z');
+  const hintEl = container.querySelector('#bloch-hint');
 
   // Three.js setup
   const scene = new THREE.Scene();
@@ -464,9 +469,9 @@ export function mountBlochLab(container) {
   scene.add(createTextSprite('|0⟩', new THREE.Vector3(pos0.x * labelDist, pos0.y * labelDist, pos0.z * labelDist)));
   scene.add(createTextSprite('|1⟩', new THREE.Vector3(pos1.x * labelDist, pos1.y * labelDist, pos1.z * labelDist)));
   scene.add(createTextSprite('|+⟩', new THREE.Vector3(posPlus.x * labelDist, posPlus.y * labelDist, posPlus.z * labelDist)));
-  scene.add(createTextSprite('|-⟩', new THREE.Vector3(posMinus.x * labelDist, posMinus.y * labelDist, posMinus.z * labelDist)));
+  scene.add(createTextSprite('|−⟩', new THREE.Vector3(posMinus.x * labelDist, posMinus.y * labelDist, posMinus.z * labelDist)));
   scene.add(createTextSprite('|+i⟩', new THREE.Vector3(posPlusI.x * labelDist, posPlusI.y * labelDist, posPlusI.z * labelDist)));
-  scene.add(createTextSprite('|-i⟩', new THREE.Vector3(posMinusI.x * labelDist, posMinusI.y * labelDist, posMinusI.z * labelDist)));
+  scene.add(createTextSprite('|−i⟩', new THREE.Vector3(posMinusI.x * labelDist, posMinusI.y * labelDist, posMinusI.z * labelDist)));
 
   // State vector arrow (physics +z maps to three.js +y)
   let stateVector = new THREE.Vector3(0, 1, 0); // |0⟩ in three.js coords
@@ -520,19 +525,40 @@ export function mountBlochLab(container) {
     } else if (alphaMag < 0.01 && betaMag > 0.99) {
       stateDisplay.textContent = '|1⟩';
     } else {
+      // Use a real minus sign (U+2212), not a hyphen
+      const MINUS = '\u2212';
+      const num = (x) => (x < 0 ? MINUS : '') + Math.abs(x).toFixed(2);
       const formatC = (c) => {
-        if (Math.abs(c.im) < 0.01) return c.re.toFixed(2);
-        if (Math.abs(c.re) < 0.01) return `${c.im.toFixed(2)}i`;
-        const sign = c.im >= 0 ? '+' : '';
-        return `${c.re.toFixed(2)}${sign}${c.im.toFixed(2)}i`;
+        if (Math.abs(c.im) < 0.01) return num(c.re);
+        if (Math.abs(c.re) < 0.01) return `${num(c.im)}i`;
+        const sign = c.im >= 0 ? '+' : MINUS;
+        return `(${num(c.re)}${sign}${Math.abs(c.im).toFixed(2)}i)`;
       };
-      stateDisplay.textContent = `${formatC(alpha)}|0⟩ + ${formatC(beta)}|1⟩`;
+      const alphaStr = formatC(alpha);
+      const betaStr = formatC(beta);
+      // Show "a|0⟩ − b|1⟩" rather than "a|0⟩ + −b|1⟩"
+      const betaNeg = betaStr.startsWith(MINUS);
+      const betaSign = betaNeg ? ` ${MINUS} ` : ' + ';
+      const betaAbs = betaNeg ? betaStr.slice(1) : betaStr;
+      stateDisplay.textContent = `${alphaStr}|0⟩${betaSign}${betaAbs}|1⟩`;
     }
   }
 
   // Gate operations (exact complex matrices)
   function applyGate(gate) {
     const [alpha, beta] = psi;
+    // Z, S and T only change the relative phase. On |0⟩ or |1⟩ that phase has
+    // nothing to act on, so the arrow stays where it is. Say so, or it looks broken.
+    const onPole = cabs(alpha) > 0.99 || cabs(beta) > 0.99;
+    if (hintEl) {
+      if (onPole && (gate === 'Z' || gate === 'S' || gate === 'T')) {
+        const where = cabs(alpha) > 0.99 ? '|0⟩' : '|1⟩';
+        hintEl.textContent = `${gate} only changes the phase, and on ${where} there's no phase you can see, so the arrow stays put. Press H first, then try ${gate} again.`;
+        hintEl.hidden = false;
+      } else {
+        hintEl.hidden = true;
+      }
+    }
     const sqrt2 = 1 / Math.sqrt(2);
     
     switch (gate) {

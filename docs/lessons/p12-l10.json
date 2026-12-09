@@ -1,0 +1,60 @@
+{
+  "title": "Spin and other qubits (overview)",
+  "like5": "There are **lots of ways to make a qubit**. The main ones (superconducting, ions, photons, neutral atoms) are the most mature. But people are also trying:\n\n- **Spin qubits:** Use a single electron's spin (like a tiny magnet). Made in regular computer chip factories.\n- **Topological qubits:** Use exotic particles (Majoranas) that are \"topologically protected\" (super stable). Still unproven.\n- **NV centers:** Use defects in diamonds. Good for sensors, not (yet) for computers.\n\nEach has trade-offs. The winner (if there is one) will be decided by **scaling** (who gets to 1 million qubits first) and **error rates** (who gets below threshold first).",
+  "standard": "Beyond the main platforms (superconducting, ions, photons, neutral atoms), there are several **alternative qubit technologies**. Most are research-stage (2024), but some have unique advantages.\n\n### Spin qubits in silicon\n\n**Idea:** Use the **electron spin** of a single electron trapped in a quantum dot (semiconductor nanostructure). The qubit is $|\\uparrow\\rangle$ (spin up) and $|\\downarrow\\rangle$ (spin down).\n\n**How it works:** Fabricate quantum dots in silicon (or germanium) using standard CMOS processes. Each dot holds one electron. Apply microwave pulses to flip the spin (single-qubit gates). Use **exchange interaction** (tune the barrier between two dots) to couple spins (two-qubit gates).\n\n**Pros:**\n- **CMOS-compatible:** Can be made in standard semiconductor fabs (Intel, imec, etc.). Potential for massive scale (millions of qubits on one chip).\n- **Small:** Quantum dots are ~100 nm (vs ~1 mm for superconducting qubits). Dense packing is possible.\n\n**Cons:**\n- **Low fidelity (so far):** Best two-qubit gate fidelity: ~99% (2024). Needs improvement to reach fault-tolerance threshold (~99.5%).\n- **Complex control:** Each qubit needs individual microwave and DC voltage control. Wiring is a challenge for >100 qubits.\n\n**Leading groups:** Intel, Diraq (Australia), Equal1 (Ireland), and academic labs (Delft, UNSW).\n\n**Further reading:** Veldhorst et al., \"Silicon CMOS architecture for a spin-based quantum computer\" ([Nat. Commun. 2017](https://doi.org/10.1038/s41467-017-01905-6)); Xue et al., \"CMOS-based cryogenic control\" ([Nature 2021](https://doi.org/10.1038/s41586-021-03469-4)).\n\n### Topological qubits (Majorana zero modes)\n\n**Idea:** Encode information in **Majorana fermions** (exotic quasiparticles that are their own antiparticles). Majorana zero modes (MZMs) are **topologically protected** (immune to local noise).\n\n**Status (2024):** Experimental evidence for MZMs is **controversial**. Microsoft invested heavily (2016–2024) but has not demonstrated a working qubit. The field is active but speculative.\n\n**Further reading:** Nayak et al., \"Non-Abelian anyons and topological quantum computation\" ([Rev. Mod. Phys. 2008](https://doi.org/10.1103/RevModPhys.80.1083)); Frolov et al., \"Topological superconductivity in hybrid devices\" ([Nat. Phys. 2020](https://doi.org/10.1038/s41567-020-0925-6)).\n\n### NV centers in diamond\n\n**Idea:** Use **nitrogen-vacancy (NV) centers** in diamond (a nitrogen atom next to a vacancy). The NV center has a spin-1 electronic ground state. The qubit is encoded in the $|0\\rangle$ and $|1\\rangle$ spin states.\n\n**Pros:**\n- **Room temperature (for some applications):** NV centers can be initialized and read out at 300 K. But for high-fidelity gates, you still need cryogenic temperatures (~4 K).\n- **Long $T_2$:** At 4 K, $T_2 \\sim 1$ ms (longer than superconducting qubits).\n\n**Cons:**\n- **Hard to scale:** Each NV center must be individually addressed (optical or microwave). Coupling NV centers is difficult (need photonic links or spin chains).\n\n**Applications:** Quantum sensors (magnetometry, thermometry) rather than quantum computing.\n\n**Further reading:** Doherty et al., \"The nitrogen-vacancy colour centre in diamond\" ([Phys. Rep. 2013](https://doi.org/10.1016/j.physrep.2013.02.001)).\n\n### Fluxonium and other superconducting designs\n\n**Fluxonium:** A variant of the superconducting qubit with a **large inductance** (array of Josephson junctions). It has better coherence ($T_2 \\sim 1$ ms) than transmons, but slower gates (~1 μs) and harder fabrication.\n\n**Pros:** $T_2 \\sim 1$ ms (10× longer than transmons).  \n**Cons:** Slower gates, harder to couple qubits.\n\n**Leading groups:** Yale (Devoret lab), MIT Lincoln Lab.\n\n**Further reading:** Manucharyan et al., \"Fluxonium: Single Cooper-pair circuit free of charge offsets\" ([Science 2009](https://doi.org/10.1126/science.1175552)).",
+  "deeper": "**Spin qubits in isotopically purified $^{28}\\text{Si}$:** Natural silicon has ~5% $^{29}\\text{Si}$ (nuclear spin-1/2), which causes **nuclear spin noise**. Purifying to >99.9% $^{28}\\text{Si}$ (zero nuclear spin) dramatically improves $T_2$ (from ~1 μs to ~1 ms). This is called **isotopic purification**. See Muhonen et al. ([Nat. Nanotech. 2014](https://doi.org/10.1038/nnano.2014.211)).\n\n**Exchange-only qubits:** Encode the qubit in the **singlet-triplet** subspace of two spins. Gates use only the exchange interaction (no need for single-spin rotations). This simplifies control but requires 3 spins per logical qubit. See Dial et al. ([Phys. Rev. Lett. 2013](https://doi.org/10.1103/PhysRevLett.110.146804)).\n\n**Topological protection:** Majorana zero modes are **non-Abelian anyons**. Braiding two MZMs (moving them around each other) implements a unitary gate. The gate is **topologically protected**: small perturbations (noise) don't affect the outcome (only the topology matters). But detecting and manipulating MZMs is extremely hard. See Nayak et al. review ([Rev. Mod. Phys. 2008](https://doi.org/10.1103/RevModPhys.80.1083)).\n\n**Further reading:** Chatterjee et al., \"Semiconductor qubits in practice\" ([Nat. Rev. Phys. 2021](https://doi.org/10.1038/s42254-021-00283-9)); Devoret & Schoelkopf, \"Superconducting circuits for quantum information\" ([Science 2013](https://doi.org/10.1126/science.1231930)); Doherty et al., NV centers ([Phys. Rep. 2013](https://doi.org/10.1016/j.physrep.2013.02.001)).\n\n### Try it\n\n1. What is a spin qubit? (Answer: Electron spin (↑/↓) in a quantum dot (semiconductor nanostructure). Made with CMOS processes.)\n2. What is the main advantage of spin qubits? (Answer: CMOS-compatible (can be made in standard fabs). Potential for massive scale.)\n3. What are Majorana zero modes? (Answer: Exotic quasiparticles (non-Abelian anyons) that are topologically protected. Still unproven as qubits (2024).)",
+  "quiz": [
+    {
+      "question": "What is a spin qubit?",
+      "options": [
+        "Electron spin (↑/↓) in a quantum dot (semiconductor nanostructure)",
+        "A superconducting circuit",
+        "A photon"
+      ],
+      "correct": 0,
+      "explanation": "Spin qubits: electron spin in quantum dots (silicon or germanium). Made with CMOS processes (standard semiconductor fabs)."
+    },
+    {
+      "question": "What is the main advantage of spin qubits?",
+      "options": [
+        "CMOS-compatible (massive scale potential)",
+        "Room temperature",
+        "Highest fidelity"
+      ],
+      "correct": 0,
+      "explanation": "Spin qubits: CMOS-compatible. Can be made in Intel/imec fabs. Potential for millions of qubits on one chip. But fidelity is still ~99% (needs improvement)."
+    },
+    {
+      "question": "What are Majorana zero modes?",
+      "options": [
+        "Exotic quasiparticles (non-Abelian anyons) that are topologically protected",
+        "A type of ion",
+        "A superconducting qubit"
+      ],
+      "correct": 0,
+      "explanation": "Majorana zero modes: quasiparticles that are their own antiparticles. Topologically protected (immune to local noise). Still unproven as qubits (2024)."
+    },
+    {
+      "question": "What are NV centers used for?",
+      "options": [
+        "Quantum sensors (magnetometry, thermometry) rather than quantum computing",
+        "Factoring large numbers",
+        "Quantum communication"
+      ],
+      "correct": 0,
+      "explanation": "NV centers (nitrogen-vacancy in diamond): excellent for quantum sensors (magnetic field, temperature). But hard to scale for quantum computing."
+    },
+    {
+      "question": "True or false: Fluxonium qubits have longer T₂ than transmons.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "correct": 0,
+      "explanation": "True. Fluxonium: T₂ ~ 1 ms (10× longer than transmons). But slower gates (~1 μs) and harder fabrication."
+    }
+  ],
+  "prev": "p12-l09",
+  "next": "p12-l11",
+  "id": "p12-l10"
+}

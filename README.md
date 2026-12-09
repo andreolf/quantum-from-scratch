@@ -9,13 +9,13 @@
 <p align="center">
   <a href="https://andreolf.github.io/quantum-from-scratch/"><img src="https://img.shields.io/badge/🚀_Live_Site-Visit-EEFF41?style=for-the-badge" alt="Live Site"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-EEFF41?style=for-the-badge" alt="MIT License"></a>
-  <a href="https://andreolf.github.io/quantum-from-scratch/#/course"><img src="https://img.shields.io/badge/Lessons-120-EEFF41?style=for-the-badge" alt="120 Lessons"></a>
-  <a href="https://andreolf.github.io/quantum-from-scratch/#/course"><img src="https://img.shields.io/badge/Phases-10-EEFF41?style=for-the-badge" alt="10 Phases"></a>
+  <a href="https://andreolf.github.io/quantum-from-scratch/#/course"><img src="https://img.shields.io/badge/Lessons-195-EEFF41?style=for-the-badge" alt="195 Lessons"></a>
+  <a href="https://andreolf.github.io/quantum-from-scratch/#/course"><img src="https://img.shields.io/badge/Phases-16-EEFF41?style=for-the-badge" alt="16 Phases"></a>
 </p>
 
 ## What is this?
 
-A free quantum computing course with no paywall, no signup, and no tracking. 120 lessons across 10 phases, from complex numbers to Shor's algorithm. Every lesson has three depth levels (like you're 5, standard, go deeper), so you can skim or dive deep. Interactive 3D labs you can break, quizzes, phase tests, and a free certificate when you finish. MIT license: fork it, teach it, translate it.
+A free quantum computing course with no paywall, no signup, and no tracking. 195 lessons across 16 phases, from complex numbers to Shor's algorithm, then on to noise, error correction, real hardware, the software stack and post-quantum cryptography. Every lesson has three depth levels (like you're 5, standard, go deeper), so you can skim or dive deep. Interactive 3D labs you can break, quizzes, phase tests, and a free certificate when you finish. MIT license: fork it, teach it, translate it.
 
 For software developers who want to understand quantum computing from first principles, with real maths and working code. Not the pop-sci version. Not the "trust me, it's magic" version. The version where you derive it by hand and implement it from scratch.
 
@@ -23,9 +23,9 @@ You progress at your own pace. Everything stays in your browser. No server, no s
 
 ## Features
 
-- **120 lessons** across 10 phases: from complex numbers to Shor's algorithm
+- **195 lessons** across 16 phases: from complex numbers to Shor's algorithm, then noise, error correction, hardware, software and cryptography
 - **Three depth levels** per lesson: "Like I'm 5", "Standard" (friendly maths), "Go deeper" (full derivations)
-- **Interactive 3D labs**: Bloch sphere, circuit builder, Grover, QFT clock, teleportation, and more
+- **16 interactive labs**: Bloch sphere, circuit builder, Grover, QFT clock, teleportation, surface code, dilution fridge, ion trap, and more
 - **Quizzes and phase tests**: check your understanding as you go
 - **Certificate**: free certificate of completion when you pass all phase tests
 - **Completely free**: no paywall, no signup, no tracking, MIT license
@@ -69,6 +69,12 @@ graph TD
     P6 --> P7[Phase 7: Interference and first algorithms<br/>10 lessons]
     P7 --> P8[Phase 8: Grover's search<br/>11 lessons]
     P8 --> P9[Phase 9: QFT, phase estimation and Shor<br/>15 lessons]
+    P9 --> P10[Phase 10: Noise and decoherence<br/>10 lessons]
+    P10 --> P11[Phase 11: Error correction<br/>12 lessons]
+    P11 --> P12[Phase 12: Hardware<br/>14 lessons]
+    P12 --> P13[Phase 13: The quantum software stack<br/>15 lessons]
+    P13 --> P14[Phase 14: Quantum and cryptography<br/>18 lessons]
+    P14 --> P15[Phase 15: Capstone<br/>6 lessons]
     
     style P0 fill:#1a1a1a,stroke:#EEFF41,color:#fff
     style P1 fill:#1a1a1a,stroke:#EEFF41,color:#fff
@@ -80,6 +86,12 @@ graph TD
     style P7 fill:#1a1a1a,stroke:#EEFF41,color:#fff
     style P8 fill:#1a1a1a,stroke:#EEFF41,color:#fff
     style P9 fill:#1a1a1a,stroke:#EEFF41,color:#fff
+    style P10 fill:#1a1a1a,stroke:#EEFF41,color:#fff
+    style P11 fill:#1a1a1a,stroke:#EEFF41,color:#fff
+    style P12 fill:#1a1a1a,stroke:#EEFF41,color:#fff
+    style P13 fill:#1a1a1a,stroke:#EEFF41,color:#fff
+    style P14 fill:#1a1a1a,stroke:#EEFF41,color:#fff
+    style P15 fill:#1a1a1a,stroke:#EEFF41,color:#fff
 ```
 
 <details>
@@ -302,6 +314,141 @@ The quantum Fourier transform, factoring, discrete logs
 
 </details>
 
+<details>
+<summary><b>Phase 10: Noise and decoherence</b> (10 lessons)</summary>
+
+T₁ and T₂, density matrices, noise channels, gate and readout errors, error mitigation
+
+| Lesson | Title |
+|--------|-------|
+| [p10-l01](https://andreolf.github.io/quantum-from-scratch/#/learn/p10-l01) | Why qubits are fragile |
+| [p10-l02](https://andreolf.github.io/quantum-from-scratch/#/learn/p10-l02) | T₁ and T₂ |
+| [p10-l03](https://andreolf.github.io/quantum-from-scratch/#/learn/p10-l03) | Mixed states and density matrices (light) |
+| [p10-l04](https://andreolf.github.io/quantum-from-scratch/#/learn/p10-l04) | Bit-flip, phase-flip and depolarising noise |
+| [p10-l05](https://andreolf.github.io/quantum-from-scratch/#/learn/p10-l05) | Gate and readout errors |
+| [p10-l06](https://andreolf.github.io/quantum-from-scratch/#/learn/p10-l06) | Fidelity |
+| [p10-l07](https://andreolf.github.io/quantum-from-scratch/#/learn/p10-l07) | NISQ and what it can do |
+| [p10-l08](https://andreolf.github.io/quantum-from-scratch/#/learn/p10-l08) | Error mitigation vs correction |
+| [p10-l09](https://andreolf.github.io/quantum-from-scratch/#/learn/p10-l09) | Benchmarks and the 'quantum supremacy' debate |
+| [p10-l10](https://andreolf.github.io/quantum-from-scratch/#/learn/p10-l10) | Practice set: Decoherence |
+
+</details>
+
+<details>
+<summary><b>Phase 11: Error correction</b> (12 lessons)</summary>
+
+Surface codes, syndrome measurement, decoders, Google Willow
+
+| Lesson | Title |
+|--------|-------|
+| [p11-l01](https://andreolf.github.io/quantum-from-scratch/#/learn/p11-l01) | The classical repetition code |
+| [p11-l02](https://andreolf.github.io/quantum-from-scratch/#/learn/p11-l02) | Why you can't just copy qubits |
+| [p11-l03](https://andreolf.github.io/quantum-from-scratch/#/learn/p11-l03) | The 3-qubit bit-flip code |
+| [p11-l04](https://andreolf.github.io/quantum-from-scratch/#/learn/p11-l04) | The phase-flip code |
+| [p11-l05](https://andreolf.github.io/quantum-from-scratch/#/learn/p11-l05) | Shor's 9-qubit code |
+| [p11-l06](https://andreolf.github.io/quantum-from-scratch/#/learn/p11-l06) | Syndromes and stabilisers |
+| [p11-l07](https://andreolf.github.io/quantum-from-scratch/#/learn/p11-l07) | Logical vs physical qubits |
+| [p11-l08](https://andreolf.github.io/quantum-from-scratch/#/learn/p11-l08) | The surface code |
+| [p11-l09](https://andreolf.github.io/quantum-from-scratch/#/learn/p11-l09) | Thresholds |
+| [p11-l10](https://andreolf.github.io/quantum-from-scratch/#/learn/p11-l10) | ETH Zurich's distance-3 surface code (2022) |
+| [p11-l11](https://andreolf.github.io/quantum-from-scratch/#/learn/p11-l11) | Google Willow: below threshold (2024/25) |
+| [p11-l12](https://andreolf.github.io/quantum-from-scratch/#/learn/p11-l12) | Practice set: Error correction |
+
+</details>
+
+<details>
+<summary><b>Phase 12: Hardware</b> (14 lessons)</summary>
+
+Transmons, dilution fridges, trapped ions, photonics, neutral atoms, reading roadmaps
+
+| Lesson | Title |
+|--------|-------|
+| [p12-l01](https://andreolf.github.io/quantum-from-scratch/#/learn/p12-l01) | What every platform must do (a DiVincenzo-style checklist) |
+| [p12-l02](https://andreolf.github.io/quantum-from-scratch/#/learn/p12-l02) | Superconducting qubits: transmons |
+| [p12-l03](https://andreolf.github.io/quantum-from-scratch/#/learn/p12-l03) | Inside a dilution refrigerator (take-apart lab) |
+| [p12-l04](https://andreolf.github.io/quantum-from-scratch/#/learn/p12-l04) | Control electronics and wiring |
+| [p12-l05](https://andreolf.github.io/quantum-from-scratch/#/learn/p12-l05) | Zurich angle: ETH Quantum Device Lab |
+| [p12-l06](https://andreolf.github.io/quantum-from-scratch/#/learn/p12-l06) | Trapped ions |
+| [p12-l07](https://andreolf.github.io/quantum-from-scratch/#/learn/p12-l07) | Zurich angle: ETH Trapped Ion Quantum Information group |
+| [p12-l08](https://andreolf.github.io/quantum-from-scratch/#/learn/p12-l08) | Photonics |
+| [p12-l09](https://andreolf.github.io/quantum-from-scratch/#/learn/p12-l09) | Neutral atoms in optical tweezers |
+| [p12-l10](https://andreolf.github.io/quantum-from-scratch/#/learn/p12-l10) | Spin and other qubits (overview) |
+| [p12-l11](https://andreolf.github.io/quantum-from-scratch/#/learn/p12-l11) | Comparing platforms honestly |
+| [p12-l12](https://andreolf.github.io/quantum-from-scratch/#/learn/p12-l12) | IBM Research Zurich and the Swiss ecosystem |
+| [p12-l13](https://andreolf.github.io/quantum-from-scratch/#/learn/p12-l13) | Roadmaps vs results: reading a hardware announcement |
+| [p12-l14](https://andreolf.github.io/quantum-from-scratch/#/learn/p12-l14) | Practice set: Hardware |
+
+</details>
+
+<details>
+<summary><b>Phase 13: The quantum software stack</b> (15 lessons)</summary>
+
+Qiskit, PennyLane, Cirq, Q#, transpilation, simulators
+
+| Lesson | Title |
+|--------|-------|
+| [p13-l01](https://andreolf.github.io/quantum-from-scratch/#/learn/p13-l01) | The tool list, honestly |
+| [p13-l02](https://andreolf.github.io/quantum-from-scratch/#/learn/p13-l02) | Qiskit: writing your first circuit |
+| [p13-l03](https://andreolf.github.io/quantum-from-scratch/#/learn/p13-l03) | Qiskit primitives: Sampler and Estimator |
+| [p13-l04](https://andreolf.github.io/quantum-from-scratch/#/learn/p13-l04) | The same circuit in Cirq |
+| [p13-l05](https://andreolf.github.io/quantum-from-scratch/#/learn/p13-l05) | PennyLane and differentiable circuits |
+| [p13-l06](https://andreolf.github.io/quantum-from-scratch/#/learn/p13-l06) | Q# and the Katas |
+| [p13-l07](https://andreolf.github.io/quantum-from-scratch/#/learn/p13-l07) | The compilation stack: from circuit to pulses |
+| [p13-l08](https://andreolf.github.io/quantum-from-scratch/#/learn/p13-l08) | Transpilation: gate sets, layout, routing, optimization |
+| [p13-l09](https://andreolf.github.io/quantum-from-scratch/#/learn/p13-l09) | Intermediate representations: OpenQASM 3, QIR, MLIR dialects |
+| [p13-l10](https://andreolf.github.io/quantum-from-scratch/#/learn/p13-l10) | GPUs and simulation with CUDA-Q |
+| [p13-l11](https://andreolf.github.io/quantum-from-scratch/#/learn/p13-l11) | Where Rust and C++ show up |
+| [p13-l12](https://andreolf.github.io/quantum-from-scratch/#/learn/p13-l12) | Variational algorithms: VQE |
+| [p13-l13](https://andreolf.github.io/quantum-from-scratch/#/learn/p13-l13) | QAOA (Quantum Approximate Optimization Algorithm) |
+| [p13-l14](https://andreolf.github.io/quantum-from-scratch/#/learn/p13-l14) | Running on real hardware: queues, shots, costs, free tiers |
+| [p13-l15](https://andreolf.github.io/quantum-from-scratch/#/learn/p13-l15) | Practice set: The quantum software stack |
+
+</details>
+
+<details>
+<summary><b>Phase 14: Quantum and cryptography</b> (18 lessons)</summary>
+
+What Shor breaks, what Grover doesn't, harvest now decrypt later, ML-KEM and ML-DSA
+
+| Lesson | Title |
+|--------|-------|
+| [p14-l01](https://andreolf.github.io/quantum-from-scratch/#/learn/p14-l01) | What public-key cryptography does for you every day (HTTPS/TLS, SSH, software signing) |
+| [p14-l02](https://andreolf.github.io/quantum-from-scratch/#/learn/p14-l02) | Refresher: modular arithmetic and RSA |
+| [p14-l03](https://andreolf.github.io/quantum-from-scratch/#/learn/p14-l03) | Refresher: Diffie-Hellman key exchange |
+| [p14-l04](https://andreolf.github.io/quantum-from-scratch/#/learn/p14-l04) | Elliptic curves I: the shape and point addition |
+| [p14-l05](https://andreolf.github.io/quantum-from-scratch/#/learn/p14-l05) | Elliptic curves II: scalar multiplication and the discrete log problem (ECDLP) |
+| [p14-l06](https://andreolf.github.io/quantum-from-scratch/#/learn/p14-l06) | Where ECC runs today (ECDHE in TLS, ECDSA/EdDSA signatures, SSH keys) |
+| [p14-l07](https://andreolf.github.io/quantum-from-scratch/#/learn/p14-l07) | Shor for factoring, revisited: what breaks RSA |
+| [p14-l08](https://andreolf.github.io/quantum-from-scratch/#/learn/p14-l08) | Shor for discrete logs: what breaks Diffie-Hellman and ECC |
+| [p14-l09](https://andreolf.github.io/quantum-from-scratch/#/learn/p14-l09) | Resource estimates for RSA-2048 and ECDLP-256, and why they keep dropping |
+| [p14-l10](https://andreolf.github.io/quantum-from-scratch/#/learn/p14-l10) | Grover vs symmetric keys and hashes (AES-256, SHA-256) |
+| [p14-l11](https://andreolf.github.io/quantum-from-scratch/#/learn/p14-l11) | Common misconceptions: quantum and crypto |
+| [p14-l12](https://andreolf.github.io/quantum-from-scratch/#/learn/p14-l12) | Harvest now, decrypt later |
+| [p14-l13](https://andreolf.github.io/quantum-from-scratch/#/learn/p14-l13) | How lattices work (learning with errors, intuition), leading to ML-KEM and ML-DSA |
+| [p14-l14](https://andreolf.github.io/quantum-from-scratch/#/learn/p14-l14) | How hash-based signatures work (Lamport, then SPHINCS+, then SLH-DSA) |
+| [p14-l15](https://andreolf.github.io/quantum-from-scratch/#/learn/p14-l15) | The NIST standards: FIPS 203 ML-KEM, FIPS 204 ML-DSA, FIPS 205 SLH-DSA (Aug 2024), HQC selected (Mar 2025) |
+| [p14-l16](https://andreolf.github.io/quantum-from-scratch/#/learn/p14-l16) | Migration and crypto-agility for software teams (inventory, hybrid key exchange such as X25519MLKEM768 in TLS, library choices, NIST IR 8547 timeline) |
+| [p14-l17](https://andreolf.github.io/quantum-from-scratch/#/learn/p14-l17) | QKD vs PQC: physics vs maths, and what security agencies recommend (NCSC UK, NSA CNSA 2.0, ANSSI, BSI; quote their actual positions) |
+| [p14-l18](https://andreolf.github.io/quantum-from-scratch/#/learn/p14-l18) | Practice set: Post-quantum cryptography |
+
+</details>
+
+<details>
+<summary><b>Phase 15: Capstone</b> (6 lessons)</summary>
+
+Teleportation and Grover builds, a quantum-readiness note, the final test, your certificate
+
+| Lesson | Title |
+|--------|-------|
+| [p15-l01](https://andreolf.github.io/quantum-from-scratch/#/learn/p15-l01) | Capstone: build and explain a 3-qubit circuit |
+| [p15-l02](https://andreolf.github.io/quantum-from-scratch/#/learn/p15-l02) | Grover on 3 qubits in the simulator (and optionally on real hardware) |
+| [p15-l03](https://andreolf.github.io/quantum-from-scratch/#/learn/p15-l03) | A one-page quantum-readiness note for a software system |
+| [p15-l04](https://andreolf.github.io/quantum-from-scratch/#/learn/p15-l04) | Optional capstone practice review |
+| [p15-l05](https://andreolf.github.io/quantum-from-scratch/#/learn/p15-l05) | Where to go next |
+| [p15-l06](https://andreolf.github.io/quantum-from-scratch/#/learn/p15-l06) | Certificate |
+
+</details>
+
 ## Run Locally
 
 ```bash
@@ -342,8 +489,8 @@ node scripts/check-internal-links.mjs
 quantum-from-scratch/
 ├── site/                    # Vite-based frontend
 │   ├── public/
-│   │   ├── lessons/         # 120 lesson JSON files (p00-l01.json, etc.)
-│   │   ├── phase-tests/     # 10 phase test JSON files
+│   │   ├── lessons/         # 195 lesson JSON files (p00-l01.json, etc.)
+│   │   ├── phase-tests/     # 16 phase test JSON files
 │   │   └── course-index.json
 │   ├── src/
 │   │   ├── labs/            # Interactive 3D labs (Bloch, circuit, Grover, etc.)

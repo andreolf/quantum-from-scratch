@@ -1,0 +1,61 @@
+{
+  "title": "Practice set: Post-quantum cryptography",
+  "like5": "This is the **Phase 14 test**. You've learned about:\n- **Old locks** (RSA, Diffie-Hellman, elliptic curves) that quantum computers can break.\n- **Shor's algorithm** (the quantum lock-picker).\n- **New locks** (ML-KEM, ML-DSA, SLH-DSA) that even quantum computers can't break.\n- **How to upgrade** your locks (migration, hybrid mode, crypto-agility).\n\nWork through the exercises. They're like puzzles that test everything you learned.",
+  "standard": "This is the final lesson of Phase 14. Time to put everything together.\n\nThis practice set covers **all of Phase 14**: public-key cryptography (RSA, Diffie-Hellman, ECC), Shor's algorithm, resource estimates, Grover vs symmetric crypto, post-quantum cryptography (ML-KEM, ML-DSA, SLH-DSA), migration strategies, and the QKD vs PQC debate.\n\nWork through these exercises. They're designed to reinforce the key concepts and prepare you for real-world post-quantum migration.\n\n### Exercises\n\n**1. RSA toy example**\n\nYou're given a toy RSA public key: $N = 143$, $e = 7$.\n\n(a) Factor $N$ by trial division. (Hint: Try small primes: 2, 3, 5, 7, 11, 13.)\n\n(b) Compute $\\phi(N) = (p-1)(q-1)$.\n\n(c) Find the private exponent $d$ such that $ed \\equiv 1 \\pmod{\\phi(N)}$. (Hint: Use the Extended Euclidean Algorithm, or try small values.)\n\n(d) Encrypt the message $m = 42$ using the public key. Compute $c = m^e \\mod N$.\n\n(e) Decrypt the ciphertext using the private key. Compute $m' = c^d \\mod N$. Verify that $m' = 42$.\n\n**2. Diffie-Hellman toy example**\n\nAlice and Bob run Diffie-Hellman with $p = 23$ and $g = 5$.\n\n(a) Alice picks secret $a = 6$. Compute $A = g^a \\mod p$. (Hint: Use repeated squaring or a calculator.)\n\n(b) Bob picks secret $b = 15$. Compute $B = g^b \\mod p$.\n\n(c) Alice computes the shared secret $K_A = B^a \\mod p$. Bob computes $K_B = A^b \\mod p$. Verify that $K_A = K_B$.\n\n(d) An eavesdropper (Eve) records $g = 5$, $p = 23$, $A = 8$, $B = 19$. Can Eve compute the shared secret without knowing $a$ or $b$? (Hint: For this toy example, brute force is feasible. Try $a = 1, 2, \\ldots$ until $5^a \\equiv 8 \\pmod{23}$.)\n\n**3. Shor's algorithm: period finding**\n\nYou're factoring $N = 15$ using Shor's algorithm.\n\n(a) Pick $a = 7$. Verify that $\\gcd(7, 15) = 1$ (coprime).\n\n(b) Find the period $r$ of $f(x) = 7^x \\mod 15$. Compute $7^1, 7^2, 7^3, \\ldots \\mod 15$ until you find $7^r \\equiv 1 \\pmod{15}$.\n\n(c) Check that $r$ is even. Compute $7^{r/2} \\mod 15$. Verify that $7^{r/2} \\not\\equiv -1 \\pmod{15}$.\n\n(d) Compute $\\gcd(7^{r/2} - 1, 15)$ and $\\gcd(7^{r/2} + 1, 15)$. These are the factors of $N = 15$.\n\n**4. Resource estimates**\n\n(a) How many physical qubits does it take to factor RSA-2048, according to the **2019 Gidney & Ekerå estimate**?\n\n(b) How many physical qubits does it take, according to the **2025 Gidney estimate**?\n\n(c) Why did the estimate drop from 20 million to under a million? (List at least two reasons.)\n\n(d) How many qubits do today's largest quantum computers have (2024/25)? Are we 10×, 100×, or 1,000× short of breaking RSA-2048?\n\n**5. Grover vs AES**\n\n(a) What is the classical security of AES-128? (Answer in bits.)\n\n(b) What is the quantum security of AES-128 (using Grover's algorithm)? (Answer in bits.)\n\n(c) Why is Grover vs AES-128 not a practical threat? (Hint: Time required.)\n\n(d) What is the quantum security of AES-256? Is it safe from quantum attacks?\n\n**6. Post-quantum cryptography**\n\n(a) What are the three NIST post-quantum standards (published Aug 2024)? List their FIPS numbers and what they do (key encapsulation or signatures).\n\n(b) What is ML-KEM based on? (Answer: lattice problem.)\n\n(c) What is SLH-DSA based on? (Answer: hash functions.)\n\n(d) Why is SLH-DSA considered the \"most conservative\" post-quantum signature scheme?\n\n**7. Harvest now, decrypt later**\n\n(a) What is the \"harvest now, decrypt later\" (HNDL) attack?\n\n(b) Why is HNDL a **present-day risk**, even though Shor-capable quantum computers don't exist yet?\n\n(c) Give two examples of **long-lived secrets** that are vulnerable to HNDL.\n\n(d) What is the NIST recommendation for protecting against HNDL? (Hint: Timeline for migration.)\n\n**8. Hybrid TLS**\n\n(a) What is hybrid key exchange (e.g., X25519MLKEM768)?\n\n(b) Why use hybrid mode instead of pure post-quantum (ML-KEM-768 only)?\n\n(c) When might we phase out hybrid mode? (Answer: Once PQC is fully deployed and vetted, e.g., 2035+.)\n\n**9. QKD vs PQC**\n\n(a) What is QKD (quantum key distribution)? How does it work (one sentence)?\n\n(b) List two major limitations of QKD.\n\n(c) What do security agencies (NCSC UK, NSA, ANSSI, BSI) recommend: QKD or PQC?\n\n(d) Why do they prefer PQC? (Give at least two reasons.)\n\n**10. Migration planning**\n\nYou're a software engineer at a company that runs a TLS web server (Nginx with OpenSSL 1.1). Your boss asks you to plan the migration to post-quantum cryptography.\n\n(a) What is the first step? (Hint: Inventory.)\n\n(b) Which OpenSSL version supports hybrid TLS (X25519MLKEM768)? (Answer: OpenSSL 3.x with oqs-provider.)\n\n(c) Should you deploy pure ML-KEM-768 (no hybrid) in 2025? Why or why not?\n\n(d) When does NIST recommend disallowing RSA-2048 for new systems? (Answer: 2035.)",
+  "deeper": "**Solutions to selected exercises:**\n\n**1. RSA toy example:**\n(a) $N = 143 = 11 \\times 13$ (trial division).\n(b) $\\phi(143) = (11-1)(13-1) = 10 \\times 12 = 120$.\n(c) $7d \\equiv 1 \\pmod{120}$. Using Extended Euclidean: $d = 103$.\n(d) $c = 42^7 \\mod 143 = 42$ (by computation).\n(e) $m' = 42^{103} \\mod 143 = 42$. ✓\n\n**3. Shor's algorithm: period finding:**\n(a) $\\gcd(7, 15) = 1$. ✓\n(b) $7^1 = 7$, $7^2 = 49 \\equiv 4$, $7^3 \\equiv 28 \\equiv 13$, $7^4 \\equiv 91 \\equiv 1 \\pmod{15}$. Period: $r = 4$.\n(c) $r = 4$ is even. $7^2 = 49 \\equiv 4 \\pmod{15}$. Not $-1$ (which is $14 \\mod 15$). ✓\n(d) $\\gcd(4-1, 15) = \\gcd(3, 15) = 3$. $\\gcd(4+1, 15) = \\gcd(5, 15) = 5$. Factors: 3 and 5. ✓\n\n**4. Resource estimates:**\n(a) 20 million physical qubits (Gidney & Ekerå 2019).\n(b) Under 1 million physical qubits (Gidney 2025).\n(c) Better algorithms (windowed arithmetic, compressed phase estimation), lower code distances.\n(d) ~1,000 qubits today (Google Willow: 105, IBM Condor: 1,121). We're **~1,000× short**.\n\n**5. Grover vs AES:**\n(a) AES-128: 128-bit classical security.\n(b) AES-128: 64-bit quantum security (Grover reduces it by half).\n(c) Grover requires $2^{64}$ operations (~billions of years at realistic gate speeds). Time is infeasible.\n(d) AES-256: 128-bit quantum security. Safe.\n\n**6. Post-quantum cryptography:**\n(a) FIPS 203 (ML-KEM, key encapsulation), FIPS 204 (ML-DSA, signatures), FIPS 205 (SLH-DSA, signatures).\n(b) ML-KEM: Module-LWE (learning with errors over polynomial rings).\n(c) SLH-DSA: Hash functions (SHA-256, SHA-3).\n(d) SLH-DSA: based only on hash security (no lattice assumptions). Most conservative.\n\n**7. Harvest now, decrypt later:**\n(a) Record encrypted traffic today, decrypt in 10–30 years when quantum computers exist.\n(b) Present-day risk: data encrypted today (2025) is at risk if it needs to stay secret for 25+ years.\n(c) Medical records, government communications, R&D, personal secrets.\n(d) NIST: Begin migration 2025–2030, deprecate RSA-2048 by 2030, disallow by 2035.\n\n**8. Hybrid TLS:**\n(a) Run both X25519 (classical) and ML-KEM-768 (post-quantum), concatenate the shared secrets.\n(b) Defense in depth: even if ML-KEM is broken, X25519 provides classical security. Safe during transition.\n(c) Phase out hybrid ~2035+ (once PQC is fully deployed and vetted).\n\n**9. QKD vs PQC:**\n(a) QKD: key exchange using quantum mechanics (photons over fiber). Eavesdropping is detected (quantum state is disturbed).\n(b) Limitations: range (~100 km), cost (specialized hardware), denial-of-service, authentication (requires classical crypto).\n(c) Security agencies recommend PQC (not QKD).\n(d) PQC: scalable (works on existing hardware), cheap (software updates), long-range (no limits). QKD: expensive, limited-range.\n\n**10. Migration planning:**\n(a) First step: Inventory (where do you use RSA, ECDSA, etc.?).\n(b) OpenSSL 3.x (with oqs-provider).\n(c) No. Use hybrid (X25519MLKEM768) during the transition (2025–2035). Pure ML-KEM after 2035.\n(d) NIST: Disallow RSA-2048 for new systems by 2035.\n\n### Try it\n\nWork through all 10 exercises. Check your answers against the solutions above. If you got stuck, review the relevant lessons (Lessons 14.1–14.17).\n\n**Next steps:**\n- Complete **Lab L15** (toy RSA and ECC, hands-on factoring and discrete log).\n- Complete **Lab L16** (lattice and Lamport toys, hands-on LWE and hash-based signatures).\n- Take the **Phase 14 test** (10 questions, 80% to pass).\n\nCongratulations on completing Phase 14! You now understand the quantum threat to cryptography and how to protect against it.",
+  "quiz": [
+    {
+      "question": "What is the period of $7^x \\mod 15$? (I.e., the smallest $r$ such that $7^r \\equiv 1 \\pmod{15}$.)",
+      "options": [
+        "2",
+        "4",
+        "8"
+      ],
+      "correct": 1,
+      "explanation": "$7^1 = 7$, $7^2 \\equiv 4$, $7^3 \\equiv 13$, $7^4 \\equiv 1 \\pmod{15}$. Period: $r = 4$."
+    },
+    {
+      "question": "How many physical qubits does it take to factor RSA-2048 (2025 estimate)?",
+      "options": [
+        "1,000 qubits (we have them today)",
+        "Under 1 million qubits (Gidney 2025)",
+        "20 million qubits (Gidney & Ekerå 2019)"
+      ],
+      "correct": 1,
+      "explanation": "Gidney (2025): under 1 million physical qubits with surface-code error correction. Down from 20 million (2019). We're ~1,000× short today."
+    },
+    {
+      "question": "What is the quantum security of AES-256?",
+      "options": [
+        "0 bits (completely broken)",
+        "128 bits (Grover reduces it from 256 to 128)",
+        "256 bits (unchanged)"
+      ],
+      "correct": 1,
+      "explanation": "Grover reduces AES-256 from 256-bit to 128-bit security. 128 bits is still safe (infeasible to break)."
+    },
+    {
+      "question": "What are the three NIST post-quantum standards (Aug 2024)?",
+      "options": [
+        "RSA-4096, ECDSA-512, AES-512",
+        "ML-KEM (FIPS 203), ML-DSA (FIPS 204), SLH-DSA (FIPS 205)",
+        "X25519, Ed25519, AES-256"
+      ],
+      "correct": 1,
+      "explanation": "NIST standardized ML-KEM (key encapsulation), ML-DSA (signatures, lattice-based), SLH-DSA (signatures, hash-based) in Aug 2024."
+    },
+    {
+      "question": "What do security agencies (NCSC UK, NSA, ANSSI, BSI) recommend for protecting against quantum attacks?",
+      "options": [
+        "Quantum key distribution (QKD)",
+        "Post-quantum cryptography (PQC)",
+        "Longer RSA keys"
+      ],
+      "correct": 1,
+      "explanation": "All major security agencies recommend PQC (ML-KEM, ML-DSA, SLH-DSA). QKD is not recommended for general use."
+    }
+  ],
+  "prev": "p14-l17",
+  "next": "p15-l01",
+  "id": "p14-l18"
+}
