@@ -1,0 +1,232 @@
+{
+  "welcome": {
+    "title": "Welcome Day quiz",
+    "grade": "Welcome Day",
+    "passMark": 0.7,
+    "questions": [
+      {
+        "question": "When you measure one qubit, what do you get?",
+        "options": [
+          "One plain bit: 0 or 1",
+          "Both 0 and 1, written side by side",
+          "A long list of every possible answer"
+        ],
+        "correct": 0,
+        "explanation": "Measuring a qubit always gives one plain bit. The arrow only sets the odds.",
+        "recap": 0,
+        "lesson": "p00-l01"
+      },
+      {
+        "question": "About how many peeks does quantum search need for a million boxes?",
+        "options": [
+          "Exactly one peek",
+          "A million peeks",
+          "About 800 peeks"
+        ],
+        "correct": 2,
+        "explanation": "Grover’s search needs about 800 peeks for a million boxes. Fast, but not one.",
+        "recap": 2,
+        "lesson": "p00-l01"
+      },
+      {
+        "question": "A qubit has amplitudes 0.6 and 0.8. What are the odds of reading 1?",
+        "options": [
+          "80%",
+          "64%, the square of 0.8",
+          "60%"
+        ],
+        "correct": 1,
+        "explanation": "Square the amplitude: 0.8 × 0.8 = 0.64, so 64%.",
+        "recap": 1,
+        "lesson": "p00-l02"
+      },
+      {
+        "question": "What does superposition honestly mean?",
+        "options": [
+          "Two answers hiding inside that you can read together",
+          "The qubit is broken",
+          "One arrow pointing between 0 and 1"
+        ],
+        "correct": 2,
+        "explanation": "It is one arrow. You only get one answer when you measure.",
+        "recap": 2,
+        "lesson": "p00-l02"
+      },
+      {
+        "question": "In 2019 the claim was 10,000 years on a supercomputer. What did a better classical method suggest?",
+        "options": [
+          "Still 10,000 years",
+          "About 2.5 days",
+          "About one million years"
+        ],
+        "correct": 1,
+        "explanation": "IBM argued about 2.5 days with a better classical method.",
+        "recap": 1,
+        "lesson": "p00-l04"
+      },
+      {
+        "question": "Why does “harvest now, decrypt later” matter today?",
+        "options": [
+          "Quantum computers already read emails",
+          "Data recorded today could be opened once the machine exists",
+          "Encrypted data deletes itself after ten years"
+        ],
+        "correct": 1,
+        "explanation": "Old recordings can be opened later.",
+        "recap": 1,
+        "lesson": "p00-l05"
+      },
+      {
+        "question": "Why do you run a circuit for many shots?",
+        "options": [
+          "To warm up the chip",
+          "Because the first shot is always wrong",
+          "Each shot gives one random bit, so you count many shots to estimate the odds"
+        ],
+        "correct": 2,
+        "explanation": "Counting many shots estimates the odds.",
+        "recap": 2,
+        "lesson": "p00-l06"
+      },
+      {
+        "question": "You get lost in a later grade. What is the usual fix?",
+        "options": [
+          "Go one grade back",
+          "Skip to the end",
+          "Restart the whole course"
+        ],
+        "correct": 0,
+        "explanation": "Each grade uses the one before it.",
+        "recap": 3,
+        "lesson": "p00-l07"
+      }
+    ]
+  },
+  "1": {
+    "title": "Grade 1 quiz",
+    "grade": "Grade 1",
+    "passMark": 0.7,
+    "questions": [
+      {
+        "question": "Multiplying by i is what kind of move?",
+        "options": [
+          "A half turn",
+          "A quarter turn",
+          "A stretch by 2"
+        ],
+        "correct": 1,
+        "explanation": "i is a quarter turn. Two of them make a half turn.",
+        "recap": 1,
+        "lesson": "p01-l02"
+      },
+      {
+        "question": "Where is 3 + 2i?",
+        "options": [
+          "2 right and 3 up",
+          "3 right and 2 up",
+          "3 left and 2 down"
+        ],
+        "correct": 1,
+        "explanation": "Go a steps across, then b steps up.",
+        "recap": 1,
+        "lesson": "p01-l03"
+      },
+      {
+        "question": "What is (3 + 2i) + (1 + 4i)?",
+        "options": [
+          "4 + 6i",
+          "3 + 8i",
+          "4 + 2i"
+        ],
+        "correct": 0,
+        "explanation": "Add across, then add up.",
+        "recap": 0,
+        "lesson": "p01-l04"
+      },
+      {
+        "question": "What is the size of 3 + 4i?",
+        "options": [
+          "5",
+          "7",
+          "12"
+        ],
+        "correct": 0,
+        "explanation": "The square root of 9 + 16 = 25 is 5.",
+        "recap": 0,
+        "lesson": "p01-l05"
+      },
+      {
+        "question": "How do you get the odds from a complex amplitude?",
+        "options": [
+          "Its size squared",
+          "Its direction",
+          "Its across part plus 1"
+        ],
+        "correct": 0,
+        "explanation": "Odds are the size squared.",
+        "recap": 3,
+        "lesson": "p01-l05"
+      },
+      {
+        "question": "What is 3 + 4i in polar form?",
+        "options": [
+          "7 at 45°",
+          "5 at about 53°",
+          "25 at 90°"
+        ],
+        "correct": 1,
+        "explanation": "Length 5, angle about 53°.",
+        "recap": 1,
+        "lesson": "p01-l06"
+      },
+      {
+        "question": "What is e^(iπ)?",
+        "options": [
+          "1",
+          "i",
+          "−1"
+        ],
+        "correct": 2,
+        "explanation": "A half turn from 1 lands on −1.",
+        "recap": 2,
+        "lesson": "p01-l07"
+      },
+      {
+        "question": "To multiply two numbers in polar form, you…",
+        "options": [
+          "Multiply the lengths and add the angles",
+          "Add the lengths and multiply the angles",
+          "Add the lengths and add the angles"
+        ],
+        "correct": 0,
+        "explanation": "Stretch by the lengths, turn by the angles.",
+        "recap": 0,
+        "lesson": "p01-l08"
+      },
+      {
+        "question": "Two arrows of length 1 are 180° apart. Added together, they…",
+        "options": [
+          "Make length 2",
+          "Make length 1",
+          "Cancel"
+        ],
+        "correct": 2,
+        "explanation": "Opposite arrows cancel.",
+        "recap": 2,
+        "lesson": "p01-l09"
+      },
+      {
+        "question": "What do all N roots of unity add up to?",
+        "options": [
+          "N",
+          "1",
+          "Zero"
+        ],
+        "correct": 2,
+        "explanation": "They cancel perfectly.",
+        "recap": 2,
+        "lesson": "p01-l10"
+      }
+    ]
+  }
+}

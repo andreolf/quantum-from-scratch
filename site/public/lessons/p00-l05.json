@@ -56,5 +56,60 @@
   ],
   "prev": "p00-l04",
   "next": "p00-l06",
-  "id": "p00-l05"
+  "id": "p00-l05",
+  "beginner": "Fair question. Most quantum news has nothing to do with your daily life yet. But one part does, and it’s about secrets.\n\n## The part that matters now: encryption\n\nWhen you open a bank app, your phone and the bank agree on a secret key using public key encryption, mostly RSA and elliptic curve encryption. In 1994 Peter Shor showed that a big enough quantum computer could break both. Nobody has that machine today.\n\nHow big is big enough? In 2025 Craig Gidney at Google estimated that RSA 2048 could fall to a machine with under a million noisy qubits running for under a week. Today’s largest chips have around a thousand noisy qubits. The gap is large, but it keeps shrinking as both the hardware and the algorithms improve.\n\n## Harvest now, decrypt later\n\nHere’s why people care before the machine exists. Someone can record encrypted traffic today, store it, and open it once the machine exists. If your secret still matters in ten years, like medical records, state secrets or long term business plans, it’s already at risk.\n\n<figure class=\"qfs-figure qfs-sketch\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 420 230\" role=\"img\" aria-label=\"Harvest now, decrypt later: someone records a locked message today, stores it for years, and opens it once a big enough quantum computer exists.\" font-family=\"Archivo, 'Archivo', system-ui, sans-serif\"><rect width=\"420\" height=\"230\" fill=\"#000\"/><path d=\"M19.2 70.4 Q74.4 69.8 129.6 69.3 M20.0 69.9 Q75.5 68.9 129.4 69.4\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M130.4 70.7 Q129.5 109.7 130.9 151.1 M130.6 70.2 Q131.6 111.8 129.3 150.4\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M129.3 149.5 Q72.8 151.3 18.8 151.1 M130.1 150.2 Q75.5 149.6 20.1 150.8\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M19.1 149.9 Q20.9 110.1 21.0 69.1 M19.2 149.3 Q19.4 109.5 20.4 69.8\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"75\" y=\"105\" fill=\"#FFFFFF\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\">today</text><text x=\"75\" y=\"128\" fill=\"#9a9a9a\" font-size=\"14\" font-weight=\"400\" text-anchor=\"middle\">record it</text><path d=\"M134.0 110.5 Q148.9 111.7 165.2 110.1 M135.8 110.1 Q148.4 107.8 164.0 109.2\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><path d=\"M165.4 110.1 Q161.8 110.1 157.1 107.5 M165.8 110.4 Q160.2 109.9 157.9 107.7\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><path d=\"M165.9 109.9 Q161.9 110.3 158.6 112.7 M164.8 110.5 Q162.4 110.9 156.9 113.1\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><path d=\"M169.1 71.2 Q214.9 68.5 260.1 68.8 M169.2 70.6 Q214.8 70.5 260.4 69.8\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M259.9 69.0 Q259.9 109.4 260.6 150.6 M260.3 69.9 Q261.8 108.9 259.8 150.9\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M259.2 150.7 Q214.3 148.7 171.1 150.6 M260.8 151.0 Q217.8 150.9 170.6 150.6\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M171.0 149.4 Q170.9 111.4 169.0 70.8 M169.1 149.5 Q168.9 109.7 170.2 69.0\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"215\" y=\"105\" fill=\"#FFFFFF\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\">years</text><text x=\"215\" y=\"128\" fill=\"#9a9a9a\" font-size=\"14\" font-weight=\"400\" text-anchor=\"middle\">store it</text><path d=\"M266.0 110.5 Q280.5 111.2 294.8 109.8 M266.2 108.8 Q279.1 108.7 296.0 110.7\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><path d=\"M294.5 109.3 Q291.5 107.2 287.0 105.6 M294.1 110.8 Q292.8 109.6 288.6 105.9\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><path d=\"M295.1 109.0 Q293.4 113.7 288.3 114.4 M294.2 111.1 Q290.7 112.8 286.8 113.2\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><path d=\"M300.1 71.0 Q351.1 70.7 400.7 70.9 M298.8 70.4 Q352.1 67.7 401.0 69.3\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M399.8 70.6 Q399.2 109.3 400.5 150.2 M399.1 70.3 Q399.9 109.5 398.8 149.1\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M398.8 149.8 Q348.9 148.3 301.0 150.0 M400.0 149.4 Q350.2 150.5 299.5 148.9\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M300.0 150.3 Q298.8 112.6 299.5 71.2 M298.8 150.4 Q298.6 108.8 300.9 70.2\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"350\" y=\"105\" fill=\"#FFFFFF\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\">later</text><text x=\"350\" y=\"128\" fill=\"#9a9a9a\" font-size=\"14\" font-weight=\"400\" text-anchor=\"middle\">open it</text><text x=\"210\" y=\"195\" fill=\"#EEFF41\" font-size=\"15\" font-weight=\"700\" text-anchor=\"middle\">Fix: switch to new locks before “later” arrives.</text></svg><figcaption>Why waiting is risky: old secrets can be opened later.</figcaption></figure>\n\n## The fix already exists\n\nIn August 2024 the US standards agency NIST published the first post-quantum standards: new kinds of locks built on maths problems that quantum computers aren’t known to crack. Apps are switching. Chrome and Signal already use hybrid keys that mix an old lock with a new one, so you’re safe as long as either holds.\n\n<figure class=\"qfs-figure qfs-sketch\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 420 220\" role=\"img\" aria-label=\"A hybrid key: an old lock and a new post-quantum lock on the same door. The door stays shut as long as either lock holds.\" font-family=\"Archivo, 'Archivo', system-ui, sans-serif\"><rect width=\"420\" height=\"220\" fill=\"#000\"/><path d=\"M120.3 28.9 Q210.9 29.9 299.5 29.3 M120.9 29.0 Q209.1 29.0 299.8 28.9\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M298.9 29.3 Q298.4 110.1 300.4 190.1 M300.7 28.8 Q300.0 108.1 300.7 190.5\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M301.1 189.6 Q211.6 189.8 119.0 189.0 M300.7 190.6 Q209.9 191.1 120.1 191.1\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M120.8 190.3 Q121.7 108.2 120.9 30.2 M119.3 189.5 Q117.4 108.4 119.0 29.4\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M140.3 69.7 Q174.0 71.4 209.7 69.3 M140.4 70.3 Q173.3 69.9 209.2 70.5\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M211.2 70.3 Q212.2 101.6 210.1 130.4 M209.3 68.9 Q208.2 101.1 209.6 129.4\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M210.9 129.6 Q177.5 129.5 140.4 129.7 M209.4 129.4 Q175.2 131.2 140.1 129.4\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M139.8 129.3 Q138.7 97.7 141.2 70.0 M139.1 130.3 Q138.0 99.5 140.7 69.8\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M197.0 70.0 A22 22 0 0 0 153.0 70.0\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"3\" stroke-linecap=\"round\"/><circle cx=\"175\" cy=\"98\" r=\"5\" fill=\"#FFFFFF\"/><text x=\"175\" y=\"156\" fill=\"#FFFFFF\" font-size=\"14\" font-weight=\"400\" text-anchor=\"middle\">old lock</text><path d=\"M211.2 70.1 Q244.0 71.4 281.1 70.9 M210.4 70.1 Q243.2 69.9 279.4 70.3\" fill=\"none\" stroke=\"#EEFF41\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M279.9 71.1 Q280.4 98.8 280.9 129.4 M281.0 70.9 Q280.7 99.1 279.5 130.3\" fill=\"none\" stroke=\"#EEFF41\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M280.6 130.1 Q243.5 129.3 210.7 130.1 M278.8 131.0 Q244.0 129.0 210.9 130.8\" fill=\"none\" stroke=\"#EEFF41\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M210.9 131.1 Q208.1 101.7 209.0 70.0 M210.6 129.1 Q209.3 101.3 209.9 70.1\" fill=\"none\" stroke=\"#EEFF41\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M267.0 70.0 A22 22 0 0 0 223.0 70.0\" fill=\"none\" stroke=\"#EEFF41\" stroke-width=\"3\" stroke-linecap=\"round\"/><circle cx=\"245\" cy=\"98\" r=\"5\" fill=\"#EEFF41\"/><text x=\"245\" y=\"156\" fill=\"#EEFF41\" font-size=\"14\" font-weight=\"400\" text-anchor=\"middle\">new lock</text><text x=\"360\" y=\"105\" fill=\"#FFFFFF\" font-size=\"14\" font-weight=\"400\" text-anchor=\"middle\">shut while</text><text x=\"360\" y=\"125\" fill=\"#EEFF41\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\">either holds</text></svg><figcaption>Hybrid keys: belt and braces while the world switches.</figcaption></figure>\n\n<figure class=\"meme-card\" data-character=\"pqc-prepper\"><img src=\"beginner/characters/pqc-prepper.jpg\" alt=\"Hand drawn sketch character in a hiking vest holding a checklist\" width=\"512\" height=\"512\" loading=\"lazy\"><figcaption><span class=\"meme-name\">PQC Prepper</span><span class=\"meme-line\">“Step one isn’t buying anything. It’s making a list of every key you own.”</span></figcaption></figure>\n\nThe sensible move is boring: make a list of where you use keys, then upgrade, starting with the secrets that need to last longest. No panic, nothing to buy. If you write software, the list is the hard part: keys hide in libraries, certificates and old configuration files.\n\n## The parts that might matter later\n\nChemistry and materials, like better batteries or catalysts for fertiliser, are the most promising long term uses. They need bigger, cleaner machines, and honest timelines are years, not months. If someone promises quantum AI or quantum trading profits next quarter, run the hype filter from Lesson 4.\n\nOptimisation and finance get plenty of headlines too. So far nobody has shown a convincing case where a quantum computer beats the best classical methods on those problems. Maybe one day. Until then, I treat those claims as marketing.",
+  "beginnerTitle": "Does this matter to me?",
+  "beginnerKicker": "Welcome Day · Lesson 5 of 7",
+  "beginnerRecap": [
+    "A big enough quantum computer could break RSA and elliptic curve encryption, using Shor’s 1994 algorithm. Nobody has that machine today.",
+    "Harvest now, decrypt later: data recorded today could be opened once the machine exists.",
+    "The fix exists: NIST published the first post-quantum standards in August 2024, and apps are switching.",
+    "Step one is a list of where you use keys, then upgrade. No panic, nothing to buy."
+  ],
+  "beginnerQuiz": [
+    {
+      "question": "What could a big enough quantum computer break?",
+      "options": [
+        "RSA and elliptic curve encryption",
+        "Every password and every lock",
+        "The undersea internet cables"
+      ],
+      "correct": 0,
+      "explanation": "Shor’s algorithm breaks RSA and elliptic curve encryption.",
+      "recap": 0
+    },
+    {
+      "question": "Why does “harvest now, decrypt later” matter today?",
+      "options": [
+        "Quantum computers already read emails",
+        "Data recorded today could be opened once the machine exists",
+        "Encrypted data deletes itself after ten years"
+      ],
+      "correct": 1,
+      "explanation": "Old recordings can be opened later.",
+      "recap": 1
+    },
+    {
+      "question": "When did NIST publish the first post-quantum standards?",
+      "options": [
+        "1994",
+        "They haven’t yet",
+        "August 2024"
+      ],
+      "correct": 2,
+      "explanation": "NIST published them in August 2024.",
+      "recap": 2
+    },
+    {
+      "question": "What is the sensible first step?",
+      "options": [
+        "A list of where you use keys, then upgrade",
+        "Buy a quantum safe gadget",
+        "Stop using the internet"
+      ],
+      "correct": 0,
+      "explanation": "Make the list, then upgrade. Nothing to buy.",
+      "recap": 3
+    }
+  ]
 }

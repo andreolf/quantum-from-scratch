@@ -191,6 +191,36 @@ function buildLesson(lessonPath) {
   return lesson;
 }
 
+// Beginner pilot lessons live in ../../beginner/<id>.md:
+// "# Title", "kicker: ...", body, ---RECAP--- bullets ---END-RECAP---, ---QUIZ--- JSON ---END-QUIZ---.
+// Every quiz question names the recap bullet that teaches it ("recap": index).
+const beginnerDir = path.join(__dirname, '../../beginner');
+function buildBeginner(lessonId) {
+  const file = path.join(beginnerDir, `${lessonId}.md`);
+  if (!fs.existsSync(file)) return {};
+  const src = fs.readFileSync(file, 'utf8');
+  const title = (src.match(/^# (.+)$/m) || [])[1];
+  const kicker = (src.match(/^kicker: (.+)$/m) || [])[1] || '';
+  const recapM = src.match(/---RECAP---\n([\s\S]*?)\n---END-RECAP---/);
+  const quizM = src.match(/---QUIZ---\n([\s\S]*?)\n---END-QUIZ---/);
+  if (!title || !recapM || !quizM) {
+    throw new Error(`BUILD FAILED: beginner/${lessonId}.md needs a title, a RECAP block and a QUIZ block`);
+  }
+  const body = src
+    .slice(0, src.indexOf('---RECAP---'))
+    .replace(/^# .+\n/m, '')
+    .replace(/^kicker: .+\n/m, '')
+    .trim();
+  const recap = recapM[1].split('\n').map(l => l.replace(/^-\s+/, '').trim()).filter(Boolean);
+  const quiz = JSON.parse(quizM[1]);
+  quiz.forEach((q, i) => {
+    if (!(q.recap >= 0 && q.recap < recap.length)) {
+      throw new Error(`BUILD FAILED: beginner/${lessonId}.md question ${i + 1} must point at a recap bullet`);
+    }
+  });
+  return { beginner: body, beginnerTitle: title, beginnerKicker: kicker, beginnerRecap: recap, beginnerQuiz: quiz };
+}
+
 function getAllLessons() {
   const lessons = [];
   
@@ -206,6 +236,7 @@ function getAllLessons() {
     const lessonId = file.replace('.md', '');
     const lesson = buildLesson(lessonPath);
     lesson.id = lessonId;
+    Object.assign(lesson, buildBeginner(lessonId));
     lessons.push(lesson);
   }
   
@@ -232,6 +263,14 @@ for (const lesson of lessons) {
 }
 
 console.log(`Built ${lessons.length} lessons`);
+
+// End of grade quizzes for the Beginner pilot
+const gradesSrc = path.join(beginnerDir, 'grades.json');
+if (fs.existsSync(gradesSrc)) {
+  const gradesOut = path.join(__dirname, '../public/beginner');
+  fs.mkdirSync(gradesOut, { recursive: true });
+  fs.copyFileSync(gradesSrc, path.join(gradesOut, 'grades.json'));
+}
 
 const indexPath = path.join(__dirname, '../src/generated/index.json');
 const index = {};

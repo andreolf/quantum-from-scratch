@@ -26,8 +26,11 @@ function shuffle(array) {
   return arr;
 }
 
-export function renderQuiz(container, questions, lessonId) {
-  const quizId = `quiz-${lessonId}`;
+// opts (all optional): quizKey overrides the saved-attempt key; noSkipGate hides
+// the self-check skip offer; noComplete records the attempt without completing
+// the lesson; onPass runs after a passing submit.
+export function renderQuiz(container, questions, lessonId, opts = {}) {
+  const quizId = opts.quizKey || `quiz-${lessonId}`;
   const saved = store.get('quizAttempts') || {};
   const attempt = saved[quizId];
   
@@ -56,7 +59,7 @@ export function renderQuiz(container, questions, lessonId) {
       'p02-l01': { phase: 2, nextLesson: 'p03-l01', phaseName: 'Phase 3 (Qubits)', threshold: 0.70 }
     };
     
-    if (attempt.passed && skipGates[lessonId]) {
+    if (attempt.passed && !opts.noSkipGate && skipGates[lessonId]) {
       const gate = skipGates[lessonId];
       const scorePercent = attempt.score / questions.length;
       
@@ -159,7 +162,7 @@ export function renderQuiz(container, questions, lessonId) {
       
       const score = answers.filter((a, idx) => a === questions[idx].correct).length;
       const passed = score >= Math.ceil(questions.length * 0.7);
-      const points = passed ? 10 : 0;
+      const points = passed && !opts.noComplete ? 10 : 0;
       
       const attempts = store.get('quizAttempts') || {};
       attempts[quizId] = { 
@@ -173,7 +176,7 @@ export function renderQuiz(container, questions, lessonId) {
       };
       store.set('quizAttempts', attempts);
       
-      if (passed) {
+      if (passed && !opts.noComplete) {
         store.completeLesson(lessonId, points);
         
         // Update points pill immediately
@@ -194,7 +197,8 @@ export function renderQuiz(container, questions, lessonId) {
         window.dispatchEvent(new CustomEvent('lessonCompleted', { detail: { lessonId } }));
       }
       
-      renderQuiz(container, questions, lessonId);
+      if (passed && typeof opts.onPass === 'function') opts.onPass(score);
+      renderQuiz(container, questions, lessonId, opts);
       
       // Scroll result into view and focus it (accounting for sticky switcher)
       requestAnimationFrame(() => {
@@ -233,7 +237,7 @@ export function renderQuiz(container, questions, lessonId) {
       const attempts = store.get('quizAttempts') || {};
       delete attempts[quizId];
       store.set('quizAttempts', attempts);
-      renderQuiz(container, questions, lessonId);
+      renderQuiz(container, questions, lessonId, opts);
       
       // Scroll to first question
       requestAnimationFrame(() => {

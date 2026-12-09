@@ -57,5 +57,72 @@
   ],
   "prev": "p00-l02",
   "next": "p00-l04",
-  "id": "p00-l03"
+  "id": "p00-l03",
+  "beginner": "A quick lesson about the school itself, so you know where everything is and what counts.\n\n## Two doors into every lesson\n\nEvery lesson has two reading modes. Beginner, where you are now, uses pictures, stories and everyday words, and keeps symbols to a minimum. Advanced uses friendly maths, with optional Go deeper boxes for proofs and the original papers. The switch sits at the top of every lesson, and you can switch whenever you like. Your progress stays exactly where it is when you switch.\n\n<figure class=\"qfs-figure qfs-sketch\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 420 230\" role=\"img\" aria-label=\"Two doors into every lesson: Beginner with pictures first and few symbols, and Advanced with friendly maths and extra Go deeper boxes. You can swap at any time.\" font-family=\"Archivo, 'Archivo', system-ui, sans-serif\"><rect width=\"420\" height=\"230\" fill=\"#000\"/><path d=\"M31.1 38.8 Q108.0 36.9 180.6 39.2 M30.9 40.4 Q104.7 40.1 180.9 41.2\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M180.5 39.5 Q181.5 111.1 179.4 179.3 M180.7 39.3 Q179.7 109.5 181.0 180.0\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M179.8 179.0 Q105.3 181.2 30.2 179.7 M180.3 179.8 Q105.6 182.4 30.9 181.2\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M28.8 179.1 Q29.9 111.1 29.2 41.1 M29.5 180.0 Q28.5 107.5 30.9 39.0\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"105\" y=\"80\" fill=\"#FFFFFF\" font-size=\"19\" font-weight=\"700\" text-anchor=\"middle\">Beginner</text><text x=\"105\" y=\"110\" fill=\"#9a9a9a\" font-size=\"15\" font-weight=\"400\" text-anchor=\"middle\">pictures first,</text><text x=\"105\" y=\"132\" fill=\"#9a9a9a\" font-size=\"15\" font-weight=\"400\" text-anchor=\"middle\">few symbols</text><path d=\"M239.9 40.8 Q315.0 38.9 390.1 39.8 M241.1 39.6 Q316.6 38.8 389.4 39.5\" fill=\"none\" stroke=\"#EEFF41\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M391.0 39.6 Q392.2 110.6 389.9 179.0 M389.9 39.1 Q391.5 111.3 390.0 179.7\" fill=\"none\" stroke=\"#EEFF41\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M390.6 179.5 Q316.7 178.7 238.9 180.9 M390.0 180.0 Q313.6 180.9 241.1 178.9\" fill=\"none\" stroke=\"#EEFF41\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M240.2 179.9 Q241.3 109.0 240.7 40.2 M239.0 178.8 Q238.8 108.9 239.6 40.4\" fill=\"none\" stroke=\"#EEFF41\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"315\" y=\"80\" fill=\"#EEFF41\" font-size=\"19\" font-weight=\"700\" text-anchor=\"middle\">Advanced</text><text x=\"315\" y=\"110\" fill=\"#9a9a9a\" font-size=\"15\" font-weight=\"400\" text-anchor=\"middle\">friendly maths</text><text x=\"315\" y=\"132\" fill=\"#9a9a9a\" font-size=\"15\" font-weight=\"400\" text-anchor=\"middle\">+ Go deeper</text><path d=\"M185.3 100.5 Q211.7 101.3 235.2 99.5 M185.9 100.9 Q209.2 100.2 233.8 100.4\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><path d=\"M235.0 99.1 Q229.9 100.0 226.3 97.3 M235.4 99.6 Q231.8 97.2 226.5 96.3\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><path d=\"M233.9 99.2 Q229.1 103.3 227.8 104.5 M235.2 99.6 Q229.7 100.6 227.8 103.0\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><path d=\"M235.6 125.1 Q209.8 126.8 185.0 126.0 M233.8 125.7 Q210.5 126.2 184.2 125.4\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><path d=\"M185.2 125.1 Q188.3 127.1 193.7 128.6 M185.0 124.1 Q187.6 127.4 193.2 128.8\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><path d=\"M185.7 124.6 Q190.5 123.0 194.0 122.3 M184.5 124.1 Q186.6 125.0 192.6 122.3\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><text x=\"210\" y=\"215\" fill=\"#FFFFFF\" font-size=\"15\" font-weight=\"400\" text-anchor=\"middle\">swap any time, progress stays</text></svg><figcaption>Two doors, same building.</figcaption></figure>\n\nRight now Beginner mode is a pilot. Welcome Day and Grade 1 have their own Beginner lessons, and the later grades will follow.\n\n## Lessons, recaps and quizzes\n\nEach Beginner lesson is short, about a five minute read. At the end there’s a Recap box with the key ideas, then a short quiz of 3 to 5 questions. I built every question only from the recap, so if you read the recap, nothing in the quiz should surprise you.\n\nPass a quiz with 70% and the lesson is marked done, and you earn 10 points. Missed it? Try again. No penalty, no timer, no streak to lose.\n\n## Grades, like school\n\nLessons are grouped into grades. Welcome Day is the orientation, Grade 1 is complex numbers, Grade 2 is vectors and matrices, and so on up to the real machines. At the end of each grade there’s an end of grade quiz. Pass it with 70% or better.\n\nPass the Welcome Day and Grade 1 end of grade quizzes and you unlock your Quantum School diploma: a printable page with your name on it.\n\n<figure class=\"qfs-figure qfs-sketch\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 420 250\" role=\"img\" aria-label=\"The path through Quantum School: read a lesson, pass its quiz with 70 percent, finish the grade, pass the end of grade quiz with 70 percent, and get your diploma.\" font-family=\"Archivo, 'Archivo', system-ui, sans-serif\"><rect width=\"420\" height=\"250\" fill=\"#000\"/><path d=\"M18.1 136.0 L13.1 130.3 L9.1 123.9 L6.9 116.6 L5.5 109.1 L7.8 101.8 L9.4 94.2 L15.2 89.1 L19.9 83.4 L26.3 79.5 L33.5 77.8 L40.9 75.2 L48.3 77.7 L56.0 78.9 L62.8 82.9 L66.5 90.0 L72.2 95.5 L74.3 103.1 L74.5 110.9 L71.5 118.1 L70.1 125.5 L66.3 132.2 L60.1 136.6 L53.6 140.2 L46.6 142.7 L39.1 143.2 L31.3 143.8 L24.7 139.8 L18.3 135.8 L12.5 130.8 L7.7 124.5\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"40\" y=\"116\" fill=\"#FFFFFF\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\">lesson</text><path d=\"M116.3 141.4 L108.2 141.3 L101.9 136.4 L96.7 130.5 L93.7 123.4 L92.4 115.9 L92.1 108.5 L92.8 101.1 L95.2 93.9 L100.4 88.5 L104.6 82.0 L111.4 78.1 L119.2 78.1 L126.6 74.9 L134.0 77.3 L141.7 78.9 L147.3 84.5 L153.3 89.5 L156.1 96.7 L158.8 103.9 L159.0 111.5 L156.3 118.6 L153.9 125.6 L150.0 131.8 L144.8 137.3 L138.2 140.9 L131.1 143.6 L123.4 144.5 L116.0 142.5 L109.2 139.4 L102.6 135.6\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"125\" y=\"116\" fill=\"#FFFFFF\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\">quiz</text><text x=\"125\" y=\"168\" fill=\"#9a9a9a\" font-size=\"14\" font-weight=\"400\" text-anchor=\"middle\">70%</text><path d=\"M274.1 97.9 L275.4 106.9 L275.6 116.1 L271.4 124.3 L267.0 131.8 L261.3 138.4 L254.4 143.6 L246.3 146.7 L238.0 150.3 L228.9 150.9 L220.9 146.1 L212.2 143.6 L204.7 138.2 L199.6 130.4 L197.8 121.5 L194.7 113.0 L196.2 104.2 L198.7 95.8 L203.2 88.4 L207.7 80.6 L214.3 74.2 L223.6 73.0 L232.1 71.2 L240.9 70.8 L249.1 74.1 L257.4 77.0 L264.8 82.3 L269.5 90.0 L271.8 98.6 L273.4 107.1 L273.6 115.8\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"235\" y=\"116\" fill=\"#FFFFFF\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\">grade</text><text x=\"235\" y=\"168\" fill=\"#9a9a9a\" font-size=\"14\" font-weight=\"400\" text-anchor=\"middle\">quiz 70%</text><path d=\"M337.4 79.4 L345.0 77.5 L352.6 77.4 L360.0 77.3 L367.4 78.6 L373.5 83.0 L379.0 87.7 L384.3 93.1 L388.5 99.7 L388.1 107.6 L389.8 115.3 L387.8 122.9 L382.9 129.1 L377.5 134.3 L371.5 138.6 L365.1 143.0 L357.6 144.9 L349.7 144.8 L342.9 140.8 L336.0 137.9 L331.2 132.1 L326.1 126.7 L323.1 119.8 L322.3 112.4 L322.7 105.1 L321.9 97.0 L327.4 91.2 L331.9 85.1 L338.0 80.4 L345.0 77.6 L352.5 75.8\" fill=\"none\" stroke=\"#EEFF41\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"355\" y=\"116\" fill=\"#EEFF41\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\">diploma</text><path d=\"M76.0 110.0 Q82.7 111.1 88.0 110.3 M75.6 109.9 Q80.7 109.5 89.7 110.5\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><path d=\"M88.2 110.5 Q83.7 108.2 81.6 106.3 M89.5 110.3 Q85.9 106.3 81.1 106.3\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><path d=\"M90.0 108.9 Q88.0 111.6 82.1 112.6 M88.3 110.0 Q86.2 112.8 82.6 114.3\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><path d=\"M161.6 111.0 Q178.6 110.7 193.0 110.3 M160.3 110.2 Q177.6 112.1 192.6 110.5\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><path d=\"M192.1 108.9 Q191.6 109.3 186.8 107.1 M194.1 109.2 Q190.7 106.3 185.0 106.8\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><path d=\"M194.1 109.4 Q188.2 109.5 185.1 113.3 M192.0 108.9 Q189.7 112.6 185.0 113.9\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><path d=\"M276.8 110.6 Q297.0 109.1 318.1 110.9 M276.7 109.3 Q296.0 108.1 319.6 109.7\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><path d=\"M318.0 111.1 Q315.2 108.8 311.6 107.2 M319.6 110.1 Q314.5 109.6 310.7 107.7\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><path d=\"M318.8 111.1 Q312.9 111.3 311.0 112.4 M319.8 109.9 Q318.4 109.8 312.8 112.6\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><text x=\"210\" y=\"225\" fill=\"#FFFFFF\" font-size=\"15\" font-weight=\"400\" text-anchor=\"middle\">miss 70%? try again, no penalty</text></svg><figcaption>Lesson, quiz, grade quiz, diploma.</figcaption></figure>\n\n## Diploma and certificate are different things\n\nThe diploma is separate from the course certificate. The certificate is the big one: it needs all 195 lessons and all 16 phase tests, which you take in the Advanced track. Anyone can check a certificate on the verify page. The diploma is a friendly milestone for finishing the first grade, nothing more, and I won’t pretend otherwise.\n\n## How I’d use it\n\nRead the lesson, try the quiz, then flip to Advanced if you’re curious what the maths looks like. If the maths looks scary, flip back. That’s what the switch is for. Nobody is grading you on speed.",
+  "beginnerTitle": "How Quantum School works",
+  "beginnerKicker": "Welcome Day · Lesson 3 of 7",
+  "beginnerRecap": [
+    "Every lesson has two modes, Beginner and Advanced. You can switch any time and your progress stays.",
+    "Each lesson ends with a Recap box and a 3 to 5 question quiz built only from the recap.",
+    "Pass a quiz with 70% to finish the lesson and earn 10 points. You can try again with no penalty.",
+    "Pass the Welcome Day and Grade 1 end of grade quizzes, at 70%, to unlock the Quantum School diploma.",
+    "The diploma is separate from the course certificate, which needs all 195 lessons and 16 phase tests."
+  ],
+  "beginnerQuiz": [
+    {
+      "question": "What happens to your progress when you switch from Beginner to Advanced?",
+      "options": [
+        "It stays",
+        "It resets to zero",
+        "It moves to a new account"
+      ],
+      "correct": 0,
+      "explanation": "Switching modes never touches your progress.",
+      "recap": 0
+    },
+    {
+      "question": "Where do the lesson quiz questions come from?",
+      "options": [
+        "From the Go deeper boxes",
+        "Only from the recap",
+        "From outside the course"
+      ],
+      "correct": 1,
+      "explanation": "Every Beginner quiz question is built from the recap.",
+      "recap": 1
+    },
+    {
+      "question": "What score passes a lesson quiz?",
+      "options": [
+        "100%",
+        "50%",
+        "70%"
+      ],
+      "correct": 2,
+      "explanation": "Pass with 70%. You can always try again.",
+      "recap": 2
+    },
+    {
+      "question": "What unlocks the Quantum School diploma?",
+      "options": [
+        "Passing the Welcome Day and Grade 1 end of grade quizzes",
+        "Reading one lesson",
+        "Buying a premium plan"
+      ],
+      "correct": 0,
+      "explanation": "Pass both end of grade quizzes at 70%.",
+      "recap": 3
+    },
+    {
+      "question": "What does the course certificate need?",
+      "options": [
+        "One lesson quiz",
+        "All 195 lessons and 16 phase tests",
+        "The Welcome Day quiz only"
+      ],
+      "correct": 1,
+      "explanation": "The certificate covers the whole course.",
+      "recap": 4
+    }
+  ]
 }

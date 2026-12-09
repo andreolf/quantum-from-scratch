@@ -106,6 +106,14 @@ function buildAdvancedHtml(lesson, openDeeper) {
     </details>`;
 }
 
+function buildRecapHtml(items) {
+  if (!items || !items.length) return '';
+  return `<aside class="recap-box" aria-labelledby="recap">
+      <h2 id="recap">Recap</h2>
+      <ul>${items.map(t => `<li>${t}</li>`).join('')}</ul>
+    </aside>`;
+}
+
 // Store cleanup functions for labs, abort controller, and rail observer
 let labCleanups = [];
 let lessonAbortController = null;
@@ -167,7 +175,7 @@ function buildLessonRail(lessonId, lesson, container) {
   const progressHtml = `
     <div class="lesson-progress">
       <h3>Progress</h3>
-      <p><strong>Lesson ${lessonNum} of ${totalInPhase}</strong> in Phase ${phaseNum}</p>
+      <p><strong>Lesson ${lessonNum} of ${totalInPhase}</strong> in ${store.getMode() === 'beginner' && lesson.beginner ? (phaseNum === 0 ? 'Welcome Day' : `Grade ${phaseNum}`) : `Phase ${phaseNum}`}</p>
       <p>Total: ${points} points</p>
     </div>
   `;
@@ -280,9 +288,19 @@ export async function renderLesson(lessonId, container) {
     container.setAttribute('aria-busy', 'true');
     
     const mode = store.getMode();
-    const bodyHtml = mode === 'beginner'
-      ? renderMarkdown(lesson.beginner || lesson.like5 || lesson.standard)
-      : buildAdvancedHtml(lesson, !!store.get('openDeeper'));
+    // Beginner pilot lessons (Welcome Day and Grade 1) have their own text,
+    // recap and quiz; other lessons fall back to the plain-language section.
+    const pilot = mode === 'beginner' && !!lesson.beginner;
+    let bodyHtml;
+    if (pilot) {
+      bodyHtml = renderMarkdown(lesson.beginner) + buildRecapHtml(lesson.beginnerRecap);
+    } else if (mode === 'beginner') {
+      bodyHtml = renderMarkdown(lesson.like5 || lesson.standard);
+    } else {
+      bodyHtml = buildAdvancedHtml(lesson, !!store.get('openDeeper'));
+    }
+    const title = pilot ? lesson.beginnerTitle : lesson.title;
+    const kicker = pilot && lesson.beginnerKicker ? `<p class="grade-kicker">${lesson.beginnerKicker}</p>` : '';
     
     // No lab extraction/injection needed here - labs are already in the JSON from build-lessons.mjs
     
@@ -290,7 +308,8 @@ export async function renderLesson(lessonId, container) {
       <article class="lesson">
         <div class="lesson-head">
           <div class="wrap">
-            <h1>${lesson.title}</h1>
+            ${kicker}
+            <h1>${title}</h1>
           </div>
         </div>
         <div class="depth-switcher">
@@ -369,9 +388,29 @@ export async function renderLesson(lessonId, container) {
     });
     
     // Render quiz if present
-    if (lesson.quiz && lesson.quiz.length > 0) {
+    if (pilot && lesson.beginnerQuiz && lesson.beginnerQuiz.length > 0) {
+      const quizContainer = container.querySelector('.lesson-quiz-container');
+      renderQuiz(quizContainer, lesson.beginnerQuiz, lessonId, { quizKey: `bquiz-${lessonId}`, noSkipGate: true });
+    } else if (lesson.quiz && lesson.quiz.length > 0) {
       const quizContainer = container.querySelector('.lesson-quiz-container');
       renderQuiz(quizContainer, lesson.quiz, lessonId);
+    }
+
+    // End of grade quiz box (Beginner pilot)
+    const gradeEnds = { 'p00-l07': ['welcome', 'Welcome Day', 8], 'p01-l11': ['1', 'Grade 1', 10] };
+    if (pilot && gradeEnds[lessonId]) {
+      const [gid, gname, n] = gradeEnds[lessonId];
+      const attempts = store.get('quizAttempts') || {};
+      const passed = !!(attempts[`grade-${gid}`] && attempts[`grade-${gid}`].passed);
+      const box = document.createElement('div');
+      box.className = 'grade-quiz-box';
+      box.innerHTML = `
+        <h3>${passed ? `${gname} quiz passed` : `End of ${gname} quiz`}</h3>
+        <p>${passed ? 'Nice work. You can retake it any time, or check your diploma.' : `${n} questions from the whole grade. Pass with 70% or better.`}</p>
+        <a href="#/grade/${gid}" class="btn btn-primary">${passed ? 'Review the quiz' : `Take the ${gname} quiz`}</a>
+        <a href="#/diploma" class="btn btn-quiet">Quantum School diploma</a>`;
+      const navContainer = container.querySelector('.lesson-nav');
+      navContainer.parentElement.insertBefore(box, navContainer);
     }
     
     // Add phase test button for last lesson of each phase
@@ -383,7 +422,7 @@ export async function renderLesson(lessonId, container) {
     
     const phaseLessonCounts = [7, 11, 15, 14, 12, 12, 13, 10, 11, 15, 10, 12, 14, 15, 18, 6];
     
-    if (phaseLastLessons[lessonId] !== undefined) {
+    if (!pilot && phaseLastLessons[lessonId] !== undefined) {
       const phaseNum = phaseLastLessons[lessonId];
       
       // Check if all lessons in this phase are completed
