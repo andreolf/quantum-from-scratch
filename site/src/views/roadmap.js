@@ -115,7 +115,7 @@ export function renderRoadmap(container) {
         </div>
         
         <div class="roadmap-step">
-          <div class="roadmap-week">Week 9–10</div>
+          <div class="roadmap-week">Weeks 9–10</div>
           <div class="roadmap-phase">
             <h3>Phase 8: Grover's Search</h3>
             <p>11 lessons</p>
@@ -135,7 +135,7 @@ export function renderRoadmap(container) {
         </div>
         
         <div class="roadmap-step">
-          <div class="roadmap-week">Week 12–13</div>
+          <div class="roadmap-week">Weeks 12–13</div>
           <div class="roadmap-phase">
             <h3>Phase 10: Noise and Decoherence</h3>
             <p>10 lessons</p>
@@ -145,7 +145,7 @@ export function renderRoadmap(container) {
         </div>
         
         <div class="roadmap-step">
-          <div class="roadmap-week">Week 14–15</div>
+          <div class="roadmap-week">Weeks 14–15</div>
           <div class="roadmap-phase">
             <h3>Phase 11: Quantum Error Correction</h3>
             <p>12 lessons</p>
@@ -155,7 +155,7 @@ export function renderRoadmap(container) {
         </div>
         
         <div class="roadmap-step">
-          <div class="roadmap-week">Week 16–17</div>
+          <div class="roadmap-week">Weeks 16–17</div>
           <div class="roadmap-phase">
             <h3>Phase 12: Hardware</h3>
             <p>14 lessons</p>
@@ -165,7 +165,7 @@ export function renderRoadmap(container) {
         </div>
         
         <div class="roadmap-step">
-          <div class="roadmap-week">Week 18–19</div>
+          <div class="roadmap-week">Weeks 18–19</div>
           <div class="roadmap-phase">
             <h3>Phase 13: Quantum Software</h3>
             <p>15 lessons</p>
@@ -175,7 +175,7 @@ export function renderRoadmap(container) {
         </div>
         
         <div class="roadmap-step">
-          <div class="roadmap-week">Week 20–22</div>
+          <div class="roadmap-week">Weeks 20–22</div>
           <div class="roadmap-phase">
             <h3>Phase 14: Quantum and Cryptography</h3>
             <p>18 lessons</p>
@@ -185,7 +185,7 @@ export function renderRoadmap(container) {
         </div>
         
         <div class="roadmap-step">
-          <div class="roadmap-week">Week 23–24</div>
+          <div class="roadmap-week">Weeks 23–24</div>
           <div class="roadmap-phase">
             <h3>Phase 15: Capstone</h3>
             <p>6 lessons</p>

@@ -93,14 +93,14 @@
       "explanation": "False. Ions are held in an ultra-high vacuum and laser-cooled (Doppler cooling brings their motion down to about 1 mK). Some systems add modest cryogenics to improve the vacuum, but none need the ~10 mK dilution refrigerators that superconducting qubits do."
     },
     {
-      "question": "What is the main bottleneck for superconducting qubit fidelity?",
+      "question": "Per operation, which step is the least reliable on today's superconducting chips?",
       "options": [
-        "Two-qubit gates (~0.5% error, vs ~0.05% for single-qubit gates)",
         "Single-qubit gates",
-        "Measurement"
+        "Two-qubit gates",
+        "Measurement (readout)"
       ],
-      "correct": 0,
-      "explanation": "Two-qubit gates (CNOT, ECR) have ~0.5% error (99.5% fidelity). Single-qubit gates: ~0.05% error (99.95%). Measurement: ~1–2% error. Two-qubit gates are the bottleneck."
+      "correct": 2,
+      "explanation": "Measurement, at roughly 1–2% error per readout. Two-qubit gates (CNOT, ECR) sit around 0.5% and single-qubit gates around 0.05%. But a circuit measures each qubit once and usually runs many two-qubit gates, so in a deep circuit the two-qubit gates still eat most of the error budget."
     }
   ]
 }
