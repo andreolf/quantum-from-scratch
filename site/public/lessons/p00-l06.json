@@ -56,5 +56,60 @@
   ],
   "prev": "p00-l05",
   "next": "p00-l07",
-  "id": "p00-l06"
+  "id": "p00-l06",
+  "beginner": "Good news: you don’t need to install anything for this course. Here’s the toolkit, in the order I’d use it.\n\n<figure class=\"qfs-figure qfs-sketch\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 420 250\" role=\"img\" aria-label=\"Your toolkit as three steps: first the labs inside the lessons, then Quirk in the browser, then Python and Qiskit only if you want real hardware.\" font-family=\"Archivo, 'Archivo', system-ui, sans-serif\"><rect width=\"420\" height=\"250\" fill=\"#000\"/><path d=\"M20.4 164.7 Q159.8 166.5 300.0 164.0 M19.5 163.2 Q158.7 162.3 299.4 163.4\" fill=\"none\" stroke=\"#EEFF41\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M299.1 163.6 Q298.0 191.0 299.5 222.2 M299.3 164.1 Q300.8 193.0 299.7 222.6\" fill=\"none\" stroke=\"#EEFF41\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M299.0 222.5 Q160.5 221.3 20.6 221.8 M301.0 222.8 Q159.7 223.1 20.7 223.1\" fill=\"none\" stroke=\"#EEFF41\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M20.6 222.7 Q20.7 191.2 19.7 163.1 M20.5 220.8 Q18.5 192.3 19.9 164.0\" fill=\"none\" stroke=\"#EEFF41\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"160\" y=\"190\" fill=\"#EEFF41\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\">1. labs in the lessons</text><text x=\"160\" y=\"212\" fill=\"#9a9a9a\" font-size=\"13\" font-weight=\"400\" text-anchor=\"middle\">start here</text><path d=\"M70.0 93.7 Q212.2 93.2 351.0 94.9 M68.9 93.7 Q207.9 92.5 349.1 94.5\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M349.5 93.8 Q349.1 123.6 350.6 151.9 M348.9 93.3 Q347.9 121.0 350.4 152.6\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M350.0 152.4 Q208.4 150.3 68.8 151.8 M349.2 151.5 Q210.1 152.9 69.9 151.1\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M70.4 151.0 Q68.2 122.1 70.4 94.3 M70.4 153.1 Q71.1 125.6 71.0 94.2\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"210\" y=\"120\" fill=\"#FFFFFF\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\">2. Quirk in the browser</text><text x=\"210\" y=\"142\" fill=\"#9a9a9a\" font-size=\"13\" font-weight=\"400\" text-anchor=\"middle\">when curious</text><path d=\"M119.3 24.0 Q259.8 23.1 398.9 24.7 M119.3 24.1 Q259.2 23.6 400.6 23.1\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M399.4 24.9 Q400.6 54.8 400.5 83.1 M399.5 24.0 Q397.7 54.5 399.8 81.9\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M399.2 81.9 Q261.7 80.9 121.0 82.0 M399.9 81.7 Q259.5 83.2 119.6 81.7\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M121.1 81.0 Q120.4 50.5 120.4 24.1 M119.7 81.6 Q119.1 52.0 119.7 24.2\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"260\" y=\"50\" fill=\"#FFFFFF\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\">3. Python + Qiskit</text><text x=\"260\" y=\"72\" fill=\"#9a9a9a\" font-size=\"13\" font-weight=\"400\" text-anchor=\"middle\">optional</text></svg><figcaption>Climb only when you need to.</figcaption></figure>\n\n## 1. The labs inside the lessons\n\nSome lessons have small interactive labs right on the page. You drag a slider or click a gate and watch the result change. The biggest one is the circuit builder in Lesson 5.11, a small simulator for up to 3 qubits that runs in your browser. It’s free, needs no account, and nothing leaves your computer. Start with the labs inside the lessons; they’re placed exactly where the idea they show is explained.\n\n## 2. Quirk, when you get curious\n\nQuirk is a free drag and drop circuit simulator made by Craig Gidney. Open [algassert.com/quirk](https://algassert.com/quirk), drop gates onto wires, and watch the odds update live. It’s perfect for “what happens if I…” experiments once you know a few gates.\n\n## 3. Python and Qiskit, only if you want them\n\nQiskit is IBM’s free Python toolkit. You can write circuits in code and even run them on real IBM quantum hardware through a free plan. Qiskit is optional: you don’t need it for this course. I mention it so you know where people go next.\n\n## Shots: why you run a circuit many times\n\nOne thing surprises everyone the first time. Each run of a quantum circuit gives one random bit per qubit. So you run it many times, and each run is called a shot. Then you count the results.\n\nRun a 50/50 circuit for 1,000 shots and you get roughly 500 zeros and 500 ones, never exactly the same twice. The counts estimate the odds. They never show you the arrow directly. More shots give a sharper estimate, which is why real experiments use thousands.\n\n<figure class=\"qfs-figure qfs-sketch\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 420 230\" role=\"img\" aria-label=\"A 50 50 circuit run for 1,000 shots: about 500 zeros and 500 ones, here 489 and 511. The counts estimate the odds.\" font-family=\"Archivo, 'Archivo', system-ui, sans-serif\"><rect width=\"420\" height=\"230\" fill=\"#000\"/><path d=\"M78.9 180.5 Q209.8 181.5 339.1 179.9 M79.9 180.0 Q208.8 181.5 338.8 179.8\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><path d=\"M106.1 112.2 Q146.5 112.9 183.8 110.8 M105.7 110.6 Q146.1 111.5 184.0 111.5\" fill=\"none\" stroke=\"#EEFF41\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M184.0 111.7 Q181.9 147.3 183.7 178.9 M184.8 111.1 Q183.1 147.1 184.9 180.1\" fill=\"none\" stroke=\"#EEFF41\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M184.2 181.0 Q145.9 181.3 106.4 179.0 M185.0 179.6 Q144.0 181.6 106.1 180.5\" fill=\"none\" stroke=\"#EEFF41\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M106.7 178.9 Q105.1 145.5 106.2 111.2 M107.1 180.1 Q107.3 147.8 105.1 111.5\" fill=\"none\" stroke=\"#EEFF41\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"145.0\" y=\"200\" fill=\"#FFFFFF\" font-size=\"15\" font-weight=\"400\" text-anchor=\"middle\">0</text><path d=\"M236.5 107.4 Q274.0 106.4 315.1 108.7 M235.0 108.9 Q272.4 109.2 313.2 109.2\" fill=\"none\" stroke=\"#EEFF41\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M313.9 107.4 Q315.4 142.5 312.8 181.0 M314.6 109.6 Q314.1 146.2 315.0 180.9\" fill=\"none\" stroke=\"#EEFF41\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M314.0 181.0 Q276.8 180.4 236.5 180.8 M314.5 179.0 Q274.5 180.8 235.3 181.0\" fill=\"none\" stroke=\"#EEFF41\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M236.2 179.4 Q235.4 143.8 236.2 109.4 M235.2 179.2 Q238.1 144.8 236.8 109.0\" fill=\"none\" stroke=\"#EEFF41\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"275.0\" y=\"200\" fill=\"#FFFFFF\" font-size=\"15\" font-weight=\"400\" text-anchor=\"middle\">1</text><text x=\"145\" y=\"70\" fill=\"#FFFFFF\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\">489</text><text x=\"275\" y=\"70\" fill=\"#EEFF41\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\">511</text><text x=\"210\" y=\"222\" fill=\"#9a9a9a\" font-size=\"14\" font-weight=\"400\" text-anchor=\"middle\">1,000 shots of a 50/50 circuit</text></svg><figcaption>Run it many times, count, and the odds appear.</figcaption></figure>\n\n## Who does the measuring?\n\nA detector does: a photodiode that clicks when light hits it, or a tiny electronic readout on a chip. Measurement means a detector recorded the result. No human needs to look, and nobody’s consciousness is involved. In quantum physics, “observer” just means anything that records the result.\n\n<figure class=\"meme-card\" data-character=\"measurement-guy\"><img src=\"beginner/characters/measurement-guy.jpg\" alt=\"Hand drawn sketch character shaped like a lab detector, looking unimpressed\" width=\"512\" height=\"512\" loading=\"lazy\"><figcaption><span class=\"meme-name\">Measurement Guy</span><span class=\"meme-line\">“Observer? I’m a photodiode. I don’t even have eyes.”</span></figcaption></figure>\n\n## A tip before you start\n\nWhen a lab gives a surprising result, change one thing at a time and predict the outcome before you click. Being wrong and then seeing why is the fastest way to learn this subject. It’s how I learned it.",
+  "beginnerTitle": "Your toolkit",
+  "beginnerKicker": "Welcome Day · Lesson 6 of 7",
+  "beginnerRecap": [
+    "Start with the labs inside the lessons. The circuit builder in Lesson 5.11 simulates up to 3 qubits in your browser.",
+    "Quirk is a free drag and drop circuit simulator. Qiskit, IBM’s Python toolkit, is optional.",
+    "Each run, called a shot, gives one random bit per qubit. Run many shots and count to estimate the odds.",
+    "Measurement means a detector recorded the result. No human needs to look."
+  ],
+  "beginnerQuiz": [
+    {
+      "question": "Where should you start experimenting?",
+      "options": [
+        "The labs inside the lessons",
+        "Buying time on a quantum chip",
+        "Installing Python first"
+      ],
+      "correct": 0,
+      "explanation": "The in-page labs need nothing installed.",
+      "recap": 0
+    },
+    {
+      "question": "Do you need Qiskit for this course?",
+      "options": [
+        "Yes, from Lesson 1",
+        "No, Qiskit is optional",
+        "Only for Welcome Day"
+      ],
+      "correct": 1,
+      "explanation": "Qiskit is optional.",
+      "recap": 1
+    },
+    {
+      "question": "Why do you run a circuit for many shots?",
+      "options": [
+        "To warm up the chip",
+        "Because the first shot is always wrong",
+        "Each shot gives one random bit, so you count many shots to estimate the odds"
+      ],
+      "correct": 2,
+      "explanation": "Counting many shots estimates the odds.",
+      "recap": 2
+    },
+    {
+      "question": "In quantum physics, what does the measuring?",
+      "options": [
+        "A detector that records the result",
+        "A person who looks at it",
+        "The cat"
+      ],
+      "correct": 0,
+      "explanation": "A detector records the result. Nobody has to look.",
+      "recap": 3
+    }
+  ]
 }

@@ -12,6 +12,7 @@ import { renderCertificate } from './certificate.js';
 import { showOnboarding } from './onboarding.js';
 import { renderPhaseTestView } from './views/phase-test.js';
 import { render404 } from './views/404.js';
+import { renderGradeQuiz, renderDiploma } from './views/school.js';
 
 // Utility: Get scroll behavior based on user preference
 export function scrollBehavior() {
@@ -143,6 +144,14 @@ async function route() {
     homeView.hidden = true;
     pageView.hidden = false;
     await renderVerify(pageView);
+  } else if (path.startsWith('/grade/')) {
+    homeView.hidden = true;
+    pageView.hidden = false;
+    await renderGradeQuiz(pageView, path.split('/')[2]);
+  } else if (path === '/diploma') {
+    homeView.hidden = true;
+    pageView.hidden = false;
+    renderDiploma(pageView);
   } else if (path === '/certificate') {
     homeView.hidden = true;
     pageView.hidden = false;

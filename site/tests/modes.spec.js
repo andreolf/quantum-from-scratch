@@ -72,21 +72,35 @@ for (const vp of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
       expect(geo.right).toBeGreaterThanOrEqual(12);
       expect(geo.overflow).toBeLessThanOrEqual(0);
 
-      // Beginner: like5 text, no box, same quiz
-      // Option order is shuffled per render, so compare the sorted lines
-      const quizLines = async () => (await page.locator('.lesson-quiz-container').innerText()).split('\n').map(s => s.trim()).filter(Boolean).sort();
-      const quizBefore = await quizLines();
+      // Beginner (pilot lesson): its own text, recap and quiz, no box
       await page.locator('.depth-switcher button[data-mode="beginner"]').click();
       await expect(page.locator('.depth-switcher button[data-mode="beginner"]')).toHaveClass(/active/);
-      await expect(page.locator('.lesson-body')).toContainText('treasure');
+      await expect(page.locator('.lesson-body')).toContainText('favourite coffee place');
+      await expect(page.locator('.lesson-body .recap-box')).toBeVisible();
       await expect(page.locator('details.go-deeper')).toHaveCount(0);
-      expect(await quizLines()).toEqual(quizBefore);
       expect((await saved(page)).mode).toBe('beginner');
 
       // Reload keeps the choice
       await page.reload();
       await page.waitForSelector('.lesson-body', { state: 'visible' });
       await expect(page.locator('.depth-switcher button[data-mode="beginner"]')).toHaveClass(/active/);
+    });
+
+    test('outside the pilot, Beginner shows the plain-language text and the same quiz', async ({ page }) => {
+      await seed({ hasSeenOnboarding: true })({ page });
+      await page.goto('#/learn/p02-l05');
+      await page.waitForSelector('.lesson-quiz-container .quiz-question');
+      // Option order is shuffled per render, so compare the sorted lines
+      const quizLines = async () => (await page.locator('.lesson-quiz-container').innerText()).split('\n').map(s => s.trim()).filter(Boolean).sort();
+      const quizBefore = await quizLines();
+      await expect(page.locator('details.go-deeper')).toHaveCount(1);
+      await page.locator('.depth-switcher button[data-mode="beginner"]').click();
+      await expect(page.locator('.depth-switcher button[data-mode="beginner"]')).toHaveClass(/active/);
+      await expect(page.locator('details.go-deeper')).toHaveCount(0);
+      await expect(page.locator('.recap-box')).toHaveCount(0);
+      expect(await quizLines()).toEqual(quizBefore);
+      const geo = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+      expect(geo).toBeLessThanOrEqual(0);
     });
 
     test('Go deeper TOC entry opens the box (desktop rail)', async ({ page }) => {

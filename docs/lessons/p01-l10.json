@@ -57,5 +57,60 @@
   ],
   "prev": "p01-l09",
   "next": "p01-l11",
-  "id": "p01-l10"
+  "id": "p01-l10",
+  "beginner": "The last new idea in Grade 1, and it’s a pretty one: slicing a pizza.\n\n## Equal slices of the circle\n\nTake the unit circle and cut it into N equal slices, like a pizza. The points where the cuts meet the crust are called the N roots of unity: N points spaced evenly around the unit circle.\n\nFor N = 4 you already know them: 1, i, −1 and −i, the four quarter turns. For N = 8 you get 8 points, 45° apart.\n\n<figure class=\"qfs-figure qfs-sketch\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 420 260\" role=\"img\" aria-label=\"The 8 roots of unity are 8 points spaced evenly around the circle, like 8 slices of a pizza. Each step turns by one slice, 45 degrees, and 8 steps bring you back to 1.\" font-family=\"Archivo, 'Archivo', system-ui, sans-serif\"><rect width=\"420\" height=\"260\" fill=\"#000\"/><path d=\"M53.6 106.0 L62.1 85.5 L72.7 65.8 L89.7 51.4 L108.7 39.8 L129.7 32.4 L152.0 29.6 L174.5 31.4 L195.1 40.9 L214.9 51.8 L230.6 68.2 L240.2 88.7 L246.6 109.9 L248.9 131.9 L248.1 154.4 L239.5 175.3 L228.0 194.7 L211.7 210.6 L191.8 221.4 L170.4 228.0 L148.1 228.6 L126.2 225.6 L104.4 220.1 L85.8 207.4 L70.0 191.3 L58.9 171.7 L51.5 150.5 L49.6 128.0 L51.7 105.6 L61.9 85.4 L73.1 66.2\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M149.5 130.8 Q198.4 129.0 250.9 129.4 M149.6 130.6 Q198.8 130.7 249.8 130.6\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><circle cx=\"250.0\" cy=\"130.0\" r=\"9\" fill=\"#FFFFFF\"/><path d=\"M149.2 130.3 Q187.0 95.3 220.7 60.2 M149.0 131.0 Q185.3 97.0 221.8 59.2\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><circle cx=\"220.71067811865476\" cy=\"59.28932188134526\" r=\"8\" fill=\"#EEFF41\"/><path d=\"M149.4 129.4 Q150.8 81.4 150.5 30.4 M150.0 129.8 Q149.1 79.3 149.3 29.3\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><circle cx=\"150.0\" cy=\"30.0\" r=\"8\" fill=\"#FFFFFF\"/><path d=\"M150.6 130.3 Q115.5 94.1 79.3 59.0 M150.7 130.3 Q115.3 95.6 79.8 59.0\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><circle cx=\"79.28932188134526\" cy=\"59.289321881345245\" r=\"8\" fill=\"#FFFFFF\"/><path d=\"M151.1 130.1 Q98.7 129.5 49.6 130.5 M148.9 130.1 Q100.4 130.5 49.4 129.7\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><circle cx=\"50.0\" cy=\"130.0\" r=\"8\" fill=\"#FFFFFF\"/><path d=\"M148.9 129.9 Q113.5 167.2 78.1 201.5 M149.4 130.8 Q113.4 164.3 78.4 201.6\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><circle cx=\"79.28932188134523\" cy=\"200.71067811865476\" r=\"8\" fill=\"#FFFFFF\"/><path d=\"M151.0 130.8 Q150.0 178.9 149.3 230.2 M149.8 131.1 Q150.9 182.1 149.7 230.6\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><circle cx=\"149.99999999999997\" cy=\"230.0\" r=\"8\" fill=\"#FFFFFF\"/><path d=\"M150.3 131.0 Q185.1 164.1 220.3 200.7 M150.0 130.6 Q184.3 165.2 220.9 199.9\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><circle cx=\"220.71067811865476\" cy=\"200.71067811865476\" r=\"8\" fill=\"#FFFFFF\"/><text x=\"264\" y=\"136\" fill=\"#FFFFFF\" font-size=\"16\" font-weight=\"700\" text-anchor=\"start\">1</text><text x=\"232.70999999999998\" y=\"55.290000000000006\" fill=\"#EEFF41\" font-size=\"18\" font-weight=\"700\" text-anchor=\"start\">ω</text><text x=\"330\" y=\"100\" fill=\"#FFFFFF\" font-size=\"17\" font-weight=\"700\" text-anchor=\"middle\">8 slices</text><text x=\"330\" y=\"128\" fill=\"#EEFF41\" font-size=\"15\" font-weight=\"400\" text-anchor=\"middle\">one step = 45°</text><text x=\"330\" y=\"156\" fill=\"#9a9a9a\" font-size=\"15\" font-weight=\"400\" text-anchor=\"middle\">8 steps: back to 1</text></svg><figcaption>Roots of unity: a perfectly sliced pizza.</figcaption></figure>\n\n## Why “roots of unity”?\n\nUnity is an old word for 1. Each of these points, multiplied by itself N times, lands back on 1.\n\nTake the first step after 1, usually called ω (the Greek letter omega). For N = 8, ω is length 1 at 45°. Multiply by ω once and you turn 45°. Do it 8 times and you’ve turned 360°, all the way around, back to 1. That’s why ω is called an 8th root of 1.\n\n## Stepping around the clock\n\nHere’s the picture I like best: ω is a clock hand that clicks forward one slice each time you multiply by it. After N clicks it’s back where it started. That rhythm, repeating every N steps, turns out to be a great way to detect patterns that repeat.\n\n## All the slices add up to zero\n\nAdd up all N points as arrows. They point evenly in every direction, so they cancel perfectly and the total is zero. For N = 4: 1 + i + (−1) + (−i) = 0. You can see it: left cancels right, up cancels down.\n\n<figure class=\"qfs-figure qfs-sketch\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 420 250\" role=\"img\" aria-label=\"Adding the four roots of unity as walks: 1 step right, 1 up, 1 left, 1 down. You end where you started, so the total is zero.\" font-family=\"Archivo, 'Archivo', system-ui, sans-serif\"><rect width=\"420\" height=\"250\" fill=\"#000\"/><path d=\"M150.1 189.1 Q207.2 188.0 260.5 189.5 M150.6 189.2 Q204.1 190.7 261.1 190.9\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M259.3 190.0 Q254.3 185.5 251.8 184.8 M259.0 190.0 Q255.4 186.5 250.2 184.8\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M259.6 189.6 Q256.4 193.6 251.8 193.8 M260.2 189.5 Q253.7 191.7 250.1 194.7\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"3\" stroke-linecap=\"round\"/><text x=\"205.0\" y=\"214\" fill=\"#FFFFFF\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\">1</text><path d=\"M260.8 190.7 Q259.2 134.3 259.5 79.7 M260.0 189.1 Q258.8 134.3 259.1 79.2\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M259.6 79.8 Q257.6 86.5 256.3 89.7 M258.8 80.2 Q257.1 83.4 256.1 88.8\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M260.6 79.3 Q264.0 86.3 264.5 89.5 M259.2 79.2 Q261.9 85.5 263.8 89.8\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"3\" stroke-linecap=\"round\"/><text x=\"274\" y=\"135.0\" fill=\"#FFFFFF\" font-size=\"16\" font-weight=\"700\" text-anchor=\"start\">i</text><path d=\"M259.8 80.1 Q205.2 80.6 151.2 79.7 M260.9 81.0 Q203.7 77.9 150.1 78.9\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M148.8 80.3 Q155.1 82.3 158.7 83.4 M150.0 80.8 Q154.4 82.4 158.0 84.2\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M149.3 80.7 Q155.0 77.4 159.9 76.8 M149.4 78.9 Q153.8 75.1 160.2 75.5\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"3\" stroke-linecap=\"round\"/><text x=\"205.0\" y=\"68\" fill=\"#FFFFFF\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\">−1</text><path d=\"M149.6 81.1 Q148.8 137.0 150.4 189.0 M149.6 80.6 Q151.6 136.3 150.4 189.0\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M151.0 189.1 Q153.8 185.1 153.7 180.6 M151.1 190.7 Q150.4 187.4 153.3 181.2\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M148.8 189.5 Q145.7 187.1 145.9 181.8 M149.0 189.7 Q148.4 185.2 146.3 180.9\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"3\" stroke-linecap=\"round\"/><text x=\"136\" y=\"135.0\" fill=\"#FFFFFF\" font-size=\"16\" font-weight=\"700\" text-anchor=\"end\">−i</text><circle cx=\"150\" cy=\"190\" r=\"9\" fill=\"#EEFF41\"/><text x=\"138\" y=\"214\" fill=\"#EEFF41\" font-size=\"15\" font-weight=\"700\" text-anchor=\"end\">start = end</text><text x=\"345\" y=\"120\" fill=\"#EEFF41\" font-size=\"18\" font-weight=\"700\" text-anchor=\"middle\">total: 0</text></svg><figcaption>Walk all the slices and you end where you began.</figcaption></figure>\n\nThis perfect cancelling is interference again, and it’s the secret ingredient of a very famous algorithm.\n\n## Where this goes: the quantum Fourier transform\n\nShor’s algorithm, the one that could one day break RSA, works by finding a repeating pattern hidden in a huge sequence of numbers. The tool that finds the repeat is called the quantum Fourier transform, and it is built out of roots of unity.\n\nThe idea in one sentence: arrows click around the circle in steps, and when the steps match the hidden pattern they add up, while everything else cancels to zero. You’ll build it properly in Grade 9. For now, just remember the pizza.\n\n## Try it in your head\n\nFor N = 2, what are the roots of unity? Two points, half a turn apart: 1 and −1. And they add up to zero, as promised.",
+  "beginnerTitle": "Roots of unity",
+  "beginnerKicker": "Grade 1 · Lesson 10 of 11",
+  "beginnerRecap": [
+    "The N roots of unity are N points spaced evenly around the unit circle, like pizza slices. For N = 8 they are 45° apart.",
+    "ω is the first step after 1. Multiplying by ω N times turns all the way around, back to 1.",
+    "All N roots of unity add up to zero, because they cancel perfectly.",
+    "The quantum Fourier transform in Shor’s algorithm is built out of roots of unity."
+  ],
+  "beginnerQuiz": [
+    {
+      "question": "What are the 8 roots of unity?",
+      "options": [
+        "8 points spaced evenly around the unit circle",
+        "8 random numbers",
+        "The numbers 1 to 8"
+      ],
+      "correct": 0,
+      "explanation": "Evenly spaced points on the circle, 45° apart.",
+      "recap": 0
+    },
+    {
+      "question": "Multiply by ω N times. Where do you land?",
+      "options": [
+        "At 0",
+        "Back at 1",
+        "At −1"
+      ],
+      "correct": 1,
+      "explanation": "N clicks bring the clock hand all the way around.",
+      "recap": 1
+    },
+    {
+      "question": "What do all N roots of unity add up to?",
+      "options": [
+        "N",
+        "1",
+        "Zero"
+      ],
+      "correct": 2,
+      "explanation": "They cancel perfectly.",
+      "recap": 2
+    },
+    {
+      "question": "Which algorithm uses a quantum Fourier transform built from roots of unity?",
+      "options": [
+        "Shor’s algorithm",
+        "Bubble sort",
+        "Grover’s search"
+      ],
+      "correct": 0,
+      "explanation": "Shor’s algorithm uses it to find a repeating pattern.",
+      "recap": 3
+    }
+  ]
 }

@@ -56,5 +56,60 @@
   ],
   "prev": "p00-l06",
   "next": "p01-l01",
-  "id": "p00-l07"
+  "id": "p00-l07",
+  "beginner": "Last Welcome Day lesson. Here’s the map of the school, so you always know where you are and why you’re there.\n\n<figure class=\"qfs-figure qfs-sketch\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 420 270\" role=\"img\" aria-label=\"The school map: Welcome Day, then Grade 1 complex numbers, Grade 2 vectors and matrices, then qubits, gates, entanglement, the famous algorithms, and real machines.\" font-family=\"Archivo, 'Archivo', system-ui, sans-serif\"><rect width=\"420\" height=\"270\" fill=\"#000\"/><circle cx=\"50\" cy=\"30\" r=\"12\" fill=\"#EEFF41\"/><path d=\"M60.4 22.9 L62.0 25.3 L63.2 28.1 L61.2 30.9 L61.9 33.7 L61.5 36.7 L59.6 39.0 L56.9 40.1 L54.0 40.2 L51.7 41.6 L48.9 43.5 L46.8 40.2 L44.3 39.9 L40.8 39.8 L40.2 36.6 L39.7 34.0 L38.7 31.7 L36.7 29.0 L39.0 26.6 L39.8 24.1 L40.9 21.5 L42.7 19.3 L45.7 18.8 L48.4 19.5 L50.9 17.8 L53.1 20.0 L55.4 20.7 L57.5 21.9 L60.4 22.9 L60.5 25.9 L62.5 28.2\" fill=\"none\" stroke=\"#EEFF41\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"80\" y=\"36\" fill=\"#EEFF41\" font-size=\"17\" font-weight=\"700\" text-anchor=\"start\">Welcome Day</text><text x=\"250\" y=\"36\" fill=\"#9a9a9a\" font-size=\"14\" font-weight=\"400\" text-anchor=\"start\">you are here</text><path d=\"M49.2 43.1 Q50.6 54.6 48.9 68.5 M49.4 42.8 Q48.3 55.8 50.3 67.5\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M40.4 75.1 L42.8 73.8 L44.1 71.1 L46.7 70.3 L49.4 70.2 L51.9 71.2 L55.2 69.7 L57.7 71.3 L59.5 73.7 L61.9 75.5 L61.8 78.7 L61.5 81.4 L60.6 83.9 L61.4 86.8 L59.8 89.1 L57.8 90.9 L56.5 93.9 L53.5 94.6 L50.5 92.8 L47.7 95.0 L45.9 91.6 L42.7 92.1 L41.4 89.5 L38.8 88.1 L37.0 85.6 L37.9 82.6 L37.4 79.8 L40.3 77.9 L39.8 74.7 L42.9 73.9 L44.3 71.6\" fill=\"none\" stroke=\"#EEFF41\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"80\" y=\"88\" fill=\"#EEFF41\" font-size=\"17\" font-weight=\"700\" text-anchor=\"start\">Grade 1</text><text x=\"250\" y=\"88\" fill=\"#9a9a9a\" font-size=\"14\" font-weight=\"400\" text-anchor=\"start\">numbers that turn</text><path d=\"M49.6 95.0 Q49.0 105.2 50.6 119.0 M50.4 95.5 Q48.4 107.2 48.9 118.9\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M60.4 134.8 L62.0 137.7 L60.5 140.1 L57.9 141.4 L56.4 143.4 L53.9 144.1 L51.7 145.2 L49.1 145.6 L46.7 144.6 L44.5 143.5 L42.4 142.1 L40.6 140.4 L38.7 138.4 L36.9 136.0 L37.6 133.0 L38.7 130.5 L41.0 128.8 L41.9 126.5 L43.0 123.7 L45.7 123.1 L48.1 121.0 L51.0 120.7 L53.4 123.2 L55.8 124.0 L57.7 125.7 L60.4 126.9 L60.0 130.1 L61.2 132.3 L63.2 135.0 L61.1 137.4 L61.7 140.8\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"80\" y=\"140\" fill=\"#FFFFFF\" font-size=\"17\" font-weight=\"700\" text-anchor=\"start\">Grade 2</text><text x=\"250\" y=\"140\" fill=\"#9a9a9a\" font-size=\"14\" font-weight=\"400\" text-anchor=\"start\">arrows and grids</text><path d=\"M49.8 148.8 Q50.2 158.7 49.9 171.0 M51.0 148.5 Q50.7 162.8 50.1 173.0\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M47.6 175.3 L50.0 174.7 L52.9 173.2 L54.7 176.3 L58.5 175.4 L58.2 179.4 L61.5 180.5 L62.1 183.3 L61.7 186.0 L62.0 188.8 L61.0 191.3 L59.0 193.2 L57.0 194.8 L54.6 195.5 L52.8 198.2 L50.0 199.2 L47.4 197.3 L44.3 197.8 L42.7 195.1 L41.2 193.0 L38.3 191.6 L37.0 189.0 L39.3 186.0 L37.1 183.1 L39.7 181.0 L39.9 178.0 L42.9 177.1 L44.1 173.8 L47.5 174.8 L50.0 174.9 L52.4 175.7\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"80\" y=\"192\" fill=\"#FFFFFF\" font-size=\"17\" font-weight=\"700\" text-anchor=\"start\">Grades 3 to 9</text><text x=\"250\" y=\"192\" fill=\"#9a9a9a\" font-size=\"14\" font-weight=\"400\" text-anchor=\"start\">qubits to Shor</text><path d=\"M49.1 199.0 Q48.3 209.8 50.8 222.8 M49.1 200.7 Q48.3 211.0 48.8 224.4\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M51.5 250.0 L48.9 249.1 L46.3 249.1 L44.0 248.0 L41.6 246.7 L39.4 244.9 L39.4 241.9 L37.8 239.6 L37.4 236.8 L39.2 234.4 L39.0 231.3 L42.3 230.6 L43.5 228.0 L46.0 227.2 L48.6 227.3 L51.2 225.5 L54.1 225.5 L56.2 227.8 L58.0 229.7 L61.1 230.7 L62.7 233.3 L62.3 236.4 L62.1 239.2 L61.8 241.9 L60.8 244.6 L59.0 246.8 L56.6 248.2 L54.4 250.0 L51.6 250.7 L48.8 250.4 L46.2 249.5\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"80\" y=\"244\" fill=\"#FFFFFF\" font-size=\"17\" font-weight=\"700\" text-anchor=\"start\">Grades 10 to 15</text><text x=\"250\" y=\"244\" fill=\"#9a9a9a\" font-size=\"14\" font-weight=\"400\" text-anchor=\"start\">real machines</text></svg><figcaption>The map of Quantum School.</figcaption></figure>\n\n## Maths first, but only the maths you need\n\nGrade 1 is complex numbers: numbers that live on a map instead of a line, and that can turn. Grade 2 is vectors and matrices: arrows, and grids of numbers that move arrows around. That is all the maths. Think of these two grades as the alphabet; everything after is words and sentences.\n\n## Then the quantum part\n\nGrade 3 is one qubit and what happens when you measure it. Grade 4 is single qubit gates, the steps that turn the arrow. Grade 5 puts many qubits into circuits, and Grade 6 is entanglement, the link between qubits that Einstein called spooky. Grades 7 to 9 are the famous algorithms: interference tricks first, then Grover’s search, then Shor’s factoring, the one that threatens RSA.\n\n## Then the real world\n\nThe last grades cover real machines. Grade 10 is noise, Grade 11 is error correction, Grade 12 is hardware (superconducting chips, trapped ions, neutral atoms and light), Grade 13 is the software stack, Grade 14 is cryptography, and Grade 15 is a capstone where you pull it all together.\n\n## Why the order matters\n\nEach grade uses the one before it. Gates are just grids of numbers, so Grade 4 leans on Grade 2. Phases from Grade 1 explain interference in Grade 7. If you skip ahead and get lost, the fix is usually to go one grade back, find the idea you skipped, and come forward again.\n\n## Already know some maths?\n\nGrade 1 and Grade 2 each start with a self check in Advanced mode. Score well and you can skip ahead, and you can always come back later. If you’re new to all this, don’t skip. Grade 1 is ten short lessons and a review, and I go slowly.\n\n## What’s next\n\nNext up is the Welcome Day quiz at the end of this page: 8 questions from the seven lessons, and 70% to pass. Then Grade 1 begins, with a number that turns. Take a break first if you need one; the map will still be here.",
+  "beginnerTitle": "The map of Quantum School",
+  "beginnerKicker": "Welcome Day · Lesson 7 of 7",
+  "beginnerRecap": [
+    "Grade 1 is complex numbers and Grade 2 is vectors and matrices. That is all the maths.",
+    "Then come qubits, gates, entanglement and famous algorithms like Grover’s search and Shor’s factoring.",
+    "The last grades cover real machines: noise, error correction and hardware.",
+    "Each grade uses the one before it. If you get lost, go one grade back."
+  ],
+  "beginnerQuiz": [
+    {
+      "question": "What is Grade 1 about?",
+      "options": [
+        "Complex numbers",
+        "Error correction",
+        "Shor’s factoring"
+      ],
+      "correct": 0,
+      "explanation": "Grade 1 is complex numbers.",
+      "recap": 0
+    },
+    {
+      "question": "Which of these is a famous algorithm you’ll meet?",
+      "options": [
+        "Bubble sort",
+        "Grover’s search",
+        "PageRank"
+      ],
+      "correct": 1,
+      "explanation": "Grover’s search comes in Grade 8.",
+      "recap": 1
+    },
+    {
+      "question": "What do the last grades cover?",
+      "options": [
+        "More complex numbers",
+        "How to buy a quantum computer",
+        "Real machines: noise, error correction and hardware"
+      ],
+      "correct": 2,
+      "explanation": "The last grades are about real machines.",
+      "recap": 2
+    },
+    {
+      "question": "You get lost in a later grade. What is the usual fix?",
+      "options": [
+        "Go one grade back",
+        "Skip to the end",
+        "Restart the whole course"
+      ],
+      "correct": 0,
+      "explanation": "Each grade uses the one before it.",
+      "recap": 3
+    }
+  ]
 }
