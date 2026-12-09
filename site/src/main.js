@@ -175,9 +175,6 @@ async function route() {
   // Focus h1 and set page title - use visible view
   // Skip focus on initial page load to allow "Skip to content" to be first
   const isInitialLoad = !document.body.hasAttribute('data-routed');
-  if (!isInitialLoad) {
-    document.body.setAttribute('data-routed', 'true');
-  }
   
   const visibleView = document.querySelector('#app .view:not([hidden])');
   const h1 = visibleView?.querySelector('h1');
@@ -188,6 +185,8 @@ async function route() {
       h1.setAttribute('tabindex', '-1');
       h1.focus({ preventScroll: true });
     }
+    // Mark that we've routed at least once
+    document.body.setAttribute('data-routed', 'true');
     let title = h1.innerHTML.replace(/<br\s*\/?>/gi, ' ').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
     if (title !== 'Quantum from Scratch') {
       document.title = title + ' · Quantum from Scratch';
