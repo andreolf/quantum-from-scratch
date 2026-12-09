@@ -3816,6 +3816,7 @@ input[type="range"].mz-slider:focus-visible {
   position: relative;
   width: 100%;
   aspect-ratio: 16 / 9;
+  min-height: 220px;
   max-height: 440px;
   margin: 0 0 1rem;
   border-radius: 0.75rem;
