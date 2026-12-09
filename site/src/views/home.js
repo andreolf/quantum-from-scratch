@@ -21,6 +21,22 @@ export function renderHome() {
     updateCourseButton(heroBtn);
   }
   
+  // Set up depth card buttons
+  const currentDepth = store.getDepthLevel();
+  document.querySelectorAll('.depth-card').forEach(card => {
+    const depth = card.getAttribute('data-depth');
+    if (depth === currentDepth) {
+      card.classList.add('selected');
+    } else {
+      card.classList.remove('selected');
+    }
+    
+    card.addEventListener('click', () => {
+      store.setDepthLevel(depth);
+      window.location.hash = '#/learn/p00-l01';
+    });
+  });
+  
   // Mount hero Bloch sphere (once)
   const heroCanvas = document.getElementById('hero-canvas');
   if (heroCanvas && !heroBlochMounted) {
@@ -74,8 +90,9 @@ async function renderPhaseList(container) {
   const html = index.phases.map(p => {
     const lessonsCompleted = countCompletedInPhase(p.id);
     const pct = Math.round((lessonsCompleted / p.lessonCount) * 100);
+    const phaseLink = `#/learn/p${String(p.id).padStart(2, '0')}-l01`;
     return `
-      <div class="phase-card" data-phase="${p.id}">
+      <a href="${phaseLink}" class="phase-card" data-phase="${p.id}">
         <h3>Phase ${p.id}: ${p.title}</h3>
         <p class="phase-desc">${p.desc}</p>
         <div class="phase-meta">
@@ -83,8 +100,8 @@ async function renderPhaseList(container) {
           <span>${lessonsCompleted} completed</span>
         </div>
         <div class="phase-progress"><div style="width:${pct}%"></div></div>
-        <a href="#/learn/p${String(p.id).padStart(2, '0')}-l01" class="btn btn-small">Start phase ${p.id}</a>
-      </div>
+        <span class="phase-cta">Start phase ${p.id}</span>
+      </a>
     `;
   }).join('');
   

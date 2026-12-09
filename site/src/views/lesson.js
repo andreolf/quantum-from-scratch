@@ -367,10 +367,12 @@ export async function renderLesson(lessonId, container) {
       
       const navContainer = container.querySelector('.lesson-nav');
       const testButton = document.createElement('div');
+      testButton.className = 'phase-complete-box';
+      testButton.dataset.phaseNum = phaseNum;
       testButton.style.cssText = 'margin-top: 2rem; padding: 1rem; background: #222; border: 2px solid #EEFF41; border-radius: 8px; text-align: center; max-width: 100%; box-sizing: border-box;';
       testButton.innerHTML = `
-        <h3 style="margin: 0 0 0.5rem 0; color: #EEFF41; font-size: 1.1rem;">${allPhaseComplete ? `Phase ${phaseNum} Complete!` : `Ready for the Phase ${phaseNum} test?`}</h3>
-        <p style="margin: 0 0 1rem 0; opacity: 0.9; font-size: 0.9rem;">${allPhaseComplete ? 'Test your knowledge with 10 questions.' : 'You can take the test anytime. Pass with 80% or better.'}</p>
+        <h3 class="phase-complete-title" style="margin: 0 0 0.5rem 0; color: #EEFF41; font-size: 1.1rem;">${allPhaseComplete ? `Phase ${phaseNum} Complete!` : `Ready for the Phase ${phaseNum} test?`}</h3>
+        <p class="phase-complete-desc" style="margin: 0 0 1rem 0; opacity: 0.9; font-size: 0.9rem;">${allPhaseComplete ? 'Test your knowledge with 10 questions.' : 'You can take the test anytime. Pass with 80% or better.'}</p>
         <a href="#/test/p${phaseNum.toString().padStart(2, '0')}" class="btn btn-primary" style="display: inline-block; max-width: 100%; word-wrap: break-word;">Take Phase ${phaseNum} Test</a>
       `;
       navContainer.parentElement.insertBefore(testButton, navContainer);
@@ -413,10 +415,16 @@ export async function renderLesson(lessonId, container) {
           const allPhaseComplete = phaseLessonsCompleted === phaseLessonCounts[phaseNum];
           
           // Find and update the existing phase test button
-          const existingButton = container.querySelector('[style*="EEFF41"]');
+          const existingButton = container.querySelector('.phase-complete-box');
           if (existingButton && allPhaseComplete) {
-            existingButton.querySelector('h3').textContent = `Phase ${phaseNum} Complete!`;
-            existingButton.querySelector('p').textContent = 'Test your knowledge with 10 questions.';
+            const titleEl = existingButton.querySelector('.phase-complete-title');
+            const descEl = existingButton.querySelector('.phase-complete-desc');
+            if (titleEl) {
+              titleEl.textContent = `Phase ${phaseNum} Complete!`;
+            }
+            if (descEl) {
+              descEl.textContent = 'Test your knowledge with 10 questions.';
+            }
           }
         }
       }

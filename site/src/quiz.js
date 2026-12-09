@@ -2,6 +2,20 @@ import { store } from './store.js';
 import { scrollBehavior } from './main.js';
 import { canUnlockCertificate } from './certificate.js';
 
+let courseIndexCache = null;
+
+async function getCourseIndex() {
+  if (courseIndexCache) return courseIndexCache;
+  try {
+    const response = await fetch('/quantum-from-scratch/course-index.json');
+    if (!response.ok) return null;
+    courseIndexCache = await response.json();
+    return courseIndexCache;
+  } catch {
+    return null;
+  }
+}
+
 // Fisher-Yates shuffle
 function shuffle(array) {
   const arr = [...array];
@@ -233,7 +247,11 @@ export function renderQuiz(container, questions, lessonId) {
   }
 }
 
-export function renderPhaseTest(container, phaseId, questions, title = null, description = null, passThreshold = 0.8) {
+export async function renderPhaseTest(container, phaseId, questions, title = null, description = null, passThreshold = 0.8) {
+  const courseIndex = await getCourseIndex();
+  const totalPhases = courseIndex ? courseIndex.phases.length : 16;
+  const maxPhaseId = totalPhases - 1;
+  
   const testId = `phase-test-${phaseId}`;
   const saved = store.get('phaseTests') || {};
   let attempt = saved[testId];
@@ -271,12 +289,12 @@ export function renderPhaseTest(container, phaseId, questions, title = null, des
     const passedCount = Object.values(tests).filter(t => t.passed).length;
     const canUnlock = canUnlockCertificate();
     const nextPhaseId = phaseId + 1;
-    const hasNextPhase = nextPhaseId <= 9;
+    const hasNextPhase = nextPhaseId <= maxPhaseId;
     const nextPhaseLesson = hasNextPhase ? `p${nextPhaseId.toString().padStart(2, '0')}-l01` : null;
     
     let statusMsg = '';
     if (currentAttemptPassed) {
-      statusMsg = canUnlock ? '✓ Passed! Certificate unlocked.' : `✓ Passed! (${passedCount}/10 phase tests complete)`;
+      statusMsg = canUnlock ? '✓ Passed! Certificate unlocked.' : `✓ Passed! (${passedCount}/${totalPhases} phase tests complete)`;
     } else if (everPassed) {
       statusMsg = `Score ${attempt.score}/${questions.length}, not passed this time. Your earlier pass is kept.`;
     } else {

@@ -12,7 +12,7 @@
         "Photonic qubits"
       ],
       "correct": 0,
-      "explanation": "ETH's ion group (Home lab) pioneered fault-tolerant surface codes on ions (2022), 99.9% fidelity gates, and ion-photon interfaces."
+      "explanation": "ETH's ion group (Home lab) achieved 99.9% fidelity gates, pioneered QCCD architectures, and developed ion-photon interfaces. Note: The 2022 fault-tolerant QEC demonstration (Krinner et al.) was with superconducting qubits; trapped-ion fault tolerance is Postler 2022 (Innsbruck/Aachen, colour code)."
     },
     {
       "question": "What did Innsbruck/Quantinuum demonstrate in 2022?",

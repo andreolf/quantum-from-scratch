@@ -341,16 +341,37 @@ h1[tabindex="-1"]:focus {
   margin-top: 3rem;
 }
 
-.levels div {
+.levels .depth-card {
   padding: 2rem;
   background: var(--gray-1);
   border-radius: 0.5rem;
   border: 2px solid transparent;
   transition: border-color 0.2s;
+  cursor: pointer;
+  text-align: left;
+  width: 100%;
+  font-family: inherit;
+  color: inherit;
 }
 
-.levels div:hover {
+.levels .depth-card:hover {
   border-color: var(--highlight);
+}
+
+.levels .depth-card:focus-visible {
+  outline: 2px solid var(--highlight);
+  outline-offset: 2px;
+}
+
+.levels .depth-card[data-depth="like5"].selected {
+  border-color: var(--highlight);
+}
+
+.levels .depth-card[data-depth="like5"].selected::after {
+  content: " (selected)";
+  color: var(--highlight);
+  font-size: 0.875rem;
+  margin-left: 0.5rem;
 }
 
 .levels h3 {
@@ -371,6 +392,15 @@ h1[tabindex="-1"]:focus {
   border-radius: 0.5rem;
   border: 2px solid var(--gray-2);
   transition: border-color 0.2s;
+  text-decoration: none;
+  color: inherit;
+  display: block;
+  cursor: pointer;
+}
+
+.phase-card:focus-visible {
+  outline: 2px solid var(--highlight);
+  outline-offset: 2px;
 }
 
 .phase-card:hover {
@@ -409,6 +439,22 @@ h1[tabindex="-1"]:focus {
   height: 100%;
   background: var(--highlight);
   transition: width 0.3s;
+}
+
+.phase-cta {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+  background: var(--black);
+  color: var(--highlight);
+  border: 1px solid var(--highlight);
+  border-radius: 4px;
+  margin-top: 0.5rem;
+}
+
+.phase-card:hover .phase-cta {
+  background: var(--highlight);
+  color: var(--black);
 }
 
 .lesson {
