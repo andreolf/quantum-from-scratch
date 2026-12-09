@@ -61,7 +61,7 @@ for (const { lesson, lab, name } of testCases) {
       test.use({ viewport: { width, height } });
       
       for (const depth of depths) {
-        test(`Lab renders in correct depth section`, async ({ page }) => {
+        test(`Lab renders in correct depth section at ${depth}`, async ({ page }) => {
           test.setTimeout(60000);
           
           // Navigate to lesson
