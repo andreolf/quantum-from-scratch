@@ -1,6 +1,21 @@
 import { test, expect } from '@playwright/test';
 
 test.describe('Run 12 New Tests', () => {
+  // Fresh contexts show the onboarding dialog, which makes the page inert and swallows clicks.
+  // Seed once per test (guarded so reloads keep the progress made during the test).
+  test.beforeEach(async ({ page }) => {
+    await page.addInitScript(() => {
+      if (sessionStorage.getItem('qfs-seeded')) return;
+      sessionStorage.setItem('qfs-seeded', '1');
+      localStorage.setItem('quantum-from-scratch', JSON.stringify({
+        hasSeenOnboarding: true,
+        depthLevel: 'standard',
+        completedLessons: {},
+        totalPoints: 0
+      }));
+    });
+  });
+
   test('scroll restoration on back/forward navigation', async ({ page }) => {
     await page.goto('/#/learn/p00-l01');
     await page.waitForLoadState('networkidle');
@@ -31,7 +46,7 @@ test.describe('Run 12 New Tests', () => {
     await page.waitForTimeout(500);
     
     // Click the "Go deeper" depth card
-    await page.locator('.depth-card[data-depth="deeper"]').click();
+    await page.locator('.depth-card[data-level="deeper"]').click();
     await page.waitForLoadState('networkidle');
     await page.waitForTimeout(500);
     
@@ -62,36 +77,28 @@ test.describe('Run 12 New Tests', () => {
   });
 
   test('passing p00-l07 quiz shows Phase Complete box', async ({ page }) => {
-    await page.goto('/#/learn/p00-l07');
-    await page.waitForLoadState('networkidle');
-    await page.waitForTimeout(1000);
-    
-    // Scroll to quiz
-    await page.evaluate(() => {
-      document.querySelector('.quiz')?.scrollIntoView();
-    });
-    await page.waitForTimeout(500);
-    
-    // Answer all questions correctly (need to know correct answers for p00-l07)
-    // For now, just answer all questions with first option
-    const questionCount = await page.locator('.quiz-question').count();
-    for (let i = 0; i < questionCount; i++) {
-      await page.locator(`input[name="q${i}"]`).first().check();
-    }
-    
-    // Submit
-    await page.locator('button:has-text("Submit Quiz")').click();
-    await page.waitForTimeout(1000);
-    
-    // Check for phase complete box (may not appear if answers weren't all correct)
-    // Just verify no console errors
     const errors = [];
-    page.on('console', msg => {
-      if (msg.type() === 'error') errors.push(msg.text());
-    });
-    
-    await page.waitForTimeout(1000);
-    expect(errors.length).toBe(0);
+    page.on('pageerror', e => errors.push(e.message));
+    page.on('console', msg => { if (msg.type() === 'error') errors.push(msg.text()); });
+
+    // Complete all 7 Phase 0 lessons through the real quiz UI
+    for (let n = 1; n <= 7; n++) {
+      const id = `p00-l0${n}`;
+      await page.goto(`/#/learn/${id}`);
+      await page.waitForSelector('.quiz-submit');
+      const correct = await page.evaluate(async (lid) =>
+        (await (await fetch(`lessons/${lid}.json`)).json()).quiz.map(q => q.correct), id);
+      for (let i = 0; i < correct.length; i++) {
+        await page.locator(`input[name="q${i}"][value="${correct[i]}"]`).check();
+      }
+      await page.locator('.quiz-submit').click();
+      await expect(page.locator('.quiz-score.pass')).toBeVisible();
+    }
+
+    // Box updates in place, without a reload
+    const box = page.locator('.phase-complete-box');
+    await expect(box.locator('.phase-complete-title')).toHaveText('Phase 0 Complete!');
+    expect(errors).toEqual([]);
   });
 
   test('404 view displays for unknown routes', async ({ page }) => {
@@ -100,8 +107,9 @@ test.describe('Run 12 New Tests', () => {
     await page.waitForTimeout(500);
     
     // Should show 404 heading
-    const heading = page.locator('h1');
-    await expect(heading).toContainText('404');
+    // The home view stays in the DOM (hidden), so scope to the visible h1
+    const heading = page.locator('h1:visible');
+    await expect(heading).toHaveText('404');
     
     // Should have home link
     const homeLink = page.locator('a:has-text("Go Home")');

@@ -24,13 +24,15 @@ export function renderHome() {
   // Set up depth card buttons
   const currentDepth = store.getDepthLevel();
   document.querySelectorAll('.depth-card').forEach(card => {
-    const depth = card.getAttribute('data-depth');
+    const depth = card.getAttribute('data-level');
     if (depth === currentDepth) {
       card.classList.add('selected');
     } else {
       card.classList.remove('selected');
     }
     
+    if (card.dataset.bound) return; // renderHome runs on every visit to #/
+    card.dataset.bound = '1';
     card.addEventListener('click', () => {
       store.setDepthLevel(depth);
       window.location.hash = '#/learn/p00-l01';

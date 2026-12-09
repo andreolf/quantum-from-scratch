@@ -62,11 +62,14 @@ test.describe('Circuit lab L03 (p05-l11)', () => {
     await page.waitForTimeout(3000);
     
     // Set to 2 qubits
-    await page.click('button:has-text("2 qubits")');
+    // Scope to the lab: the hidden home view's depth-card <button>s also contain "h"
+    // (has-text is a case-insensitive substring match), so a page-wide selector picks them.
+    const lab = page.locator('#circuit-builder-lab');
+    await lab.getByRole('button', { name: '2 qubits', exact: true }).click();
     await page.waitForTimeout(500);
     
     // Place H on q0 by clicking H button, then clicking canvas near q0 wire
-    await page.click('button:has-text("H")');
+    await lab.getByRole('button', { name: 'H', exact: true }).click();
     await page.waitForTimeout(300);
     
     // Click on the canvas - circuit builder should place gate on q0
@@ -75,13 +78,13 @@ test.describe('Circuit lab L03 (p05-l11)', () => {
     await page.waitForTimeout(300);
     
     // Place CNOT
-    await page.click('button:has-text("CNOT")');
+    await lab.getByRole('button', { name: 'CNOT', exact: true }).click();
     await page.waitForTimeout(300);
     await canvas.click({ position: { x: 230, y: 50 } });
     await page.waitForTimeout(500);
     
     // Run circuit
-    await page.click('button:has-text("Run")');
+    await lab.getByRole('button', { name: /^Run/ }).click();
     await page.waitForTimeout(1500);
     
     // Check state amplitudes show |00⟩ and |11⟩
@@ -216,7 +219,8 @@ test.describe('Mobile 360px - no overflow', () => {
   test('documentElement.scrollWidth <= 360 (sample lessons)', async ({ page }) => {
     test.setTimeout(120000);
     
-    const sampleLessons = ['p01-l01', 'p03-l05', 'p05-l07', 'p07-l04', 'p09-l10'];
+    // p10-l08/p13-l03/p13-l15: long bare-URL links; p14-l16: long token in the h1
+    const sampleLessons = ['p01-l01', 'p03-l05', 'p05-l07', 'p07-l04', 'p09-l10', 'p10-l08', 'p13-l03', 'p13-l15', 'p14-l16'];
     
     for (const lessonId of sampleLessons) {
       await page.goto(`#/learn/${lessonId}`);

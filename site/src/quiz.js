@@ -146,10 +146,16 @@ export function renderQuiz(container, questions, lessonId) {
       });
       
       // Validate all questions answered
+      const validationMsg = container.querySelector(`#quiz-validation-${quizId}`);
       if (answers.includes(-1)) {
-        alert('Please answer all questions before submitting.');
+        if (validationMsg) {
+          validationMsg.textContent = 'Please answer all questions before submitting.';
+          validationMsg.style.display = 'block';
+          validationMsg.scrollIntoView({ behavior: scrollBehavior(), block: 'nearest' });
+        }
         return;
       }
+      if (validationMsg) validationMsg.style.display = 'none';
       
       const score = answers.filter((a, idx) => a === questions[idx].correct).length;
       const passed = score >= Math.ceil(questions.length * 0.7);

@@ -363,11 +363,11 @@ h1[tabindex="-1"]:focus {
   outline-offset: 2px;
 }
 
-.levels .depth-card[data-depth="like5"].selected {
+.levels .depth-card[data-level="like5"].selected {
   border-color: var(--highlight);
 }
 
-.levels .depth-card[data-depth="like5"].selected::after {
+.levels .depth-card[data-level="like5"].selected::after {
   content: " (selected)";
   color: var(--highlight);
   font-size: 0.875rem;
@@ -469,6 +469,7 @@ h1[tabindex="-1"]:focus {
 }
 
 .lesson-head h1 {
+  overflow-wrap: break-word; /* long tokens like X25519MLKEM768 */
   font-size: 2.5rem;
   margin-bottom: 1.5rem;
   line-height: 1.1;
@@ -523,6 +524,12 @@ h1[tabindex="-1"]:focus {
   font-size: 1.125rem;
   line-height: 1.8;
   scroll-margin-top: 60px;
+  overflow-wrap: break-word;
+}
+
+/* Long bare URLs in link text (references, further reading) must wrap on narrow screens */
+.lesson-body a {
+  overflow-wrap: anywhere;
 }
 
 .lesson-body h2 {
@@ -2606,10 +2613,6 @@ h1[tabindex="-1"]:focus {
 
 /* Mobile responsive styling (360px-390px) */
 @media (max-width: 450px) {
-  body {
-    overflow-x: hidden;
-  }
-  
   .site-head {
     padding: 1rem;
     padding-left: 1rem;

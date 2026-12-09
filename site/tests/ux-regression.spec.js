@@ -467,8 +467,9 @@ test.describe('UX Regression Tests - Document Title and Focus', () => {
     let title = await page.title();
     expect(title).toContain('Quantum from Scratch');
     
-    // Navigate to lesson
-    await page.goto('#/learn/p00-l01');
+    // Navigate to lesson in-app (page.goto would be a full load from '/', and focus
+    // intentionally stays put on initial load so "Skip to content" is the first Tab stop)
+    await page.evaluate(() => { location.hash = '#/learn/p00-l01'; });
     await page.waitForLoadState('networkidle');
     await page.waitForTimeout(1000);
     
@@ -620,8 +621,11 @@ test.describe('UX Regression Tests - Rail Points Display', () => {
     
     // Answer quiz correctly (correct answers for p01-l02: would need actual answers)
     // For now, just submit to trigger the update
-    const firstOption = page.locator('input[name="q0"]').first();
-    await firstOption.check();
+    const correct = await page.evaluate(async () =>
+      (await (await fetch('lessons/p01-l02.json')).json()).quiz.map(q => q.correct));
+    for (let i = 0; i < correct.length; i++) {
+      await page.locator(`input[name="q${i}"][value="${correct[i]}"]`).check();
+    }
     await page.click('.quiz-submit');
     await page.waitForSelector('.quiz-result');
     
@@ -629,9 +633,9 @@ test.describe('UX Regression Tests - Rail Points Display', () => {
     const updatedRailText = await page.locator('.lesson-progress p:last-child').textContent();
     const headerPoints = await page.locator('#pts-pill').textContent();
     
-    // Both should show the same total
-    expect(updatedRailText).toContain('Total:');
-    expect(updatedRailText).toContain('points');
+    // Both should show the same total (200 seeded + 10 for the pass)
+    expect(updatedRailText).toContain('Total: 210 points');
+    expect(headerPoints).toContain('210');
   });
 });
 
