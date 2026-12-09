@@ -28,5 +28,10 @@
     "js-yaml": "^5.5.0",
     "marked": "^18.1.1",
     "vite": "^8.3.5"
+  },
+  "homepage": "https://quantumfromscratch.com/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/andreolf/quantum-from-scratch.git"
   }
 }
