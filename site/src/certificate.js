@@ -182,7 +182,7 @@ export async function renderCertificate(container) {
           <div class="cert-code">Verification code: <strong>${cert.code}</strong></div>
           <div class="cert-footer">
             <p>Francesco Andreoli</p>
-            <p class="cert-link">andreolf.github.io/quantum-from-scratch/</p>
+            <p class="cert-link">quantumfromscratch.com</p>
           </div>
         </div>
       </div>
@@ -217,7 +217,7 @@ export async function renderCertificate(container) {
   
   document.getElementById('share-cert')?.addEventListener('click', async () => {
     const feedback = document.getElementById('copy-feedback');
-    const baseUrl = window.location.origin + window.location.pathname;
+    const baseUrl = 'https://quantumfromscratch.com/';
     const shareUrl = `${baseUrl}#/verify?name=${encodeURIComponent(cert.learnerName)}&code=${encodeURIComponent(cert.code)}&completed=${cert.lessonsCompleted}&points=${cert.totalPoints}`;
     
     try {

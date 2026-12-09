@@ -215,6 +215,12 @@ function scheduleRoute() {
 }
 
 window.addEventListener('hashchange', scheduleRoute);
+
+// Cookieless Vercel Web Analytics, only in Vercel builds (see vite.config.js).
+// Routes live in the hash, so each hash change is sent as its own page view.
+if (__VERCEL_ANALYTICS__) {
+  import('./analytics.js').then((m) => m.initAnalytics()).catch(() => {});
+}
 window.addEventListener('popstate', scheduleRoute);
 
 window.addEventListener('load', () => {

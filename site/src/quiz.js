@@ -7,7 +7,7 @@ let courseIndexCache = null;
 async function getCourseIndex() {
   if (courseIndexCache) return courseIndexCache;
   try {
-    const response = await fetch('/quantum-from-scratch/course-index.json');
+    const response = await fetch(`${import.meta.env.BASE_URL || '/'}course-index.json`);
     if (!response.ok) return null;
     courseIndexCache = await response.json();
     return courseIndexCache;
