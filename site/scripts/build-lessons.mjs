@@ -104,7 +104,7 @@ function buildLesson(lessonPath) {
     });
   }
   
-  // Validate lab placement: not after ':' or inside list
+  // Validate lab placement: not immediately after ':' or inside list
   ['standard', 'like5', 'deeper'].forEach(section => {
     if (!lesson[section]) return;
     
@@ -120,20 +120,22 @@ function buildLesson(lessonPath) {
         
         if (prevIdx >= 0) {
           const prevLine = lines[prevIdx].trim();
+          const hasBlankLineBefore = (i - prevIdx > 1);
           
-          // Fail if previous line ends with ':'
-          if (prevLine.endsWith(':')) {
+          // Fail if previous non-empty line ends with ':' AND immediately precedes the lab
+          // (no blank line separator). A blank line breaks the block, so "text:\n\nlab" is OK.
+          if (prevLine.endsWith(':') && !hasBlankLineBefore) {
             throw new Error(
-              `BUILD FAILED: Lesson ${path.basename(lessonPath, '.md')} ${section} section has lab after line ending with ':' (line ${prevIdx + 1}). ` +
-              `Labs must not render between a line ending in ':' and the following block.`
+              `BUILD FAILED: Lesson ${path.basename(lessonPath, '.md')} ${section} section has lab immediately after line ending with ':' with no blank line separator (line ${prevIdx + 1}). ` +
+              `Labs must not render between a line ending in ':' and the following block (e.g., formula). Add a blank line or move the lab.`
             );
           }
           
-          // Fail if inside a list (previous line starts with - or digit.)
-          if (prevLine.match(/^[-*+]\s/) || prevLine.match(/^\d+\.\s/)) {
+          // Fail if inside a list: previous non-empty line is a list item AND no blank line separator
+          if ((prevLine.match(/^[-*+]\s/) || prevLine.match(/^\d+\.\s/)) && !hasBlankLineBefore) {
             throw new Error(
               `BUILD FAILED: Lesson ${path.basename(lessonPath, '.md')} ${section} section has lab inside a list (line ${i + 1}). ` +
-              `Labs must not render inside lists.`
+              `Labs must not render inside lists. Add a blank line to end the list first.`
             );
           }
         }
