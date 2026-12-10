@@ -61,7 +61,8 @@ for (const vp of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
       await box.locator('summary').click();
       await expect(box.locator('.go-deeper-body')).toBeVisible();
       await expect(box).toContainText('atan2');
-      expect((await saved(page)).openDeeper).toBe(true);
+      // The toggle event that saves this fires just after the box opens
+      await expect.poll(async () => (await saved(page)).openDeeper).toBe(true);
 
       // Content stays off the edges and nothing scrolls sideways
       const geo = await page.evaluate(() => {
