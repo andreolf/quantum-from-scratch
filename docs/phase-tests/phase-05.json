@@ -51,8 +51,8 @@
     {
       "question": "What gate set is universal for quantum computation?",
       "options": [
-        "H and T",
-        "H, T, and CNOT",
+        "$H$ and $T$",
+        "$H$, $T$, and CNOT",
         "Only CNOT"
       ],
       "correct": 1

@@ -16,12 +16,12 @@
     {
       "question": "What is the difference between Sampler and Estimator primitives?",
       "options": [
-        "Sampler measures bitstrings (Grover, QAOA). Estimator computes ⟨H⟩ (VQE, quantum chemistry).",
+        "Sampler measures bitstrings (Grover, QAOA). Estimator computes $\\langle H\\rangle$ (VQE, quantum chemistry).",
         "Sampler is faster",
         "No difference"
       ],
       "correct": 0,
-      "explanation": "Sampler: measure qubits, get bitstring counts (e.g., {'00': 503, '11': 497}). Estimator: compute expectation values ⟨ψ|H|ψ⟩ for a Hamiltonian H. Use Sampler for sampling, Estimator for variational algorithms."
+      "explanation": "Sampler: measure qubits, get bitstring counts (e.g., {'00': 503, '11': 497}). Estimator: compute expectation values $\\langle\\psi|H|\\psi\\rangle$ for a Hamiltonian $H$. Use Sampler for sampling, Estimator for variational algorithms."
     },
     {
       "question": "What does transpilation do?",
@@ -36,22 +36,22 @@
     {
       "question": "Why is 'Qiskit is expensive' a meme?",
       "options": [
-        "Qiskit (the software) is free. The hardware time costs $1.60/second ($5760/hour).",
+        "Qiskit (the software) is free. The hardware time costs \\$1.60/second (\\$5760/hour).",
         "Qiskit requires a paid license",
         "Python is expensive"
       ],
       "correct": 0,
-      "explanation": "Qiskit is free (open-source). The cost is hardware time: $1.60/s on IBM Quantum Premium. 1000 circuits × 10 s = $16,000. This is why 'Qiskit is expensive' refers to hardware, not software."
+      "explanation": "Qiskit is free (open-source). The cost is hardware time: \\$1.60/s on IBM Quantum Premium. 1000 circuits × 10 s = \\$16,000. This is why 'Qiskit is expensive' refers to hardware, not software."
     },
     {
       "question": "What is PennyLane's killer feature?",
       "options": [
-        "Automatic differentiation (compute gradients ∂⟨H⟩/∂θ using the parameter-shift rule)",
+        "Automatic differentiation (compute gradients $\\partial\\langle H\\rangle/\\partial\\theta$ using the parameter-shift rule)",
         "Faster simulation",
         "Better documentation"
       ],
       "correct": 0,
-      "explanation": "PennyLane's killer feature: automatic differentiation. It computes ∂⟨H⟩/∂θ using the parameter-shift rule. Essential for QML (quantum machine learning) and variational algorithms (gradient descent)."
+      "explanation": "PennyLane's killer feature: automatic differentiation. It computes $\\partial\\langle H\\rangle/\\partial\\theta$ using the parameter-shift rule. Essential for QML (quantum machine learning) and variational algorithms (gradient descent)."
     },
     {
       "question": "What is OpenQASM 3?",
@@ -71,7 +71,7 @@
         "GPUs use less energy"
       ],
       "correct": 0,
-      "explanation": "GPUs have 1000–10,000 cores. For a 30-qubit statevector (1 billion amplitudes), each core handles ~100k amplitudes. That's 100× faster than a CPU. CUDA-Q uses this for 25–35 qubit simulation."
+      "explanation": "GPUs have 1000–10,000 cores. For a 30-qubit statevector (1 billion amplitudes), each core handles ~100k amplitudes. That's $100\\times$ faster than a CPU. CUDA-Q uses this for 25–35 qubit simulation."
     },
     {
       "question": "What is the main bottleneck for NISQ fidelity?",
@@ -90,17 +90,17 @@
         "False"
       ],
       "correct": 0,
-      "explanation": "True. 35 qubits = 2^35 amplitudes = 512 GB (compressed to fit 80 GB A100 with tricks). Beyond 35, you need multiple GPUs or tensor networks."
+      "explanation": "True. 35 qubits = $2^{35}$ amplitudes = 512 GB (compressed to fit 80 GB A100 with tricks). Beyond 35, you need multiple GPUs or tensor networks."
     },
     {
       "question": "Why is Rust used in quantum computing?",
       "options": [
-        "50–100× faster than Python for tight loops (transpilation), memory safety prevents crashes",
+        "$50\\text{–}100\\times$ faster than Python for tight loops (transpilation), memory safety prevents crashes",
         "Rust is newer",
         "Python is deprecated"
       ],
       "correct": 0,
-      "explanation": "Rust is 50× faster than Python for CPU-bound tasks (transpilation, circuit manipulation). Qiskit 1.0's transpiler core is Rust (200 ms vs 10 s in Python). Rust's memory safety prevents segfaults."
+      "explanation": "Rust is $50\\times$ faster than Python for CPU-bound tasks (transpilation, circuit manipulation). Qiskit 1.0's transpiler core is Rust (200 ms vs 10 s in Python). Rust's memory safety prevents segfaults."
     }
   ]
 }

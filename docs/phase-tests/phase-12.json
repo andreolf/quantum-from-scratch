@@ -11,37 +11,37 @@
         "A topological qubit"
       ],
       "correct": 0,
-      "explanation": "Transmon: superconducting qubit. Josephson junction (nonlinear inductor) + capacitor = anharmonic oscillator. Frequencies: ω₀₁ ≈ 5 GHz, ω₁₂ ≈ 4.7 GHz (anharmonicity prevents leakage to |2⟩)."
+      "explanation": "Transmon: superconducting qubit. Josephson junction (nonlinear inductor) + capacitor = anharmonic oscillator. Frequencies: $\\omega_{01} \\approx 5\\,\\text{GHz}$, $\\omega_{12} \\approx 4.7\\,\\text{GHz}$ (anharmonicity prevents leakage to $|2\\rangle$)."
     },
     {
-      "question": "What is the typical T₁ time for superconducting qubits (2024)?",
+      "question": "What is the typical $T_1$ time for superconducting qubits (2024)?",
       "options": [
-        "1 μs",
-        "100 μs",
+        "$1\\,\\mu\\text{s}$",
+        "$100\\,\\mu\\text{s}$",
         "10 seconds"
       ],
       "correct": 1,
-      "explanation": "T₁ ≈ 100 μs for state-of-the-art superconducting qubits (IBM Heron, Google Willow). This is amplitude damping (|1⟩ → |0⟩). T₂ ≈ 50–100 μs (phase damping)."
+      "explanation": "$T_1 \\approx 100\\,\\mu\\text{s}$ for state-of-the-art superconducting qubits (IBM Heron, Google Willow). This is amplitude damping ($|1\\rangle \\to |0\\rangle$). $T_2 \\approx 50\\text{–}100\\,\\mu\\text{s}$ (phase damping)."
     },
     {
       "question": "What is the native two-qubit gate for ion traps?",
       "options": [
         "CNOT",
-        "XX(θ) = exp(-iθ XX/2) (Mølmer-Sørensen gate)",
+        "$XX(\\theta) = \\exp(-i\\theta\\, XX/2)$ (Mølmer-Sørensen gate)",
         "CZ"
       ],
       "correct": 1,
-      "explanation": "Ion traps use XX(θ) = exp(-iθ XX/2), the Mølmer-Sørensen gate. It couples two ions via shared motional modes (all-to-all connectivity). Gate time: ~100 μs."
+      "explanation": "Ion traps use $XX(\\theta) = \\exp(-i\\theta\\, XX/2)$, the Mølmer-Sørensen gate. It couples two ions via shared motional modes (all-to-all connectivity). Gate time: ~$100\\,\\mu\\text{s}$."
     },
     {
       "question": "What is the main advantage of ion traps over superconducting qubits?",
       "options": [
-        "Faster gates (200 ns vs 100 μs)",
-        "All-to-all connectivity (zero SWAPs) and long T₂ (seconds)",
+        "Faster gates ($200\\,\\text{ns}$ vs $100\\,\\mu\\text{s}$)",
+        "All-to-all connectivity (zero SWAPs) and long $T_2$ (seconds)",
         "Cheaper fabrication"
       ],
       "correct": 1,
-      "explanation": "Ion traps: all-to-all connectivity (any ion pair can interact via motional modes, zero SWAPs) and T₂ ≈ seconds (1000× longer than superconducting). Trade-off: 500× slower gates."
+      "explanation": "Ion traps: all-to-all connectivity (any ion pair can interact via motional modes, zero SWAPs) and $T_2$ ≈ seconds ($1000\\times$ longer than superconducting). Trade-off: $500\\times$ slower gates."
     },
     {
       "question": "Roughly what two-qubit gate fidelity do IBM Heron processors reach?",
@@ -61,17 +61,17 @@
         "Direct voltage measurement"
       ],
       "correct": 0,
-      "explanation": "Dispersive readout: qubit's state (|0⟩ or |1⟩) shifts the resonator frequency. Send a readout pulse at the resonator frequency, measure the transmitted signal (phase shift tells you the state)."
+      "explanation": "Dispersive readout: qubit's state ($|0\\rangle$ or $|1\\rangle$) shifts the resonator frequency. Send a readout pulse at the resonator frequency, measure the transmitted signal (phase shift tells you the state)."
     },
     {
-      "question": "What causes T₁ decay?",
+      "question": "What causes $T_1$ decay?",
       "options": [
-        "Amplitude damping (|1⟩ → |0⟩, energy loss to environment)",
-        "Phase damping (|+⟩ → |0⟩, no energy loss)",
+        "Amplitude damping ($|1\\rangle \\to |0\\rangle$, energy loss to environment)",
+        "Phase damping ($|+\\rangle \\to |0\\rangle$, no energy loss)",
         "Measurement errors"
       ],
       "correct": 0,
-      "explanation": "T₁: amplitude damping (energy relaxation, |1⟩ → |0⟩). The qubit loses energy to the environment (phonons, photons). T₂: phase damping (dephasing, loses coherence but not energy)."
+      "explanation": "$T_1$: amplitude damping (energy relaxation, $|1\\rangle \\to |0\\rangle$). The qubit loses energy to the environment (phonons, photons). $T_2$: phase damping (dephasing, loses coherence but not energy)."
     },
     {
       "question": "What is a dilution refrigerator for?",
@@ -81,7 +81,7 @@
         "Cooling room-temperature qubits"
       ],
       "correct": 0,
-      "explanation": "Dilution fridge: cools superconducting qubits to ~10 mK (mixing chamber). At 10 mK, thermal noise k_B T ≈ 1 μeV << ℏω ≈ 20 μeV (qubit energy). This prevents thermal excitation."
+      "explanation": "Dilution fridge: cools superconducting qubits to ~10 mK (mixing chamber). At 10 mK, thermal noise $k_B T \\approx 1\\,\\mu\\text{eV} \\ll \\hbar\\omega \\approx 20\\,\\mu\\text{eV}$ (qubit energy). This prevents thermal excitation."
     },
     {
       "question": "True or false: Ion traps need dilution refrigerators.",

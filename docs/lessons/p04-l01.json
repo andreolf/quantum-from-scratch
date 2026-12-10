@@ -5,14 +5,14 @@
   "deeper": "Unitary gates $U \\in U(n)$ satisfy $U^\\dagger U = UU^\\dagger = I$. For single qubits, $U \\in U(2)$, and up to global phase, $U \\in SU(2)$ (special unitary, $\\det U = 1$). The Bloch sphere parametrization from [Lesson 3.9](#/learn/p03-l09) corresponds to $SU(2)$ rotations.\n\n**Time evolution:** Schrödinger's equation $i\\hbar \\frac{\\partial}{\\partial t}|\\psi\\rangle = H|\\psi\\rangle$ generates unitary evolution:\n\n$$U(t) = e^{-iHt/\\hbar}$$\n\nwhere $H$ is the Hamiltonian (Hermitian). Since $H = H^\\dagger$, the eigenvalues are real, and $U(t)$ is unitary ($U^\\dagger U = e^{iHt/\\hbar}e^{-iHt/\\hbar} = I$).\n\n**Single-qubit gates as rotations:** Any $U \\in SU(2)$ can be written as:\n\n$$U = e^{i\\alpha}R_{\\hat{n}}(\\theta) = e^{i\\alpha}e^{-i\\theta \\hat{n} \\cdot \\vec{\\sigma}/2}$$\n\nwhere $\\vec{\\sigma} = (X, Y, Z)$ are the Pauli matrices, $\\hat{n}$ is a unit vector, and $\\theta$ is the rotation angle. This is the **axis-angle representation**.\n\n**Universal gate sets:** Not all gates are equally useful. A **universal gate set** (like $\\{H, S, T, CNOT\\}$) can approximate any unitary to arbitrary precision. We'll cover this in Phase 5.\n\nFor more, see Nielsen & Chuang §4.2 (single-qubit operations), and Preskill's notes Ch. 3 (http://theory.caltech.edu/~preskill/ph229/).\n\n### Try it\n1. Verify that $H = \\frac{1}{\\sqrt{2}}\\begin{pmatrix} 1 & 1 \\\\ 1 & -1 \\end{pmatrix}$ is unitary by computing $H^\\dagger H$.\n2. Check that $H^2 = I$ (Hadamard is self-inverse).",
   "quiz": [
     {
-      "question": "What does U†U = I mean?",
+      "question": "What does $U^\\dagger U = I$ mean?",
       "options": [
-        "U is Hermitian",
-        "U is unitary",
-        "U is diagonal"
+        "$U$ is Hermitian",
+        "$U$ is unitary",
+        "$U$ is diagonal"
       ],
       "correct": 1,
-      "explanation": "U†U = I is the definition of unitary. It means U preserves length and is reversible."
+      "explanation": "$U^\\dagger U = I$ is the definition of unitary. It means $U$ preserves length and is reversible."
     },
     {
       "question": "Are all quantum gates unitary?",
@@ -25,24 +25,24 @@
       "explanation": "Yes. All gates are unitary. Measurement is not a gate-it's non-unitary and irreversible."
     },
     {
-      "question": "What is U⁻¹ for a unitary matrix U?",
+      "question": "What is $U^{-1}$ for a unitary matrix $U$?",
       "options": [
-        "U",
-        "U†",
-        "−U"
+        "$U$",
+        "$U^\\dagger$",
+        "$-U$"
       ],
       "correct": 1,
-      "explanation": "For unitary U, U⁻¹ = U†. The adjoint is the inverse."
+      "explanation": "For unitary $U$, $U^{-1} = U^\\dagger$. The adjoint is the inverse."
     },
     {
       "question": "Why must gates be unitary?",
       "options": [
-        "So probabilities stay normalized (Σ|α|² = 1)",
+        "So probabilities stay normalized ($\\sum|\\alpha|^2 = 1$)",
         "Because it's easier to compute",
         "So gates are fast"
       ],
       "correct": 0,
-      "explanation": "Unitarity ensures ||ψ|| = 1, so Σ|α|² = 1. Probabilities must sum to 1."
+      "explanation": "Unitarity ensures $\\|\\psi\\| = 1$, so $\\sum|\\alpha|^2 = 1$. Probabilities must sum to $1$."
     },
     {
       "question": "True or false: measurement is a unitary operation.",

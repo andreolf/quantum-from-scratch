@@ -7,42 +7,42 @@
     {
       "question": "What is the Deutsch-Jozsa problem?",
       "options": [
-        "Determine if f: {0,1}ⁿ → {0,1} is constant or balanced",
+        "Determine if $f: \\{0,1\\}^n \\to \\{0,1\\}$ is constant or balanced",
         "Factor a number",
         "Search a database"
       ],
       "correct": 0,
-      "explanation": "Given f: {0,1}ⁿ → {0,1} promised to be constant or balanced, determine which. It's a generalization of Deutsch's problem."
+      "explanation": "Given $f: \\{0,1\\}^n \\to \\{0,1\\}$ promised to be constant or balanced, determine which. It's a generalization of Deutsch's problem."
     },
     {
-      "question": "How many classical queries worst case for n bits?",
+      "question": "How many classical queries worst case for $n$ bits?",
       "options": [
-        "1",
-        "n",
-        "2^(n-1) + 1"
+        "$1$",
+        "$n$",
+        "$2^{n-1} + 1$"
       ],
       "correct": 2,
-      "explanation": "2^(n-1) + 1 worst case. You might need to check just over half the inputs to rule out balanced."
+      "explanation": "$2^{n-1} + 1$ worst case. You might need to check just over half the inputs to rule out balanced."
     },
     {
       "question": "How many quantum queries?",
       "options": [
-        "1",
-        "n",
-        "2^n"
+        "$1$",
+        "$n$",
+        "$2^n$"
       ],
       "correct": 0,
-      "explanation": "1 query, using superposition over all 2ⁿ inputs and interference. This is an exponential speedup."
+      "explanation": "1 query, using superposition over all $2^n$ inputs and interference. This is an exponential speedup."
     },
     {
-      "question": "What do you measure if f is constant?",
+      "question": "What do you measure if $f$ is constant?",
       "options": [
-        "All zeros (|0⟩^⊗n)",
+        "All zeros ($|0\\rangle^{\\otimes n}$)",
         "Random outcome",
         "All ones"
       ],
       "correct": 0,
-      "explanation": "If f is constant, measuring gives |0⟩^⊗n with certainty. Any other outcome means f is balanced."
+      "explanation": "If $f$ is constant, measuring gives $|0\\rangle^{\\otimes n}$ with certainty. Any other outcome means $f$ is balanced."
     },
     {
       "question": "True or false: Deutsch-Jozsa shows an exponential quantum speedup.",
@@ -51,7 +51,7 @@
         "False"
       ],
       "correct": 0,
-      "explanation": "True. 1 quantum query vs 2^(n-1)+1 classical (worst case) is exponential. First clear example of exponential quantum advantage."
+      "explanation": "True. 1 quantum query vs $2^{n-1}+1$ classical (worst case) is exponential. First clear example of exponential quantum advantage."
     }
   ],
   "prev": "p07-l04",

@@ -51,7 +51,7 @@
     {
       "question": "What is a qubit?",
       "options": [
-        "A quantum bit that can be |0⟩, |1⟩, or a superposition",
+        "A quantum bit that can be $|0\\rangle$, $|1\\rangle$, or a superposition",
         "A classical bit with error correction",
         "A four-bit register"
       ],

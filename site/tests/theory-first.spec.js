@@ -18,9 +18,9 @@ async function answerAll(page, sel, questions, nCorrect) {
   await page.evaluate(([s, qs, n]) => {
     const box = document.querySelector(s);
     qs.forEach((q, i) => {
-      const want = i < n ? q.options[q.correct] : q.options[(q.correct + 1) % q.options.length];
-      const label = [...box.querySelectorAll(`.quiz-question[data-qid="${i}"] .quiz-option`)].find(l => l.querySelector('span').innerHTML === want);
-      label.querySelector('input').click();
+      // Options are typeset maths, so pick by the option's index, not its text
+      const want = i < n ? q.correct : (q.correct + 1) % q.options.length;
+      box.querySelector(`.quiz-question[data-qid="${i}"] .quiz-option input[value="${want}"]`).click();
     });
   }, [sel, questions, nCorrect]);
 }

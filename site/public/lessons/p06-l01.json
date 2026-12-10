@@ -12,17 +12,17 @@
         "A state with four amplitudes"
       ],
       "correct": 0,
-      "explanation": "A product state is one where the two qubits are independent: |ψ⟩ = |φ⟩_A ⊗ |χ⟩_B."
+      "explanation": "A product state is one where the two qubits are independent: $|\\psi\\rangle = |\\phi\\rangle_A \\otimes |\\chi\\rangle_B$."
     },
     {
       "question": "Which of these is a product state?",
       "options": [
-        "|00⟩",
-        "(|00⟩ + |11⟩)/√2",
-        "(|01⟩ + |10⟩)/√2"
+        "$|00\\rangle$",
+        "$\\frac{|00\\rangle + |11\\rangle}{\\sqrt{2}}$",
+        "$\\frac{|01\\rangle + |10\\rangle}{\\sqrt{2}}$"
       ],
       "correct": 0,
-      "explanation": "|00⟩ = |0⟩_A ⊗ |0⟩_B is a product state. The other two are entangled Bell states."
+      "explanation": "$|00\\rangle = |0\\rangle_A \\otimes |0\\rangle_B$ is a product state. The other two are entangled Bell states."
     },
     {
       "question": "What is an entangled state?",
@@ -32,17 +32,17 @@
         "A state with zero entanglement"
       ],
       "correct": 0,
-      "explanation": "An entangled state cannot be written as |φ⟩_A ⊗ |χ⟩_B for any choice of single-qubit states."
+      "explanation": "An entangled state cannot be written as $|\\phi\\rangle_A \\otimes |\\chi\\rangle_B$ for any choice of single-qubit states."
     },
     {
-      "question": "For the Bell state (|00⟩ + |11⟩)/√2, what is the reduced density matrix ρ_A?",
+      "question": "For the Bell state $\\frac{|00\\rangle + |11\\rangle}{\\sqrt{2}}$, what is the reduced density matrix $\\rho_A$?",
       "options": [
-        "|0⟩⟨0|",
-        "I/2 (maximally mixed)",
-        "|+⟩⟨+|"
+        "$|0\\rangle\\langle 0|$",
+        "$I/2$ (maximally mixed)",
+        "$|+\\rangle\\langle +|$"
       ],
       "correct": 1,
-      "explanation": "ρ_A = I/2 (maximally mixed). Measuring qubit A alone gives 50/50, a signature of maximal entanglement."
+      "explanation": "$\\rho_A = I/2$ (maximally mixed). Measuring qubit A alone gives 50/50, a signature of maximal entanglement."
     },
     {
       "question": "True or false: for a product state, measuring one qubit gives you information about the other.",

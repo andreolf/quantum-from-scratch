@@ -5,53 +5,53 @@
   "deeper": "$H \\in SU(2)$ (up to global phase) satisfies:\n- $H^2 = I$ (involutory)\n- $H^\\dagger = H$ (Hermitian)\n- $\\det(H) = -1$\n\nEigenvalues: $\\pm 1$. Eigenvectors:\n\n$$|e_+\\rangle = \\frac{1}{\\sqrt{2+\\sqrt{2}}}(|0\\rangle + (1+\\sqrt{2})|1\\rangle)$$\n\n(less important than the basis-swap property).\n\n**Rotation representation:** $H = \\frac{1}{\\sqrt{2}}(X + Z)$ is a $\\pi$ rotation around $\\frac{\\hat{x}+\\hat{z}}{\\sqrt{2}}$.\n\n**Commutators:** $H$ doesn't commute with $X$ or $Z$: $HXH = Z$ and $HZH = X$. We'll use this in [Lesson 4.10](#/learn/p04-l10).\n\n**QFT connection:** The quantum Fourier transform on 1 qubit is just $H$. For $n$ qubits, QFT uses many Hadamards plus phase gates.\n\nFor more, see Nielsen & Chuang §4.2 (Hadamard gate), and Preskill's notes Ch. 3 (http://theory.caltech.edu/~preskill/ph229/).\n\n### Try it\n1. Compute $H|1\\rangle$ by hand. Check it equals $|-\\rangle$.\n2. Verify $H^2 = I$ (compute $H \\cdot H$).",
   "quiz": [
     {
-      "question": "What does H|0⟩ equal?",
+      "question": "What does $H|0\\rangle$ equal?",
       "options": [
-        "|0⟩",
-        "|+⟩ = (|0⟩+|1⟩)/√2",
-        "|1⟩"
+        "$|0\\rangle$",
+        "$|+\\rangle = \\frac{|0\\rangle+|1\\rangle}{\\sqrt{2}}$",
+        "$|1\\rangle$"
       ],
       "correct": 1,
-      "explanation": "H|0⟩ = |+⟩ = (|0⟩+|1⟩)/√2. H creates superposition."
+      "explanation": "$H|0\\rangle = |+\\rangle = \\frac{|0\\rangle+|1\\rangle}{\\sqrt{2}}$. $H$ creates superposition."
     },
     {
-      "question": "What is H²?",
+      "question": "What is $H^2$?",
       "options": [
-        "H",
-        "I (identity)",
-        "X"
+        "$H$",
+        "$I$ (identity)",
+        "$X$"
       ],
       "correct": 1,
-      "explanation": "H² = I. Hadamard is self-inverse. H applied twice gives back the original."
+      "explanation": "$H^2 = I$. Hadamard is self-inverse. $H$ applied twice gives back the original."
     },
     {
-      "question": "What is H|+⟩?",
+      "question": "What is $H|+\\rangle$?",
       "options": [
-        "|+⟩",
-        "|0⟩",
-        "|−⟩"
+        "$|+\\rangle$",
+        "$|0\\rangle$",
+        "$|-\\rangle$"
       ],
       "correct": 1,
-      "explanation": "H|+⟩ = |0⟩. H swaps |0⟩ ↔ |+⟩ and |1⟩ ↔ |−⟩."
+      "explanation": "$H|+\\rangle = |0\\rangle$. $H$ swaps $|0\\rangle \\leftrightarrow |+\\rangle$ and $|1\\rangle \\leftrightarrow |-\\rangle$."
     },
     {
-      "question": "Why is H important for quantum algorithms?",
+      "question": "Why is $H$ important for quantum algorithms?",
       "options": [
         "It creates superposition, enabling interference",
         "It's the fastest gate",
         "It measures qubits"
       ],
       "correct": 0,
-      "explanation": "H creates superposition, which is the starting point for quantum algorithms and interference."
+      "explanation": "$H$ creates superposition, which is the starting point for quantum algorithms and interference."
     },
     {
-      "question": "True or false: H is Hermitian.",
+      "question": "True or false: $H$ is Hermitian.",
       "options": [
         "True",
         "False"
       ],
       "correct": 0,
-      "explanation": "True. H† = H. H is both unitary and Hermitian."
+      "explanation": "True. $H^\\dagger = H$. $H$ is both unitary and Hermitian."
     }
   ],
   "prev": "p04-l04",

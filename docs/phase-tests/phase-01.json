@@ -4,29 +4,29 @@
   "passThreshold": 0.8,
   "questions": [
     {
-      "question": "What is i?",
+      "question": "What is $i$?",
       "options": [
         "A variable",
-        "The square root of −1",
-        "The imaginary number 0.5"
+        "The square root of $-1$",
+        "The imaginary number $0.5$"
       ],
       "correct": 1
     },
     {
-      "question": "What is 3 + 4i in polar form?",
+      "question": "What is $3 + 4i$ in polar form?",
       "options": [
-        "r = 5, θ ≈ 53.1°",
-        "r = 7, θ = 45°",
-        "r = 5, θ = 90°"
+        "$r = 5, \\theta \\approx 53.1^\\circ$",
+        "$r = 7, \\theta = 45^\\circ$",
+        "$r = 5, \\theta = 90^\\circ$"
       ],
       "correct": 0
     },
     {
-      "question": "What is e^(iπ) equal to (Euler's formula)?",
+      "question": "What is $e^{i\\pi}$ equal to (Euler's formula)?",
       "options": [
-        "1",
-        "i",
-        "−1"
+        "$1$",
+        "$i$",
+        "$-1$"
       ],
       "correct": 2
     },
@@ -40,38 +40,38 @@
       "correct": 0
     },
     {
-      "question": "What is the magnitude of 3 + 4i?",
+      "question": "What is the magnitude of $3 + 4i$?",
       "options": [
-        "7",
-        "5",
-        "12"
+        "$7$",
+        "$5$",
+        "$12$"
       ],
       "correct": 1
     },
     {
       "question": "What are the 4th roots of unity?",
       "options": [
-        "1, i, −1, −i",
-        "1, −1",
-        "1, i"
+        "$1, i, -1, -i$",
+        "$1, -1$",
+        "$1, i$"
       ],
       "correct": 0
     },
     {
-      "question": "In Euler's formula e^(iθ) = cos(θ) + i·sin(θ), what is e^(iπ/2)?",
+      "question": "In Euler's formula $e^{i\\theta} = \\cos(\\theta) + i \\cdot \\sin(\\theta)$, what is $e^{i\\pi/2}$?",
       "options": [
-        "1",
-        "i",
-        "−1"
+        "$1$",
+        "$i$",
+        "$-1$"
       ],
       "correct": 1
     },
     {
-      "question": "What is the complex conjugate of 2 + 3i?",
+      "question": "What is the complex conjugate of $2 + 3i$?",
       "options": [
-        "2 − 3i",
-        "−2 + 3i",
-        "−2 − 3i"
+        "$2 - 3i$",
+        "$-2 + 3i$",
+        "$-2 - 3i$"
       ],
       "correct": 0
     },
@@ -85,11 +85,11 @@
       "correct": 0
     },
     {
-      "question": "What is |i|² (the probability from amplitude i)?",
+      "question": "What is $|i|^2$ (the probability from amplitude $i$)?",
       "options": [
-        "0",
-        "1",
-        "i"
+        "$0$",
+        "$1$",
+        "$i$"
       ],
       "correct": 1
     }

@@ -7,51 +7,51 @@
     {
       "question": "What is an oracle?",
       "options": [
-        "A black-box function f(x) implemented as a unitary U_f",
+        "A black-box function $f(x)$ implemented as a unitary $U_f$",
         "A measurement device",
         "A type of qubit"
       ],
       "correct": 0,
-      "explanation": "An oracle is a black-box unitary that implements a function f(x). You can query it but not inspect how it works."
+      "explanation": "An oracle is a black-box unitary that implements a function $f(x)$. You can query it but not inspect how it works."
     },
     {
       "question": "What does a phase oracle do?",
       "options": [
-        "Flips the sign of |x⟩ if f(x) = 1",
-        "Writes f(x) into an ancilla",
-        "Measures x"
+        "Flips the sign of $|x\\rangle$ if $f(x) = 1$",
+        "Writes $f(x)$ into an ancilla",
+        "Measures $x$"
       ],
       "correct": 0,
-      "explanation": "A phase oracle applies (-1)^f(x) to |x⟩, flipping the sign when f(x) = 1. This is perfect for quantum algorithms using interference."
+      "explanation": "A phase oracle applies $(-1)^{f(x)}$ to $|x\\rangle$, flipping the sign when $f(x) = 1$. This is perfect for quantum algorithms using interference."
     },
     {
       "question": "What ancilla state enables phase kickback?",
       "options": [
-        "|0⟩",
-        "|1⟩",
-        "|−⟩ = (|0⟩ − |1⟩)/√2"
+        "$|0\\rangle$",
+        "$|1\\rangle$",
+        "$|-\\rangle = \\frac{|0\\rangle - |1\\rangle}{\\sqrt{2}}$"
       ],
       "correct": 2,
-      "explanation": "|−⟩. It's an eigenstate of X with eigenvalue -1, so a conditional X flips the global phase instead of changing the ancilla."
+      "explanation": "$|-\\rangle$. It's an eigenstate of $X$ with eigenvalue $-1$, so a conditional $X$ flips the global phase instead of changing the ancilla."
     },
     {
-      "question": "What is X|−⟩?",
+      "question": "What is $X|-\\rangle$?",
       "options": [
-        "|−⟩",
-        "-|−⟩",
-        "|+⟩"
+        "$|-\\rangle$",
+        "$-|-\\rangle$",
+        "$|+\\rangle$"
       ],
       "correct": 1,
-      "explanation": "X|−⟩ = -|−⟩. The eigenvalue -1 is what enables phase kickback."
+      "explanation": "$X|-\\rangle = -|-\\rangle$. The eigenvalue $-1$ is what enables phase kickback."
     },
     {
-      "question": "True or false: after phase kickback, the ancilla is left unchanged in |−⟩.",
+      "question": "True or false: after phase kickback, the ancilla is left unchanged in $|-\\rangle$.",
       "options": [
         "True",
         "False"
       ],
       "correct": 0,
-      "explanation": "True. The ancilla stays in |−⟩ and is disentangled from the main register. The phase has 'kicked back' to |x⟩."
+      "explanation": "True. The ancilla stays in $|-\\rangle$ and is disentangled from the main register. The phase has 'kicked back' to $|x\\rangle$."
     }
   ],
   "prev": "p07-l02",

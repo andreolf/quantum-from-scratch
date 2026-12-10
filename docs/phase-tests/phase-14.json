@@ -7,21 +7,21 @@
       "question": "What is the mathematical problem that makes RSA secure classically?",
       "options": [
         "Discrete logarithm",
-        "Factoring large integers (finding p and q given N = pq)",
+        "Factoring large integers (finding $p$ and $q$ given $N = pq$)",
         "Solving polynomial equations"
       ],
       "correct": 1,
-      "explanation": "RSA security relies on the hardness of factoring: given N = pq, finding p and q is hard classically. The best algorithm (GNFS) takes exponential time."
+      "explanation": "RSA security relies on the hardness of factoring: given $N = pq$, finding $p$ and $q$ is hard classically. The best algorithm (GNFS) takes exponential time."
     },
     {
       "question": "How does Shor's algorithm break RSA?",
       "options": [
-        "It factors N = pq in polynomial time by finding the period of a^x mod N",
+        "It factors $N = pq$ in polynomial time by finding the period of $a^x \\mod N$",
         "It searches all possible keys in parallel",
         "It uses Grover's algorithm to find the private key"
       ],
       "correct": 0,
-      "explanation": "Shor reduces factoring to period finding: find the period r of a^x mod N. Once you know r, you can extract p and q using gcd(a^(r/2) ± 1, N)."
+      "explanation": "Shor reduces factoring to period finding: find the period $r$ of $a^x \\mod N$. Once you know $r$, you can extract $p$ and $q$ using $\\gcd(a^{r/2} \\pm 1, N)$."
     },
     {
       "question": "How many physical qubits does it take to factor RSA-2048 (2025 estimate)?",
@@ -31,7 +31,7 @@
         "20 million qubits (Gidney & Ekerå 2019)"
       ],
       "correct": 1,
-      "explanation": "Gidney (2025): under 1 million physical qubits with surface-code error correction. Down from 20 million (2019). We're ~1,000× short today."
+      "explanation": "Gidney (2025): under 1 million physical qubits with surface-code error correction. Down from 20 million (2019). We're ~$1{,}000\\times$ short today."
     },
     {
       "question": "What is the quantum security of AES-256?",

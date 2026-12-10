@@ -76,7 +76,7 @@
       "correct": 0
     },
     {
-      "question": "What happens if you add a π phase shift to one arm of an interferometer?",
+      "question": "What happens if you add a $\\pi$ phase shift to one arm of an interferometer?",
       "options": [
         "Outputs swap (constructive ↔ destructive)",
         "Nothing changes",

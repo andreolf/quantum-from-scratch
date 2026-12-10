@@ -42,7 +42,7 @@
         "A classical RNG"
       ],
       "correct": 0,
-      "explanation": "Teleportation requires pre-shared entanglement (like |Φ⁺⟩). Alice sends only classical bits, not qubits."
+      "explanation": "Teleportation requires pre-shared entanglement (like $|\\Phi^+\\rangle$). Alice sends only classical bits, not qubits."
     },
     {
       "question": "True or false: teleportation clones the qubit.",

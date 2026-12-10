@@ -15,24 +15,24 @@
       "explanation": "It's a device (originally optical) that splits a photon into two paths, adds a phase to one, recombines them, and measures. It demonstrates pure interference."
     },
     {
-      "question": "What happens when φ = 0?",
+      "question": "What happens when $\\phi = 0$?",
       "options": [
         "All photons go to detector A (constructive interference)",
         "All photons go to detector B",
         "50/50 split"
       ],
       "correct": 0,
-      "explanation": "φ = 0: P_A = ½(1 + cos0) = 1. All photons to A. This is constructive interference."
+      "explanation": "$\\phi = 0$: $P_A = \\frac{1}{2}(1 + \\cos 0) = 1$. All photons to A. This is constructive interference."
     },
     {
-      "question": "What happens when φ = π?",
+      "question": "What happens when $\\phi = \\pi$?",
       "options": [
         "All photons go to detector A",
         "All photons go to detector B (destructive interference for A)",
         "50/50 split"
       ],
       "correct": 1,
-      "explanation": "φ = π: P_A = ½(1 + cosπ) = 0, P_B = 1. All photons to B. This is destructive interference for A."
+      "explanation": "$\\phi = \\pi$: $P_A = \\frac{1}{2}(1 + \\cos\\pi) = 0$, $P_B = 1$. All photons to B. This is destructive interference for A."
     },
     {
       "question": "What role does the phase shifter play?",
@@ -42,7 +42,7 @@
         "It creates entanglement"
       ],
       "correct": 0,
-      "explanation": "The phase shifter adds a phase φ to one path. In quantum algorithms, the oracle (problem-dependent phase) plays this role."
+      "explanation": "The phase shifter adds a phase $\\phi$ to one path. In quantum algorithms, the oracle (problem-dependent phase) plays this role."
     },
     {
       "question": "True or false: the Mach-Zehnder picture is the intuition behind Deutsch-Jozsa, Grover, and Shor.",

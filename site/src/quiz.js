@@ -2,6 +2,17 @@ import { store } from './store.js';
 import { TEST_OUTS, firstLessonOf } from './course.js';
 import { scrollBehavior } from './main.js';
 import { canUnlockCertificate } from './certificate.js';
+import katex from 'katex';
+
+// Quiz text is plain text with LaTeX between dollar signs, like the lesson
+// body. A literal dollar sign (a price) is written \$.
+export function renderMathText(text) {
+  if (!text || !text.includes('$')) return text || '';
+  return text.replace(/\\\$|\$([^$\n]+?)\$/g, (match, tex) => {
+    if (match === '\\$') return '$';
+    return katex.renderToString(tex, { throwOnError: false });
+  });
+}
 
 let courseIndexCache = null;
 
@@ -83,7 +94,7 @@ export function renderQuiz(container, questions, lessonId, opts = {}) {
   questions.forEach((q, idx) => {
     html += `<div class="quiz-question" data-qid="${idx}">
       <h4>Question ${idx + 1}</h4>
-      <p>${q.question}</p>
+      <p>${renderMathText(q.question)}</p>
       <div class="quiz-options">`;
     
     const shuffled = shuffledIndices[idx];
@@ -107,7 +118,7 @@ export function renderQuiz(container, questions, lessonId, opts = {}) {
       html += `
         <label class="quiz-option${highlightClass}">
           <input type="radio" name="q${idx}" value="${originalIdx}" ${checked} ${disabled} />
-          <span>${opt}</span>
+          <span>${renderMathText(opt)}</span>
         </label>`;
     });
     
@@ -119,7 +130,7 @@ export function renderQuiz(container, questions, lessonId, opts = {}) {
       if (userAnswer === correct) {
         html += `<div class="quiz-feedback correct">✓ Correct</div>`;
       } else {
-        html += `<div class="quiz-feedback incorrect">✗ Incorrect. ${q.explanation || ''}</div>`;
+        html += `<div class="quiz-feedback incorrect">✗ Incorrect. ${renderMathText(q.explanation)}</div>`;
       }
     }
     
@@ -343,7 +354,7 @@ export async function renderPhaseTest(container, phaseId, questions, title = nul
   questions.forEach((q, idx) => {
     html += `<div class="test-question" data-qid="${idx}">
       <h4>Question ${idx + 1}</h4>
-      <p>${q.question}</p>
+      <p>${renderMathText(q.question)}</p>
       <div class="quiz-options">`;
     
     const shuffleMap = attempt.shuffleMap[idx];
@@ -354,7 +365,7 @@ export async function renderPhaseTest(container, phaseId, questions, title = nul
       html += `
         <label class="quiz-option">
           <input type="radio" name="q${idx}" value="${originalIdx}" ${checked} ${disabled} />
-          <span>${opt}</span>
+          <span>${renderMathText(opt)}</span>
         </label>`;
     });
     
@@ -366,7 +377,7 @@ export async function renderPhaseTest(container, phaseId, questions, title = nul
       if (userAnswer === correct) {
         html += `<div class="quiz-feedback correct">✓ Correct</div>`;
       } else {
-        html += `<div class="quiz-feedback incorrect">✗ Incorrect. The correct answer is: ${q.options[correct]}</div>`;
+        html += `<div class="quiz-feedback incorrect">✗ Incorrect. The correct answer is: ${renderMathText(q.options[correct])}</div>`;
       }
     }
     

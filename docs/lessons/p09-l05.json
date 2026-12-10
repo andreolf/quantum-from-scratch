@@ -7,22 +7,22 @@
     {
       "question": "What does phase estimation estimate?",
       "options": [
-        "The eigenvalue e^(2πiφ) of a unitary U",
+        "The eigenvalue $e^{2\\pi i\\phi}$ of a unitary $U$",
         "The period of a function",
         "The energy of a qubit"
       ],
       "correct": 0,
-      "explanation": "Phase estimation estimates the phase φ (eigenvalue e^(2πiφ)) of a unitary operator U, given an eigenstate |u⟩."
+      "explanation": "Phase estimation estimates the phase $\\phi$ (eigenvalue $e^{2\\pi i\\phi}$) of a unitary operator $U$, given an eigenstate $|u\\rangle$."
     },
     {
-      "question": "How many precision qubits are needed to estimate φ to n bits?",
+      "question": "How many precision qubits are needed to estimate $\\phi$ to $n$ bits?",
       "options": [
-        "1",
-        "n",
-        "2ⁿ"
+        "$1$",
+        "$n$",
+        "$2^n$"
       ],
       "correct": 1,
-      "explanation": "You need n counting (precision) qubits to estimate φ to n bits. Each qubit doubles the precision."
+      "explanation": "You need $n$ counting (precision) qubits to estimate $\\phi$ to $n$ bits. Each qubit doubles the precision."
     },
     {
       "question": "What is the main quantum subroutine used in phase estimation?",
@@ -35,23 +35,23 @@
       "explanation": "After applying controlled-U gates, phase estimation uses the inverse QFT to decode the phase from the superposition."
     },
     {
-      "question": "What is the gate cost of phase estimation with n precision qubits?",
+      "question": "What is the gate cost of phase estimation with $n$ precision qubits?",
       "options": [
-        "O(n)",
-        "O(n²)",
-        "O(2ⁿ)"
+        "$O(n)$",
+        "$O(n^2)$",
+        "$O(2^n)$"
       ],
       "correct": 1,
-      "explanation": "Phase estimation uses n Hadamards, n controlled-U gates, and O(n²) gates for the inverse QFT. Total: O(n²) (ignoring the cost of U)."
+      "explanation": "Phase estimation uses $n$ Hadamards, $n$ controlled-$U$ gates, and $O(n^2)$ gates for the inverse QFT. Total: $O(n^2)$ (ignoring the cost of $U$)."
     },
     {
-      "question": "True or false: phase estimation can estimate φ exactly if φ = k/2ⁿ for some integer k.",
+      "question": "True or false: phase estimation can estimate $\\phi$ exactly if $\\phi = k/2^n$ for some integer $k$.",
       "options": [
         "True",
         "False"
       ],
       "correct": 0,
-      "explanation": "True. If φ is an exact n-bit fraction, phase estimation outputs |k⟩ with probability 1. Otherwise, it gives the closest k with high probability."
+      "explanation": "True. If $\\phi$ is an exact $n$-bit fraction, phase estimation outputs $|k\\rangle$ with probability 1. Otherwise, it gives the closest $k$ with high probability."
     }
   ],
   "prev": "p09-l04",

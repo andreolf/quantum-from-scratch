@@ -7,51 +7,51 @@
     {
       "question": "What are the codewords of the phase-flip code?",
       "options": [
-        "|0_L⟩ = |+++⟩, |1_L⟩ = |---⟩",
-        "|0_L⟩ = |000⟩, |1_L⟩ = |111⟩",
-        "|0_L⟩ = |0⟩, |1_L⟩ = |1⟩"
+        "$|0_L\\rangle = |+++\\rangle$, $|1_L\\rangle = |---\\rangle$",
+        "$|0_L\\rangle = |000\\rangle$, $|1_L\\rangle = |111\\rangle$",
+        "$|0_L\\rangle = |0\\rangle$, $|1_L\\rangle = |1\\rangle$"
       ],
       "correct": 0,
-      "explanation": "The phase-flip code uses |0_L⟩ = |+++⟩ and |1_L⟩ = |---⟩ (all qubits in |+⟩ or |-⟩)."
+      "explanation": "The phase-flip code uses $|0_L\\rangle = |+++\\rangle$ and $|1_L\\rangle = |---\\rangle$ (all qubits in $|+\\rangle$ or $|-\\rangle$)."
     },
     {
       "question": "What errors does the phase-flip code correct?",
       "options": [
-        "One phase-flip (Z) error",
-        "One bit-flip (X) error",
-        "Both X and Z errors"
+        "One phase-flip ($Z$) error",
+        "One bit-flip ($X$) error",
+        "Both $X$ and $Z$ errors"
       ],
       "correct": 0,
-      "explanation": "The phase-flip code corrects one Z error. It does NOT correct X errors."
+      "explanation": "The phase-flip code corrects one $Z$ error. It does NOT correct $X$ errors."
     },
     {
       "question": "What stabilizers does the phase-flip code use?",
       "options": [
-        "X₁X₂ and X₂X₃",
-        "Z₁Z₂ and Z₂Z₃",
-        "H₁H₂ and H₂H₃"
+        "$X_1X_2$ and $X_2X_3$",
+        "$Z_1Z_2$ and $Z_2Z_3$",
+        "$H_1H_2$ and $H_2H_3$"
       ],
       "correct": 0,
-      "explanation": "The phase-flip code uses X₁X₂ and X₂X₃ as stabilizers (dual of the bit-flip code, which uses Z₁Z₂ and Z₂Z₃)."
+      "explanation": "The phase-flip code uses $X_1X_2$ and $X_2X_3$ as stabilizers (dual of the bit-flip code, which uses $Z_1Z_2$ and $Z_2Z_3$)."
     },
     {
       "question": "How is the phase-flip code related to the bit-flip code?",
       "options": [
-        "Apply H⊗³ to the bit-flip code (swaps X ↔ Z)",
+        "Apply $H^{\\otimes 3}$ to the bit-flip code (swaps $X \\leftrightarrow Z$)",
         "They're completely different",
         "One is the inverse of the other"
       ],
       "correct": 0,
-      "explanation": "The phase-flip code = H⊗³ (bit-flip code) H⊗³. Hadamard swaps X ↔ Z, so Z errors become X errors and vice versa."
+      "explanation": "The phase-flip code $= H^{\\otimes 3}$ (bit-flip code) $H^{\\otimes 3}$. Hadamard swaps $X \\leftrightarrow Z$, so $Z$ errors become $X$ errors and vice versa."
     },
     {
-      "question": "True or false: The phase-flip code corrects both X and Z errors.",
+      "question": "True or false: The phase-flip code corrects both $X$ and $Z$ errors.",
       "options": [
         "True",
         "False"
       ],
       "correct": 1,
-      "explanation": "False. The phase-flip code corrects only Z errors. To correct both X and Z, you need Shor's 9-qubit code (concatenation of bit-flip + phase-flip)."
+      "explanation": "False. The phase-flip code corrects only $Z$ errors. To correct both $X$ and $Z$, you need Shor's 9-qubit code (concatenation of bit-flip + phase-flip)."
     }
   ],
   "prev": "p11-l03",

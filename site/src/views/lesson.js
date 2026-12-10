@@ -42,8 +42,9 @@ function preprocessMath(markdown) {
     return id;
   });
   
-  // Replace inline math $...$
-  markdown = markdown.replace(/\$([^\$\n]+?)\$/g, (match, tex) => {
+  // Replace inline math $...$. A price is written \$ and is left for
+  // marked, which turns it back into a plain dollar sign.
+  markdown = markdown.replace(/(?<!\\)\$([^\$\n]+?)\$/g, (match, tex) => {
     const id = `\u0000QFSMATHINL${mathId++}\u0000`;
     mathStore.set(id, { tex, displayMode: false });
     return id;
@@ -116,8 +117,10 @@ function testOutHtml(lessonId) {
   return `<p class="test-out-entry"><a class="btn btn-quiet btn-small test-out-btn" href="#/test-out/${t.slug}">Already know ${t.subject}? Test out</a></p>`;
 }
 
-// Questions written in Advanced notation: bra-kets, tensor products, matrices, LaTeX
-const ADVANCED_NOTATION = /[⟨⟩⊗†ℂℝ∑∫√‖]|\$|\\[a-zA-Z]+|\[\[|\b(matrix|matrices|eigen\w*|unitar\w*|hermitian|tensor product|inner product|bra-?ket|Hilbert|density operator)\b/i;
+// Questions written in Advanced notation: bra-kets, tensor products, matrices,
+// sums, roots and norms. Quiz maths is LaTeX, so simple formulas ($2^n$) do
+// not count on their own.
+const ADVANCED_NOTATION = /[⟨⟩⊗†ℂℝ∑∫√‖]|\\(langle|rangle|otimes|dagger|mathbb|sum|int|sqrt|\||Vert|begin)(?![a-zA-Z])|\[\[|\b(matrix|matrices|eigen\w*|unitar\w*|hermitian|tensor product|inner product|bra-?ket|Hilbert|density operator)\b/i;
 export function usesAdvancedNotation(q) {
   return ADVANCED_NOTATION.test([q.question, ...(q.options || [])].join(' '));
 }

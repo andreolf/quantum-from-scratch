@@ -15,24 +15,24 @@
       "explanation": "No. Entanglement creates correlations, but Bob's local measurement statistics are unchanged by Alice's measurement. No signaling is possible."
     },
     {
-      "question": "For |Φ⁺⟩, what is Bob's reduced density matrix ρ_B before Alice measures?",
+      "question": "For $|\\Phi^+\\rangle$, what is Bob's reduced density matrix $\\rho_B$ before Alice measures?",
       "options": [
-        "I/2 (maximally mixed)",
-        "|0⟩⟨0|",
-        "|+⟩⟨+|"
+        "$I/2$ (maximally mixed)",
+        "$|0\\rangle\\langle 0|$",
+        "$|+\\rangle\\langle +|$"
       ],
       "correct": 0,
-      "explanation": "ρ_B = I/2. Bob's qubit is in a maximally mixed state: 50/50 for 0 or 1."
+      "explanation": "$\\rho_B = I/2$. Bob's qubit is in a maximally mixed state: 50/50 for 0 or 1."
     },
     {
-      "question": "After Alice measures her qubit (but before she tells Bob), what is ρ_B?",
+      "question": "After Alice measures her qubit (but before she tells Bob), what is $\\rho_B$?",
       "options": [
-        "Still I/2",
-        "|0⟩⟨0| or |1⟩⟨1|, depending on Alice's outcome",
-        "It collapses to |0⟩⟨0|"
+        "Still $I/2$",
+        "$|0\\rangle\\langle 0|$ or $|1\\rangle\\langle 1|$, depending on Alice's outcome",
+        "It collapses to $|0\\rangle\\langle 0|$"
       ],
       "correct": 0,
-      "explanation": "Still I/2. Bob's reduced state doesn't change. He can't tell if Alice measured."
+      "explanation": "Still $I/2$. Bob's reduced state doesn't change. He can't tell if Alice measured."
     },
     {
       "question": "When do Alice and Bob see the correlation?",

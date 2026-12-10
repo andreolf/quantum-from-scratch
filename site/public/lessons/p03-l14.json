@@ -5,37 +5,37 @@
   "deeper": "These exercises test:\n- Normalization and probabilities (1, 2, 10)\n- Measurement in different bases (3)\n- Orthogonality and the $X$ basis (4, 5)\n- Bloch sphere (6, 7)\n- Global vs relative phase (8)\n- Interference (9)\n\nFor problem 9, $\\mathcal{A}_{\\text{total}} = \\frac{1}{\\sqrt{2}} + \\frac{i}{\\sqrt{2}} = \\frac{1+i}{\\sqrt{2}}$, so:\n\n$$P = |\\mathcal{A}_{\\text{total}}|^2 = \\left|\\frac{1+i}{\\sqrt{2}}\\right|^2 = \\frac{|1+i|^2}{2} = \\frac{(\\sqrt{2})^2}{2} = 1$$\n\nClassically: $P_{\\text{classical}} = |\\mathcal{A}_1|^2 + |\\mathcal{A}_2|^2 = \\frac{1}{2} + \\frac{1}{2} = 1$. Same result! This is **constructive interference** (the phases align).\n\nFor problem 10, use $N = \\frac{1}{4\\epsilon^2}\\ln\\frac{2}{\\delta}$ with $\\epsilon=0.02$ and $\\delta=0.05$:\n\n$$N = \\frac{1}{4(0.02)^2}\\ln\\frac{2}{0.05} \\approx \\frac{1}{0.0016} \\cdot 3.69 \\approx 2,308 \\approx 2,500$$\n\n### Answers (try first!)\n\n1. $(3/5)^2 + (4/5)^2 = 9/25 + 16/25 = 25/25 = 1$ ✓\n2. $P(0) = 1/3$, $P(1) = 2/3$\n3. $P(0) = P(1) = 1/2$ (since $|+\\rangle = (|0\\rangle+|1\\rangle)/\\sqrt{2}$)\n4. $\\langle +|-\\rangle = \\frac{1}{2}\\langle 0|0\\rangle + \\frac{1}{2}\\langle 1|0\\rangle - \\frac{1}{2}\\langle 0|1\\rangle - \\frac{1}{2}\\langle 1|1\\rangle = \\frac{1}{2}(1 - 1) = 0$ ✓\n5. $H|+\\rangle = H \\cdot \\frac{1}{\\sqrt{2}}(|0\\rangle+|1\\rangle) = \\frac{1}{\\sqrt{2}}(H|0\\rangle+H|1\\rangle) = \\frac{1}{\\sqrt{2}}(|+\\rangle+|-\\rangle) = \\frac{1}{\\sqrt{2}}\\cdot\\frac{2}{\\sqrt{2}}|0\\rangle = |0\\rangle$ ✓\n6. $(0, 0, 1)$ (north pole)\n7. $(1, 0, 0)$ (positive $x$-axis, equator)\n8. No. They differ only by global phase, which is unobservable.\n9. $P = 1$ (constructive interference). Classical: also 1 (phases happen to align).\n10. $N \\approx 2,500$ shots\n\n### Free resources\n\n[Quantum Country's essay on measurement and the Born rule](https://quantum.country/qcvc) <small>↗</small>, and [IBM Quantum Learning: Single Qubits](https://quantum.cloud.ibm.com/learning) <small>↗</small>.",
   "quiz": [
     {
-      "question": "What is P(0) for |ψ⟩ = (1/√3)|0⟩ + (√(2/3))|1⟩?",
+      "question": "What is $P(0)$ for $|\\psi\\rangle = \\frac{1}{\\sqrt{3}}|0\\rangle + \\sqrt{2/3}\\,|1\\rangle$?",
       "options": [
-        "1/3",
-        "2/3",
-        "1/2"
+        "$\\frac{1}{3}$",
+        "$\\frac{2}{3}$",
+        "$\\frac{1}{2}$"
       ],
       "correct": 0,
-      "explanation": "P(0) = |1/√3|² = 1/3."
+      "explanation": "$P(0) = \\left|\\frac{1}{\\sqrt{3}}\\right|^2 = \\frac{1}{3}$."
     },
     {
-      "question": "What is H|+⟩?",
+      "question": "What is $H|+\\rangle$?",
       "options": [
-        "|0⟩",
-        "|+⟩",
-        "|1⟩"
+        "$|0\\rangle$",
+        "$|+\\rangle$",
+        "$|1\\rangle$"
       ],
       "correct": 0,
-      "explanation": "H|+⟩ = |0⟩. Hadamard maps equator to poles."
+      "explanation": "$H|+\\rangle = |0\\rangle$. Hadamard maps equator to poles."
     },
     {
-      "question": "Where is |0⟩ on the Bloch sphere?",
+      "question": "Where is $|0\\rangle$ on the Bloch sphere?",
       "options": [
         "North pole",
         "South pole",
         "Equator"
       ],
       "correct": 0,
-      "explanation": "|0⟩ is at the north pole (θ=0)."
+      "explanation": "$|0\\rangle$ is at the north pole ($\\theta=0$)."
     },
     {
-      "question": "Are |ψ⟩ and e^(iθ)|ψ⟩ physically different?",
+      "question": "Are $|\\psi\\rangle$ and $e^{i\\theta}|\\psi\\rangle$ physically different?",
       "options": [
         "Yes",
         "No, they differ only by global phase"
@@ -50,7 +50,7 @@
         "False"
       ],
       "correct": 0,
-      "explanation": "True. Amplitudes add first, then square: P = |A₁+A₂|². This allows interference."
+      "explanation": "True. Amplitudes add first, then square: $P = |A_1+A_2|^2$. This allows interference."
     }
   ],
   "prev": "p03-l13",

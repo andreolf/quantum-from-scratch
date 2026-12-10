@@ -1,48 +1,48 @@
 {
   "title": "Complex vectors",
-  "like5": "Remember complex numbers from Phase 1? ($a + bi$, with $i = \\sqrt{-1}$.)\n\nA complex vector is just a list where each number can be complex: [1+i, 2, 3-2i]. You add them and multiply them the same way as before, using complex number rules.\n\nQuantum computers use complex vectors because amplitudes rotate and interfere, and that needs complex numbers.\n\n*Where the analogy breaks:* there is no analogy. It's the same as regular vectors, just with complex entries instead of real entries.",
+  "like5": "Remember complex numbers from Phase 1? ($a + bi$, with $i = \\sqrt{-1}$.)\n\nA complex vector is just a list where each number can be complex: $[1+i, 2, 3-2i]$. You add them and multiply them the same way as before, using complex number rules.\n\nQuantum computers use complex vectors because amplitudes rotate and interfere, and that needs complex numbers.\n\n*Where the analogy breaks:* there is no analogy. It's the same as regular vectors, just with complex entries instead of real entries.",
   "standard": "So far we've used real numbers in vectors. But quantum computing needs **complex vectors**: vectors where the entries are complex numbers.\n\n<figure class=\"qfs-figure\" data-fig=\"p02-l03\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 210\" role=\"img\" aria-label=\"A qubit state as a complex vector with two entries, alpha and beta. Each entry is a complex number, and the squared lengths add to 1.\" font-family=\"Archivo, 'Archivo', system-ui, sans-serif\"><rect width=\"480\" height=\"210\" fill=\"#000\"/><path d=\"M60.0 50.0 L60.0 138.0\" fill=\"none\" stroke=\"#EEFF41\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M60.0 50.0 L68.0 50.0\" fill=\"none\" stroke=\"#EEFF41\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M60.0 138.0 L68.0 138.0\" fill=\"none\" stroke=\"#EEFF41\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M120.0 50.0 L120.0 138.0\" fill=\"none\" stroke=\"#EEFF41\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M120.0 50.0 L112.0 50.0\" fill=\"none\" stroke=\"#EEFF41\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M120.0 138.0 L112.0 138.0\" fill=\"none\" stroke=\"#EEFF41\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"90.0\" y=\"78.0\" fill=\"#EEFF41\" font-size=\"22\" font-weight=\"400\" text-anchor=\"middle\">α</text><text x=\"90.0\" y=\"122.0\" fill=\"#EEFF41\" font-size=\"22\" font-weight=\"400\" text-anchor=\"middle\">β</text><text x=\"170\" y=\"85\" fill=\"#FFFFFF\" font-size=\"15\" font-weight=\"400\" text-anchor=\"start\">← amplitude of |0⟩</text><text x=\"170\" y=\"129\" fill=\"#FFFFFF\" font-size=\"15\" font-weight=\"400\" text-anchor=\"start\">← amplitude of |1⟩</text><text x=\"240\" y=\"185\" fill=\"#9a9a9a\" font-size=\"15\" font-weight=\"400\" text-anchor=\"middle\">entries are complex numbers, and |α|² + |β|² = 1</text></svg><figcaption>A complex vector: a list whose entries are complex numbers.</figcaption></figure>\n\n**Example:**\n\n$$|\\psi\\rangle = \\begin{pmatrix} \\frac{1}{\\sqrt{2}} \\\\ \\frac{i}{\\sqrt{2}} \\end{pmatrix}$$\n\nBoth entries are complex (the second is $0 + \\frac{i}{\\sqrt{2}}$, a pure imaginary number).\n\n### Why complex?\n\nBecause amplitudes are complex. The state $|\\psi\\rangle = \\alpha|0\\rangle + \\beta|1\\rangle$ has $\\alpha, \\beta \\in \\mathbb{C}$. When you write it as a column vector, those complex numbers are the entries.\n\n**Example:** $|\\psi\\rangle = \\frac{1}{\\sqrt{2}}|0\\rangle + \\frac{i}{\\sqrt{2}}|1\\rangle$ becomes the vector above.\n\n### Arithmetic is the same\n\nAddition and scaling work identically:\n\n$$\\begin{pmatrix} 1+i \\\\ 2 \\end{pmatrix} + \\begin{pmatrix} 3 \\\\ 4-i \\end{pmatrix} = \\begin{pmatrix} 4+i \\\\ 6-i \\end{pmatrix}$$\n\n$$(1+i) \\cdot \\begin{pmatrix} 2 \\\\ i \\end{pmatrix} = \\begin{pmatrix} 2(1+i) \\\\ i(1+i) \\end{pmatrix} = \\begin{pmatrix} 2+2i \\\\ -1+i \\end{pmatrix}$$\n\nJust complex arithmetic on each component.",
   "deeper": "$\\mathbb{C}^n$ is the $n$-dimensional complex vector space. For $\\vec{v} \\in \\mathbb{C}^n$, each component $v_i \\in \\mathbb{C}$. Norm (length) uses conjugate:\n\n$$\\|\\vec{v}\\| = \\sqrt{\\sum_{i=1}^n |v_i|^2} = \\sqrt{\\sum_{i=1}^n v_i \\overline{v_i}}$$\n\nThis is always real and non-negative. For a qubit state $|\\psi\\rangle = (\\alpha, \\beta)^T$, normalization requires $|\\alpha|^2 + |\\beta|^2 = 1$, so $\\|\\psi\\| = 1$.\n\nFor more, see Axler §6 (inner products on $\\mathbb{C}^n$), and Nielsen & Chuang §2.1.3 (complex vector spaces).\n\n### Try it\n1. Compute $(1+i, 2) + (3, 4-i)$ by hand.\n2. Verify that $\\|(1/\\sqrt{2}, i/\\sqrt{2})\\| = 1$.",
   "quiz": [
     {
-      "question": "What is (1+i, 2) + (3, 4−i)?",
+      "question": "What is $(1+i, 2) + (3, 4-i)$?",
       "options": [
-        "(4+i, 6−i)",
-        "(4, 6)",
-        "(1+3i, 2+4i)"
+        "$(4+i, 6-i)$",
+        "$(4, 6)$",
+        "$(1+3i, 2+4i)$"
       ],
       "correct": 0,
-      "explanation": "Add component-wise: (1+i+3, 2+4−i) = (4+i, 6−i)."
+      "explanation": "Add component-wise: $(1+i+3, 2+4-i) = (4+i, 6-i)$."
     },
     {
-      "question": "What is i·(1,2)?",
+      "question": "What is $i \\cdot (1,2)$?",
       "options": [
-        "(i, 2i)",
-        "(0, 2i)",
-        "(1, 2i)"
+        "$(i, 2i)$",
+        "$(0, 2i)$",
+        "$(1, 2i)$"
       ],
       "correct": 0,
-      "explanation": "Scalar multiply: i·(1,2) = (i·1, i·2) = (i, 2i)."
+      "explanation": "Scalar multiply: $i \\cdot (1,2) = (i \\cdot 1, i \\cdot 2) = (i, 2i)$."
     },
     {
-      "question": "What is |1/√2 + i/√2|²?",
+      "question": "What is $|\\frac{1}{\\sqrt{2}} + \\frac{i}{\\sqrt{2}}|^2$?",
       "options": [
-        "1/2",
-        "1",
-        "2"
+        "$\\frac{1}{2}$",
+        "$1$",
+        "$2$"
       ],
       "correct": 1,
-      "explanation": "|z|² = z·conj(z) = (1/√2 + i/√2)(1/√2 − i/√2) = 1/2 + 1/2 = 1."
+      "explanation": "$|z|^2 = z \\cdot \\overline{z} = (\\frac{1}{\\sqrt{2}} + \\frac{i}{\\sqrt{2}})(\\frac{1}{\\sqrt{2}} - \\frac{i}{\\sqrt{2}}) = \\frac{1}{2} + \\frac{1}{2} = 1$."
     },
     {
-      "question": "For a normalized qubit state (α,β), what must be true?",
+      "question": "For a normalized qubit state $(\\alpha,\\beta)$, what must be true?",
       "options": [
-        "α + β = 1",
-        "|α|² + |β|² = 1",
-        "α = β"
+        "$\\alpha + \\beta = 1$",
+        "$|\\alpha|^2 + |\\beta|^2 = 1$",
+        "$\\alpha = \\beta$"
       ],
       "correct": 1,
-      "explanation": "Normalization: |α|² + |β|² = 1. This ensures total probability sums to 1."
+      "explanation": "Normalization: $|\\alpha|^2 + |\\beta|^2 = 1$. This ensures total probability sums to 1."
     },
     {
       "question": "True or false: complex vectors behave differently from real vectors.",

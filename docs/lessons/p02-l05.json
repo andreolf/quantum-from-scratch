@@ -12,7 +12,7 @@
         "When they're parallel"
       ],
       "correct": 1,
-      "explanation": "⟨u|v⟩ = 0 means orthogonal (perpendicular)."
+      "explanation": "$\\langle u|v\\rangle = 0$ means orthogonal (perpendicular)."
     },
     {
       "question": "What does 'orthonormal' mean?",
@@ -22,27 +22,27 @@
         "Only normalized"
       ],
       "correct": 0,
-      "explanation": "Orthonormal = orthogonal + normalized. Inner products are δᵢⱼ."
+      "explanation": "Orthonormal = orthogonal + normalized. Inner products are $\\delta_{ij}$."
     },
     {
-      "question": "Are |0⟩=(1,0) and |1⟩=(0,1) orthonormal?",
+      "question": "Are $|0\\rangle=(1,0)$ and $|1\\rangle=(0,1)$ orthonormal?",
       "options": [
         "Yes",
         "No, they're not orthogonal",
         "No, they're not normalized"
       ],
       "correct": 0,
-      "explanation": "⟨0|1⟩=0 (orthogonal), ‖0‖=‖1‖=1 (normalized). So yes, orthonormal."
+      "explanation": "$\\langle 0|1\\rangle=0$ (orthogonal), $\\|0\\|=\\|1\\|=1$ (normalized). So yes, orthonormal."
     },
     {
-      "question": "How many basis vectors do you need for ℂⁿ?",
+      "question": "How many basis vectors do you need for $\\mathbb{C}^n$?",
       "options": [
-        "1",
-        "n",
-        "2ⁿ"
+        "$1$",
+        "$n$",
+        "$2^n$"
       ],
       "correct": 1,
-      "explanation": "ℂⁿ has dimension n, so you need n basis vectors."
+      "explanation": "$\\mathbb{C}^n$ has dimension $n$, so you need $n$ basis vectors."
     },
     {
       "question": "True or false: any quantum state can be written as a superposition of computational basis states.",
@@ -51,7 +51,7 @@
         "False"
       ],
       "correct": 0,
-      "explanation": "True. The computational basis {|0⟩,|1⟩,...} spans the state space, so any |ψ⟩ = Σ αⱼ|j⟩."
+      "explanation": "True. The computational basis $\\{|0\\rangle,|1\\rangle,\\dots\\}$ spans the state space, so any $|\\psi\\rangle = \\sum \\alpha_j|j\\rangle$."
     }
   ],
   "prev": "p02-l04",

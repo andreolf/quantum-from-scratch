@@ -7,81 +7,81 @@
       "question": "What property must every quantum gate have?",
       "options": [
         "It must be Hermitian",
-        "It must be unitary (U†U = I)",
+        "It must be unitary ($U^\\dagger U = I$)",
         "It must have real entries"
       ],
       "correct": 1,
-      "explanation": "Gates are unitary: they preserve length, so probabilities still add up to 1, and they can be undone with U† (Lesson 4.1)."
+      "explanation": "Gates are unitary: they preserve length, so probabilities still add up to 1, and they can be undone with $U^\\dagger$ (Lesson 4.1)."
     },
     {
-      "question": "What is X|0⟩?",
+      "question": "What is $X|0\\rangle$?",
       "options": [
-        "|1⟩",
-        "|0⟩",
-        "−|0⟩"
+        "$|1\\rangle$",
+        "$|0\\rangle$",
+        "$-|0\\rangle$"
       ],
       "correct": 0,
-      "explanation": "X is the quantum NOT: it swaps |0⟩ and |1⟩ (Lesson 4.2)."
+      "explanation": "$X$ is the quantum NOT: it swaps $|0\\rangle$ and $|1\\rangle$ (Lesson 4.2)."
     },
     {
-      "question": "What does Z do to |1⟩?",
+      "question": "What does $Z$ do to $|1\\rangle$?",
       "options": [
-        "Turns it into |0⟩",
-        "Multiplies it by −1",
+        "Turns it into $|0\\rangle$",
+        "Multiplies it by $-1$",
         "Leaves it alone"
       ],
       "correct": 1,
-      "explanation": "Z|0⟩ = |0⟩ and Z|1⟩ = −|1⟩. It flips the relative phase (Lesson 4.3)."
+      "explanation": "$Z|0\\rangle = |0\\rangle$ and $Z|1\\rangle = -|1\\rangle$. It flips the relative phase (Lesson 4.3)."
     },
     {
-      "question": "What is H|0⟩?",
+      "question": "What is $H|0\\rangle$?",
       "options": [
-        "|1⟩",
-        "(|0⟩ − |1⟩)/√2",
-        "(|0⟩ + |1⟩)/√2 = |+⟩"
+        "$|1\\rangle$",
+        "$\\frac{|0\\rangle - |1\\rangle}{\\sqrt{2}}$",
+        "$\\frac{|0\\rangle + |1\\rangle}{\\sqrt{2}} = |+\\rangle$"
       ],
       "correct": 2,
-      "explanation": "The Hadamard turns |0⟩ into |+⟩ and |1⟩ into |−⟩ (Lesson 4.5)."
+      "explanation": "The Hadamard turns $|0\\rangle$ into $|+\\rangle$ and $|1\\rangle$ into $|-\\rangle$ (Lesson 4.5)."
     },
     {
-      "question": "What is H applied twice (H²)?",
+      "question": "What is $H$ applied twice ($H^2$)?",
       "options": [
-        "The identity I",
-        "Z",
-        "X"
+        "The identity $I$",
+        "$Z$",
+        "$X$"
       ],
       "correct": 0,
-      "explanation": "H is its own inverse: H² = I, so H|+⟩ = |0⟩ (Lesson 4.5)."
+      "explanation": "$H$ is its own inverse: $H^2 = I$, so $H|+\\rangle = |0\\rangle$ (Lesson 4.5)."
     },
     {
-      "question": "How are S and T related to Z?",
+      "question": "How are $S$ and $T$ related to $Z$?",
       "options": [
-        "S = Z² and T = Z³",
-        "S² = Z and T² = S",
+        "$S = Z^2$ and $T = Z^3$",
+        "$S^2 = Z$ and $T^2 = S$",
         "They are unrelated"
       ],
       "correct": 1,
-      "explanation": "S adds a phase of i to |1⟩ and T adds e^(iπ/4). Two S gates make Z, two T gates make S (Lesson 4.6)."
+      "explanation": "$S$ adds a phase of $i$ to $|1\\rangle$ and $T$ adds $e^{i\\pi/4}$. Two $S$ gates make $Z$, two $T$ gates make $S$ (Lesson 4.6)."
     },
     {
-      "question": "What is HZH?",
+      "question": "What is $HZH$?",
       "options": [
-        "X",
-        "Z",
-        "I"
+        "$X$",
+        "$Z$",
+        "$I$"
       ],
       "correct": 0,
-      "explanation": "Conjugating Z by H swaps the X and Z axes, so HZH = X (Lesson 4.10)."
+      "explanation": "Conjugating $Z$ by $H$ swaps the $X$ and $Z$ axes, so $HZH = X$ (Lesson 4.10)."
     },
     {
-      "question": "On the Bloch sphere, what does the X gate do?",
+      "question": "On the Bloch sphere, what does the $X$ gate do?",
       "options": [
         "Moves the state to the centre",
-        "Rotates it by π around the x-axis",
-        "Rotates it by π/2 around the z-axis"
+        "Rotates it by $\\pi$ around the $x$-axis",
+        "Rotates it by $\\pi/2$ around the $z$-axis"
       ],
       "correct": 1,
-      "explanation": "Every single-qubit gate is a rotation of the Bloch sphere; X is a half turn around the x-axis (Lesson 4.8)."
+      "explanation": "Every single-qubit gate is a rotation of the Bloch sphere; $X$ is a half turn around the $x$-axis (Lesson 4.8)."
     },
     {
       "question": "True or false: measurement is a unitary gate.",
@@ -100,7 +100,7 @@
         "3"
       ],
       "correct": 2,
-      "explanation": "Any single-qubit unitary can be written as Rz(α)Ry(β)Rz(γ): three angles (Lesson 4.11)."
+      "explanation": "Any single-qubit unitary can be written as $R_z(\\alpha)R_y(\\beta)R_z(\\gamma)$: three angles (Lesson 4.11)."
     }
   ]
 }

@@ -22,17 +22,17 @@
         "Because qubits are noisy"
       ],
       "correct": 0,
-      "explanation": "One shot gives one outcome (0 or 1). You need many shots to estimate P(0) and P(1)."
+      "explanation": "One shot gives one outcome (0 or 1). You need many shots to estimate $P(0)$ and $P(1)$."
     },
     {
-      "question": "How many shots for ±0.01 accuracy, 95% confidence?",
+      "question": "How many shots for $\\pm 0.01$ accuracy, 95% confidence?",
       "options": [
         "~100",
         "~1,000",
         "~10,000"
       ],
       "correct": 2,
-      "explanation": "N ≈ 1/(4ε²) ln(2/δ) ≈ 10,000 for ε=0.01, δ=0.05."
+      "explanation": "$N \\approx \\frac{1}{4\\epsilon^2} \\ln(2/\\delta) \\approx 10{,}000$ for $\\epsilon=0.01$, $\\delta=0.05$."
     },
     {
       "question": "What is shot noise?",
@@ -42,7 +42,7 @@
         "Measurement error"
       ],
       "correct": 0,
-      "explanation": "Shot noise: statistical uncertainty from finite samples. You need O(1/ε²) shots for ε-accuracy."
+      "explanation": "Shot noise: statistical uncertainty from finite samples. You need $O(1/\\epsilon^2)$ shots for $\\epsilon$-accuracy."
     },
     {
       "question": "True or false: amplitude estimation gives quadratic speedup over classical sampling.",
@@ -51,7 +51,7 @@
         "False"
       ],
       "correct": 0,
-      "explanation": "True. Amplitude estimation uses O(1/ε) shots instead of O(1/ε²), a quadratic speedup."
+      "explanation": "True. Amplitude estimation uses $O(1/\\epsilon)$ shots instead of $O(1/\\epsilon^2)$, a quadratic speedup."
     }
   ],
   "prev": "p03-l11",

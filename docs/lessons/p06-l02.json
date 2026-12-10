@@ -5,24 +5,24 @@
   "deeper": "The Bell states are related by local unitaries:\n\n$$|\\Phi^-\\rangle = (Z \\otimes I)|\\Phi^+\\rangle$$\n$$|\\Psi^+\\rangle = (X \\otimes I)|\\Phi^+\\rangle$$\n$$|\\Psi^-\\rangle = (Y \\otimes I)|\\Phi^+\\rangle = (XZ \\otimes I)|\\Phi^+\\rangle$$\n\nThey form the **Bell basis**, an orthonormal basis for $\\mathbb{C}^4$. Any two-qubit state can be expanded in this basis.\n\n**Bell measurement:** A projective measurement in the Bell basis. This is used in teleportation. The measurement is implemented by reversing the Bell-state preparation circuit: apply CNOT, then $H \\otimes I$, then measure both qubits in the computational basis. The four outcomes (00, 01, 10, 11) correspond to the four Bell states.\n\n**Concurrence:** A measure of entanglement. For a pure state $|\\psi\\rangle$, the concurrence $C$ ranges from 0 (product state) to 1 (maximally entangled). For all four Bell states, $C = 1$.\n\n**Historical note:** These states were central to the EPR paradox (Einstein, Podolsky, Rosen, 1935), which argued that quantum mechanics was incomplete because measuring one qubit \"instantly\" affects the other, seemingly violating locality. Bell's theorem (1964) showed this is real, not a defect. John Bell's 1964 paper is [doi:10.1103/PhysicsPhysiqueFizika.1.195](https://doi.org/10.1103/PhysicsPhysiqueFizika.1.195) <small>↗</small>.\n\nFor more, see Nielsen & Chuang §1.3.6 (EPR and Bell states) and §4.5.1 (creating Bell states).\n\n### Try it\n1. Verify $|\\Phi^+\\rangle$ and $|\\Phi^-\\rangle$ are orthogonal: compute $\\langle\\Phi^+|\\Phi^-\\rangle$. (Answer: $\\frac{1}{2}(1 - 1) = 0$.)\n2. Create $|\\Psi^+\\rangle$ from $|00\\rangle$ using gates. (Answer: $X \\otimes I$, then $H \\otimes I$, then CNOT.)\n3. What is $\\langle\\Psi^+|\\Psi^-\\rangle$? (Answer: 0, they're orthogonal.)",
   "quiz": [
     {
-      "question": "What is |Φ⁺⟩?",
+      "question": "What is $|\\Phi^+\\rangle$?",
       "options": [
-        "(|00⟩ + |11⟩)/√2",
-        "(|01⟩ + |10⟩)/√2",
-        "|00⟩"
+        "$\\frac{|00\\rangle + |11\\rangle}{\\sqrt{2}}$",
+        "$\\frac{|01\\rangle + |10\\rangle}{\\sqrt{2}}$",
+        "$|00\\rangle$"
       ],
       "correct": 0,
-      "explanation": "|Φ⁺⟩ = (|00⟩ + |11⟩)/√2 is one of the four Bell states, with perfect correlations in the Z basis."
+      "explanation": "$|\\Phi^+\\rangle = \\frac{|00\\rangle + |11\\rangle}{\\sqrt{2}}$ is one of the four Bell states, with perfect correlations in the $Z$ basis."
     },
     {
-      "question": "How do you create |Φ⁺⟩ from |00⟩?",
+      "question": "How do you create $|\\Phi^+\\rangle$ from $|00\\rangle$?",
       "options": [
-        "Apply H to the first qubit, then CNOT",
-        "Apply CNOT, then H",
-        "Apply X to both qubits"
+        "Apply $H$ to the first qubit, then CNOT",
+        "Apply CNOT, then $H$",
+        "Apply $X$ to both qubits"
       ],
       "correct": 0,
-      "explanation": "H ⊗ I on |00⟩ gives (|00⟩ + |10⟩)/√2. Then CNOT gives (|00⟩ + |11⟩)/√2 = |Φ⁺⟩."
+      "explanation": "$H \\otimes I$ on $|00\\rangle$ gives $\\frac{|00\\rangle + |10\\rangle}{\\sqrt{2}}$. Then CNOT gives $\\frac{|00\\rangle + |11\\rangle}{\\sqrt{2}} = |\\Phi^+\\rangle$."
     },
     {
       "question": "Are the Bell states orthogonal?",
@@ -35,14 +35,14 @@
       "explanation": "Yes, all four Bell states are mutually orthogonal and form a complete basis for two qubits."
     },
     {
-      "question": "For |Φ⁺⟩, if you measure the first qubit and get 0, what is the second qubit?",
+      "question": "For $|\\Phi^+\\rangle$, if you measure the first qubit and get 0, what is the second qubit?",
       "options": [
         "Definitely 0",
         "Definitely 1",
         "50/50 superposition"
       ],
       "correct": 0,
-      "explanation": "For |Φ⁺⟩ = (|00⟩ + |11⟩)/√2, measuring the first qubit as 0 collapses the state to |00⟩. The second is definitely 0."
+      "explanation": "For $|\\Phi^+\\rangle = \\frac{|00\\rangle + |11\\rangle}{\\sqrt{2}}$, measuring the first qubit as 0 collapses the state to $|00\\rangle$. The second is definitely 0."
     },
     {
       "question": "True or false: Bell states are maximally entangled.",
@@ -51,7 +51,7 @@
         "False"
       ],
       "correct": 0,
-      "explanation": "True. All four Bell states have concurrence C = 1, meaning they're maximally entangled."
+      "explanation": "True. All four Bell states have concurrence $C = 1$, meaning they're maximally entangled."
     }
   ],
   "prev": "p06-l01",

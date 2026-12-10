@@ -33,14 +33,14 @@
       "explanation": "No. Superposition is a linear combination. Quantum algorithms use interference to amplify the right answer, not parallelism."
     },
     {
-      "question": "How many steps does Grover's algorithm take to search N items?",
+      "question": "How many steps does Grover's algorithm take to search $N$ items?",
       "options": [
-        "O(N) (linear)",
-        "O(√N) (square root)",
-        "O(log N) (logarithmic)"
+        "$O(N)$ (linear)",
+        "$O(\\sqrt{N})$ (square root)",
+        "$O(\\log N)$ (logarithmic)"
       ],
       "correct": 1,
-      "explanation": "Grover takes O(√N) steps via amplitude amplification. It's faster than classical O(N), but not 'instant'."
+      "explanation": "Grover takes $O(\\sqrt{N})$ steps via amplitude amplification. It's faster than classical $O(N)$, but not 'instant'."
     },
     {
       "question": "True or false: local hidden-variable theories are still viable.",

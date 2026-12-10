@@ -6,7 +6,7 @@
   "license": "MIT",
   "scripts": {
     "dev": "vite",
-    "build": "node scripts/build-lessons.mjs && node ../scripts/check-depths.mjs && node scripts/generate-course-index.mjs && node scripts/check-internal-links.mjs && rm -f ../docs/assets/index-*.js ../docs/assets/index-*.css && NODE_ENV=production vite build",
+    "build": "node scripts/build-lessons.mjs && node ../scripts/check-depths.mjs && node scripts/check-quiz-math.mjs && node scripts/generate-course-index.mjs && node scripts/check-internal-links.mjs && rm -f ../docs/assets/index-*.js ../docs/assets/index-*.css && NODE_ENV=production vite build",
     "preview": "vite preview --port 4792 --strictPort",
     "test": "npm run build && playwright test",
     "test:sim": "node --test tests-unit/*.test.mjs",

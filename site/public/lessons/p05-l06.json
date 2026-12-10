@@ -17,12 +17,12 @@
     {
       "question": "When does Toffoli flip the target?",
       "options": [
-        "If any control is |1⟩",
-        "If both controls are |1⟩",
+        "If any control is $|1\\rangle$",
+        "If both controls are $|1\\rangle$",
         "Always"
       ],
       "correct": 1,
-      "explanation": "Toffoli flips the target only if both controls are |1⟩ (quantum AND)."
+      "explanation": "Toffoli flips the target only if both controls are $|1\\rangle$ (quantum AND)."
     },
     {
       "question": "True or false: Toffoli can implement classical AND.",
@@ -31,7 +31,7 @@
         "False"
       ],
       "correct": 0,
-      "explanation": "True. Toffoli with target initialized to |0⟩ computes reversible AND."
+      "explanation": "True. Toffoli with target initialized to $|0\\rangle$ computes reversible AND."
     },
     {
       "question": "Why is reversibility important for quantum computers?",

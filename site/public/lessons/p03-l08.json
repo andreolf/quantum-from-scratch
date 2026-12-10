@@ -7,15 +7,15 @@
     {
       "question": "What is a global phase?",
       "options": [
-        "A factor e^(iθ) multiplying the whole state",
+        "A factor $e^{i\\theta}$ multiplying the whole state",
         "The phase of one amplitude",
         "A measurement outcome"
       ],
       "correct": 0,
-      "explanation": "Global phase: e^(iθ)|ψ⟩. It multiplies the whole state and is unobservable."
+      "explanation": "Global phase: $e^{i\\theta}|\\psi\\rangle$. It multiplies the whole state and is unobservable."
     },
     {
-      "question": "Are |ψ⟩ and e^(iθ)|ψ⟩ physically different?",
+      "question": "Are $|\\psi\\rangle$ and $e^{i\\theta}|\\psi\\rangle$ physically different?",
       "options": [
         "Yes",
         "No, they're the same state"
@@ -26,21 +26,21 @@
     {
       "question": "What is relative phase?",
       "options": [
-        "The phase difference between α and β",
+        "The phase difference between $\\alpha$ and $\\beta$",
         "The phase of the whole state",
         "A gate"
       ],
       "correct": 0,
-      "explanation": "Relative phase: the angle/sign between α and β (e.g. |0⟩+|1⟩ vs |0⟩−|1⟩). This matters!"
+      "explanation": "Relative phase: the angle/sign between $\\alpha$ and $\\beta$ (e.g. $|0\\rangle+|1\\rangle$ vs $|0\\rangle-|1\\rangle$). This matters!"
     },
     {
-      "question": "Do |+⟩ and |−⟩ differ only by global phase?",
+      "question": "Do $|+\\rangle$ and $|-\\rangle$ differ only by global phase?",
       "options": [
         "Yes",
         "No, they differ by relative phase"
       ],
       "correct": 1,
-      "explanation": "No. |+⟩ = (|0⟩+|1⟩)/√2 and |−⟩ = (|0⟩−|1⟩)/√2 differ by a minus sign (relative phase). They're orthogonal."
+      "explanation": "No. $|+\\rangle = \\frac{|0\\rangle+|1\\rangle}{\\sqrt{2}}$ and $|-\\rangle = \\frac{|0\\rangle-|1\\rangle}{\\sqrt{2}}$ differ by a minus sign (relative phase). They're orthogonal."
     },
     {
       "question": "True or false: global phase affects measurement probabilities.",
@@ -49,7 +49,7 @@
         "False"
       ],
       "correct": 1,
-      "explanation": "False. Global phase e^(iθ) cancels in |α|²: |e^(iθ)α|² = |α|². It's unobservable."
+      "explanation": "False. Global phase $e^{i\\theta}$ cancels in $|\\alpha|^2$: $|e^{i\\theta}\\alpha|^2 = |\\alpha|^2$. It's unobservable."
     }
   ],
   "prev": "p03-l07",

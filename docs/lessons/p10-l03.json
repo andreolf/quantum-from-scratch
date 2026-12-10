@@ -8,41 +8,41 @@
       "question": "What is a mixed state?",
       "options": [
         "A classical probability distribution over pure states (no coherence)",
-        "A superposition of |0⟩ and |1⟩",
+        "A superposition of $|0\\rangle$ and $|1\\rangle$",
         "A state with complex amplitudes"
       ],
       "correct": 0,
-      "explanation": "A mixed state is a probabilistic (classical) mixture of pure states. Example: 60% |0⟩, 40% |1⟩. It has no quantum coherence."
+      "explanation": "A mixed state is a probabilistic (classical) mixture of pure states. Example: 60% $|0\\rangle$, 40% $|1\\rangle$. It has no quantum coherence."
     },
     {
-      "question": "What is the density matrix for a pure state |ψ⟩?",
+      "question": "What is the density matrix for a pure state $|\\psi\\rangle$?",
       "options": [
-        "|ψ⟩⟨ψ|",
-        "|ψ⟩",
-        "⟨ψ|ψ⟩"
+        "$|\\psi\\rangle\\langle\\psi|$",
+        "$|\\psi\\rangle$",
+        "$\\langle\\psi|\\psi\\rangle$"
       ],
       "correct": 0,
-      "explanation": "ρ = |ψ⟩⟨ψ| is the outer product. It's a matrix. For |+⟩, you get a 2×2 matrix with 1/2 everywhere."
+      "explanation": "$\\rho = |\\psi\\rangle\\langle\\psi|$ is the outer product. It's a matrix. For $|+\\rangle$, you get a $2\\times 2$ matrix with $1/2$ everywhere."
     },
     {
-      "question": "What do off-diagonal entries in ρ represent?",
+      "question": "What do off-diagonal entries in $\\rho$ represent?",
       "options": [
         "Coherences (quantum phase information)",
         "Probabilities",
         "Energy levels"
       ],
       "correct": 0,
-      "explanation": "Off-diagonal entries are coherences. They encode the relative phase between |0⟩ and |1⟩. Decoherence kills them."
+      "explanation": "Off-diagonal entries are coherences. They encode the relative phase between $|0\\rangle$ and $|1\\rangle$. Decoherence kills them."
     },
     {
-      "question": "What is Tr(ρ²) for a pure state?",
+      "question": "What is $\\text{Tr}(\\rho^2)$ for a pure state?",
       "options": [
-        "0",
-        "1",
-        "2"
+        "$0$",
+        "$1$",
+        "$2$"
       ],
       "correct": 1,
-      "explanation": "Tr(ρ²) = 1 for pure states, and < 1 for mixed states. This is the purity. Maximally mixed: Tr(ρ²) = 1/2."
+      "explanation": "$\\text{Tr}(\\rho^2) = 1$ for pure states, and $< 1$ for mixed states. This is the purity. Maximally mixed: $\\text{Tr}(\\rho^2) = 1/2$."
     },
     {
       "question": "True or false: After decoherence, the density matrix has zero off-diagonal entries.",

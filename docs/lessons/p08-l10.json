@@ -7,22 +7,22 @@
     {
       "question": "What is AES-128's quantum security against Grover?",
       "options": [
-        "2^128 (unchanged)",
-        "2^64 (halved in exponent)",
-        "0 (broken)"
+        "$2^{128}$ (unchanged)",
+        "$2^{64}$ (halved in exponent)",
+        "$0$ (broken)"
       ],
       "correct": 1,
-      "explanation": "Grover reduces AES-128 from 2^128 to 2^64 effective strength. That's weaker but not broken."
+      "explanation": "Grover reduces AES-128 from $2^{128}$ to $2^{64}$ effective strength. That's weaker but not broken."
     },
     {
       "question": "What is AES-256's quantum security against Grover?",
       "options": [
-        "2^256 (unchanged)",
-        "2^128 (halved)",
-        "2^64 (broken)"
+        "$2^{256}$ (unchanged)",
+        "$2^{128}$ (halved)",
+        "$2^{64}$ (broken)"
       ],
       "correct": 1,
-      "explanation": "Grover reduces AES-256 to 2^128 effective strength. That's still far beyond reach."
+      "explanation": "Grover reduces AES-256 to $2^{128}$ effective strength. That's still far beyond reach."
     },
     {
       "question": "What is the fix for AES against Grover?",
@@ -37,12 +37,12 @@
     {
       "question": "What about SHA-256 preimages?",
       "options": [
-        "Grover reduces preimage search from 2^256 to 2^128 (still safe)",
+        "Grover reduces preimage search from $2^{256}$ to $2^{128}$ (still safe)",
         "Grover breaks SHA-256 completely",
         "SHA-256 is unaffected"
       ],
       "correct": 0,
-      "explanation": "Grover reduces SHA-256 preimage search to 2^128 queries. That's still impossibly hard."
+      "explanation": "Grover reduces SHA-256 preimage search to $2^{128}$ queries. That's still impossibly hard."
     },
     {
       "question": "True or false: Grover is the same as Shor.",

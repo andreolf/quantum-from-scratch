@@ -12,7 +12,7 @@
         "A measurement technique"
       ],
       "correct": 0,
-      "explanation": "QAOA: prepare |+⟩^n, apply alternating U_C(γ) (cost) and U_M(β) (mixer), measure, optimize γ, β. Used for MaxCut, 3-SAT, etc."
+      "explanation": "QAOA: prepare $|+\\rangle^n$, apply alternating $U_C(\\gamma)$ (cost) and $U_M(\\beta)$ (mixer), measure, optimize $\\gamma, \\beta$. Used for MaxCut, 3-SAT, etc."
     },
     {
       "question": "What is the MaxCut problem?",
@@ -22,17 +22,17 @@
         "Sort an array"
       ],
       "correct": 0,
-      "explanation": "MaxCut: partition vertices into S and S̄ to maximize |{(i, j) ∈ E : i ∈ S, j ∈ S̄}|. NP-hard. QAOA encodes it as Hamiltonian H_C."
+      "explanation": "MaxCut: partition vertices into $S$ and $\\bar{S}$ to maximize $|\\{(i, j) \\in E : i \\in S, j \\in \\bar{S}\\}|$. NP-hard. QAOA encodes it as Hamiltonian $H_C$."
     },
     {
-      "question": "What is QAOA depth p?",
+      "question": "What is QAOA depth $p$?",
       "options": [
-        "Number of alternating cost/mixer layers (p=1: shallowest, p→∞: adiabatic)",
+        "Number of alternating cost/mixer layers ($p=1$: shallowest, $p\\to\\infty$: adiabatic)",
         "Number of qubits",
         "Number of measurements"
       ],
       "correct": 0,
-      "explanation": "Depth p: number of U_C/U_M pairs. p=1 is the shallowest circuit (≥0.6924 on 3-regular Max-Cut, Farhi et al. 2014). p→∞ approaches adiabatic evolution, so it can reach the optimum but may need very deep circuits."
+      "explanation": "Depth $p$: number of $U_C$/$U_M$ pairs. $p=1$ is the shallowest circuit ($\\ge 0.6924$ on 3-regular Max-Cut, Farhi et al. 2014). $p\\to\\infty$ approaches adiabatic evolution, so it can reach the optimum but may need very deep circuits."
     },
     {
       "question": "True or false: QAOA beats classical algorithms for all problems (2024).",

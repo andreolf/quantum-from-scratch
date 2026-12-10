@@ -46,12 +46,12 @@
     {
       "question": "What is the CHSH bound for local hidden variables?",
       "options": [
-        "|S| ≤ 2",
-        "|S| ≤ 2√2",
-        "|S| ≤ 4"
+        "$|S| \\le 2$",
+        "$|S| \\le 2\\sqrt{2}$",
+        "$|S| \\le 4$"
       ],
       "correct": 0,
-      "explanation": "|S| ≤ 2 for local hidden variables. Quantum mechanics predicts |S| ≤ 2√2 ≈ 2.83 (Tsirelson bound)."
+      "explanation": "$|S| \\le 2$ for local hidden variables. Quantum mechanics predicts $|S| \\le 2\\sqrt{2} \\approx 2.83$ (Tsirelson bound)."
     }
   ],
   "prev": "p06-l03",

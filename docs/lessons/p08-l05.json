@@ -5,53 +5,53 @@
   "deeper": "**Exact formula:** Starting from $|s\\rangle$, after $k$ Grover iterations the state is:\n\n$$|\\psi_k\\rangle = \\sin((k+1/2)\\theta)|\\psi\\rangle + \\cos((k+1/2)\\theta)|s'\\rangle$$\n\nwhere $\\theta = 2\\arcsin(1/\\sqrt{N})$.\n\n**Success probability:**\n\n$$P_k = |\\langle\\psi|\\psi_k\\rangle|^2 = \\sin^2((k+1/2)\\theta)$$\n\n**Optimal $k$:**\n\n$$k^* = \\left\\lfloor \\frac{\\pi}{2\\theta} - \\frac{1}{2} \\right\\rfloor = \\left\\lfloor \\frac{\\pi}{4\\arcsin(1/\\sqrt{N})} - \\frac{1}{2} \\right\\rfloor$$\n\nFor large $N$, $\\arcsin(1/\\sqrt{N}) \\approx 1/\\sqrt{N}$, so $k^* \\approx \\lfloor \\pi\\sqrt{N}/4 \\rfloor$.\n\n**Asymptotic behavior:**\n\n$$k^* = \\frac{\\pi}{4}\\sqrt{N} + O(1)$$\n\n**Number of oracle queries:** Grover needs $k^*$ oracle queries. The classical lower bound is $\\Omega(N)$ (you must check at least $N/2$ items on average). The quantum lower bound is $\\Omega(\\sqrt{N})$ (Bennett et al., 1997; [arXiv:quant-ph/9701001](https://arxiv.org/abs/quant-ph/9701001)). Grover is optimal.\n\n**Circuit depth:** Each iteration needs $O(n)$ gates (oracle + diffusion), so total depth is $O(n\\sqrt{N}) = O(n2^{n/2})$. For $n = 20$ (1 million items), that's about $20 \\times 1000 = 20{,}000$ gates.\n\n**Small-$N$ table:**\n\n| $N$ | $\\theta$ (rad) | Optimal $k$ | $P_k$ |\n|---|---|---|---|\n| 2 | $\\pi/2$ | 0 | 50% |\n| 4 | $\\pi/3$ | 1 | 100% |\n| 8 | 0.7297 | 2 | 97.3% |\n| 16 | 0.5054 | 3 | 95.9% |\n| 256 | 0.1253 | 12 | 99.6% |\n\nFor more, see Nielsen & Chuang §6.1.5 (number of iterations) and Grover's paper ([arXiv:quant-ph/9605043](https://arxiv.org/abs/quant-ph/9605043), Theorem 1).\n\n### Try it\n1. For $N = 256$, compute $k \\approx \\pi\\sqrt{256}/4$. What is $k$?\n2. For $N = 16$, $\\theta \\approx 0.5054$ radians. Compute $k = \\pi/(2\\theta) - 1/2$. What is $k$? (Answer: about 3.1, so $k = 3$ iterations.)",
   "quiz": [
     {
-      "question": "How many Grover iterations for N items?",
+      "question": "How many Grover iterations for $N$ items?",
       "options": [
-        "k ≈ (π/4)√N",
-        "k ≈ N/2",
-        "k ≈ log N"
+        "$k \\approx (\\pi/4)\\sqrt{N}$",
+        "$k \\approx N/2$",
+        "$k \\approx \\log N$"
       ],
       "correct": 0,
-      "explanation": "k ≈ (π/4)√N ≈ 0.785√N iterations. That's the optimal number."
+      "explanation": "$k \\approx (\\pi/4)\\sqrt{N} \\approx 0.785\\sqrt{N}$ iterations. That's the optimal number."
     },
     {
-      "question": "For N = 1,000,000, how many iterations?",
+      "question": "For $N = 1{,}000{,}000$, how many iterations?",
       "options": [
         "About 785",
         "About 500,000",
         "About 100"
       ],
       "correct": 0,
-      "explanation": "k ≈ 0.785 × √1,000,000 = 0.785 × 1,000 = 785."
+      "explanation": "$k \\approx 0.785 \\times \\sqrt{1{,}000{,}000} = 0.785 \\times 1{,}000 = 785$."
     },
     {
-      "question": "What is the success probability after k iterations?",
+      "question": "What is the success probability after $k$ iterations?",
       "options": [
-        "sin²((k+1/2)θ)",
-        "(k/N)²",
-        "1 - 1/N"
+        "$\\sin^2((k+1/2)\\theta)$",
+        "$(k/N)^2$",
+        "$1 - 1/N$"
       ],
       "correct": 0,
-      "explanation": "P_k = sin²((k+1/2)θ). This reaches 1 when (k+1/2)θ = π/2."
+      "explanation": "$P_k = \\sin^2((k+1/2)\\theta)$. This reaches 1 when $(k+1/2)\\theta = \\pi/2$."
     },
     {
-      "question": "For N=4, how many iterations?",
+      "question": "For $N=4$, how many iterations?",
       "options": [
         "1",
         "2",
         "4"
       ],
       "correct": 0,
-      "explanation": "For N=4, θ = π/3, so k = π/(2π/3) - 1/2 = 1. One iteration gives 100% success."
+      "explanation": "For $N=4$, $\\theta = \\pi/3$, so $k = \\pi/(2\\pi/3) - 1/2 = 1$. One iteration gives 100% success."
     },
     {
-      "question": "True or false: for large N, the success probability is about 99.9%.",
+      "question": "True or false: for large $N$, the success probability is about 99.9%.",
       "options": [
         "True",
         "False"
       ],
       "correct": 0,
-      "explanation": "True. For large N, k is not quite an integer, so you get about 99.9% success (not exactly 100%)."
+      "explanation": "True. For large $N$, $k$ is not quite an integer, so you get about 99.9% success (not exactly 100%)."
     }
   ],
   "prev": "p08-l04",

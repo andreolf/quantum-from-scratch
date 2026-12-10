@@ -12,37 +12,37 @@
         "A translation"
       ],
       "correct": 0,
-      "explanation": "Grover is a rotation in the 2D subspace spanned by |ψ⟩ (marked state) and |s'⟩ (uniform superposition's orthogonal part)."
+      "explanation": "Grover is a rotation in the 2D subspace spanned by $|\\psi\\rangle$ (marked state) and $|s'\\rangle$ (uniform superposition's orthogonal part)."
     },
     {
       "question": "What is one Grover iteration?",
       "options": [
         "One oracle query",
         "One reflection",
-        "One rotation by angle θ"
+        "One rotation by angle $\\theta$"
       ],
       "correct": 2,
-      "explanation": "One iteration is G = D·U_f, which is two reflections = one rotation by θ."
+      "explanation": "One iteration is $G = D \\cdot U_f$, which is two reflections = one rotation by $\\theta$."
     },
     {
-      "question": "What is θ for large N?",
+      "question": "What is $\\theta$ for large $N$?",
       "options": [
-        "θ ≈ 2/√N",
-        "θ ≈ π/2",
-        "θ ≈ 1/N"
+        "$\\theta \\approx 2/\\sqrt{N}$",
+        "$\\theta \\approx \\pi/2$",
+        "$\\theta \\approx 1/N$"
       ],
       "correct": 0,
-      "explanation": "For large N, sin(θ/2) = 1/√N, so θ ≈ 2/√N radians."
+      "explanation": "For large $N$, $\\sin(\\theta/2) = 1/\\sqrt{N}$, so $\\theta \\approx 2/\\sqrt{N}$ radians."
     },
     {
-      "question": "How many iterations k do you need?",
+      "question": "How many iterations $k$ do you need?",
       "options": [
-        "k ≈ π√N/4",
-        "k ≈ √N",
-        "k ≈ N"
+        "$k \\approx \\pi\\sqrt{N}/4$",
+        "$k \\approx \\sqrt{N}$",
+        "$k \\approx N$"
       ],
       "correct": 0,
-      "explanation": "k ≈ π/(2θ) - 1/2 ≈ (π/4)√N. That's about 0.785√N."
+      "explanation": "$k \\approx \\pi/(2\\theta) - 1/2 \\approx (\\pi/4)\\sqrt{N}$. That's about $0.785\\sqrt{N}$."
     },
     {
       "question": "True or false: Grover checks every answer at once.",

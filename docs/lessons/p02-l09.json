@@ -5,24 +5,24 @@
   "deeper": "$U \\in U(n)$ (the unitary group) if $U^\\dagger U = UU^\\dagger = I$. This implies $U^{-1} = U^\\dagger$ (inverse = adjoint). Unitary matrices satisfy:\n\n1. $\\|Uv\\| = \\|v\\|$ (isometry)\n2. $\\langle Uu | Uv \\rangle = \\langle u | U^\\dagger U v \\rangle = \\langle u | v \\rangle$ (preserves inner product)\n3. Columns of $U$ form an orthonormal basis\n\nFor single qubits, $U \\in U(2)$, and up to global phase, $U \\in SU(2)$ (special unitary, $\\det U = 1$). The Bloch sphere parametrization $|\\psi\\rangle = \\cos(\\theta/2)|0\\rangle + e^{i\\phi}\\sin(\\theta/2)|1\\rangle$ uses $SU(2)$ rotations.\n\nFor quantum mechanics, the Schrödinger equation $i\\hbar \\frac{\\partial}{\\partial t}|\\psi\\rangle = H|\\psi\\rangle$ generates unitary time evolution $U(t) = e^{-iHt/\\hbar}$ when $H$ is Hermitian (observables are Hermitian operators).\n\nFor more, see Nielsen & Chuang §2.1.8 (unitary operators) and §4.1 (quantum gates must be unitary).\n\n### Try it\n1. Verify that $X = \\begin{pmatrix} 0 & 1 \\\\ 1 & 0 \\end{pmatrix}$ is unitary by computing $X^\\dagger X$.\n2. Check that $Z = \\begin{pmatrix} 1 & 0 \\\\ 0 & -1 \\end{pmatrix}$ preserves length: compute $\\|Z(1,0)^T\\|$ and $\\|Z(0,1)^T\\|$.",
   "quiz": [
     {
-      "question": "What is U† (conjugate transpose)?",
+      "question": "What is $U^\\dagger$ (conjugate transpose)?",
       "options": [
         "Transpose only",
         "Conjugate only",
         "Transpose AND take complex conjugate of every entry"
       ],
       "correct": 2,
-      "explanation": "U† = (Uᵀ with every entry conjugated). Both operations."
+      "explanation": "$U^\\dagger$ = ($U^T$ with every entry conjugated). Both operations."
     },
     {
-      "question": "When is a matrix U unitary?",
+      "question": "When is a matrix $U$ unitary?",
       "options": [
-        "When U² = I",
-        "When U†U = I",
-        "When U + U† = 0"
+        "When $U^2 = I$",
+        "When $U^\\dagger U = I$",
+        "When $U + U^\\dagger = 0$"
       ],
       "correct": 1,
-      "explanation": "Unitary means U†U = I. This ensures U preserves length and inner products."
+      "explanation": "Unitary means $U^\\dagger U = I$. This ensures $U$ preserves length and inner products."
     },
     {
       "question": "What do unitary matrices preserve?",
@@ -32,7 +32,7 @@
         "Both magnitudes and inner products"
       ],
       "correct": 2,
-      "explanation": "Unitary matrices preserve both ‖v‖ and ⟨u|v⟩. They're isometries."
+      "explanation": "Unitary matrices preserve both $\\| v\\|$ and $\\langle u|v\\rangle$. They're isometries."
     },
     {
       "question": "Are all quantum gates unitary?",
@@ -45,13 +45,13 @@
       "explanation": "All quantum gates are unitary. Measurement is not unitary (it collapses the state)."
     },
     {
-      "question": "True or false: for unitary U, U⁻¹ = U†.",
+      "question": "True or false: for unitary $U$, $U^{-1} = U^\\dagger$.",
       "options": [
         "True",
         "False"
       ],
       "correct": 0,
-      "explanation": "True. U†U = I means U† is the inverse of U. Applying U† undoes U."
+      "explanation": "True. $U^\\dagger U = I$ means $U^\\dagger$ is the inverse of $U$. Applying $U^\\dagger$ undoes $U$."
     }
   ],
   "prev": "p02-l08",

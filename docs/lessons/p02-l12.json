@@ -2,56 +2,56 @@
   "title": "Dirac notation (bra-ket)",
   "like5": "Dirac notation is shorthand for vectors.\n\nInstead of writing $\\begin{pmatrix} 1 \\\\ 0 \\end{pmatrix}$, you write $|0\\rangle$. Much faster!\n\n$|$ is a \"ket\" (column vector), $\\langle|$ is a \"bra\" (row vector). Together, $\\langle\\phi|\\psi\\rangle$ is a \"bra-ket\" (get it?), which is the inner product.\n\n*Where the analogy breaks:* there's no analogy. It's just notation. But it's the standard notation for quantum mechanics, so learn it now.",
   "standard": "**Dirac notation** (or bra-ket notation) is the standard way to write quantum states and inner products. It's compact, clear, and avoids writing column vectors everywhere.\n\n<figure class=\"qfs-figure\" data-fig=\"p02-l12\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 210\" role=\"img\" aria-label=\"Dirac notation: a ket is a column vector, a bra is its conjugate transpose row, and a bra next to a ket is the inner product, a single number.\" font-family=\"Archivo, 'Archivo', system-ui, sans-serif\"><rect width=\"480\" height=\"210\" fill=\"#000\"/><text x=\"70\" y=\"40\" fill=\"#EEFF41\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\">ket |ψ⟩</text><path d=\"M40.0 56.0 L40.0 124.0\" fill=\"none\" stroke=\"#EEFF41\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M40.0 56.0 L48.0 56.0\" fill=\"none\" stroke=\"#EEFF41\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M40.0 124.0 L48.0 124.0\" fill=\"none\" stroke=\"#EEFF41\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M90.0 56.0 L90.0 124.0\" fill=\"none\" stroke=\"#EEFF41\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M90.0 56.0 L82.0 56.0\" fill=\"none\" stroke=\"#EEFF41\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M90.0 124.0 L82.0 124.0\" fill=\"none\" stroke=\"#EEFF41\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"65.0\" y=\"79.0\" fill=\"#EEFF41\" font-size=\"16\" font-weight=\"400\" text-anchor=\"middle\">α</text><text x=\"65.0\" y=\"113.0\" fill=\"#EEFF41\" font-size=\"16\" font-weight=\"400\" text-anchor=\"middle\">β</text><text x=\"230\" y=\"40\" fill=\"#FFFFFF\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\">bra ⟨ψ|</text><path d=\"M170.0 70.0 L170.0 104.0\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M170.0 70.0 L178.0 70.0\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M170.0 104.0 L178.0 104.0\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M282.0 70.0 L282.0 104.0\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M282.0 70.0 L274.0 70.0\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M282.0 104.0 L274.0 104.0\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"198.0\" y=\"93.0\" fill=\"#FFFFFF\" font-size=\"16\" font-weight=\"400\" text-anchor=\"middle\">ᾱ</text><text x=\"254.0\" y=\"93.0\" fill=\"#FFFFFF\" font-size=\"16\" font-weight=\"400\" text-anchor=\"middle\">β̄</text><text x=\"390\" y=\"40\" fill=\"#FFFFFF\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\">bra-ket ⟨φ|ψ⟩</text><text x=\"390\" y=\"95\" fill=\"#EEFF41\" font-size=\"16\" font-weight=\"400\" text-anchor=\"middle\">one number</text><text x=\"240\" y=\"185\" fill=\"#9a9a9a\" font-size=\"14\" font-weight=\"400\" text-anchor=\"middle\">column, row, and the number you get by putting them together</text></svg><figcaption>Kets are columns, bras are rows, bra-kets are numbers.</figcaption></figure>\n\n### Kets: |ψ⟩\n\nA **ket** $|\\psi\\rangle$ is a column vector:\n\n$$|\\psi\\rangle = \\begin{pmatrix} \\alpha \\\\ \\beta \\end{pmatrix}$$\n\n**Example:** $|0\\rangle = \\begin{pmatrix} 1 \\\\ 0 \\end{pmatrix}$, $|1\\rangle = \\begin{pmatrix} 0 \\\\ 1 \\end{pmatrix}$\n\n### Bras: ⟨ψ|\n\nA **bra** $\\langle\\psi|$ is a row vector (the conjugate transpose of $|\\psi\\rangle$):\n\n$$\\langle\\psi| = (|\\psi\\rangle)^\\dagger = \\begin{pmatrix} \\bar{\\alpha} & \\bar{\\beta} \\end{pmatrix}$$\n\n**Example:** $\\langle 0| = \\begin{pmatrix} 1 & 0 \\end{pmatrix}$, $\\langle 1| = \\begin{pmatrix} 0 & 1 \\end{pmatrix}$\n\n### Inner product: ⟨φ|ψ⟩\n\nThe **bra-ket** $\\langle\\phi|\\psi\\rangle$ is the inner product:\n\n$$\\langle\\phi|\\psi\\rangle = \\sum_i \\overline{\\phi_i} \\psi_i$$\n\n**Example:** $\\langle 0|1\\rangle = 0$, $\\langle 0|0\\rangle = 1$\n\n### Outer product: |ψ⟩⟨φ|\n\nThe **outer product** $|\\psi\\rangle\\langle\\phi|$ is a matrix:\n\n$$|\\psi\\rangle\\langle\\phi| = \\begin{pmatrix} \\psi_1 \\\\ \\psi_2 \\end{pmatrix} \\begin{pmatrix} \\bar{\\phi_1} & \\bar{\\phi_2} \\end{pmatrix} = \\begin{pmatrix} \\psi_1 \\bar{\\phi_1} & \\psi_1 \\bar{\\phi_2} \\\\ \\psi_2 \\bar{\\phi_1} & \\psi_2 \\bar{\\phi_2} \\end{pmatrix}$$\n\n**Example:** $|0\\rangle\\langle 0| = \\begin{pmatrix} 1 & 0 \\\\ 0 & 0 \\end{pmatrix}$ (projects onto $|0\\rangle$)\n\n### For quantum computing\n\nDirac notation is everywhere:\n- State: $|\\psi\\rangle = \\alpha|0\\rangle + \\beta|1\\rangle$\n- Gate action: $H|0\\rangle = |+\\rangle$\n- Measurement probability: $P = |\\langle\\phi|\\psi\\rangle|^2$\n- Projector: $P_0 = |0\\rangle\\langle 0|$\n\nWe'll use it exclusively from [Phase 3](#/learn/p03-l01) onward.",
-  "deeper": "Dirac notation abstracts vectors and linear maps into bras, kets, and operators. For Hilbert space $\\mathcal{H}$:\n- Kets: $|\\psi\\rangle \\in \\mathcal{H}$ (vectors)\n- Bras: $\\langle\\psi| \\in \\mathcal{H}^*$ (dual space)\n- Inner product: $\\langle\\phi|\\psi\\rangle \\in \\mathbb{C}$\n- Outer product: $|\\psi\\rangle\\langle\\phi| : \\mathcal{H} \\to \\mathcal{H}$ (rank-1 operator)\n\nProjector $P_i = |i\\rangle\\langle i|$ projects onto eigenvector $|i\\rangle$: $P_i|\\psi\\rangle = \\langle i|\\psi\\rangle |i\\rangle$ (the component of $|\\psi\\rangle$ along $|i\\rangle$). Spectral decomposition:\n\n$$H = \\sum_i \\lambda_i |i\\rangle\\langle i|$$\n\nCompleteness relation for orthonormal basis $\\{|i\\rangle\\}$:\n\n$$\\sum_i |i\\rangle\\langle i| = I$$\n\n(identity operator). This lets you expand any state: $|\\psi\\rangle = \\sum_i \\langle i|\\psi\\rangle |i\\rangle$.\n\nFor more, see Nielsen & Chuang §2.1.4 (Dirac notation), and Sakurai §1.2 (kets, bras, and operators).\n\n### Try it\n1. Compute $\\langle +|0\\rangle$ where $|+\\rangle = (|0\\rangle + |1\\rangle)/\\sqrt{2}$.\n2. Write the matrix $|1\\rangle\\langle 0|$ as a 2×2 grid.",
+  "deeper": "Dirac notation abstracts vectors and linear maps into bras, kets, and operators. For Hilbert space $\\mathcal{H}$:\n- Kets: $|\\psi\\rangle \\in \\mathcal{H}$ (vectors)\n- Bras: $\\langle\\psi| \\in \\mathcal{H}^*$ (dual space)\n- Inner product: $\\langle\\phi|\\psi\\rangle \\in \\mathbb{C}$\n- Outer product: $|\\psi\\rangle\\langle\\phi| : \\mathcal{H} \\to \\mathcal{H}$ (rank-1 operator)\n\nProjector $P_i = |i\\rangle\\langle i|$ projects onto eigenvector $|i\\rangle$: $P_i|\\psi\\rangle = \\langle i|\\psi\\rangle |i\\rangle$ (the component of $|\\psi\\rangle$ along $|i\\rangle$). Spectral decomposition:\n\n$$H = \\sum_i \\lambda_i |i\\rangle\\langle i|$$\n\nCompleteness relation for orthonormal basis $\\{|i\\rangle\\}$:\n\n$$\\sum_i |i\\rangle\\langle i| = I$$\n\n(identity operator). This lets you expand any state: $|\\psi\\rangle = \\sum_i \\langle i|\\psi\\rangle |i\\rangle$.\n\nFor more, see Nielsen & Chuang §2.1.4 (Dirac notation), and Sakurai §1.2 (kets, bras, and operators).\n\n### Try it\n1. Compute $\\langle +|0\\rangle$ where $|+\\rangle = (|0\\rangle + |1\\rangle)/\\sqrt{2}$.\n2. Write the matrix $|1\\rangle\\langle 0|$ as a $2 \\times 2$ grid.",
   "quiz": [
     {
-      "question": "What is |ψ⟩ in Dirac notation?",
+      "question": "What is $|\\psi\\rangle$ in Dirac notation?",
       "options": [
         "A ket (column vector)",
         "A bra (row vector)",
         "A scalar"
       ],
       "correct": 0,
-      "explanation": "|ψ⟩ is a ket, which represents a column vector."
+      "explanation": "$|\\psi\\rangle$ is a ket, which represents a column vector."
     },
     {
-      "question": "What is ⟨ψ| in Dirac notation?",
+      "question": "What is $\\langle \\psi|$ in Dirac notation?",
       "options": [
         "A ket (column vector)",
-        "A bra (row vector, conjugate transpose of |ψ⟩)",
+        "A bra (row vector, conjugate transpose of $|\\psi\\rangle$)",
         "An operator"
       ],
       "correct": 1,
-      "explanation": "⟨ψ| is a bra, the conjugate transpose (dual) of |ψ⟩. It's a row vector."
+      "explanation": "$\\langle \\psi|$ is a bra, the conjugate transpose (dual) of $|\\psi\\rangle$. It's a row vector."
     },
     {
-      "question": "What is ⟨φ|ψ⟩?",
+      "question": "What is $\\langle \\phi|\\psi\\rangle$?",
       "options": [
         "A vector",
         "A scalar (the inner product)",
         "A matrix"
       ],
       "correct": 1,
-      "explanation": "⟨φ|ψ⟩ = Σ conj(φᵢ)ψᵢ is a complex number (the inner product)."
+      "explanation": "$\\langle \\phi|\\psi\\rangle = \\sum \\overline{\\phi_i}\\psi_i$ is a complex number (the inner product)."
     },
     {
-      "question": "What is |ψ⟩⟨φ|?",
+      "question": "What is $|\\psi\\rangle\\langle \\phi|$?",
       "options": [
         "A scalar",
         "A matrix (outer product)",
         "A vector"
       ],
       "correct": 1,
-      "explanation": "|ψ⟩⟨φ| is an outer product: column times row gives a matrix."
+      "explanation": "$|\\psi\\rangle\\langle \\phi|$ is an outer product: column times row gives a matrix."
     },
     {
-      "question": "True or false: ⟨0|1⟩ = 0.",
+      "question": "True or false: $\\langle 0|1\\rangle = 0$.",
       "options": [
         "True",
         "False"
       ],
       "correct": 0,
-      "explanation": "True. |0⟩ and |1⟩ are orthogonal, so their inner product is 0."
+      "explanation": "True. $|0\\rangle$ and $|1\\rangle$ are orthogonal, so their inner product is 0."
     }
   ],
   "prev": "p02-l11",

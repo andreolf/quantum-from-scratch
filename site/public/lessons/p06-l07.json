@@ -22,7 +22,7 @@
         "Entanglement doesn't exist"
       ],
       "correct": 0,
-      "explanation": "Clauser's 1972 experiment found S > 2, violating the CHSH bound and ruling out local hidden variables."
+      "explanation": "Clauser's 1972 experiment found $S > 2$, violating the CHSH bound and ruling out local hidden variables."
     },
     {
       "question": "What loophole did Aspect close in 1982?",

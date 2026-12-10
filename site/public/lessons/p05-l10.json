@@ -12,17 +12,17 @@
         "1024"
       ],
       "correct": 2,
-      "explanation": "2^10 = 1024 amplitudes."
+      "explanation": "$2^{10} = 1024$ amplitudes."
     },
     {
       "question": "Why can't classical computers simulate 100 qubits?",
       "options": [
         "They're too slow",
-        "2^100 amplitudes would need more memory than exists",
+        "$2^{100}$ amplitudes would need more memory than exists",
         "Quantum computers are always faster"
       ],
       "correct": 1,
-      "explanation": "2^100 ≈ 10^30 amplitudes - more than all atoms in the solar system."
+      "explanation": "$2^{100} \\approx 10^{30}$ amplitudes - more than all atoms in the solar system."
     },
     {
       "question": "How does each additional qubit affect the state space?",
@@ -32,7 +32,7 @@
         "Adds 1 amplitude"
       ],
       "correct": 1,
-      "explanation": "Each qubit doubles the state space: 2^n amplitudes."
+      "explanation": "Each qubit doubles the state space: $2^n$ amplitudes."
     },
     {
       "question": "True or false: this exponential growth is why quantum computers can be powerful.",
@@ -47,10 +47,10 @@
       "question": "Can you 'print' a 100-qubit state to debug it?",
       "options": [
         "Yes",
-        "No - you'd need 2^100 numbers"
+        "No - you'd need $2^{100}$ numbers"
       ],
       "correct": 1,
-      "explanation": "No. 2^100 amplitudes can't be stored or printed classically."
+      "explanation": "No. $2^{100}$ amplitudes can't be stored or printed classically."
     }
   ],
   "prev": "p05-l09",

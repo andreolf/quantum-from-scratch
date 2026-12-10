@@ -5,44 +5,44 @@
   "deeper": "Projector $P = |\\psi\\rangle\\langle\\psi|$ where $\\langle\\psi|\\psi\\rangle = 1$ satisfies:\n\n$$P^2 = |\\psi\\rangle\\langle\\psi|\\psi\\rangle\\langle\\psi| = |\\psi\\rangle\\langle\\psi| = P$$\n\nEigenvalues: $P|\\psi\\rangle = |\\psi\\rangle$ (eigenvalue 1), and $P|v\\rangle = 0$ for $v \\perp \\psi$ (eigenvalue 0). Trace $\\text{tr}(P) = 1$ (rank 1).\n\nFor orthogonal projectors $\\{P_i = |i\\rangle\\langle i|\\}$, completeness holds:\n\n$$\\sum_i P_i = I$$\n\nMeasurement postulate (von Neumann): measuring observable $A = \\sum_i \\lambda_i P_i$ on state $|\\psi\\rangle$ gives outcome $\\lambda_i$ with probability $p_i = \\langle\\psi|P_i|\\psi\\rangle = |\\langle i|\\psi\\rangle|^2$, and the post-measurement state is:\n\n$$\\frac{P_i|\\psi\\rangle}{\\sqrt{p_i}} = |i\\rangle$$\n\n(assuming $P_i$ has rank 1). For general POVM measurements, projectors generalize to positive operators.\n\nFor more, see Nielsen & Chuang §2.2 (measurement postulates), and Preskill's notes Ch. 3 (http://theory.caltech.edu/~preskill/ph229/).\n\n### Try it\n1. Verify $P_0^2 = P_0$ where $P_0 = |0\\rangle\\langle 0|$.\n2. Compute $P_+|\\psi\\rangle$ where $P_+ = |+\\rangle\\langle +|$ and $|\\psi\\rangle = |0\\rangle$.",
   "quiz": [
     {
-      "question": "What is |ψ⟩⟨ψ|?",
+      "question": "What is $|\\psi\\rangle\\langle \\psi|$?",
       "options": [
         "A scalar",
         "A vector",
-        "A matrix (projector onto |ψ⟩)"
+        "A matrix (projector onto $|\\psi\\rangle$)"
       ],
       "correct": 2,
-      "explanation": "|ψ⟩⟨ψ| is an outer product: column times row gives a matrix that projects onto |ψ⟩."
+      "explanation": "$|\\psi\\rangle\\langle \\psi|$ is an outer product: column times row gives a matrix that projects onto $|\\psi\\rangle$."
     },
     {
-      "question": "What does P² = P mean?",
+      "question": "What does $P^2 = P$ mean?",
       "options": [
-        "P is unitary",
-        "P is a projector (idempotent)",
-        "P is diagonal"
+        "$P$ is unitary",
+        "$P$ is a projector (idempotent)",
+        "$P$ is diagonal"
       ],
       "correct": 1,
-      "explanation": "P² = P means P is idempotent (projecting twice = projecting once). This defines a projector."
+      "explanation": "$P^2 = P$ means $P$ is idempotent (projecting twice = projecting once). This defines a projector."
     },
     {
       "question": "What are the eigenvalues of a projector?",
       "options": [
-        "0 and 1",
-        "±1",
+        "$0$ and $1$",
+        "$\\pm1$",
         "All real numbers"
       ],
       "correct": 0,
-      "explanation": "Projectors have eigenvalues 0 (orthogonal subspace) and 1 (projected subspace)."
+      "explanation": "Projectors have eigenvalues $0$ (orthogonal subspace) and $1$ (projected subspace)."
     },
     {
-      "question": "What is |0⟩⟨0| + |1⟩⟨1|?",
+      "question": "What is $|0\\rangle\\langle 0| + |1\\rangle\\langle 1|$?",
       "options": [
-        "0",
-        "I (identity)",
-        "|0⟩⟨1|"
+        "$0$",
+        "$I$ (identity)",
+        "$|0\\rangle\\langle 1|$"
       ],
       "correct": 1,
-      "explanation": "Completeness: Σᵢ|i⟩⟨i| = I. For qubits: |0⟩⟨0| + |1⟩⟨1| = I."
+      "explanation": "Completeness: $\\sum_i|i\\rangle\\langle i| = I$. For qubits: $|0\\rangle\\langle 0| + |1\\rangle\\langle 1| = I$."
     },
     {
       "question": "True or false: measurement projects onto an eigenvector.",
@@ -51,7 +51,7 @@
         "False"
       ],
       "correct": 0,
-      "explanation": "True. Measuring observable A projects |ψ⟩ onto one of A's eigenvectors |i⟩ with probability |⟨i|ψ⟩|²."
+      "explanation": "True. Measuring observable $A$ projects $|\\psi\\rangle$ onto one of $A$'s eigenvectors $|i\\rangle$ with probability $|\\langle i|\\psi\\rangle|^2$."
     }
   ],
   "prev": "p02-l13",

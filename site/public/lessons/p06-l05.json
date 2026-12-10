@@ -15,14 +15,14 @@
       "explanation": "No. The no-cloning theorem says there's no unitary that can copy an arbitrary unknown state."
     },
     {
-      "question": "Can you clone |0⟩?",
+      "question": "Can you clone $|0\\rangle$?",
       "options": [
         "Yes, with CNOT",
         "No, never",
         "Only approximately"
       ],
       "correct": 0,
-      "explanation": "Yes, if you know the state is |0⟩. CNOT clones it: |0⟩|0⟩ → |00⟩. No-cloning only blocks arbitrary unknown states."
+      "explanation": "Yes, if you know the state is $|0\\rangle$. CNOT clones it: $|0\\rangle|0\\rangle \\to |00\\rangle$. No-cloning only blocks arbitrary unknown states."
     },
     {
       "question": "Why is no-cloning important for quantum cryptography?",
@@ -45,13 +45,13 @@
       "explanation": "Yes. Classical bits can be copied perfectly. No-cloning is unique to quantum information."
     },
     {
-      "question": "True or false: you can build an approximate cloner with fidelity < 1.",
+      "question": "True or false: you can build an approximate cloner with fidelity $< 1$.",
       "options": [
         "True",
         "False"
       ],
       "correct": 0,
-      "explanation": "True. You can clone with fidelity ~5/6 (Bužek-Hillery 1996). Perfect cloning is impossible, but approximate is allowed."
+      "explanation": "True. You can clone with fidelity $\\sim 5/6$ (Bužek-Hillery 1996). Perfect cloning is impossible, but approximate is allowed."
     }
   ],
   "prev": "p06-l04",

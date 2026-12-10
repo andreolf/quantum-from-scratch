@@ -1,38 +1,38 @@
 {
   "title": "Polar form",
-  "like5": "Imagine you're at the origin of a map, and you want to tell someone where treasure is buried.\n\n- **Cartesian way:** \"Walk 3 steps east, then 4 steps north.\"\n- **Polar way:** \"Walk 5 steps in the northeast direction (53° from east).\"\n\nBoth get you to the same spot: $(3, 4)$ in Cartesian, or $5$ at angle $53°$ in polar.\n\nPolar is better when you're spinning or turning, because it tells you the direction directly.\n\n*Where the analogy breaks:* on a map, angles are physical directions. For complex numbers, angles are phases, which determine how amplitudes interfere. The geometry is the same, but the meaning changes.",
-  "standard": "You can write complex numbers two ways:\n- **Cartesian form:** $z = a + bi$ (coordinates)\n- **Polar form:** $z = r(\\cos\\theta + i\\sin\\theta) = re^{i\\theta}$ (magnitude + angle)\n\nBoth describe the same point on the complex plane. Cartesian is good for adding. **Polar is good for multiplying and rotating.**\n\n<figure class=\"qfs-figure\" data-fig=\"p01-l06\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 280\" role=\"img\" aria-label=\"The point 3 plus 4i in polar form: distance r equals 5 from the origin, at angle theta of about 53 degrees from the real axis.\" font-family=\"Archivo, 'Archivo', system-ui, sans-serif\"><rect width=\"480\" height=\"280\" fill=\"#000\"/><path d=\"M50.0 240.0 L286.0 240.0\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><path d=\"M286.0 240.0 L278.8 236.5\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><path d=\"M286.0 240.0 L278.8 243.5\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><path d=\"M70.0 260.0 L70.0 24.0\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><path d=\"M70.0 24.0 L66.5 31.2\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><path d=\"M70.0 24.0 L73.5 31.2\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><path d=\"M178.0 240.0 L178.0 96.0\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1.2\" stroke-linecap=\"round\" stroke-dasharray=\"3 4\"/><path d=\"M70.0 96.0 L178.0 96.0\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1.2\" stroke-linecap=\"round\" stroke-dasharray=\"3 4\"/><text x=\"124.0\" y=\"262\" fill=\"#9a9a9a\" font-size=\"14\" font-weight=\"400\" text-anchor=\"middle\">a = 3</text><text x=\"62\" y=\"168\" fill=\"#9a9a9a\" font-size=\"14\" font-weight=\"400\" text-anchor=\"end\">b = 4</text><path d=\"M70.0 240.0 L178.0 96.0\" fill=\"none\" stroke=\"#EEFF41\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><path d=\"M178.0 96.0 L169.1 100.6\" fill=\"none\" stroke=\"#EEFF41\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><path d=\"M178.0 96.0 L176.1 105.8\" fill=\"none\" stroke=\"#EEFF41\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><path d=\"M120 240 A50 50 0 0 0 100.0 200.0\" fill=\"none\" stroke=\"#EEFF41\" stroke-width=\"2\"/><text x=\"132\" y=\"224\" fill=\"#EEFF41\" font-size=\"14\" font-weight=\"400\" text-anchor=\"start\">θ ≈ 53°</text><text x=\"113.19999999999999\" y=\"146.39999999999998\" fill=\"#EEFF41\" font-size=\"16\" font-weight=\"700\" text-anchor=\"end\">r = 5</text><text x=\"360\" y=\"100\" fill=\"#FFFFFF\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\">Cartesian: 3 + 4i</text><text x=\"360\" y=\"136\" fill=\"#EEFF41\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\">Polar: 5 e^(i·53°)</text><text x=\"360\" y=\"172\" fill=\"#9a9a9a\" font-size=\"13\" font-weight=\"400\" text-anchor=\"middle\">same point, two descriptions</text></svg><figcaption>One point, two addresses: (a, b) or (r, θ).</figcaption></figure>\n\n### Converting Cartesian → Polar\n\nGiven $z = a + bi$:\n\n1. **Magnitude:** $r = |z| = \\sqrt{a^2 + b^2}$\n2. **Angle (argument):** $\\theta = \\arg(z) = \\arctan(b/a)$ (with quadrant correction)\n\n**Example:** $z = 1 + i$\n\n- $r = \\sqrt{1^2 + 1^2} = \\sqrt{2}$\n- $\\theta = \\arctan(1/1) = \\pi/4$ (45°)\n- Polar: $z = \\sqrt{2} e^{i\\pi/4}$\n\n### Converting Polar → Cartesian\n\nGiven $z = re^{i\\theta}$:\n\n$$z = r\\cos\\theta + ir\\sin\\theta$$\n\n**Example:** $z = 2e^{i\\pi/6}$\n\n- $a = 2\\cos(\\pi/6) = 2 \\cdot \\sqrt{3}/2 = \\sqrt{3}$\n- $b = 2\\sin(\\pi/6) = 2 \\cdot 1/2 = 1$\n- Cartesian: $z = \\sqrt{3} + i$\n\n### Why polar form matters\n\n**Multiplying in polar form is easy:** just multiply magnitudes and add angles.\n\n$$(r_1 e^{i\\theta_1})(r_2 e^{i\\theta_2}) = r_1 r_2 e^{i(\\theta_1 + \\theta_2)}$$\n\nThis is why quantum gates (which are rotations) are easier to describe in polar form. The Z gate, for example, multiplies $|1\\rangle$ by $e^{i\\phi}$. That's a phase rotation, clearest in polar form.",
+  "like5": "Imagine you're at the origin of a map, and you want to tell someone where treasure is buried.\n\n- **Cartesian way:** \"Walk 3 steps east, then 4 steps north.\"\n- **Polar way:** \"Walk 5 steps in the northeast direction ($53^\\circ$ from east).\"\n\nBoth get you to the same spot: $(3, 4)$ in Cartesian, or $5$ at angle $53°$ in polar.\n\nPolar is better when you're spinning or turning, because it tells you the direction directly.\n\n*Where the analogy breaks:* on a map, angles are physical directions. For complex numbers, angles are phases, which determine how amplitudes interfere. The geometry is the same, but the meaning changes.",
+  "standard": "You can write complex numbers two ways:\n- **Cartesian form:** $z = a + bi$ (coordinates)\n- **Polar form:** $z = r(\\cos\\theta + i\\sin\\theta) = re^{i\\theta}$ (magnitude + angle)\n\nBoth describe the same point on the complex plane. Cartesian is good for adding. **Polar is good for multiplying and rotating.**\n\n<figure class=\"qfs-figure\" data-fig=\"p01-l06\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 280\" role=\"img\" aria-label=\"The point 3 plus 4i in polar form: distance r equals 5 from the origin, at angle theta of about 53 degrees from the real axis.\" font-family=\"Archivo, 'Archivo', system-ui, sans-serif\"><rect width=\"480\" height=\"280\" fill=\"#000\"/><path d=\"M50.0 240.0 L286.0 240.0\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><path d=\"M286.0 240.0 L278.8 236.5\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><path d=\"M286.0 240.0 L278.8 243.5\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><path d=\"M70.0 260.0 L70.0 24.0\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><path d=\"M70.0 24.0 L66.5 31.2\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><path d=\"M70.0 24.0 L73.5 31.2\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><path d=\"M178.0 240.0 L178.0 96.0\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1.2\" stroke-linecap=\"round\" stroke-dasharray=\"3 4\"/><path d=\"M70.0 96.0 L178.0 96.0\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1.2\" stroke-linecap=\"round\" stroke-dasharray=\"3 4\"/><text x=\"124.0\" y=\"262\" fill=\"#9a9a9a\" font-size=\"14\" font-weight=\"400\" text-anchor=\"middle\">a = 3</text><text x=\"62\" y=\"168\" fill=\"#9a9a9a\" font-size=\"14\" font-weight=\"400\" text-anchor=\"end\">b = 4</text><path d=\"M70.0 240.0 L178.0 96.0\" fill=\"none\" stroke=\"#EEFF41\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><path d=\"M178.0 96.0 L169.1 100.6\" fill=\"none\" stroke=\"#EEFF41\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><path d=\"M178.0 96.0 L176.1 105.8\" fill=\"none\" stroke=\"#EEFF41\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><path d=\"M120 240 A50 50 0 0 0 100.0 200.0\" fill=\"none\" stroke=\"#EEFF41\" stroke-width=\"2\"/><text x=\"132\" y=\"224\" fill=\"#EEFF41\" font-size=\"14\" font-weight=\"400\" text-anchor=\"start\">θ ≈ 53°</text><text x=\"113.19999999999999\" y=\"146.39999999999998\" fill=\"#EEFF41\" font-size=\"16\" font-weight=\"700\" text-anchor=\"end\">r = 5</text><text x=\"360\" y=\"100\" fill=\"#FFFFFF\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\">Cartesian: 3 + 4i</text><text x=\"360\" y=\"136\" fill=\"#EEFF41\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\">Polar: 5 e^(i·53°)</text><text x=\"360\" y=\"172\" fill=\"#9a9a9a\" font-size=\"13\" font-weight=\"400\" text-anchor=\"middle\">same point, two descriptions</text></svg><figcaption>One point, two addresses: (a, b) or (r, θ).</figcaption></figure>\n\n### Converting Cartesian → Polar\n\nGiven $z = a + bi$:\n\n1. **Magnitude:** $r = |z| = \\sqrt{a^2 + b^2}$\n2. **Angle (argument):** $\\theta = \\arg(z) = \\arctan(b/a)$ (with quadrant correction)\n\n**Example:** $z = 1 + i$\n\n- $r = \\sqrt{1^2 + 1^2} = \\sqrt{2}$\n- $\\theta = \\arctan(1/1) = \\pi/4$ ($45^\\circ$)\n- Polar: $z = \\sqrt{2} e^{i\\pi/4}$\n\n### Converting Polar → Cartesian\n\nGiven $z = re^{i\\theta}$:\n\n$$z = r\\cos\\theta + ir\\sin\\theta$$\n\n**Example:** $z = 2e^{i\\pi/6}$\n\n- $a = 2\\cos(\\pi/6) = 2 \\cdot \\sqrt{3}/2 = \\sqrt{3}$\n- $b = 2\\sin(\\pi/6) = 2 \\cdot 1/2 = 1$\n- Cartesian: $z = \\sqrt{3} + i$\n\n### Why polar form matters\n\n**Multiplying in polar form is easy:** just multiply magnitudes and add angles.\n\n$$(r_1 e^{i\\theta_1})(r_2 e^{i\\theta_2}) = r_1 r_2 e^{i(\\theta_1 + \\theta_2)}$$\n\nThis is why quantum gates (which are rotations) are easier to describe in polar form. The Z gate, for example, multiplies $|1\\rangle$ by $e^{i\\phi}$. That's a phase rotation, clearest in polar form.",
   "deeper": "Polar form $z = re^{i\\theta}$ uses Euler's formula (Lesson 1.6): $e^{i\\theta} = \\cos\\theta + i\\sin\\theta$. For $z = a + bi$, we have:\n\n$$r = \\sqrt{a^2 + b^2}, \\quad \\theta = \\begin{cases} \\arctan(b/a) & \\text{if } a > 0 \\\\ \\arctan(b/a) + \\pi & \\text{if } a < 0, b \\geq 0 \\\\ \\arctan(b/a) - \\pi & \\text{if } a < 0, b < 0 \\\\ \\pi/2 & \\text{if } a = 0, b > 0 \\\\ -\\pi/2 & \\text{if } a = 0, b < 0 \\end{cases}$$\n\n(The quadrant correction ensures $\\theta \\in (-\\pi, \\pi]$.) Most programming languages have `atan2(b, a)` which does this automatically.\n\nMultiplication in polar form: $(r_1 e^{i\\theta_1})(r_2 e^{i\\theta_2}) = r_1 r_2 e^{i(\\theta_1 + \\theta_2)}$ follows from $e^{i\\theta_1} e^{i\\theta_2} = e^{i(\\theta_1 + \\theta_2)}$ (exponential law). Proof via angle-addition formulas is in Lesson 1.3.\n\nFor quantum gates, single-qubit unitaries $U \\in U(2)$ can be written as:\n\n$$U = e^{i\\alpha} \\begin{pmatrix} \\cos(\\theta/2) & -e^{i\\lambda}\\sin(\\theta/2) \\\\ e^{i\\phi}\\sin(\\theta/2) & e^{i(\\lambda+\\phi)}\\cos(\\theta/2) \\end{pmatrix}$$\n\n(the $ZYZ$ decomposition, up to global phase $e^{i\\alpha}$). The angles $\\theta, \\phi, \\lambda$ parametrize rotations on the Bloch sphere. Polar form makes this parametrization natural.\n\nFor more, see Churchill & Brown's *Complex Variables and Applications* (polar form and exponential form), and Nielsen & Chuang §4.2 (single-qubit gates as rotations).\n\n### Try it\n1. Convert $z = -1 + i$ to polar form. (Answer: $r = \\sqrt{2}$, $\\theta = 3\\pi/4$.)\n2. Convert $z = 3e^{i\\pi/3}$ to Cartesian form. (Answer: $z = 3/2 + i\\cdot 3\\sqrt{3}/2$.)",
   "quiz": [
     {
-      "question": "What is the polar form of z = 1 + i?",
+      "question": "What is the polar form of $z = 1 + i$?",
       "options": [
-        "√2 e^(iπ/4)",
-        "2 e^(iπ/4)",
-        "e^(iπ/2)"
+        "$\\sqrt{2} e^{i\\pi/4}$",
+        "$2 e^{i\\pi/4}$",
+        "$e^{i\\pi/2}$"
       ],
       "correct": 0,
-      "explanation": "r = √(1²+1²) = √2, θ = arctan(1/1) = π/4. So z = √2 e^(iπ/4)."
+      "explanation": "$r = \\sqrt{1^2+1^2} = \\sqrt{2}$, $\\theta = \\arctan(1/1) = \\pi/4$. So $z = \\sqrt{2} e^{i\\pi/4}$."
     },
     {
-      "question": "If z = 2e^(iπ/6), what are Re(z) and Im(z)?",
+      "question": "If $z = 2e^{i\\pi/6}$, what are $\\mathrm{Re}(z)$ and $\\mathrm{Im}(z)$?",
       "options": [
-        "Re = 2, Im = π/6",
-        "Re = √3, Im = 1",
-        "Re = 1, Im = √3"
+        "$\\mathrm{Re} = 2, \\mathrm{Im} = \\pi/6$",
+        "$\\mathrm{Re} = \\sqrt{3}, \\mathrm{Im} = 1$",
+        "$\\mathrm{Re} = 1, \\mathrm{Im} = \\sqrt{3}$"
       ],
       "correct": 1,
-      "explanation": "z = 2(cos(π/6) + i·sin(π/6)) = 2(√3/2 + i·1/2) = √3 + i. So Re = √3, Im = 1."
+      "explanation": "$z = 2(\\cos(\\pi/6) + i \\cdot \\sin(\\pi/6)) = 2(\\frac{\\sqrt{3}}{2} + i \\cdot \\frac{1}{2}) = \\sqrt{3} + i$. So $\\mathrm{Re} = \\sqrt{3}$, $\\mathrm{Im} = 1$."
     },
     {
-      "question": "What is (3e^(iπ/4)) · (2e^(iπ/4)) in polar form?",
+      "question": "What is $(3e^{i\\pi/4}) \\cdot (2e^{i\\pi/4})$ in polar form?",
       "options": [
-        "6e^(iπ/4)",
-        "6e^(iπ/2)",
-        "5e^(iπ/4)"
+        "$6e^{i\\pi/4}$",
+        "$6e^{i\\pi/2}$",
+        "$5e^{i\\pi/4}$"
       ],
       "correct": 1,
-      "explanation": "Multiply magnitudes: 3·2 = 6. Add angles: π/4 + π/4 = π/2. Result: 6e^(iπ/2) = 6i."
+      "explanation": "Multiply magnitudes: $3 \\cdot 2 = 6$. Add angles: $\\pi/4 + \\pi/4 = \\pi/2$. Result: $6e^{i\\pi/2} = 6i$."
     },
     {
       "question": "Why is polar form useful for quantum gates?",
@@ -42,17 +42,17 @@
         "It's required by law"
       ],
       "correct": 1,
-      "explanation": "Gates rotate qubits on the Bloch sphere. Polar form makes rotations clear: multiply by e^(iθ) to rotate by angle θ."
+      "explanation": "Gates rotate qubits on the Bloch sphere. Polar form makes rotations clear: multiply by $e^{i\\theta}$ to rotate by angle $\\theta$."
     },
     {
-      "question": "What is |re^(iθ)|?",
+      "question": "What is $|re^{i\\theta}|$?",
       "options": [
-        "r",
-        "θ",
-        "1"
+        "$r$",
+        "$\\theta$",
+        "$1$"
       ],
       "correct": 0,
-      "explanation": "|re^(iθ)| = r. The magnitude is r, and e^(iθ) is a pure rotation (magnitude 1)."
+      "explanation": "$|re^{i\\theta}| = r$. The magnitude is $r$, and $e^{i\\theta}$ is a pure rotation (magnitude 1)."
     }
   ],
   "prev": "p01-l05",

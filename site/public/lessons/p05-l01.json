@@ -12,36 +12,36 @@
         "8"
       ],
       "correct": 1,
-      "explanation": "2 qubits → 2² = 4 basis states, so 4 amplitudes."
+      "explanation": "2 qubits → $2^2 = 4$ basis states, so 4 amplitudes."
     },
     {
       "question": "What are the computational basis states for 2 qubits?",
       "options": [
-        "|0⟩, |1⟩",
-        "|00⟩, |01⟩, |10⟩, |11⟩",
-        "|+⟩, |−⟩"
+        "$|0\\rangle, |1\\rangle$",
+        "$|00\\rangle, |01\\rangle, |10\\rangle, |11\\rangle$",
+        "$|+\\rangle, |-\\rangle$"
       ],
       "correct": 1,
-      "explanation": "2 qubits have 4 computational basis states: |00⟩, |01⟩, |10⟩, |11⟩."
+      "explanation": "2 qubits have 4 computational basis states: $|00\\rangle, |01\\rangle, |10\\rangle, |11\\rangle$."
     },
     {
-      "question": "True or false: (1/√2)(|00⟩ + |11⟩) is a product state.",
+      "question": "True or false: $\\frac{1}{\\sqrt{2}}(|00\\rangle + |11\\rangle)$ is a product state.",
       "options": [
         "True",
         "False"
       ],
       "correct": 1,
-      "explanation": "False. This state is entangled - it cannot be factored as (qubit A) ⊗ (qubit B)."
+      "explanation": "False. This state is entangled - it cannot be factored as (qubit A) $\\otimes$ (qubit B)."
     },
     {
-      "question": "If a 2-qubit state has amplitude α for |00⟩, what's the probability of measuring |00⟩?",
+      "question": "If a 2-qubit state has amplitude $\\alpha$ for $|00\\rangle$, what's the probability of measuring $|00\\rangle$?",
       "options": [
-        "α",
-        "|α|",
-        "|α|²"
+        "$\\alpha$",
+        "$|\\alpha|$",
+        "$|\\alpha|^2$"
       ],
       "correct": 2,
-      "explanation": "Born rule: probability = |amplitude|²."
+      "explanation": "Born rule: $\\text{probability} = |\\text{amplitude}|^2$."
     },
     {
       "question": "How many amplitudes does a 3-qubit state have?",
@@ -51,7 +51,7 @@
         "8"
       ],
       "correct": 2,
-      "explanation": "3 qubits → 2³ = 8 basis states, so 8 amplitudes."
+      "explanation": "3 qubits → $2^3 = 8$ basis states, so 8 amplitudes."
     }
   ],
   "prev": "p04-l12",

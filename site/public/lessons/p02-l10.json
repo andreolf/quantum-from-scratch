@@ -5,14 +5,14 @@
   "deeper": "$H$ is Hermitian if $H^\\dagger = H$, i.e., $H_{ij} = \\overline{H_{ji}}$ for all $i, j$. The spectral theorem says every Hermitian matrix is diagonalizable with real eigenvalues and orthogonal eigenvectors:\n\n$$H = \\sum_i \\lambda_i |i\\rangle\\langle i|$$\n\nwhere $\\{|i\\rangle\\}$ is an orthonormal eigenbasis and $\\lambda_i \\in \\mathbb{R}$.\n\nIn quantum mechanics, observables $A$ satisfy $\\langle \\psi | A | \\psi \\rangle \\in \\mathbb{R}$ (expectation values are real), which requires $A = A^\\dagger$. The measurement postulate says measuring $A$ yields eigenvalue $\\lambda_i$ with probability $|\\langle i | \\psi \\rangle|^2$, and the state collapses to $|i\\rangle$.\n\nFor time evolution, the Hamiltonian $H$ is Hermitian, and $U(t) = e^{-iHt}$ is unitary (since $e^{-iHt}$ has eigenvalues $e^{-i\\lambda_i t}$ with $|\\exp(i\\theta)| = 1$).\n\nFor more, see Nielsen & Chuang §2.1.9 (Hermitian and unitary operators), and Sakurai's *Modern Quantum Mechanics* §1.4 (observables).\n\n### Try it\n1. Verify that $Y = \\begin{pmatrix} 0 & -i \\\\ i & 0 \\end{pmatrix}$ is Hermitian.\n2. Find the eigenvalues of $Z = \\begin{pmatrix} 1 & 0 \\\\ 0 & -1 \\end{pmatrix}$. Check they're real.",
   "quiz": [
     {
-      "question": "When is a matrix H Hermitian?",
+      "question": "When is a matrix $H$ Hermitian?",
       "options": [
-        "When H² = I",
-        "When H† = H",
-        "When H is diagonal"
+        "When $H^2 = I$",
+        "When $H^\\dagger = H$",
+        "When $H$ is diagonal"
       ],
       "correct": 1,
-      "explanation": "Hermitian means H† = H. The matrix equals its conjugate transpose."
+      "explanation": "Hermitian means $H^\\dagger = H$. The matrix equals its conjugate transpose."
     },
     {
       "question": "What can you say about eigenvalues of a Hermitian matrix?",
@@ -35,14 +35,14 @@
       "explanation": "Observables are Hermitian operators. Their eigenvalues are the possible measurement outcomes."
     },
     {
-      "question": "Is the Pauli Z matrix Hermitian?",
+      "question": "Is the Pauli $Z$ matrix Hermitian?",
       "options": [
         "Yes",
         "No",
         "Only if normalized"
       ],
       "correct": 0,
-      "explanation": "Yes. Z = [[1,0],[0,−1]] is diagonal and real, so Z† = Z. It's Hermitian."
+      "explanation": "Yes. $Z = \\begin{pmatrix} 1 & 0 \\\\ 0 & -1 \\end{pmatrix}$ is diagonal and real, so $Z^\\dagger = Z$. It's Hermitian."
     },
     {
       "question": "True or false: all unitary matrices are Hermitian.",
@@ -51,7 +51,7 @@
         "False"
       ],
       "correct": 1,
-      "explanation": "False. Unitary means U†U = I. Hermitian means H† = H. Different properties. (Some matrices, like I and Pauli matrices, are both.)"
+      "explanation": "False. Unitary means $U^\\dagger U = I$. Hermitian means $H^\\dagger = H$. Different properties. (Some matrices, like $I$ and Pauli matrices, are both.)"
     }
   ],
   "prev": "p02-l09",

@@ -12,27 +12,27 @@
         "Better documentation"
       ],
       "correct": 0,
-      "explanation": "PennyLane's killer feature: automatic differentiation. It computes ∂⟨H⟩/∂θ using the parameter-shift rule. Essential for QML and variational algorithms."
+      "explanation": "PennyLane's killer feature: automatic differentiation. It computes $\\partial\\langle H\\rangle/\\partial\\theta$ using the parameter-shift rule. Essential for QML and variational algorithms."
     },
     {
       "question": "What is the parameter-shift rule?",
       "options": [
-        "∂⟨H⟩/∂θ = (⟨H⟩_θ+π/2 - ⟨H⟩_θ-π/2) / 2 (exact gradient, no finite differences)",
+        "$\\partial\\langle H\\rangle/\\partial\\theta = (\\langle H\\rangle_{\\theta+\\pi/2} - \\langle H\\rangle_{\\theta-\\pi/2}) / 2$ (exact gradient, no finite differences)",
         "A type of gate",
         "A measurement technique"
       ],
       "correct": 0,
-      "explanation": "Parameter-shift rule: run circuit at θ ± π/2, take the difference. Exact gradient (no ε), immune to shot noise. Cost: 2p circuits for p parameters."
+      "explanation": "Parameter-shift rule: run circuit at $\\theta \\pm \\pi/2$, take the difference. Exact gradient (no $\\varepsilon$), immune to shot noise. Cost: $2p$ circuits for $p$ parameters."
     },
     {
       "question": "What is a barren plateau in QML?",
       "options": [
-        "For deep random circuits, the gradient becomes exponentially small (O(2^-n)), so training gets stuck",
+        "For deep random circuits, the gradient becomes exponentially small ($O(2^{-n})$), so training gets stuck",
         "A type of qubit",
         "A measurement error"
       ],
       "correct": 0,
-      "explanation": "Barren plateau: for depth > 50, gradient ~ O(2^-n). Training doesn't converge. Solution: use shallow circuits or problem-inspired ansätze."
+      "explanation": "Barren plateau: for depth > 50, gradient ~ $O(2^{-n})$. Training doesn't converge. Solution: use shallow circuits or problem-inspired ansätze."
     },
     {
       "question": "Can PennyLane run on real IBM hardware?",

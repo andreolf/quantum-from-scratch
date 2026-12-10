@@ -5,44 +5,44 @@
   "deeper": "Eigenvalue equation: $A|v\\rangle = \\lambda|v\\rangle$ with $|v\\rangle \\neq 0$. Rewrite as $(A - \\lambda I)|v\\rangle = 0$, which has nontrivial solutions iff $\\det(A - \\lambda I) = 0$ (characteristic polynomial).\n\nFor $n \\times n$ matrices over $\\mathbb{C}$, there are $n$ eigenvalues (counted with multiplicity) by the Fundamental Theorem of Algebra. If $A$ is Hermitian, eigenvalues are real and eigenvectors are orthogonal.\n\nSpectral decomposition for Hermitian $H$:\n\n$$H = \\sum_i \\lambda_i |i\\rangle\\langle i|$$\n\nwhere $|i\\rangle$ are orthonormal eigenvectors. Measuring $H$ gives $\\lambda_i$ with probability $|\\langle i | \\psi \\rangle|^2$.\n\nFor quantum gates, eigenvalues have $|\\lambda| = 1$ (unitary preserves norm). For example, $H$ has eigenvalues $\\pm 1$, so it's unitary and Hermitian (involutory: $H^2 = I$).\n\nFor more, see Axler §5 (eigenvalues and eigenvectors), and Nielsen & Chuang §2.1.9 (measurement and eigenvalues).\n\n### Try it\n1. Find eigenvalues and eigenvectors of $X = \\begin{pmatrix} 0 & 1 \\\\ 1 & 0 \\end{pmatrix}$.\n2. Verify that $H|+\\rangle = |+\\rangle$ and $H|-\\rangle = -|-\\rangle$, where $|+\\rangle = (1,1)^T/\\sqrt{2}$ and $|-\\rangle = (1,-1)^T/\\sqrt{2}$.",
   "quiz": [
     {
-      "question": "What does A|v⟩ = λ|v⟩ mean?",
+      "question": "What does $A|v\\rangle = \\lambda|v\\rangle$ mean?",
       "options": [
-        "|v⟩ is an eigenvector with eigenvalue λ",
-        "A and v are equal",
-        "λ is a vector"
+        "$|v\\rangle$ is an eigenvector with eigenvalue $\\lambda$",
+        "$A$ and $v$ are equal",
+        "$\\lambda$ is a vector"
       ],
       "correct": 0,
-      "explanation": "|v⟩ is an eigenvector: A scales it by λ without rotating it."
+      "explanation": "$|v\\rangle$ is an eigenvector: $A$ scales it by $\\lambda$ without rotating it."
     },
     {
-      "question": "What are the eigenvalues of Z = [[1,0],[0,−1]]?",
+      "question": "What are the eigenvalues of $Z = \\begin{pmatrix} 1 & 0 \\\\ 0 & -1 \\end{pmatrix}$?",
       "options": [
-        "1 and 0",
-        "1 and −1",
-        "0 and −1"
+        "$1$ and $0$",
+        "$1$ and $-1$",
+        "$0$ and $-1$"
       ],
       "correct": 1,
-      "explanation": "Z|0⟩ = |0⟩ (λ=1), Z|1⟩ = −|1⟩ (λ=−1). Eigenvalues: +1, −1."
+      "explanation": "$Z|0\\rangle = |0\\rangle$ ($\\lambda=1$), $Z|1\\rangle = -|1\\rangle$ ($\\lambda=-1$). Eigenvalues: $+1, -1$."
     },
     {
-      "question": "When you measure observable A on state |ψ⟩, what do you get?",
+      "question": "When you measure observable $A$ on state $|\\psi\\rangle$, what do you get?",
       "options": [
-        "An eigenvalue of A",
+        "An eigenvalue of $A$",
         "A new matrix",
-        "The norm of |ψ⟩"
+        "The norm of $|\\psi\\rangle$"
       ],
       "correct": 0,
-      "explanation": "Measurement projects |ψ⟩ onto an eigenvector and returns the corresponding eigenvalue."
+      "explanation": "Measurement projects $|\\psi\\rangle$ onto an eigenvector and returns the corresponding eigenvalue."
     },
     {
       "question": "For unitary matrices, what can you say about eigenvalues?",
       "options": [
         "They're real",
-        "They have magnitude 1 (|λ| = 1)",
+        "They have magnitude 1 ($|\\lambda| = 1$)",
         "They're always zero"
       ],
       "correct": 1,
-      "explanation": "Unitary matrices preserve norm, so eigenvalues satisfy |λ| = 1. They lie on the unit circle in ℂ."
+      "explanation": "Unitary matrices preserve norm, so eigenvalues satisfy $|\\lambda| = 1$. They lie on the unit circle in $\\mathbb{C}$."
     },
     {
       "question": "True or false: eigenvectors of a Hermitian matrix are orthogonal.",

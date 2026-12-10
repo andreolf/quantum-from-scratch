@@ -5,53 +5,53 @@
   "deeper": "These exercises test:\n- Unitarity (1)\n- Pauli gates (2, 3)\n- Phase gates (4)\n- Rotation gates (5, 10)\n- Bloch sphere (6, 7)\n- Composing gates (8)\n- Gate identities (9)\n\n**Verification for problem 9:**\n\n$$HZH = \\frac{1}{2}\\begin{pmatrix} 1 & 1 \\\\ 1 & -1 \\end{pmatrix} \\begin{pmatrix} 1 & 0 \\\\ 0 & -1 \\end{pmatrix} \\begin{pmatrix} 1 & 1 \\\\ 1 & -1 \\end{pmatrix}$$\n\nFirst: $ZH = \\begin{pmatrix} 1 & 0 \\\\ 0 & -1 \\end{pmatrix} \\frac{1}{\\sqrt{2}}\\begin{pmatrix} 1 & 1 \\\\ 1 & -1 \\end{pmatrix} = \\frac{1}{\\sqrt{2}}\\begin{pmatrix} 1 & 1 \\\\ -1 & 1 \\end{pmatrix}$\n\nThen: $H(ZH) = \\frac{1}{\\sqrt{2}}\\begin{pmatrix} 1 & 1 \\\\ 1 & -1 \\end{pmatrix} \\frac{1}{\\sqrt{2}}\\begin{pmatrix} 1 & 1 \\\\ -1 & 1 \\end{pmatrix} = \\frac{1}{2}\\begin{pmatrix} 0 & 2 \\\\ 2 & 0 \\end{pmatrix} = \\begin{pmatrix} 0 & 1 \\\\ 1 & 0 \\end{pmatrix} = X$\n\n✓\n\n### Answers (try first!)\n\n1. $H^\\dagger H = H \\cdot H = H^2 = I$ ✓ (since $H$ is Hermitian and self-inverse)\n2. $X|1\\rangle = \\begin{pmatrix} 0 & 1 \\\\ 1 & 0 \\end{pmatrix} \\begin{pmatrix} 0 \\\\ 1 \\end{pmatrix} = \\begin{pmatrix} 1 \\\\ 0 \\end{pmatrix} = |0\\rangle$ ✓\n3. $Z|+\\rangle = Z \\cdot \\frac{1}{\\sqrt{2}}(|0\\rangle+|1\\rangle) = \\frac{1}{\\sqrt{2}}(|0\\rangle-|1\\rangle) = |-\\rangle$ ✓\n4. $S^2 = \\begin{pmatrix} 1 & 0 \\\\ 0 & i \\end{pmatrix} \\begin{pmatrix} 1 & 0 \\\\ 0 & i \\end{pmatrix} = \\begin{pmatrix} 1 & 0 \\\\ 0 & i^2 \\end{pmatrix} = \\begin{pmatrix} 1 & 0 \\\\ 0 & -1 \\end{pmatrix} = Z$ ✓\n5. $R_y(\\pi/2)|0\\rangle = \\cos(\\pi/4)|0\\rangle + \\sin(\\pi/4)|1\\rangle = \\frac{1}{\\sqrt{2}}(|0\\rangle+|1\\rangle) = |+\\rangle$ ✓\n6. Bloch vector for $|+\\rangle$: $(1,0,0)$ (equator, positive $x$-axis)\n7. $X$ is a $\\pi$ rotation around the $x$-axis (flips north↔south pole)\n8. $H|0\\rangle = |+\\rangle$, then $Z|+\\rangle = |-\\rangle$. So $ZH|0\\rangle = |-\\rangle$ ✓\n9. $HZH = X$ ✓ (see detailed verification above)\n10. $Z = R_z(\\pi)$ up to global phase $e^{-i\\pi/2} = -i$\n\n### Free resources\n\n[PennyLane Codebook: Single-Qubit Gates](https://pennylane.ai/codebook) <small>↗</small>, and [Quirk](https://algassert.com/quirk) <small>↗</small> for interactive gate visualization.",
   "quiz": [
     {
-      "question": "What is X|1⟩?",
+      "question": "What is $X|1\\rangle$?",
       "options": [
-        "|0⟩",
-        "|1⟩",
-        "|+⟩"
+        "$|0\\rangle$",
+        "$|1\\rangle$",
+        "$|+\\rangle$"
       ],
       "correct": 0,
-      "explanation": "X|1⟩ = |0⟩. X flips |0⟩↔|1⟩."
+      "explanation": "$X|1\\rangle = |0\\rangle$. $X$ flips $|0\\rangle \\leftrightarrow |1\\rangle$."
     },
     {
-      "question": "What is S²?",
+      "question": "What is $S^2$?",
       "options": [
-        "S",
-        "Z",
-        "T"
+        "$S$",
+        "$Z$",
+        "$T$"
       ],
       "correct": 1,
-      "explanation": "S² = Z. Two S gates (quarter-twists) equal one Z (half-twist)."
+      "explanation": "$S^2 = Z$. Two $S$ gates (quarter-twists) equal one $Z$ (half-twist)."
     },
     {
-      "question": "What is HZH?",
+      "question": "What is $HZH$?",
       "options": [
-        "H",
-        "X",
-        "Z"
+        "$H$",
+        "$X$",
+        "$Z$"
       ],
       "correct": 1,
-      "explanation": "HZH = X. H conjugates Z into X."
+      "explanation": "$HZH = X$. $H$ conjugates $Z$ into $X$."
     },
     {
-      "question": "What is the Bloch vector for |+⟩?",
+      "question": "What is the Bloch vector for $|+\\rangle$?",
       "options": [
-        "(1,0,0) - x-axis",
-        "(0,0,1) - north pole",
-        "(0,1,0) - y-axis"
+        "$(1,0,0)$ - $x$-axis",
+        "$(0,0,1)$ - north pole",
+        "$(0,1,0)$ - $y$-axis"
       ],
       "correct": 0,
-      "explanation": "|+⟩ is on the equator at the positive x-axis: (1,0,0)."
+      "explanation": "$|+\\rangle$ is on the equator at the positive $x$-axis: $(1,0,0)$."
     },
     {
-      "question": "True or false: any single-qubit gate can be built from Rz(α)Ry(β)Rz(γ).",
+      "question": "True or false: any single-qubit gate can be built from $R_z(\\alpha)R_y(\\beta)R_z(\\gamma)$.",
       "options": [
         "True",
         "False"
       ],
       "correct": 0,
-      "explanation": "True. Euler angles: any U ∈ SU(2) can be decomposed as ZYZ rotations."
+      "explanation": "True. Euler angles: any $U \\in SU(2)$ can be decomposed as ZYZ rotations."
     }
   ],
   "prev": "p04-l11",

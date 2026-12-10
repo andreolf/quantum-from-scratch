@@ -27,22 +27,22 @@
     {
       "question": "What gate does Alice apply to send the bits 01?",
       "options": [
-        "I (do nothing)",
-        "X",
-        "Z"
+        "$I$ (do nothing)",
+        "$X$",
+        "$Z$"
       ],
       "correct": 1,
-      "explanation": "Alice applies X to her qubit to encode 01, transforming |Φ⁺⟩ into |Ψ⁺⟩."
+      "explanation": "Alice applies $X$ to her qubit to encode 01, transforming $|\\Phi^+\\rangle$ into $|\\Psi^+\\rangle$."
     },
     {
       "question": "What measurement does Bob perform?",
       "options": [
-        "Measure both qubits in the Z basis",
-        "Bell measurement (CNOT, H, then Z measurement)",
+        "Measure both qubits in the $Z$ basis",
+        "Bell measurement (CNOT, $H$, then $Z$ measurement)",
         "No measurement needed"
       ],
       "correct": 1,
-      "explanation": "Bob performs a Bell measurement: CNOT, then H on Alice's qubit, then measures both in the Z basis."
+      "explanation": "Bob performs a Bell measurement: CNOT, then $H$ on Alice's qubit, then measures both in the $Z$ basis."
     },
     {
       "question": "True or false: superdense coding requires pre-shared entanglement.",
