@@ -8,6 +8,7 @@
 import posthog from 'posthog-js';
 import { POSTHOG_KEY, POSTHOG_HOST, POSTHOG_UI } from './posthog-config.js';
 import { addSink, currentPath } from './events.js';
+import { store } from './store.js';
 
 export function initPostHog() {
   let last = null;      // the page being read now
@@ -58,7 +59,12 @@ export function initPostHog() {
     if (path === last) return;
     previous = last;
     last = path;
-    posthog.capture('$pageview');
+    // Reading mode on every page view, plus the lesson and phase on lesson
+    // pages, so charts can compare Beginner with Advanced and phase with phase.
+    const lesson = (/^\/learn\/(p\d\d-l\d\d)$/.exec(path) || [])[1];
+    const props = { mode: store.getMode() };
+    if (lesson) { props.lesson = lesson; props.phase = lesson.slice(0, 3); }
+    posthog.capture('$pageview', props);
   };
   pageview();
   window.addEventListener('hashchange', pageview);
