@@ -3980,7 +3980,7 @@ input[type="range"].mz-slider:focus-visible {
 /* Hand-drawn diagrams (SVG files in public/diagrams). On a phone the picture
    keeps a readable size and scrolls sideways; a tap opens it full size. */
 figure.qfs-diagram { margin: 1.75rem 0; }
-figure.qfs-diagram a { display: block; max-width: 720px; margin: 0 auto; overflow-x: auto; border: 1px solid var(--gray-2); border-radius: 8px; background: #000; -webkit-overflow-scrolling: touch; }
+figure.qfs-diagram > a { display: block; max-width: 720px; margin: 0 auto; overflow-x: auto; border: 1px solid var(--gray-2); border-radius: 8px; background: #000; -webkit-overflow-scrolling: touch; }
 figure.qfs-diagram img { display: block; width: 100%; height: auto; }
 figure.qfs-diagram figcaption { font-size: 0.9rem; opacity: 0.8; text-align: center; margin-top: 0.5rem; }
 @media (max-width: 600px) {
@@ -3993,7 +3993,7 @@ figure.qfs-diagram figcaption { font-size: 0.9rem; opacity: 0.8; text-align: cen
 .diagram-group { margin-top: 2.5rem; }
 .diagram-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 440px), 1fr)); gap: 1.5rem; }
 .diagram-grid figure.qfs-diagram { margin: 0; }
-.diagram-lessons { display: block; margin-top: 0.35rem; }
+.diagram-lessons { display: block; margin-top: 0.5rem; }
 .diagram-lessons a { margin: 0 0.4rem; }
 @media (max-width: 600px) {
   .diagram-grid figure.qfs-diagram img { width: 100%; }
@@ -4007,10 +4007,13 @@ figure.qfs-diagram figcaption { font-size: 0.9rem; opacity: 0.8; text-align: cen
 .test-out-entry { margin: 0.75rem 0 0; }
 .lesson-head .test-out-btn { font-size: 0.85rem; padding: 0.4rem 0.8rem; border: 1px dashed var(--gray-4); }
 .test-out-link { display: inline-block; margin-top: 0.5rem; font-size: 0.9rem; color: var(--white); opacity: 0.85; }
+/* A button with the test-out link beside it, or below it on a narrow screen. */
+.phase-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.85rem 1.25rem; margin-top: 0.75rem; }
+.phase-actions .test-out-link { margin-top: 0; }
 .test-out-page { max-width: 760px; padding-top: 2rem; padding-bottom: 3rem; }
 .test-out-intro { line-height: 1.55; opacity: 0.9; }
 .test-out-gate { margin: 1.5rem 0; padding: 1.1rem 1.25rem; border: 1px dashed var(--gray-4); border-radius: 10px; background: var(--gray-1); }
-.test-out-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.25rem; }
+.test-out-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.25rem; }
 .beginner-quiz-gate { margin: 2rem 0 0.75rem; border: 1px dashed var(--gray-4); border-radius: 10px; background: var(--gray-1); }
 .beginner-quiz-gate > summary { cursor: pointer; padding: 1rem 1.1rem; display: flex; flex-direction: column; gap: 0.3rem; }
 .beginner-quiz-gate .gate-title { font-weight: 800; color: var(--highlight); }
@@ -4592,3 +4595,28 @@ main .cast-teaser a.cast-teaser-link:not(.btn):not(.lesson-next-link):not(.phase
   border: 2px solid #000;
   max-width: calc(100vw - 32px);
 }
+.grade-kicker { margin: 0 0 0.6rem; font-size: 0.85rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--yellow, #EEFF41); }
+/* The test-out button in a lesson header must not sit on the yellow rule below it. */
+.lesson-head .test-out-entry { margin: 0 0 1.25rem; }
+@media (min-width: 1200px) { .lesson-head .test-out-entry { align-self: start; margin-top: 0.35rem; } }
+
+/* Lab L09, factoring 15: this lab had no styles of its own. */
+.lab-shor15 { display: grid; gap: 1.5rem; }
+.lab-shor15 .lab-section { padding: 1.25rem; background: var(--gray-1); border: 1px solid var(--gray-2); border-radius: 10px; }
+.lab-shor15 .lab-section + .lab-section { margin-top: 1rem; }
+.lab-shor15 .lab-section h3, .lab-shor15 .lab-explanation h3 { margin: 0 0 0.9rem; font-size: 1.15rem; }
+.lab-shor15 .lab-buttons { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.lab-shor15 .lab-btn { min-width: 76px; min-height: 44px; padding: 0.6rem 1rem; background: var(--gray-2); border: 2px solid var(--gray-3); border-radius: 0.5rem; color: var(--white); font: 600 1rem Archivo, sans-serif; font-variant-numeric: tabular-nums; cursor: pointer; }
+.lab-shor15 .lab-btn:hover { background: var(--gray-3); }
+.lab-shor15 .lab-btn.active { background: var(--highlight); border-color: var(--highlight); color: #000; }
+.lab-shor15 .lab-info:not(:empty), .lab-shor15 .lab-result:not(:empty), .lab-shor15 .lab-calc:not(:empty) { margin-top: 1rem; line-height: 1.6; }
+.lab-shor15 .lab-success { color: var(--highlight); }
+.lab-shor15 .lab-error { color: #FF7A6B; }
+.lab-shor15 .lab-table { border-collapse: collapse; margin-top: 0.5rem; font-variant-numeric: tabular-nums; }
+.lab-shor15 .lab-table th, .lab-shor15 .lab-table td { padding: 0.45rem 1rem; border-bottom: 1px solid var(--gray-2); text-align: left; }
+.lab-shor15 .lab-explanation { padding: 1.25rem; border: 1px dashed var(--gray-4); border-radius: 10px; }
+.lab-shor15 .lab-explanation p { margin: 0 0 0.75rem; }
+.lab-shor15 .lab-explanation p:last-child { margin-bottom: 0; }
+
+/* "Present Mode" sat directly against the controls above it. */
+#chsh-present, #grover-present, #teleport-present { margin-top: 1rem; }

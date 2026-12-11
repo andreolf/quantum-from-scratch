@@ -21,7 +21,7 @@ export function renderRoadmap(container) {
       <h1>Roadmap</h1>
       <p class="lede">A suggested pace through the course, about 3–4 hours a week.</p>
       
-      <div style="margin: 2rem 0; display: flex; gap: 0.5rem; justify-content: center; flex-wrap: wrap;">
+      <div style="margin: 2rem 0; display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap;">
         <a href="#/learn/${startLesson}" class="btn btn-primary">${ctaText}</a>
         <a href="#/course" class="btn btn-quiet">View All Lessons</a>
       </div>
@@ -44,8 +44,10 @@ export function renderRoadmap(container) {
             ${skippedPhases[1] ? '<p class="skip-badge">Skipped (test-out passed)</p>' : ''}
             <p>${PHASE_LESSON_COUNTS[1]} lessons</p>
             <p class="roadmap-desc">Polar form, Euler's formula, phases and the unit circle</p>
-            <a href="#/learn/p01-l02" class="btn btn-small" style="margin-top: 0.5rem;">Start Phase 1</a>
-            <a href="#/test-out/1" class="test-out-link">Already know this? Test out</a>
+            <div class="phase-actions">
+              <a href="#/learn/p01-l02" class="btn btn-small">Start Phase 1</a>
+              <a href="#/test-out/1" class="test-out-link">Already know this? Test out</a>
+            </div>
           </div>
         </div>
         
@@ -56,8 +58,10 @@ export function renderRoadmap(container) {
             ${skippedPhases[2] ? '<p class="skip-badge">Skipped (test-out passed)</p>' : ''}
             <p>${PHASE_LESSON_COUNTS[2]} lessons</p>
             <p class="roadmap-desc">Vectors, matrices, unitaries, Hermitians, tensor products, bra-ket</p>
-            <a href="#/learn/p02-l02" class="btn btn-small" style="margin-top: 0.5rem;">Start Phase 2</a>
-            <a href="#/test-out/2" class="test-out-link">Already know this? Test out</a>
+            <div class="phase-actions">
+              <a href="#/learn/p02-l02" class="btn btn-small">Start Phase 2</a>
+              <a href="#/test-out/2" class="test-out-link">Already know this? Test out</a>
+            </div>
           </div>
         </div>
         
