@@ -3977,6 +3977,13 @@ input[type="range"].mz-slider:focus-visible {
 .lesson-body figure.qfs-figure { margin: 1.75rem 0; }
 .lesson-body figure.qfs-figure svg { display: block; width: 100%; height: auto; max-width: 640px; margin: 0 auto; background: #000; border: 1px solid var(--gray-2); border-radius: 8px; }
 .lesson-body figure.qfs-figure figcaption { font-size: 0.9rem; opacity: 0.8; text-align: center; margin-top: 0.5rem; }
+/* Hand-drawn diagrams (SVG files in public/diagrams). On a phone the picture
+   keeps a readable size and scrolls sideways; a tap opens it full size. */
+.lesson-body figure.qfs-diagram a { display: block; max-width: 720px; margin: 0 auto; overflow-x: auto; border: 1px solid var(--gray-2); border-radius: 8px; background: #000; -webkit-overflow-scrolling: touch; }
+.lesson-body figure.qfs-diagram img { display: block; width: 100%; height: auto; }
+@media (max-width: 600px) {
+  .lesson-body figure.qfs-diagram img { width: 600px; max-width: none; }
+}
 @media (max-width: 600px) {
   .lesson-body details.go-deeper > summary { padding: 0.8rem 0.85rem; }
   .go-deeper-body { padding: 0 0.85rem 0.9rem; }
