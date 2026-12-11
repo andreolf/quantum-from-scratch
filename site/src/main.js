@@ -5,6 +5,7 @@ import { renderHome, cleanupHome } from './views/home.js';
 import { renderLesson, cleanupLesson } from './views/lesson.js';
 import { renderCourse } from './views/course.js';
 import { renderRoadmap } from './views/roadmap.js';
+import { renderGlossary } from './views/glossary.js';
 import { renderProgress } from './views/progress.js';
 import { renderVerify } from './views/verify.js';
 import { renderResources } from './views/resources.js';
@@ -141,6 +142,10 @@ async function route() {
     homeView.hidden = true;
     pageView.hidden = false;
     await renderCourse(pageView);
+  } else if (path === '/glossary') {
+    homeView.hidden = true;
+    pageView.hidden = false;
+    renderGlossary(pageView);
   } else if (path === '/roadmap') {
     homeView.hidden = true;
     pageView.hidden = false;

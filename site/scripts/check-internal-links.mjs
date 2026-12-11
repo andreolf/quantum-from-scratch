@@ -58,6 +58,7 @@ function validateRoute(href, lessonIds) {
     'learn': (p) => p.length > 1 && lessonIds.has(p[1]),
     'course': true,
     'roadmap': true,
+    'glossary': true,
     'progress': true,
     'verify': true,
     'certificate': true,

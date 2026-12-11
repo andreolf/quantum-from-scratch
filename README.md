@@ -26,7 +26,9 @@ You progress at your own pace. Everything stays in your browser. No server, no s
 - **193 lessons** across 16 phases: from complex numbers to Shor's algorithm, then noise, error correction, hardware, software and cryptography
 - **Two modes** per lesson: Beginner (everyday pictures, no equations) and Advanced (friendly maths, with collapsible "Go deeper" boxes for full derivations)
 - **16 interactive labs**: Bloch sphere, circuit builder, Grover, QFT clock, teleportation, surface code, dilution fridge, ion trap, and more
-- **Quizzes and phase tests**: check your understanding as you go
+- **Seven stages**: the 16 phases are grouped into stages, each with a plain promise of what you can do at the end, plus one optional stage of electives (applications and frontiers) that does not count toward the certificate
+- **Quizzes and phase tests**: check your understanding as you go. Beginner mode has its own quiz in plain words, answerable from the Beginner text alone; Advanced mode has the full quiz. Passing either completes the lesson
+- **Hand-drawn sketches** in Beginner mode (Phase 0 so far) and a **glossary** of the core terms in plain words
 - **Certificate**: free certificate of completion when you pass all phase tests
 - **Completely free**: no paywall, no signup, no tracking, MIT license
 
@@ -449,6 +451,25 @@ Teleportation and Grover builds, a quantum-readiness note, the final test, your 
 
 </details>
 
+<details>
+<summary><b>Phase 16: Applications and frontiers</b> (9 optional lessons)</summary>
+
+Optional electives. They do not count toward the 193 lessons or the certificate: what quantum computers are for, complexity, annealing, fault tolerance beyond the surface code, networks and sensing
+
+| Lesson | Title |
+|--------|-------|
+| [p16-l01](https://quantumfromscratch.com/#/learn/p16-l01) | What quantum computers will actually be used for |
+| [p16-l02](https://quantumfromscratch.com/#/learn/p16-l02) | Simulating nature: chemistry and materials |
+| [p16-l03](https://quantumfromscratch.com/#/learn/p16-l03) | Optimisation and machine learning: the honest state |
+| [p16-l04](https://quantumfromscratch.com/#/learn/p16-l04) | Complexity: where quantum computers sit |
+| [p16-l05](https://quantumfromscratch.com/#/learn/p16-l05) | Quantum annealing and adiabatic computing |
+| [p16-l06](https://quantumfromscratch.com/#/learn/p16-l06) | Magic states and lattice surgery |
+| [p16-l07](https://quantumfromscratch.com/#/learn/p16-l07) | qLDPC codes and hardware roadmaps |
+| [p16-l08](https://quantumfromscratch.com/#/learn/p16-l08) | Quantum networks and repeaters |
+| [p16-l09](https://quantumfromscratch.com/#/learn/p16-l09) | Quantum sensing and metrology |
+
+</details>
+
 ## Run Locally
 
 ```bash
@@ -524,6 +545,9 @@ Lessons are stored as JSON files in `site/public/lessons/`. Each lesson has:
       "explanation": "Why B is correct"
     }
   ],
+  "beginnerQuiz": [
+    { "question": "Plain words, no formulas", "options": ["A", "B", "C"], "correct": 0, "explanation": "Why A is correct" }
+  ],
   "prev": "p00-l01",
   "next": "p00-l03"
 }
@@ -531,6 +555,7 @@ Lessons are stored as JSON files in `site/public/lessons/`. Each lesson has:
 
 **Supported features:**
 - **Math**: Inline `$...$` and display `$$...$$` using KaTeX
+- **Maths in quizzes**: write LaTeX between single `$...$` in `quiz` strings (a price is `\\$`); `beginnerQuiz` strings use no formulas at all. `node scripts/check-quiz-math.mjs` checks both
 - **Labs**: Add `<div id="bloch-sphere-lab"></div>` and the lab mounts automatically
 - **Markdown**: Full Marked.js support (headings, lists, code blocks, links, etc.)
 

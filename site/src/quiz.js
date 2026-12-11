@@ -276,7 +276,7 @@ export function renderQuiz(container, questions, lessonId, opts = {}) {
 
 export async function renderPhaseTest(container, phaseId, questions, title = null, description = null, passThreshold = 0.8) {
   const courseIndex = await getCourseIndex();
-  const totalPhases = courseIndex ? courseIndex.phases.length : 16;
+  const totalPhases = courseIndex ? courseIndex.phases.filter(p => !p.elective).length : 16;
   const maxPhaseId = totalPhases - 1;
   
   const testId = `phase-test-${phaseId}`;

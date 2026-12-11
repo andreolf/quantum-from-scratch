@@ -3995,3 +3995,301 @@ input[type="range"].mz-slider:focus-visible {
 .beginner-quiz-gate .gate-title { font-weight: 800; color: var(--highlight); }
 .beginner-quiz-gate .gate-hint { font-size: 0.9rem; opacity: 0.85; }
 .beginner-quiz-gate .gated-quiz { padding: 0 0.5rem 0.5rem; }
+
+/* Stages: the 16 phases grouped into a visible path */
+.stage-head {
+  grid-column: 1 / -1;
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 2px solid var(--gray-2);
+}
+
+.phase-list > .stage-head:first-child,
+.course-stage:first-child .stage-head {
+  margin-top: 0;
+}
+
+.stage-kicker,
+.elective-kicker {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--black);
+  background: var(--highlight);
+  padding: 0.2rem 0.55rem;
+  border-radius: 3px;
+}
+
+.elective-kicker {
+  color: var(--highlight);
+  background: transparent;
+  border: 1px solid var(--highlight);
+  margin-bottom: 0.75rem;
+  align-self: flex-start;
+}
+
+.stage-title {
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  line-height: 1.15;
+  margin: 0.75rem 0 0.4rem;
+  color: var(--white);
+  scroll-margin-top: 6rem;
+}
+
+.stage-title:focus {
+  outline: none;
+}
+
+.stage-title:focus-visible {
+  outline: 2px solid var(--highlight);
+  outline-offset: 4px;
+}
+
+.stage-promise {
+  font-size: 1.0625rem;
+  max-width: 44rem;
+  opacity: 0.85;
+  margin: 0;
+}
+
+.course-stage {
+  margin-bottom: 3rem;
+  scroll-margin-top: 5rem;
+}
+
+.course-stage .stage-head {
+  margin-bottom: 1.5rem;
+}
+
+.course-phase-desc {
+  font-size: 1.0625rem;
+}
+
+.stage-path {
+  margin: 2rem 0 3rem;
+}
+
+.stage-path-list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
+  gap: 0.75rem;
+}
+
+.stage-step a {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  height: 100%;
+  min-height: 44px;
+  padding: 0.85rem 1rem;
+  background: var(--gray-1);
+  border: 2px solid var(--gray-2);
+  border-radius: 0.5rem;
+  color: var(--white);
+  text-decoration: none;
+  transition: border-color 0.2s;
+}
+
+.stage-step a:hover {
+  border-color: var(--highlight);
+}
+
+.stage-step a:focus-visible {
+  outline: 2px solid var(--highlight);
+  outline-offset: 2px;
+}
+
+.stage-step-num {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--highlight);
+}
+
+.stage-step-title {
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.stage-step-meta {
+  font-size: 0.875rem;
+  opacity: 0.7;
+  margin-top: auto;
+  padding-top: 0.4rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.stage-step-bar {
+  display: block;
+  height: 4px;
+  background: var(--gray-3);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.stage-step-bar span {
+  display: block;
+  height: 100%;
+  background: var(--highlight);
+}
+
+.stage-step.optional a {
+  border-style: dashed;
+}
+
+.phase-card-elective {
+  border-style: dashed;
+}
+
+/* Glossary */
+.glossary-search-label {
+  display: block;
+  font-weight: 700;
+  margin: 2rem 0 0.5rem;
+}
+
+.glossary-search {
+  width: 100%;
+  max-width: 28rem;
+  min-height: 44px;
+  padding: 0.6rem 0.9rem;
+  font: inherit;
+  color: var(--white);
+  background: var(--gray-1);
+  border: 2px solid var(--gray-3);
+  border-radius: 0.25rem;
+}
+
+.glossary-search:focus-visible {
+  outline: 2px solid var(--highlight);
+  outline-offset: 2px;
+  border-color: var(--highlight);
+}
+
+.glossary-letters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin: 1.5rem 0;
+}
+
+.glossary-letters a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  color: var(--highlight);
+  text-decoration: none;
+  font-weight: 700;
+  border-radius: 0.25rem;
+}
+
+.glossary-letters a:hover {
+  background: var(--gray-2);
+}
+
+.glossary-list {
+  max-width: 46rem;
+}
+
+.glossary-item {
+  padding: 1.25rem 0;
+  border-top: 1px solid var(--gray-2);
+  scroll-margin-top: 5rem;
+}
+
+.glossary-item dt {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--highlight);
+  margin-bottom: 0.35rem;
+}
+
+.glossary-item dd {
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+.glossary-link {
+  color: var(--error);
+  white-space: nowrap;
+}
+
+.glossary-empty {
+  margin: 1.5rem 0;
+  opacity: 0.8;
+}
+
+@media (max-width: 420px) {
+  .site-nav {
+    gap: 0.15rem;
+  }
+
+  .site-nav a {
+    padding: 0.4rem 0.45rem;
+  }
+}
+
+/* Four nav items do not fit under 400px: keep the points pill as the
+   Progress link and keep its label for screen readers only. */
+@media (max-width: 400px) {
+  .site-nav .nav-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .site-nav .nav-progress {
+    position: relative;
+    gap: 0;
+  }
+
+  .site-nav .pts-pill {
+    padding: 0.25rem 0.55rem;
+    white-space: nowrap;
+  }
+}
+
+/* Hand-drawn Beginner pictures */
+.sketch {
+  margin: 2rem 0;
+  padding: 1.25rem 1.25rem 1rem;
+  background: var(--gray-1);
+  border: 2px dashed var(--gray-3);
+  border-radius: 0.75rem;
+  max-width: 34rem;
+}
+
+.sketch svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.sketch figcaption {
+  margin-top: 0.75rem;
+  font-family: 'Chalkboard SE', 'Comic Sans MS', 'Segoe Print', 'Bradley Hand', cursive;
+  font-size: 1.125rem;
+  line-height: 1.4;
+  color: var(--highlight);
+  text-align: center;
+}
+
+main .stage-step a:not(.btn):not(.lesson-next-link):not(.phase-card):not(.skip),
+main .stage-step a:not(.btn):not(.lesson-next-link):not(.phase-card):not(.skip):hover,
+main .glossary-letters a:not(.btn):not(.lesson-next-link):not(.phase-card):not(.skip) {
+  text-decoration: none;
+  color: var(--white);
+}
+
+.page-wrap .glossary-letters a {
+  color: var(--highlight);
+}

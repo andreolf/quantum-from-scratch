@@ -66,5 +66,6 @@ test('like5 no longer teaches the audited myths', () => {
   };
   for (const [id, rx] of Object.entries(bad)) assert.ok(!rx.test(lesson(id).like5), id);
   assert.ok(/785 spins/.test(lesson('p08-l05').like5));
-  assert.ok(/\\frac\{\\pi\}\{4\}\\sqrt\{N\}/.test(lesson('p08-l04').like5));
+  // Beginner text is formula-free now: the count is stated in words
+  assert.ok(/roughly 800 rounds/.test(lesson('p08-l04').like5));
 });

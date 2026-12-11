@@ -1,6 +1,7 @@
 import { store } from '../store.js';
 import { marked } from 'marked';
 import katex from 'katex';
+import { withSketch } from '../sketches.js';
 import { renderQuiz } from '../quiz.js';
 import { scrollBehavior } from '../main.js';
 import { PHASE_LESSON_COUNTS, TEST_OUT_BY_PHASE, TEST_OUTS, countsTowardCourse, firstLessonOf, lessonPosition } from '../course.js';
@@ -295,7 +296,7 @@ export async function renderLesson(lessonId, container) {
     
     const mode = store.getMode();
     const bodyHtml = mode === 'beginner'
-      ? renderMarkdown(lesson.beginner || lesson.like5 || lesson.standard)
+      ? withSketch(lessonId, renderMarkdown(lesson.beginner || lesson.like5 || lesson.standard))
       : buildAdvancedHtml(lesson, !!store.get('openDeeper'));
     
     // No lab extraction/injection needed here - labs are already in the JSON from build-lessons.mjs
@@ -388,6 +389,12 @@ export async function renderLesson(lessonId, container) {
       let quizContainer = container.querySelector('.lesson-quiz-container');
       // Beginner mode never opens with maths it hasn't taught: a quiz written
       // in the Advanced notation stays folded until the learner asks for it.
+      const beginnerQuiz = Array.isArray(lesson.beginnerQuiz) && lesson.beginnerQuiz.length ? lesson.beginnerQuiz : null;
+      if (mode === 'beginner' && beginnerQuiz) {
+        // Beginner mode has its own questions, answerable from the Beginner
+        // text. Passing either quiz completes the lesson.
+        renderQuiz(quizContainer, beginnerQuiz, lessonId, { quizKey: `quiz-${lessonId}-beginner` });
+      } else {
       if (mode === 'beginner' && !lesson.beginnerQuiz && lesson.quiz.some(usesAdvancedNotation)) {
         quizContainer.innerHTML = `
           <details class="beginner-quiz-gate">
@@ -403,6 +410,7 @@ export async function renderLesson(lessonId, container) {
         quizContainer = quizContainer.querySelector('.gated-quiz');
       }
       renderQuiz(quizContainer, lesson.quiz, lessonId);
+      }
     }
     
     // Add phase test button for last lesson of each phase

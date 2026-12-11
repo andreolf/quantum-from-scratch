@@ -27,6 +27,8 @@ const phases = [
   { id: 13, title: 'The quantum software stack', desc: 'Qiskit, PennyLane, Cirq, Q#, transpilation, simulators' },
   { id: 14, title: 'Quantum and cryptography', desc: "What Shor breaks, what Grover doesn't, harvest now decrypt later, ML-KEM and ML-DSA" },
   { id: 15, title: 'Capstone', desc: 'Teleportation and Grover builds, a quantum-readiness note, the final test, your certificate' },
+  // Optional phase: not needed for the certificate, no phase test
+  { id: 16, title: 'Applications and frontiers', desc: 'What quantum computers are for, complexity, annealing, fault tolerance beyond the surface code, networks and sensing', elective: true },
 ];
 
 function getLessonTitle(lessonPath) {
@@ -74,6 +76,7 @@ const courseIndex = {
       id: phase.id,
       title: phase.title,
       desc: phase.desc,
+      ...(phase.elective ? { elective: true } : {}),
       lessonCount: numbered.length,
       firstLesson: numbered[0].id,
       ...(testOut ? { testOut: { id: testOut.id, href: `#/test-out/${phase.id}` } } : {}),
@@ -85,4 +88,6 @@ const courseIndex = {
 fs.mkdirSync(path.dirname(outputPath), { recursive: true });
 fs.writeFileSync(outputPath, JSON.stringify(courseIndex, null, 2));
 
-console.log(`✓ Generated course-index.json with ${courseIndex.phases.reduce((sum, p) => sum + p.lessonCount, 0)} lessons`);
+const core = courseIndex.phases.filter(p => !p.elective);
+const electives = courseIndex.phases.filter(p => p.elective);
+console.log(`✓ Generated course-index.json with ${core.reduce((sum, p) => sum + p.lessonCount, 0)} lessons in ${core.length} phases, plus ${electives.reduce((sum, p) => sum + p.lessonCount, 0)} optional lessons`);

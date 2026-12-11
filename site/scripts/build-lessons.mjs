@@ -31,6 +31,19 @@ function buildLesson(lessonPath) {
     }
   }
   
+  // Optional Beginner quiz: questions that can be answered from the Beginner
+  // text alone, in plain words. Beginner mode shows it instead of the main quiz.
+  const beginnerMatch = mainContent.match(/---BEGINNER-QUIZ---\s*\n([\s\S]*?)\n---END-BEGINNER-QUIZ---/);
+  let beginnerQuiz = null;
+  if (beginnerMatch) {
+    try {
+      beginnerQuiz = JSON.parse(beginnerMatch[1].trim());
+    } catch (e) {
+      throw new Error(`BUILD FAILED: Beginner quiz in ${path.basename(lessonPath)} does not parse: ${e.message}`);
+    }
+    mainContent = mainContent.replace(beginnerMatch[0], '');
+  }
+
   const lines = mainContent.split('\n');
   
   let lesson = {
@@ -39,6 +52,7 @@ function buildLesson(lessonPath) {
     standard: '',
     deeper: '',
     quiz: quizData,
+    ...(beginnerQuiz ? { beginnerQuiz } : {}),
     prev: null,
     next: null
   };
@@ -192,6 +206,7 @@ function buildLesson(lessonPath) {
 }
 
 const TEST_OUT_IDS = ['p01-l01', 'p02-l01'];
+const ELECTIVE_PHASES = ['16'];
 
 function getAllLessons() {
   const lessons = [];
@@ -213,10 +228,17 @@ function getAllLessons() {
   
   // Every phase starts with theory: the old self-checks (p01-l01, p02-l01) are
   // optional test-outs, so they sit outside the Previous/Next order.
-  const ordered = lessons.filter(l => !TEST_OUT_IDS.includes(l.id));
-  for (let i = 0; i < ordered.length; i++) {
-    if (i > 0) ordered[i].prev = ordered[i - 1].id;
-    if (i < ordered.length - 1) ordered[i].next = ordered[i + 1].id;
+  // Optional phases (Phase 16) have their own Previous/Next chain, so the
+  // certificate lesson stays the end of the course.
+  const isElective = (id) => ELECTIVE_PHASES.some(p => id.startsWith(`p${p}-`));
+  for (const ordered of [
+    lessons.filter(l => !TEST_OUT_IDS.includes(l.id) && !isElective(l.id)),
+    lessons.filter(l => isElective(l.id))
+  ]) {
+    for (let i = 0; i < ordered.length; i++) {
+      if (i > 0) ordered[i].prev = ordered[i - 1].id;
+      if (i < ordered.length - 1) ordered[i].next = ordered[i + 1].id;
+    }
   }
   for (const l of lessons) {
     if (TEST_OUT_IDS.includes(l.id)) l.testOut = true;
