@@ -158,6 +158,11 @@ async function route() {
     pageView.hidden = false;
     const { renderDiagrams } = await import('./views/diagrams.js');
     renderDiagrams(pageView);
+  } else if (path === '/engineer') {
+    homeView.hidden = true;
+    pageView.hidden = false;
+    const { renderEngineer } = await import('./views/engineer.js');
+    renderEngineer(pageView);
   } else if (path === '/roadmap') {
     homeView.hidden = true;
     pageView.hidden = false;

@@ -61,6 +61,7 @@ function validateRoute(href, lessonIds) {
     'glossary': true,
     'cast': true,
     'diagrams': true,
+    'engineer': true,
     'progress': true,
     'verify': true,
     'certificate': true,
