@@ -4,5 +4,9 @@
   "buildCommand": "npm run build --prefix site",
   "outputDirectory": "docs",
   "framework": null,
-  "cleanUrls": false
+  "cleanUrls": false,
+  "redirects": [
+    { "source": "/engineer", "destination": "/#/engineer", "permanent": false },
+    { "source": "/careers", "destination": "/#/engineer", "permanent": false }
+  ]
 }

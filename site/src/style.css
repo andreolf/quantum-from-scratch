@@ -4620,3 +4620,26 @@ main .cast-teaser a.cast-teaser-link:not(.btn):not(.lesson-next-link):not(.phase
 
 /* "Present Mode" sat directly against the controls above it. */
 #chsh-present, #grover-present, #teleport-present { margin-top: 1rem; }
+
+/* Become a quantum engineer */
+.engineer-page h2 { font-size: 1.5rem; line-height: 1.25; margin: 0 0 0.75rem; }
+.engineer-page h3 { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--highlight); margin: 1.25rem 0 0.4rem; }
+.engineer-page p { margin: 0 0 0.75rem; line-height: 1.6; }
+.eng-core, .eng-role, .eng-show { background: var(--gray-1); border: 2px solid var(--gray-2); border-radius: 0.5rem; padding: 1.5rem; }
+.eng-core { margin-top: 2rem; }
+.eng-core .btn { margin-top: 1.25rem; }
+.eng-roles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 1.5rem; margin: 1.5rem 0; }
+.eng-role { display: flex; flex-direction: column; }
+.eng-role .eng-meter { margin-top: auto; padding-top: 1rem; }
+.eng-phases { margin: 0 0 0.75rem; padding-left: 1.25rem; line-height: 1.9; }
+.eng-optional { font-size: 0.75rem; opacity: 0.7; border: 1px solid var(--gray-2); border-radius: 999px; padding: 0.1rem 0.5rem; margin-left: 0.4rem; }
+.eng-lessons { font-size: 0.95rem; opacity: 0.9; }
+.eng-meter-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.25rem 1rem; font-size: 0.9rem; margin-bottom: 0.5rem; }
+.eng-meter-track { height: 8px; border-radius: 999px; background: var(--gray-2); overflow: hidden; }
+.eng-meter-fill { height: 100%; background: var(--highlight); border-radius: 999px; }
+.eng-show ul { margin: 0; padding-left: 1.25rem; line-height: 1.6; }
+.eng-show li + li { margin-top: 0.6rem; }
+.engineer-page .eng-note { margin-top: 1.5rem; font-size: 0.95rem; opacity: 0.8; max-width: 70ch; }
+@media (max-width: 600px) {
+  .eng-core, .eng-role, .eng-show { padding: 1.15rem; }
+}
