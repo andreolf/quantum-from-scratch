@@ -1,0 +1,103 @@
+{
+  "title": "Quantum networks and repeaters",
+  "like5": "Imagine you need to get a very delicate parcel across a wide river. You cannot throw it: it would fall in long before the far bank. With ordinary parcels you could hand a copy to a helper on a boat halfway across, but this parcel is special. It cannot be copied, and if anyone opens it to look, it is ruined.\n\nSo you build a bridge out of short spans. Pillars stand in the river. Between each pair of neighbouring pillars, workers try to lay a span. Laying a span often fails and has to be tried again. The clever part is that a finished span is held in place while the neighbouring spans are still being attempted. When all the spans are up, they are joined, and the parcel crosses in one go.\n\nA quantum network works in this spirit. The spans are special links between quantum particles. The pillars are stations that can hold a link steady while they wait. Joining short links into a long one is a real trick that has been done in laboratories.\n\nShort bridges exist today. Long ones do not yet, because the pillars are very hard to build.\n\n*Where the analogy breaks:* A bridge can be crossed again and again, but each quantum link is used up by sending one item; and nothing crosses faster than light, because an ordinary message must travel alongside before the item can be read.",
+  "standard": "A quantum network moves quantum states, or shares entanglement, between distant places. Short links exist today. Long ones run into a problem that classical networks solved decades ago and that quantum mechanics forbids solving the same way.\n\n### Loss, and why you cannot amplify\n\nOptical fibre absorbs light. Good telecom fibre loses about 0.2 dB per kilometre, so the chance that a single photon survives $L$ kilometres is\n\n$$\\eta = 10^{-0.02\\,L}$$\n\nThat is 10% at 50 km, 1% at 100 km and $10^{-20}$ at 1,000 km. A source sending a billion photons per second over 1,000 km of fibre would deliver about one photon every $10^{11}$ seconds, roughly three thousand years.\n\nClassical networks beat the same loss with amplifiers every 80 to 100 km: measure the fading pulse, send a fresh strong copy. A qubit cannot be treated this way. Measuring it destroys the superposition, and the **no-cloning theorem** ([Lesson 6.5](#/learn/p06-l05); [Wootters & Zurek 1982](https://doi.org/10.1038/299802a0)) says an unknown quantum state cannot be copied.\n\nDirect transmission therefore has a limited range. Quantum key distribution has been run over 421 km of fibre ([Boaron et al. 2018](https://arxiv.org/abs/1807.03222)), and a variant with a measuring station in the middle has reached 1,002 km, at about $10^{-11}$ key bits per pulse sent ([Liu et al. 2023](https://arxiv.org/abs/2303.15795)).\n\n### The repeater idea\n\nA **quantum repeater** ([Briegel, Dür, Cirac & Zoller 1998](https://arxiv.org/abs/quant-ph/9803056)) does not boost a signal. It builds long-distance entanglement out of short-distance entanglement, and the entanglement is then used to teleport the qubit ([Lesson 6.10](#/learn/p06-l10)). Three ingredients are needed.\n\n**1. Entanglement swapping.** Suppose station A shares an entangled pair with a middle station B, and B shares another pair with C. B performs a Bell measurement on its two qubits and announces the result. Now A and C share an entangled pair, although their qubits never met ([Żukowski, Zeilinger, Horne & Ekert 1993](https://doi.org/10.1103/PhysRevLett.71.4287)). Two short links have become one long link.\n\n**2. Quantum memories.** Creating each short link is a matter of chance: most photons are lost, and you try again. If all segments had to succeed in the same attempt, the success rate would fall exponentially with distance, as before. A memory holds a finished link while its neighbours keep trying, which turns an exponential cost into a polynomial one. It is the hardest part to build: the memory must store a qubit faithfully while signals travel between stations, and must connect efficiently to photons at telecom wavelengths.\n\n**3. Purification.** Every link is imperfect and every swap adds error. **Entanglement purification** takes two noisy pairs and, using local operations and classical messages, sometimes produces one better pair ([Bennett et al. 1996](https://arxiv.org/abs/quant-ph/9511027)). Error correction can do the same job.\n\n### Repeater generations\n\nA common classification sorts designs by how they handle the two kinds of error ([Muralidharan et al. 2016](https://arxiv.org/abs/1509.08435)):\n\n| Generation | Photon loss | Operation errors | Classical messages |\n|---|---|---|---|\n| First | Try until a detector heralds success | Purification | Two-way, over the full distance |\n| Second | Try until heralded | Error-correcting codes | Two-way between neighbours |\n| Third | Error-correcting codes | Error-correcting codes | One-way |\n\nLater generations are faster and need much better hardware at each station. A third-generation repeater is close to a small fault-tolerant quantum computer.\n\n### Where things stand\n\n- Entanglement between three nodes in one laboratory, including swapping through the middle node ([Pompili et al. 2021](https://arxiv.org/abs/2102.04471)).\n- Two memory nodes entangled through a 35 km loop of deployed city fibre ([Knaut et al. 2024](https://arxiv.org/abs/2310.01316)).\n- Memory nodes 12.5 km apart in a three-node city network ([Liu et al. 2024](https://arxiv.org/abs/2309.00221)), and two nodes 10 km apart joined by 25 km of deployed fibre ([Stolk et al. 2024](https://arxiv.org/abs/2404.03723)).\n\nThese are elementary links and small networks. As far as this course is aware, nobody has yet deployed a chain of repeaters that outperforms direct transmission over a long distance.\n\n**Satellites.** Loss in empty space comes mainly from the beam spreading out, so it grows far more slowly with distance than in fibre. A satellite has delivered entangled photon pairs to two ground stations 1,203 km apart ([Yin et al. 2017](https://arxiv.org/abs/1707.01339)). Such links depend on the weather and still need memories to become part of a network.\n\n**Trusted nodes.** Existing long-distance QKD networks, including one spanning 4,600 km ([Chen et al. 2021](https://doi.org/10.1038/s41586-020-03093-8)), chain short links through relay stations that measure and re-send. Each relay knows the key. That is a classical relay of secrets, not a quantum repeater.\n\n### What a quantum internet would and would not do\n\nIt **would**, if built ([Wehner, Elkouss & Hanson 2018](https://doi.org/10.1126/science.aam9288)):\n\n- distribute entanglement for key distribution without trusted relays ([Lesson 6.12](#/learn/p06-l12); for how this compares with post-quantum cryptography, see [Lesson 14.17](#/learn/p14-l17));\n- connect quantum computers, so that separate modules act as one machine, or a client can use a remote one privately;\n- link quantum sensors and clocks (next lesson).\n\nIt **would not**:\n\n- send information faster than light. Teleportation needs a classical message, and entanglement alone carries no signal ([Lesson 6.3](#/learn/p06-l03));\n- replace the internet or speed up downloads. It carries qubits, at low rates, alongside the classical network;\n- make communication secure by itself. Endpoints, software and people remain the usual weak points.\n\n### Try it\n\n1. What fraction of photons survives 200 km of fibre at 0.2 dB/km? (Answer: $10^{-0.02 \\times 200} = 10^{-4}$, one in ten thousand.)\n2. Why can a quantum signal not be amplified like a classical one? (Answer: amplifying means measuring and re-sending or copying. Measurement destroys the state and no-cloning forbids copying it.)",
+  "deeper": "**Swapping in formulas.** Write the four Bell states as $|\\beta_k\\rangle$, with $|\\beta_0\\rangle = (|00\\rangle + |11\\rangle)/\\sqrt{2}$. Then\n\n$$|\\beta_0\\rangle_{AB_1} \\otimes |\\beta_0\\rangle_{B_2C} = \\frac{1}{2}\\sum_{k=0}^{3} |\\beta_k\\rangle_{B_1B_2} \\otimes |\\beta_k\\rangle_{AC}$$\n\nup to signs that depend on how the Bell states are labelled. Measuring $B_1B_2$ in the Bell basis gives each outcome with probability 1/4 and leaves $AC$ in the matching Bell state. This is teleportation applied to half of an entangled pair.\n\n**How errors pile up.** Model a noisy pair as a Werner state with fidelity $F$ and define $w = (4F - 1)/3$. Swapping two such pairs gives a Werner state with $w' = w_1 w_2$. Two pairs with $F = 0.9$ have $w = 0.867$, so $w' = 0.751$ and $F' = (3w' + 1)/4 \\approx 0.81$. Fidelity decays with each swap.\n\n**Purification in numbers.** In the original protocol, two Werner pairs of fidelity $F$ yield one pair with\n\n$$F' = \\frac{F^2 + \\left(\\frac{1-F}{3}\\right)^2}{F^2 + \\frac{2F(1-F)}{3} + 5\\left(\\frac{1-F}{3}\\right)^2}$$\n\nwhere the denominator is the probability that the step succeeds. It improves the fidelity whenever $F > 1/2$. For $F = 0.75$ it gives $F' \\approx 0.79$ with success probability 0.72, so the step must be repeated many times.\n\n**The repeaterless bound.** For a channel with transmission $\\eta$, no protocol without repeaters can generate more than $-\\log_2(1 - \\eta)$ secret bits or entangled pairs per channel use, about $1.44\\,\\eta$ for small $\\eta$ ([Pirandola et al. 2017](https://arxiv.org/abs/1510.08863)). A repeater is something that beats this bound. The 1,002 km experiment uses a middle station where light from both ends interferes, which improves the scaling to about $\\sqrt{\\eta}$.\n\n**Further reading:** Kimble's \"The Quantum Internet\" ([2008](https://arxiv.org/abs/0806.4195)) for the vision; Wehner, Elkouss & Hanson (2018) for a staged roadmap; Muralidharan et al. (2016) for the comparison of generations.",
+  "quiz": [
+    {
+      "question": "Fibre transmission is $\\eta = 10^{-0.02 L}$ with $L$ in kilometres. What fraction of photons survives 100 km?",
+      "options": [
+        "About 50%",
+        "$10^{-2}$, about 1%",
+        "$10^{-20}$"
+      ],
+      "correct": 1,
+      "explanation": "$10^{-0.02 \\times 100} = 10^{-2}$. At 1,000 km the same formula gives $10^{-20}$, which is why direct transmission fails at long distance."
+    },
+    {
+      "question": "Why can a qubit not be amplified along the way like a classical signal?",
+      "options": [
+        "Measuring it destroys the superposition and the no-cloning theorem forbids copying an unknown state",
+        "Qubits travel too fast to catch",
+        "Amplifiers are too expensive"
+      ],
+      "correct": 0,
+      "explanation": "A classical amplifier measures and re-sends, or copies. Neither is possible for an unknown quantum state."
+    },
+    {
+      "question": "What does entanglement swapping do?",
+      "options": [
+        "It copies an entangled pair",
+        "It sends a message faster than light",
+        "It turns entanglement between A and B and between B and C into entanglement between A and C"
+      ],
+      "correct": 2,
+      "explanation": "A Bell measurement at the middle station B, plus a classical message, leaves A and C entangled even though their qubits never interacted."
+    },
+    {
+      "question": "Why does a repeater need quantum memories?",
+      "options": [
+        "To store classical data about the weather",
+        "To hold a finished link while neighbouring links are still being attempted",
+        "To make photons travel faster"
+      ],
+      "correct": 1,
+      "explanation": "Link creation succeeds at random times. Without memories all segments would have to succeed in the same attempt, and the rate would again fall exponentially with distance."
+    },
+    {
+      "question": "Which of these would a quantum internet not do?",
+      "options": [
+        "Distribute entanglement between distant nodes",
+        "Connect quantum computers",
+        "Send information faster than light"
+      ],
+      "correct": 2,
+      "explanation": "Teleportation always needs a classical message, which travels no faster than light. Entanglement alone carries no signal."
+    }
+  ],
+  "beginnerQuiz": [
+    {
+      "question": "Why can the delicate parcel not simply be copied and passed along?",
+      "options": [
+        "Copies are too heavy",
+        "It cannot be copied, and opening it to look ruins it",
+        "The river is too cold"
+      ],
+      "correct": 1,
+      "explanation": "The parcel stands for quantum information, which cannot be copied and is spoiled by looking at it."
+    },
+    {
+      "question": "How do you get the parcel across the river?",
+      "options": [
+        "Build a bridge out of short spans and send it across in one go",
+        "Throw it as hard as you can",
+        "Wait for the river to dry up"
+      ],
+      "correct": 0,
+      "explanation": "Short spans are laid between pillars, joined into one bridge, and then the parcel crosses."
+    },
+    {
+      "question": "What is the clever part about the pillars?",
+      "options": [
+        "They are painted bright colours",
+        "They float away when not needed",
+        "They hold a finished span in place while the neighbouring spans are still being tried"
+      ],
+      "correct": 2,
+      "explanation": "Holding finished links steady while waiting for the others is what makes the long bridge possible."
+    },
+    {
+      "question": "Do long quantum bridges exist today?",
+      "options": [
+        "Yes, all over the world",
+        "Not yet, because the pillars are very hard to build",
+        "They were built and then removed"
+      ],
+      "correct": 1,
+      "explanation": "Short links exist today. Long ones do not yet, because the stations that hold links steady are very hard to build."
+    }
+  ],
+  "prev": "p16-l07",
+  "next": "p16-l09",
+  "id": "p16-l08"
+}

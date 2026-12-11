@@ -1,8 +1,8 @@
 {
   "title": "CNOT",
-  "like5": "Picture a light switch that only works when a master switch is turned on. The master switch is the control qubit, and the light is the target qubit. If the master is off (zero), the light stays however it was. If the master is on (one), the light flips: off becomes on, on becomes off. This gate is how quantum computers create entanglement, a link where the two qubits' results line up in a way no pair of separate coins can copy. It isn't a signal: measuring one qubit can't send a message to the other. Start with two independent qubits, apply a Hadamard to put one in superposition, then run a CNOT. Now the two qubits are entangled, their fates tied together. CNOT is reversible: run it twice and you are back where you started, like toggling a switch twice.",
+  "like5": "Picture a light switch that only works when a master switch is turned on. The master switch is the control qubit, and the light is the target qubit. If the master is off (zero), the light stays however it was. If the master is on (one), the light flips: off becomes on, on becomes off. This gate is how quantum computers create entanglement, a link where the two qubits' results line up in a way no pair of separate coins can copy. It isn't a signal: measuring one qubit can't send a message to the other. Start with two independent qubits, apply a Hadamard to put one in superposition, then run a CNOT. Now the two qubits are entangled, their fates tied together. CNOT is reversible: run it twice and you are back where you started, like toggling a switch twice.\n\nGo through the four cases with plain bits. Control zero, target zero: nothing changes. Control zero, target one: nothing changes. Control one, target zero: the target flips to one. Control one, target one: the target flips to zero. The control itself never changes.\n\nSo why does Hadamard and then CNOT entangle? After the Hadamard, the control is a mix of zero and one. In the \"zero\" part of the mix the target is left alone. In the \"one\" part the target is flipped. You end up with a mix of \"both zero\" and \"both one\". Measure and you'll see 00 or 11, each half of the time, and never 01 or 10.",
   "standard": "The **CNOT** (controlled-NOT) is the most important two-qubit gate. It flips the target qubit **if and only if** the control is $|1\\rangle$.\n\n<figure class=\"qfs-figure\" data-fig=\"p05-l03\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 250\" role=\"img\" aria-label=\"CNOT flips the target qubit only when the control is 1. Truth table: 00 to 00, 01 to 01, 10 to 11, 11 to 10.\" font-family=\"Archivo, 'Archivo', system-ui, sans-serif\"><rect width=\"480\" height=\"250\" fill=\"#000\"/><path d=\"M84.0 70.0 L190.0 70.0\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"78\" y=\"76\" fill=\"#FFFFFF\" font-size=\"16\" font-weight=\"400\" text-anchor=\"end\">control</text><path d=\"M84.0 126.0 L190.0 126.0\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"78\" y=\"132\" fill=\"#FFFFFF\" font-size=\"16\" font-weight=\"400\" text-anchor=\"end\">target</text><path d=\"M125.0 70.0 L125.0 126.0\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2\" stroke-linecap=\"round\"/><circle cx=\"125.0\" cy=\"70\" r=\"6\" fill=\"#FFFFFF\"/><circle cx=\"125.0\" cy=\"126\" r=\"13\" fill=\"#000000\" stroke=\"#FFFFFF\" stroke-width=\"2\"/><path d=\"M112.0 126.0 L138.0 126.0\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M125.0 113.0 L125.0 139.0\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"150\" y=\"225\" fill=\"#FFFFFF\" font-size=\"10\" font-weight=\"400\" text-anchor=\"middle\"></text><text x=\"330\" y=\"40\" fill=\"#9a9a9a\" font-size=\"14\" font-weight=\"400\" text-anchor=\"middle\">in</text><text x=\"410\" y=\"40\" fill=\"#9a9a9a\" font-size=\"14\" font-weight=\"400\" text-anchor=\"middle\">out</text><text x=\"330\" y=\"72\" fill=\"#FFFFFF\" font-size=\"16\" font-weight=\"400\" text-anchor=\"middle\">|00⟩</text><text x=\"370\" y=\"72\" fill=\"#9a9a9a\" font-size=\"16\" font-weight=\"400\" text-anchor=\"middle\">→</text><text x=\"410\" y=\"72\" fill=\"#FFFFFF\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\">|00⟩</text><text x=\"330\" y=\"104\" fill=\"#FFFFFF\" font-size=\"16\" font-weight=\"400\" text-anchor=\"middle\">|01⟩</text><text x=\"370\" y=\"104\" fill=\"#9a9a9a\" font-size=\"16\" font-weight=\"400\" text-anchor=\"middle\">→</text><text x=\"410\" y=\"104\" fill=\"#FFFFFF\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\">|01⟩</text><text x=\"330\" y=\"136\" fill=\"#EEFF41\" font-size=\"16\" font-weight=\"400\" text-anchor=\"middle\">|10⟩</text><text x=\"370\" y=\"136\" fill=\"#9a9a9a\" font-size=\"16\" font-weight=\"400\" text-anchor=\"middle\">→</text><text x=\"410\" y=\"136\" fill=\"#EEFF41\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\">|11⟩</text><text x=\"330\" y=\"168\" fill=\"#EEFF41\" font-size=\"16\" font-weight=\"400\" text-anchor=\"middle\">|11⟩</text><text x=\"370\" y=\"168\" fill=\"#9a9a9a\" font-size=\"16\" font-weight=\"400\" text-anchor=\"middle\">→</text><text x=\"410\" y=\"168\" fill=\"#EEFF41\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\">|10⟩</text><text x=\"240\" y=\"238\" fill=\"#9a9a9a\" font-size=\"14\" font-weight=\"400\" text-anchor=\"middle\">control 1 → flip the target</text></svg><figcaption>CNOT: if the control is 1, flip the target.</figcaption></figure>\n\n### Matrix representation\n\nCNOT with control on qubit 0, target on qubit 1:\n\n$$\\text{CNOT} = \\begin{pmatrix} 1 & 0 & 0 & 0 \\\\ 0 & 1 & 0 & 0 \\\\ 0 & 0 & 0 & 1 \\\\ 0 & 0 & 1 & 0 \\end{pmatrix}$$\n\nBasis: $|00\\rangle, |01\\rangle, |10\\rangle, |11\\rangle$.\n\n### Action on basis states\n\n- $\\text{CNOT}|00\\rangle = |00\\rangle$ (control is 0, do nothing)\n- $\\text{CNOT}|01\\rangle = |01\\rangle$ (control is 0, do nothing)\n- $\\text{CNOT}|10\\rangle = |11\\rangle$ (control is 1, flip target)\n- $\\text{CNOT}|11\\rangle = |10\\rangle$ (control is 1, flip target)\n\n### Creating entanglement\n\nStart with $|00\\rangle$. Apply $H$ to $q_0$:\n\n$$H \\otimes I |00\\rangle = \\frac{1}{\\sqrt{2}}(|00\\rangle + |10\\rangle)$$\n\nThen CNOT:\n\n$$\\text{CNOT} \\cdot \\frac{1}{\\sqrt{2}}(|00\\rangle + |10\\rangle) = \\frac{1}{\\sqrt{2}}(|00\\rangle + |11\\rangle)$$\n\nThis is the **Bell state** $|\\Phi^+\\rangle$ (maximally entangled).\n\n### CNOT is reversible\n\n$\\text{CNOT}^2 = I$. Applying CNOT twice returns to the original state.",
-  "deeper": "CNOT is **universal for 2-qubit operations** when combined with single-qubit gates (more in [#/learn/p05-l08]).\n\nCNOT satisfies:\n- $\\text{CNOT}^\\dagger = \\text{CNOT}$ (Hermitian)\n- $\\text{CNOT}^2 = I$ (self-inverse)\n- Determinant = 1 (special unitary)\n\nCNOT can be implemented with CZ + single-qubit rotations: $\\text{CNOT} = (I \\otimes H) \\cdot \\text{CZ} \\cdot (I \\otimes H)$.\n\n**Next:** Other controlled gates like CZ and SWAP.\n\n### Free resources\n\nNielsen & Chuang, §4.3: \"The CNOT gate\"  \n[Qiskit: CNOT Gate](https://qiskit.org/documentation/stubs/qiskit.circuit.library.CXGate.html) <small>↗</small>",
+  "deeper": "CNOT is **universal for 2-qubit operations** when combined with single-qubit gates (more in [#/learn/p05-l08]).\n\nCNOT satisfies:\n- $\\text{CNOT}^\\dagger = \\text{CNOT}$ (Hermitian)\n- $\\text{CNOT}^2 = I$ (self-inverse)\n- Determinant $= -1$ (it swaps two basis states, so it is unitary but not *special* unitary)\n\nCNOT can be implemented with CZ + single-qubit rotations: $\\text{CNOT} = (I \\otimes H) \\cdot \\text{CZ} \\cdot (I \\otimes H)$.\n\n**Next:** Other controlled gates like CZ and SWAP.\n\n### Free resources\n\nNielsen & Chuang, §4.3: \"Controlled operations\"  \n[Qiskit: CNOT Gate](https://quantum.cloud.ibm.com/docs/en/api/qiskit/qiskit.circuit.library.CXGate) <small>↗</small>",
   "quiz": [
     {
       "question": "What does CNOT do?",
@@ -51,6 +51,48 @@
       ],
       "correct": 0,
       "explanation": "Yes. CNOT is unitary and self-inverse: apply it again to undo."
+    }
+  ],
+  "beginnerQuiz": [
+    {
+      "question": "The control is one and the target is one. What are they after a CNOT?",
+      "options": [
+        "Control zero, target one",
+        "Control one, target one",
+        "Control one, target zero"
+      ],
+      "correct": 2,
+      "explanation": "With the master switch on, the target flips from one to zero. The control itself never changes."
+    },
+    {
+      "question": "You start with two qubits at zero, apply Hadamard to the first, then a CNOT. What can you see when you measure?",
+      "options": [
+        "00 or 11, each half of the time",
+        "Any of the four outcomes equally",
+        "Always 11"
+      ],
+      "correct": 0,
+      "explanation": "In the 'zero' part of the control's mix the target stays zero, and in the 'one' part it flips to one, leaving a mix of 00 and 11."
+    },
+    {
+      "question": "Two entangled qubits are far apart. Can you use them to send a message by measuring one?",
+      "options": [
+        "Yes, the other one receives it instantly",
+        "No, their results line up but no signal passes",
+        "Yes, but only if both are measured together"
+      ],
+      "correct": 1,
+      "explanation": "Entanglement is a link between results, not a signal. Measuring one qubit cannot send a message to the other."
+    },
+    {
+      "question": "You apply the same CNOT twice in a row. What is the overall effect?",
+      "options": [
+        "Nothing: you are back where you started",
+        "The target ends up flipped",
+        "The control and target trade places"
+      ],
+      "correct": 0,
+      "explanation": "CNOT is reversible. Running it twice is like toggling a switch twice."
     }
   ],
   "prev": "p05-l02",

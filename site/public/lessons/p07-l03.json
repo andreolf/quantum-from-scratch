@@ -1,8 +1,8 @@
 {
   "title": "Oracles and phase kickback",
-  "like5": "An oracle is a magic box that knows a secret function $f(x)$. You give it an input $x$, and it tells you $f(x)$, but it won't tell you *how* it computed it.\n\nA **phase oracle** is a special version: instead of giving you $f(x)$ directly, it flips the sign of $|x\\rangle$ if $f(x) = 1$. This is perfect for quantum algorithms, because flipped signs cause interference.\n\nThe \"phase kickback\" trick is how you convert a normal oracle (which writes $f(x)$ into an extra qubit) into a phase oracle (which just flips the sign). You do this by preparing the extra qubit in a special state $|-\\rangle$, and the phase \"kicks back\" to the main register.\n\n*Where the analogy breaks:* real magic boxes don't exist. Oracles are abstractions. In practice, you'd build $U_f$ from gates.",
+  "like5": "An oracle is a magic box that knows a secret rule. You give it an input, and it tells you the rule's answer for that input (a 0 or a 1), but it won't tell you *how* it worked it out.\n\nA **phase oracle** is a special version: instead of giving you the answer directly, it flips the sign of that input's amplitude when the answer is 1, and leaves it alone when the answer is 0. This is perfect for quantum algorithms, because flipped signs cause interference.\n\nThe \"phase kickback\" trick is how you convert a normal oracle (which writes its answer onto an extra qubit) into a phase oracle (which just flips the sign). You do this by preparing the extra qubit in a special \"minus\" state (an even mix of 0 and 1, with a minus sign on the 1), and the sign flip \"kicks back\" onto the main qubits.\n\nThe extra qubit ends up exactly as it started, so you can set it aside and forget about it. All that remains is the main qubits, with a minus sign on every input whose answer is 1.\n\nWhy go to the trouble? Because you can feed the box many inputs at once, in superposition, and it marks each one with a plus or a minus. Later gates make those marked pieces interfere, and that is how an answer comes out. Every algorithm in the rest of this phase uses the trick, and so do Grover's and Shor's algorithms later on.\n\n*Where the analogy breaks:* real magic boxes don't exist. Oracles are abstractions. In practice, you'd build the box from gates.",
   "standard": "An **oracle** is a black-box function $f: \\{0,1\\}^n \\to \\{0,1\\}^m$ implemented as a unitary gate $U_f$ that you can query but not inspect.\n\n<figure class=\"qfs-figure\" data-fig=\"p07-l03\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 176\" role=\"img\" aria-label=\"Phase kickback: with the target in the minus state, the oracle writes f of x into the phase of the control instead of the target.\" font-family=\"Archivo, 'Archivo', system-ui, sans-serif\"><rect width=\"480\" height=\"176\" fill=\"#000\"/><path d=\"M60.0 40.0 L160.0 40.0\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"54\" y=\"46\" fill=\"#FFFFFF\" font-size=\"16\" font-weight=\"400\" text-anchor=\"end\">|x⟩</text><text x=\"170\" y=\"46\" fill=\"#9a9a9a\" font-size=\"15\" font-weight=\"400\" text-anchor=\"start\">(−1)^f(x) |x⟩</text><path d=\"M60.0 96.0 L160.0 96.0\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"54\" y=\"102\" fill=\"#FFFFFF\" font-size=\"16\" font-weight=\"400\" text-anchor=\"end\">|−⟩</text><text x=\"170\" y=\"102\" fill=\"#9a9a9a\" font-size=\"15\" font-weight=\"400\" text-anchor=\"start\">|−⟩</text><rect x=\"76.0\" y=\"20\" width=\"44\" height=\"96\" rx=\"4\" fill=\"#000000\" stroke=\"#EEFF41\" stroke-width=\"2\"/><text x=\"98.0\" y=\"74.0\" fill=\"#EEFF41\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\">U_f</text><text x=\"240.0\" y=\"160\" fill=\"#9a9a9a\" font-size=\"14\" font-weight=\"400\" text-anchor=\"middle\">target in |−⟩: the answer lands in the phase</text></svg><figcaption>Phase kickback: with the target in the minus state, the oracle writes f of x into the phase of the control instead of the target.</figcaption></figure>\n\nFor quantum algorithms, we need a **phase oracle**: a unitary that flips the sign of states where $f(x) = 1$:\n\n$$U_f|x\\rangle = (-1)^{f(x)}|x\\rangle$$\n\nIf $f(x) = 0$, do nothing. If $f(x) = 1$, flip the phase (multiply by $-1$).\n\n### From standard oracle to phase oracle\n\nThe standard oracle uses an ancilla (extra qubit):\n\n$$U_f|x\\rangle|y\\rangle = |x\\rangle|y \\oplus f(x)\\rangle$$\n\nIf $y = 0$, the ancilla becomes $|f(x)\\rangle$. If $y = 1$, it becomes $|\\overline{f(x)}\\rangle$ (flipped).\n\n**Phase kickback trick:** Prepare the ancilla in $|-\\rangle = \\frac{1}{\\sqrt{2}}(|0\\rangle - |1\\rangle)$:\n\n$$U_f|x\\rangle|-\\rangle = U_f|x\\rangle \\frac{1}{\\sqrt{2}}(|0\\rangle - |1\\rangle)$$\n$$= \\frac{1}{\\sqrt{2}}(|x\\rangle|0 \\oplus f(x)\\rangle - |x\\rangle|1 \\oplus f(x)\\rangle)$$\n\nIf $f(x) = 0$: $= \\frac{1}{\\sqrt{2}}(|x\\rangle|0\\rangle - |x\\rangle|1\\rangle) = |x\\rangle|-\\rangle$\n\nIf $f(x) = 1$: $= \\frac{1}{\\sqrt{2}}(|x\\rangle|1\\rangle - |x\\rangle|0\\rangle) = -|x\\rangle|-\\rangle$\n\nSo $U_f|x\\rangle|-\\rangle = (-1)^{f(x)}|x\\rangle|-\\rangle$. The phase \"kicks back\" to the $|x\\rangle$ register, and the ancilla stays in $|-\\rangle$ (unchanged).\n\nThe result is a phase oracle: $|x\\rangle \\mapsto (-1)^{f(x)}|x\\rangle$ (ignoring the ancilla, which is now disentangled).\n\nWe'll use this in Deutsch ([Lesson 7.4](#/learn/p07-l04)), Deutsch-Jozsa ([Lesson 7.5](#/learn/p07-l05)), Grover (Phase 8), and Shor (Phase 9).",
-  "deeper": "**Detailed phase kickback:**\nThe standard oracle $U_f$ acts as:\n\n$$U_f|x\\rangle|y\\rangle = |x\\rangle|y \\oplus f(x)\\rangle$$\n\nFor $y = 0$: $U_f|x\\rangle|0\\rangle = |x\\rangle|f(x)\\rangle$ (writes $f(x)$ into the ancilla).\n\nFor $y = 1$: $U_f|x\\rangle|1\\rangle = |x\\rangle|\\overline{f(x)}\\rangle$ (writes the NOT of $f(x)$).\n\nFor $|-\\rangle = \\frac{1}{\\sqrt{2}}(|0\\rangle - |1\\rangle)$:\n\n$$U_f|x\\rangle|-\\rangle = \\frac{1}{\\sqrt{2}}(U_f|x\\rangle|0\\rangle - U_f|x\\rangle|1\\rangle)$$\n$$= \\frac{1}{\\sqrt{2}}(|x\\rangle|f(x)\\rangle - |x\\rangle|\\overline{f(x)}\\rangle)$$\n\nIf $f(x) = 0$: $= \\frac{1}{\\sqrt{2}}(|x\\rangle|0\\rangle - |x\\rangle|1\\rangle) = |x\\rangle|-\\rangle$\n\nIf $f(x) = 1$: $= \\frac{1}{\\sqrt{2}}(|x\\rangle|1\\rangle - |x\\rangle|0\\rangle) = -\\frac{1}{\\sqrt{2}}(|x\\rangle|0\\rangle - |x\\rangle|1\\rangle) = -|x\\rangle|-\\rangle$\n\nCombined: $U_f|x\\rangle|-\\rangle = (-1)^{f(x)}|x\\rangle|-\\rangle$.\n\nThe global phase $(-1)^{f(x)}$ is applied to $|x\\rangle$, and the ancilla is left in $|-\\rangle$ (unchanged, disentangled).\n\n**Why $|-\\rangle$ works:** The key is that $|-\\rangle$ is an eigenstate of $X$ (the NOT gate):\n\n$$X|-\\rangle = X\\frac{1}{\\sqrt{2}}(|0\\rangle - |1\\rangle) = \\frac{1}{\\sqrt{2}}(|1\\rangle - |0\\rangle) = -|-\\rangle$$\n\nSo $X$ acting on $|-\\rangle$ gives a global phase $-1$. The oracle $U_f$ conditionally applies $X$ (when $f(x) = 1$), and that phase kicks back to the control register.\n\n**Deutsch-Jozsa uses this:** The algorithm puts $n$ qubits in superposition $\\frac{1}{\\sqrt{2^n}}\\sum_x |x\\rangle$, queries the oracle with an ancilla in $|-\\rangle$, and the phase oracle marks all $x$ where $f(x) = 1$. Interference then distinguishes constant functions ($f(x) = 0$ or $1$ for all $x$) from balanced functions ($f(x) = 0$ for half, $1$ for half).\n\nFor more, see Nielsen & Chuang §1.4.4 (quantum oracles) and §6.2 (Deutsch-Jozsa).\n\n### Try it\n1. What is $X|-\\rangle$? (Answer: $-|-\\rangle$. This is why phase kickback works.)\n2. What is $U_f|x\\rangle|-\\rangle$ if $f(x) = 1$? (Answer: $-|x\\rangle|-\\rangle$.)\n3. After phase kickback, what state is the ancilla in? (Answer: $|-\\rangle$, unchanged and disentangled.)",
+  "deeper": "**Detailed phase kickback:**\nThe standard oracle $U_f$ acts as:\n\n$$U_f|x\\rangle|y\\rangle = |x\\rangle|y \\oplus f(x)\\rangle$$\n\nFor $y = 0$: $U_f|x\\rangle|0\\rangle = |x\\rangle|f(x)\\rangle$ (writes $f(x)$ into the ancilla).\n\nFor $y = 1$: $U_f|x\\rangle|1\\rangle = |x\\rangle|\\overline{f(x)}\\rangle$ (writes the NOT of $f(x)$).\n\nFor $|-\\rangle = \\frac{1}{\\sqrt{2}}(|0\\rangle - |1\\rangle)$:\n\n$$U_f|x\\rangle|-\\rangle = \\frac{1}{\\sqrt{2}}(U_f|x\\rangle|0\\rangle - U_f|x\\rangle|1\\rangle)$$\n$$= \\frac{1}{\\sqrt{2}}(|x\\rangle|f(x)\\rangle - |x\\rangle|\\overline{f(x)}\\rangle)$$\n\nIf $f(x) = 0$: $= \\frac{1}{\\sqrt{2}}(|x\\rangle|0\\rangle - |x\\rangle|1\\rangle) = |x\\rangle|-\\rangle$\n\nIf $f(x) = 1$: $= \\frac{1}{\\sqrt{2}}(|x\\rangle|1\\rangle - |x\\rangle|0\\rangle) = -\\frac{1}{\\sqrt{2}}(|x\\rangle|0\\rangle - |x\\rangle|1\\rangle) = -|x\\rangle|-\\rangle$\n\nCombined: $U_f|x\\rangle|-\\rangle = (-1)^{f(x)}|x\\rangle|-\\rangle$.\n\nThe phase factor $(-1)^{f(x)}$ is attached to $|x\\rangle$, and the ancilla is left in $|-\\rangle$ (unchanged, disentangled). For a single $|x\\rangle$ this is only a global phase, but for a superposition of different $x$ it is a *relative* phase, and that is what interference can detect.\n\n**Why $|-\\rangle$ works:** The key is that $|-\\rangle$ is an eigenstate of $X$ (the NOT gate):\n\n$$X|-\\rangle = X\\frac{1}{\\sqrt{2}}(|0\\rangle - |1\\rangle) = \\frac{1}{\\sqrt{2}}(|1\\rangle - |0\\rangle) = -|-\\rangle$$\n\nSo $X$ acting on $|-\\rangle$ gives a global phase $-1$. The oracle $U_f$ conditionally applies $X$ (when $f(x) = 1$), and that phase kicks back to the control register.\n\n**Deutsch-Jozsa uses this:** The algorithm puts $n$ qubits in superposition $\\frac{1}{\\sqrt{2^n}}\\sum_x |x\\rangle$, queries the oracle with an ancilla in $|-\\rangle$, and the phase oracle marks all $x$ where $f(x) = 1$. Interference then distinguishes constant functions ($f(x) = 0$ or $1$ for all $x$) from balanced functions ($f(x) = 0$ for half, $1$ for half).\n\nFor more, see Nielsen & Chuang §1.4.2 to §1.4.4 (quantum parallelism, Deutsch and Deutsch-Jozsa) and §6.1.1 (the oracle).\n\n### Try it\n1. What is $X|-\\rangle$? (Answer: $-|-\\rangle$. This is why phase kickback works.)\n2. What is $U_f|x\\rangle|-\\rangle$ if $f(x) = 1$? (Answer: $-|x\\rangle|-\\rangle$.)\n3. After phase kickback, what state is the ancilla in? (Answer: $|-\\rangle$, unchanged and disentangled.)",
   "quiz": [
     {
       "question": "What is an oracle?",
@@ -32,7 +32,7 @@
         "$|-\\rangle = \\frac{|0\\rangle - |1\\rangle}{\\sqrt{2}}$"
       ],
       "correct": 2,
-      "explanation": "$|-\\rangle$. It's an eigenstate of $X$ with eigenvalue $-1$, so a conditional $X$ flips the global phase instead of changing the ancilla."
+      "explanation": "$|-\\rangle$. It's an eigenstate of $X$ with eigenvalue $-1$, so a conditional $X$ leaves the ancilla alone and kicks a factor of $-1$ back onto the control register."
     },
     {
       "question": "What is $X|-\\rangle$?",
@@ -52,6 +52,48 @@
       ],
       "correct": 0,
       "explanation": "True. The ancilla stays in $|-\\rangle$ and is disentangled from the main register. The phase has 'kicked back' to $|x\\rangle$."
+    }
+  ],
+  "beginnerQuiz": [
+    {
+      "question": "What can you learn from an oracle?",
+      "options": [
+        "The full recipe it uses to work out its answers",
+        "Its answer for the inputs you give it, but not how it got there",
+        "Nothing at all until you open the box"
+      ],
+      "correct": 1,
+      "explanation": "An oracle answers your questions but won't tell you how it worked the answer out."
+    },
+    {
+      "question": "You give a phase oracle an input whose answer is 0. What happens?",
+      "options": [
+        "Nothing; that input is left alone",
+        "The sign of that input's amplitude is flipped",
+        "The input is deleted from the superposition"
+      ],
+      "correct": 0,
+      "explanation": "A phase oracle flips the sign only when the answer is 1. An answer of 0 leaves the input alone."
+    },
+    {
+      "question": "Why are flipped signs so useful to a quantum algorithm?",
+      "options": [
+        "They make the oracle run faster",
+        "They let you open the box and read the rule",
+        "They cause interference, which is how an answer comes out"
+      ],
+      "correct": 2,
+      "explanation": "Pieces marked plus and minus can add up or cancel when later gates make them interfere."
+    },
+    {
+      "question": "The magic box is only a picture. What would stand in for it in a real quantum program?",
+      "options": [
+        "A person who knows the answers",
+        "A circuit built from gates",
+        "Nothing; oracles can never be built"
+      ],
+      "correct": 1,
+      "explanation": "Real magic boxes don't exist. In practice, you'd build the box from gates."
     }
   ],
   "prev": "p07-l02",

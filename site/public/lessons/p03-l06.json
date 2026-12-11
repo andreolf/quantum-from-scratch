@@ -1,6 +1,6 @@
 {
   "title": "Measuring in other bases",
-  "like5": "Measuring in a different basis is like asking a different question.\n\nIf you ask \"is it 0 or 1?\" ($Z$ basis), you get one answer. If you ask \"is it $+$ or $-$?\" ($X$ basis), you get a different answer.\n\nIt's like asking \"is the cat in the living room or bedroom?\" vs \"is the cat upstairs or downstairs?\" The cat can be \"living room\" (definite in one question) but \"50/50 upstairs/downstairs\" (uncertain in the other).\n\n*Where the analogy breaks:* rooms are mutually exclusive. Bases are complementary: knowing one makes the other uncertain, which is a quantum effect (Heisenberg uncertainty).",
+  "like5": "Measuring a qubit means asking it a question with two possible answers. So far the question has been \"0 or 1?\". There is another question you can ask: \"plus or minus?\". Plus and minus are the names of two particular even blends of 0 and 1.\n\nIt's like asking about a cat. \"Is it in the living room or the bedroom?\" is one question. \"Is it upstairs or downstairs?\" is another.\n\nHere's the surprising part. Take a qubit that is definitely 0. Ask \"0 or 1?\" and you get 0 every single time. Ask \"plus or minus?\" and you get plus half the time and minus half the time, completely at random.\n\nNow take a qubit in the plus state. Ask \"plus or minus?\" and it says plus every time. Ask \"0 or 1?\" and it's a 50/50 toss-up.\n\nSo being certain about one question leaves you completely uncertain about the other. That isn't because you're missing some information. It's built into nature: no qubit can be a sure 0 and a sure plus at the same time.\n\nHow do you ask the other question on a real machine? You apply one extra gate, the Hadamard gate, just before the usual measurement.\n\n*Where the analogy breaks:* a real cat can be definitely in the living room and definitely downstairs at once. A qubit can't do the same. A sure answer to one question means a random answer to the other.",
   "standard": "So far we've measured in the **computational basis** ($|0\\rangle, |1\\rangle$). But you can measure in **any orthonormal basis**.\n\n<figure class=\"qfs-figure\" data-fig=\"p03-l06\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 270\" role=\"img\" aria-label=\"Measuring in the X basis asks “plus or minus?” instead of “0 or 1?”. The state |+⟩ gives 0 or 1 at 50/50 in Z, but “+” every time in X.\" font-family=\"Archivo, 'Archivo', system-ui, sans-serif\"><rect width=\"480\" height=\"270\" fill=\"#000\"/><circle cx=\"240.0\" cy=\"130\" r=\"90\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"1.6\"/><ellipse cx=\"240.0\" cy=\"130\" rx=\"90\" ry=\"28.8\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><path d=\"M240.0 40.0 L240.0 220.0\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1\" stroke-linecap=\"round\" stroke-dasharray=\"3 4\"/><text x=\"240.0\" y=\"30\" fill=\"#FFFFFF\" font-size=\"15\" font-weight=\"400\" text-anchor=\"middle\">|0⟩</text><text x=\"240.0\" y=\"242\" fill=\"#FFFFFF\" font-size=\"15\" font-weight=\"400\" text-anchor=\"middle\">|1⟩</text><path d=\"M240.0 130.0 L330.0 130.0\" fill=\"none\" stroke=\"#EEFF41\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M330.0 130.0 L320.1 125.2\" fill=\"none\" stroke=\"#EEFF41\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M330.0 130.0 L320.1 134.8\" fill=\"none\" stroke=\"#EEFF41\" stroke-width=\"3\" stroke-linecap=\"round\"/><circle cx=\"240.0\" cy=\"130\" r=\"3\" fill=\"#FFFFFF\"/><text x=\"344.0\" y=\"122.0\" fill=\"#EEFF41\" font-size=\"15\" font-weight=\"700\" text-anchor=\"start\">|+⟩</text><text x=\"240.0\" y=\"258\" fill=\"#9a9a9a\" font-size=\"14\" font-weight=\"400\" text-anchor=\"middle\">Z basis: 50/50.  X basis: + every time.</text></svg><figcaption>Measuring in the X basis asks “plus or minus?” instead of “0 or 1?”. The state |+⟩ gives 0 or 1 at 50/50 in Z, but “+” every time in X.</figcaption></figure>\n\n### The X basis: $|+\\rangle$ and $|-\\rangle$\n\n$$|+\\rangle = \\frac{1}{\\sqrt{2}}(|0\\rangle + |1\\rangle), \\quad |-\\rangle = \\frac{1}{\\sqrt{2}}(|0\\rangle - |1\\rangle)$$\n\nThese are eigenstates of the Pauli $X$ gate (we'll cover gates in Phase 4). To measure in the $X$ basis:\n1. Apply $H$ (Hadamard gate)\n2. Measure in the computational basis\n3. Interpret the result as $|+\\rangle$ or $|-\\rangle$\n\n**Example:** Measure $|0\\rangle$ in the $X$ basis.\n\n$$|0\\rangle = \\frac{1}{\\sqrt{2}}|+\\rangle + \\frac{1}{\\sqrt{2}}|-\\rangle$$\n\n$$P(+) = \\left|\\frac{1}{\\sqrt{2}}\\right|^2 = \\frac{1}{2}, \\quad P(-) = \\left|\\frac{1}{\\sqrt{2}}\\right|^2 = \\frac{1}{2}$$\n\nEqual probabilities! Measuring $|0\\rangle$ in the $X$ basis gives 50/50, even though measuring it in the $Z$ basis gives 100% zero.\n\n### Why different bases matter\n\n**Heisenberg uncertainty:** You can't know both $Z$ and $X$ precisely. If $|0\\rangle$ is a definite $Z$ eigenstate, it's maximally uncertain in $X$ (50/50). This isn't ignorance. It's fundamental.\n\n**Example:** Prepare $|0\\rangle$. Measure $Z$: you get 0 (100%). Now prepare $|0\\rangle$ again and measure $X$: you get $+$ or $-$ (50/50). You can't get both $Z=0$ and $X=+$ on the same qubit.\n\n### For quantum computing\n\nDifferent bases reveal different information. Example: Hadamard test, quantum state tomography, and BB84 quantum key distribution all use multiple measurement bases.\n\nWe'll see more in Phase 4 (gates) and Phase 6 (entanglement).",
   "deeper": "For observable $A = \\sum_i \\lambda_i |i\\rangle\\langle i|$, measuring $A$ on $|\\psi\\rangle$ projects onto eigenvector $|i\\rangle$ with probability $P_i = |\\langle i|\\psi\\rangle|^2$.\n\nThe computational basis measures $Z = |0\\rangle\\langle 0| - |1\\rangle\\langle 1|$ (eigenvalues $+1, -1$). The $X$ basis measures $X = |+\\rangle\\langle +| - |-\\rangle\\langle -|$ (eigenvalues $+1, -1$).\n\n**Heisenberg uncertainty relation:** For non-commuting observables $A$ and $B$:\n\n$$\\sigma_A \\sigma_B \\geq \\frac{1}{2}|\\langle [A,B] \\rangle|$$\n\nFor $X$ and $Z$, $[X,Z] = -2iY$, so $\\sigma_X \\sigma_Z \\geq |\\langle Y \\rangle|$. The bound depends on the state: it's 1 for $|{+i}\\rangle$ and 0 for $|0\\rangle$. If $\\sigma_Z = 0$ (a $Z$ eigenstate like $|0\\rangle$), then $\\sigma_X = 1$, its maximum.\n\n**Basis change:** To measure in basis $\\{|u_i\\rangle\\}$, apply unitary $U$ such that $U|u_i\\rangle = |i\\rangle$ (maps the target basis to the computational basis), then measure in the computational basis. For the $X$ basis, $U = H$.\n\n**BB84 protocol (Bennett & Brassard 1984):** Alice sends qubits in $Z$ or $X$ basis (random). Bob measures in $Z$ or $X$ (random). They announce bases publicly. Where bases match, the results are correlated; where they don't, the results are random. Eve can't intercept without introducing errors (measuring in the wrong basis collapses the state).\n\nFor more, see Nielsen & Chuang §2.2.5 (measurements in different bases), and the BB84 reprint ([arXiv:2003.06557](https://arxiv.org/abs/2003.06557)).\n\n### Try it\n1. Write $|+\\rangle$ as a linear combination of $|0\\rangle$ and $|1\\rangle$.\n2. Measure $|+\\rangle$ in the $Z$ basis. What are $P(0)$ and $P(1)$?",
   "quiz": [
@@ -52,6 +52,48 @@
       ],
       "correct": 0,
       "explanation": "True. Different bases reveal different information. $Z$ vs $X$ is a complementary pair."
+    }
+  ],
+  "beginnerQuiz": [
+    {
+      "question": "A qubit is definitely 0. You ask it the 'plus or minus?' question. What do you get?",
+      "options": [
+        "Plus half the time and minus half the time",
+        "Plus every single time",
+        "No answer, because it is a 0"
+      ],
+      "correct": 0,
+      "explanation": "A qubit that is certain for the '0 or 1?' question is completely uncertain for the 'plus or minus?' question, so the result is 50/50."
+    },
+    {
+      "question": "A qubit is in the plus state. Which question gives the same answer every time?",
+      "options": [
+        "The '0 or 1?' question",
+        "Both questions",
+        "The 'plus or minus?' question"
+      ],
+      "correct": 2,
+      "explanation": "The plus state answers 'plus' every time. Asked '0 or 1?', the same qubit is a 50/50 toss-up."
+    },
+    {
+      "question": "How do you ask the 'plus or minus?' question on a real machine?",
+      "options": [
+        "Measure the same qubit twice in a row",
+        "Apply a Hadamard gate just before the usual measurement",
+        "Wait until the qubit settles into plus or minus"
+      ],
+      "correct": 1,
+      "explanation": "You add one extra gate, the Hadamard gate, and then measure in the usual way."
+    },
+    {
+      "question": "A real cat can be definitely in the living room and definitely downstairs at once. Why is a qubit different?",
+      "options": [
+        "A qubit can only ever be asked one question in its lifetime",
+        "A qubit's answers are always 50/50 whatever you ask",
+        "Being certain about one question makes the other one uncertain"
+      ],
+      "correct": 2,
+      "explanation": "This is where the analogy breaks. For a qubit the two questions are complementary: a sure answer to one means a random answer to the other, and that is built into nature."
     }
   ],
   "prev": "p03-l05",

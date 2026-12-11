@@ -1,6 +1,6 @@
 {
   "title": "Euler's formula without fear",
-  "like5": "Imagine you're walking around a circle. If you walk distance $\\theta$ (measured as an angle from the starting point), Euler's formula tells you exactly where you are: $(\\cos\\theta, \\sin\\theta)$ on a circle of radius 1.\n\nThe weird part: instead of saying \"walk $\\theta$ radians,\" we say \"raise $e$ to the power $i\\theta$.\" It's the same destination, just a different way of saying it.\n\n*Where the analogy breaks:* walking is physical. Euler's formula is a mathematical identity about how exponentials, trig functions, and $i$ fit together. The circle is real, but the \"raising to the power $i\\theta$\" is abstract.",
+  "like5": "Imagine a circle drawn on the map, centred on the middle, with a radius of exactly one step. You start at the point one step to the right and walk around the circle anticlockwise.\n\nHow far round you have walked can be given as an angle. A quarter of the way round is 90 degrees, half way is 180 degrees, and all the way round is 360 degrees, which brings you back to the start.\n\nEuler's formula is a short way of naming the point you reach. It writes \"the point on this circle at such-and-such an angle\" as one compact expression, built from a famous number called e, the number i, and the angle. Why that expression works is shown in the Advanced version. What matters here is what it means: a point on the circle of radius one, at the given angle. It is the same destination as \"walk this far round the circle\", just said in a different way.\n\nSome landmarks:\n\n- Angle zero: you are at 1, where you started.\n- A quarter turn: you are straight up, at i.\n- A half turn: you are on the far left, at minus one.\n- A full turn: you are back at 1.\n\nEvery point on this circle is exactly one step from the middle. So multiplying by one of these points never stretches anything. It only turns. Euler's formula is really a recipe for pure turning, and that is why quantum computing uses it so much: many quantum operations are described as a turn by some angle.\n\n*Where the analogy breaks:* walking is physical. Euler's formula is a statement in maths about how e, i and angles fit together. The circle is easy to picture. Raising a number to a power that involves i is not, and you don't need to picture it to use it.",
   "standard": "**Euler's formula** is the bridge between exponentials and trigonometry:\n\n$$e^{i\\theta} = \\cos\\theta + i\\sin\\theta$$\n\nIt says: raising $e$ to an imaginary power gives you a point on the unit circle at angle $\\theta$. This formula is why polar form works, why multiplication rotates, and why quantum gates are described as $e^{i\\theta}$ rotations.\n\n### Why it's true (Taylor series)\n\nThe Taylor series for $e^x$, $\\cos x$, and $\\sin x$ are:\n\n$$e^x = 1 + x + \\frac{x^2}{2!} + \\frac{x^3}{3!} + \\frac{x^4}{4!} + \\cdots$$\n\n$$\\cos x = 1 - \\frac{x^2}{2!} + \\frac{x^4}{4!} - \\frac{x^6}{6!} + \\cdots$$\n\n$$\\sin x = x - \\frac{x^3}{3!} + \\frac{x^5}{5!} - \\frac{x^7}{7!} + \\cdots$$\n\nPlug in $x = i\\theta$:\n\n$$e^{i\\theta} = 1 + i\\theta + \\frac{(i\\theta)^2}{2!} + \\frac{(i\\theta)^3}{3!} + \\frac{(i\\theta)^4}{4!} + \\cdots$$\n\nRemember $i^2 = -1$, $i^3 = -i$, $i^4 = 1$, $i^5 = i$, ... (cycles every 4). Group the real and imaginary terms:\n\n$$e^{i\\theta} = \\left(1 - \\frac{\\theta^2}{2!} + \\frac{\\theta^4}{4!} - \\cdots\\right) + i\\left(\\theta - \\frac{\\theta^3}{3!} + \\frac{\\theta^5}{5!} - \\cdots\\right) = \\cos\\theta + i\\sin\\theta$$\n\nThat's the proof. The imaginary exponential is a point on the unit circle.\n\n### Special cases\n\n- $e^{i\\pi} = \\cos\\pi + i\\sin\\pi = -1 + 0i = -1$ $\\to$ **Euler's identity:** $e^{i\\pi} + 1 = 0$\n- $e^{i\\pi/2} = \\cos(\\pi/2) + i\\sin(\\pi/2) = 0 + i = i$\n- $e^{2\\pi i} = \\cos(2\\pi) + i\\sin(2\\pi) = 1 + 0i = 1$ $\\to$ full circle\n\n### For quantum computing\n\nQuantum gates like $R_z(\\theta)$ (rotation around the $z$-axis by angle $\\theta$) are written as:\n\n$$R_z(\\theta) = \\begin{pmatrix} e^{-i\\theta/2} & 0 \\\\ 0 & e^{i\\theta/2} \\end{pmatrix}$$\n\nThat's Euler's formula in action: $e^{i\\theta}$ rotates the phase of $|1\\rangle$ by $\\theta$.\n\nThis 3Blue1Brown video visualizes Euler's formula and the unit circle:\n\n<div class=\"video-embed\" style=\"position:relative;padding-bottom:56.25%;height:0;overflow:hidden;max-width:100%;margin:2rem 0;\">\n  <iframe \n    style=\"position:absolute;top:0;left:0;width:100%;height:100%;\" \n    src=\"https://www.youtube-nocookie.com/embed/v0YEaeIClKY\" \n    title=\"3Blue1Brown: e^(iπ) in 3.14 minutes, using dynamics\"\n    frameborder=\"0\" \n    allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture\" \n    allowfullscreen\n    loading=\"lazy\">\n  </iframe>\n</div>",
   "deeper": "Euler's formula $e^{i\\theta} = \\cos\\theta + i\\sin\\theta$ extends the real exponential $e^x$ to the complex plane. For $z = x + iy \\in \\mathbb{C}$:\n\n$$e^z = e^{x+iy} = e^x e^{iy} = e^x (\\cos y + i\\sin y)$$\n\nThis defines the complex exponential as analytic (holomorphic) on $\\mathbb{C}$, satisfying $\\frac{d}{dz}e^z = e^z$. The periodic structure $e^{z + 2\\pi i} = e^z$ makes $e^z$ a covering map $\\mathbb{C} \\to \\mathbb{C}^*$ (the punctured plane).\n\nThe Taylor series proof is rigorous for $\\theta \\in \\mathbb{R}$, with convergence radius $\\infty$. The key: $i^{2k} = (-1)^k$ and $i^{2k+1} = (-1)^k i$, so the even terms give $\\cos\\theta$ and the odd terms give $i\\sin\\theta$.\n\nFor quantum mechanics, phases $e^{i\\theta}$ are elements of $U(1) = \\{z \\in \\mathbb{C} : |z| = 1\\}$, the circle group. Single-qubit gates $U \\in U(2)$ decompose as rotations parametrized by Euler angles. The $Z$ gate is $\\begin{pmatrix} 1 & 0 \\\\ 0 & e^{i\\pi} \\end{pmatrix} = \\begin{pmatrix} 1 & 0 \\\\ 0 & -1 \\end{pmatrix}$, a phase flip. The $S$ gate is $\\begin{pmatrix} 1 & 0 \\\\ 0 & e^{i\\pi/2} \\end{pmatrix} = \\begin{pmatrix} 1 & 0 \\\\ 0 & i \\end{pmatrix}$, a quarter-phase rotation.\n\nFor more, see Penrose's *The Road to Reality* §5 (complex numbers and Euler's formula), and 3Blue1Brown's video below:\n\n<div class=\"video-embed\" style=\"position:relative;padding-bottom:56.25%;height:0;overflow:hidden;max-width:100%;margin:2rem 0;\">\n  <iframe \n    style=\"position:absolute;top:0;left:0;width:100%;height:100%;\" \n    src=\"https://www.youtube-nocookie.com/embed/mvmuCPvRoWQ\" \n    title=\"3Blue1Brown: Euler's formula with introductory group theory\"\n    frameborder=\"0\" \n    allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture\" \n    allowfullscreen\n    loading=\"lazy\">\n  </iframe>\n</div>\n\n### Try it\n1. Compute $e^{i\\pi/4}$ using Euler's formula. (Answer: $\\cos(\\pi/4) + i\\sin(\\pi/4) = \\frac{1}{\\sqrt{2}} + \\frac{i}{\\sqrt{2}}$.)\n2. Verify Euler's identity: plug $\\theta = \\pi$ into $e^{i\\theta} = \\cos\\theta + i\\sin\\theta$ and check you get $-1$.",
   "quiz": [
@@ -53,6 +53,48 @@
       ],
       "correct": 0,
       "explanation": "$e^{i \\cdot \\pi/2} = \\cos(\\pi/2) + i \\cdot \\sin(\\pi/2) = 0 + i \\cdot 1 = i$."
+    }
+  ],
+  "beginnerQuiz": [
+    {
+      "question": "What does Euler's formula give you a short way of naming?",
+      "options": [
+        "A point on the circle of radius one, at a given angle",
+        "The distance between any two points on the map",
+        "The number of steps right and up for any point"
+      ],
+      "correct": 0,
+      "explanation": "Euler's formula names the point you reach on the circle of radius one when you go round by a given angle."
+    },
+    {
+      "question": "You start at 1 and go half way round the circle. Where are you?",
+      "options": [
+        "At i, straight up",
+        "Back at 1",
+        "At minus one, on the far left"
+      ],
+      "correct": 2,
+      "explanation": "A half turn takes you to the far left of the circle, which is the number minus one."
+    },
+    {
+      "question": "You start at 1 and make a quarter turn anticlockwise. Where are you?",
+      "options": [
+        "At minus one",
+        "At i, straight up",
+        "At zero, in the middle"
+      ],
+      "correct": 1,
+      "explanation": "A quarter turn takes you straight up to i. You stay on the circle, so you never reach the middle."
+    },
+    {
+      "question": "Why does multiplying by a point on this circle only turn a number, without stretching it?",
+      "options": [
+        "Because every point on the circle is exactly one step from the middle",
+        "Because every point on the circle is on the left-right line",
+        "Because the circle has no angles"
+      ],
+      "correct": 0,
+      "explanation": "Stretching comes from distance and turning comes from angle. Every point on this circle is one step from the middle, so there is nothing to stretch by."
     }
   ],
   "prev": "p01-l06",

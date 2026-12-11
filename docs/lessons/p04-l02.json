@@ -1,8 +1,8 @@
 {
   "title": "X (the quantum NOT)",
-  "like5": "The $X$ gate flips 0 to 1 and 1 to 0.\n\nIf you have a mix (superposition) like $(|0\\rangle+|1\\rangle)/\\sqrt{2}$, the $X$ gate swaps the labels: $(|1\\rangle+|0\\rangle)/\\sqrt{2}$. Same mix, flipped labels.\n\n*Where the analogy breaks:* classical NOT just flips bits. Quantum $X$ preserves superposition and phases, which classical gates can't do.",
+  "like5": "The X gate flips a qubit: a plain 0 becomes a plain 1, and a plain 1 becomes a plain 0. It's the quantum version of the NOT in an ordinary computer.\n\nThe interesting part is what it does to a mix, called a superposition. Suppose the qubit is mostly 0 with a little bit of 1. After X it is mostly 1 with a little bit of 0. The two amounts trade places.\n\nX does this without looking at the qubit. It is not \"measure, then flip\". Measuring would collapse the mix, while X keeps it a superposition.\n\nOne special case: the plus state, the even mix of 0 and 1. Swap its two equal parts and you get the very same state back, so X leaves the plus state unchanged.\n\nIf you picture the qubit as a point on a globe, with 0 at the North Pole and 1 at the South Pole, X is a half turn that carries each pole to the other.\n\nWhat is X for? Setting a qubit to 1 when it starts at 0. It is also the heart of the controlled-NOT gate, which flips one qubit only when another qubit is 1. When noise flips a qubit by accident, that's an unwanted X, called a bit-flip error.\n\n*Where the analogy breaks:* an ordinary NOT just flips a bit. X also works on mixes. It keeps the superposition and its phases, the signs attached to the parts, which an ordinary NOT can't do.",
   "standard": "The **Pauli $X$ gate** is the quantum analog of the classical NOT gate. It flips $|0\\rangle \\leftrightarrow |1\\rangle$:\n\n<figure class=\"qfs-figure\" data-fig=\"p04-l02\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 270\" role=\"img\" aria-label=\"The X gate is a half turn about the x axis: it swaps 0 and 1 on the Bloch sphere.\" font-family=\"Archivo, 'Archivo', system-ui, sans-serif\"><rect width=\"480\" height=\"270\" fill=\"#000\"/><circle cx=\"240.0\" cy=\"130\" r=\"90\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"1.6\"/><ellipse cx=\"240.0\" cy=\"130\" rx=\"90\" ry=\"28.8\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><path d=\"M240.0 40.0 L240.0 220.0\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1\" stroke-linecap=\"round\" stroke-dasharray=\"3 4\"/><text x=\"240.0\" y=\"30\" fill=\"#FFFFFF\" font-size=\"15\" font-weight=\"400\" text-anchor=\"middle\">|0⟩</text><text x=\"240.0\" y=\"242\" fill=\"#FFFFFF\" font-size=\"15\" font-weight=\"400\" text-anchor=\"middle\">|1⟩</text><path d=\"M240.0 130.0 L240.0 44.5\" fill=\"none\" stroke=\"#EEFF41\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M240.0 44.5 L235.2 54.4\" fill=\"none\" stroke=\"#EEFF41\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M240.0 44.5 L244.8 54.4\" fill=\"none\" stroke=\"#EEFF41\" stroke-width=\"3\" stroke-linecap=\"round\"/><circle cx=\"240.0\" cy=\"130\" r=\"3\" fill=\"#FFFFFF\"/><path d=\"M240.0 130.0 L240.0 215.5\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-dasharray=\"6 4\"/><path d=\"M240.0 215.5 L244.3 206.5\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><path d=\"M240.0 215.5 L235.7 206.5\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><text x=\"266.0\" y=\"217.5\" fill=\"#FFFFFF\" font-size=\"14\" font-weight=\"400\" text-anchor=\"start\">X|0⟩ = |1⟩</text><text x=\"240.0\" y=\"258\" fill=\"#9a9a9a\" font-size=\"14\" font-weight=\"400\" text-anchor=\"middle\">X: 180° about x.  |0⟩ ↔ |1⟩</text></svg><figcaption>The X gate is a half turn about the x axis: it swaps 0 and 1 on the Bloch sphere.</figcaption></figure>\n\n$$X = \\begin{pmatrix} 0 & 1 \\\\ 1 & 0 \\end{pmatrix}$$\n\n$$X|0\\rangle = |1\\rangle, \\quad X|1\\rangle = |0\\rangle$$\n\n**On superpositions:**\n\n$$X(\\alpha|0\\rangle + \\beta|1\\rangle) = \\alpha|1\\rangle + \\beta|0\\rangle$$\n\nThe amplitudes swap. This is NOT the same as measuring and flipping (measurement collapses the state).\n\n### On the Bloch sphere\n\n$X$ is a $\\pi$ rotation around the $x$-axis. It flips the north pole to the south pole (and vice versa).\n\n**Example:**\n\n$$X|+\\rangle = X \\cdot \\frac{1}{\\sqrt{2}}(|0\\rangle+|1\\rangle) = \\frac{1}{\\sqrt{2}}(|1\\rangle+|0\\rangle) = |+\\rangle$$\n\n$|+\\rangle$ is on the equator along the $x$-axis, so rotating around $x$ leaves it unchanged (eigenstate).\n\n### For quantum computing\n\n$X$ is used for:\n- Flipping qubits (setting $|1\\rangle$ from $|0\\rangle$)\n- Controlled-NOT (CNOT): $X$ on target if control is $|1\\rangle$\n- Bit-flip errors: $X$ applied by noise",
-  "deeper": "$X \\in SU(2)$ is a Pauli matrix satisfying:\n- $X^2 = I$ (involutory)\n- $X^\\dagger = X$ (self-adjoint, Hermitian)\n- $\\text{Tr}(X) = 0$, $\\det(X) = -1$\n\nEigenvalues: $\\pm 1$ (from $\\det(X - \\lambda I) = -\\lambda^2 + 1 = 0$). Eigenvectors:\n\n$$|+\\rangle = \\frac{1}{\\sqrt{2}}(|0\\rangle+|1\\rangle), \\quad |-\\rangle = \\frac{1}{\\sqrt{2}}(|0\\rangle-|1\\rangle)$$\n\nwith $X|+\\rangle = |+\\rangle$ and $X|-\\rangle = -|-\\rangle$.\n\n**As a rotation:** $X = e^{-i\\pi X/2} = \\cos(\\pi/2)I - i\\sin(\\pi/2)X = -iX$ (up to global phase). This is a $\\pi$ rotation around the $x$-axis on the Bloch sphere.\n\n**Commutators:** $[X, Z] = -2iY$ (Pauli algebra), $\\{X, Y\\} = 0$ (anticommute). We'll use these in [Lesson 4.10](#/learn/p04-l10).\n\nFor more, see Nielsen & Chuang §4.2 (single-qubit gates) and Preskill's notes Ch. 3 on quantum gates (http://theory.caltech.edu/~preskill/ph229/).\n\n### Try it\n1. Compute $X|1\\rangle$ by hand. Check it equals $|0\\rangle$.\n2. Verify $X^2 = I$ ($X$ applied twice is identity).",
+  "deeper": "$X \\in U(2)$ is a Pauli matrix (not in $SU(2)$, since $\\det X = -1$; $-iX$ is) satisfying:\n- $X^2 = I$ (involutory)\n- $X^\\dagger = X$ (self-adjoint, Hermitian)\n- $\\text{Tr}(X) = 0$, $\\det(X) = -1$\n\nEigenvalues: $\\pm 1$ (from $\\det(X - \\lambda I) = \\lambda^2 - 1 = 0$). Eigenvectors:\n\n$$|+\\rangle = \\frac{1}{\\sqrt{2}}(|0\\rangle+|1\\rangle), \\quad |-\\rangle = \\frac{1}{\\sqrt{2}}(|0\\rangle-|1\\rangle)$$\n\nwith $X|+\\rangle = |+\\rangle$ and $X|-\\rangle = -|-\\rangle$.\n\n**As a rotation:** $R_x(\\pi) = e^{-i\\pi X/2} = \\cos(\\pi/2)I - i\\sin(\\pi/2)X = -iX$, so $X = iR_x(\\pi)$. Up to the global phase $i$, $X$ is a $\\pi$ rotation around the $x$-axis on the Bloch sphere.\n\n**Commutators:** $[X, Z] = -2iY$ (Pauli algebra), $\\{X, Y\\} = 0$ (anticommute). We'll use these in [Lesson 4.10](#/learn/p04-l10).\n\nFor more, see Nielsen & Chuang §4.2 (single-qubit gates) and Preskill's notes Ch. 3 on quantum gates (http://theory.caltech.edu/~preskill/ph229/).\n\n### Try it\n1. Compute $X|1\\rangle$ by hand. Check it equals $|0\\rangle$.\n2. Verify $X^2 = I$ ($X$ applied twice is identity).",
   "quiz": [
     {
       "question": "What does $X|0\\rangle$ equal?",
@@ -51,6 +51,48 @@
       ],
       "correct": 0,
       "explanation": "True. $X$ is a $\\pi$ rotation around the $x$-axis."
+    }
+  ],
+  "beginnerQuiz": [
+    {
+      "question": "A qubit is mostly 0 with a little bit of 1. What is it after the X gate?",
+      "options": [
+        "Mostly 1 with a little bit of 0",
+        "Exactly 1, with nothing else",
+        "Still mostly 0 with a little bit of 1"
+      ],
+      "correct": 0,
+      "explanation": "X swaps the two amounts. What belonged to 0 now belongs to 1, and the other way round, and the qubit stays a superposition."
+    },
+    {
+      "question": "What does the X gate do to the plus state, the even mix of 0 and 1?",
+      "options": [
+        "It turns it into a plain 1",
+        "It collapses it to 0 or 1 at random",
+        "Nothing, it stays the plus state"
+      ],
+      "correct": 2,
+      "explanation": "The plus state has equal parts of 0 and 1. Swapping two equal parts gives the same state back."
+    },
+    {
+      "question": "Why is the X gate not the same as 'measure the qubit, then flip the result'?",
+      "options": [
+        "Measuring first would take too long",
+        "Measuring would collapse the mix, while X keeps the superposition",
+        "Measuring always gives 0, so there would be nothing to flip"
+      ],
+      "correct": 1,
+      "explanation": "X never looks at the qubit. It swaps the 0 and 1 parts and leaves the superposition intact, which measuring would destroy."
+    },
+    {
+      "question": "How is the X gate different from the NOT in an ordinary computer?",
+      "options": [
+        "It also works on mixes, keeping the superposition and its phases",
+        "It only works on a qubit that is exactly 0",
+        "It flips the qubit only some of the time"
+      ],
+      "correct": 0,
+      "explanation": "This is where the comparison breaks. A classical NOT just flips a bit. X flips 0 and 1 while preserving superposition and phases."
     }
   ],
   "prev": "p04-l01",

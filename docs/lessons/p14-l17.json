@@ -54,6 +54,48 @@
       "explanation": "False. QKD only exchanges keys. It doesn't authenticate parties (prove who you're talking to). You need classical signatures (RSA, ECDSA, or ML-DSA) for authentication."
     }
   ],
+  "beginnerQuiz": [
+    {
+      "question": "In the marble story, what happens if someone tries to peek at the marbles?",
+      "options": [
+        "Nothing, and nobody can tell",
+        "The magic breaks, and you know someone was spying",
+        "The marbles travel faster"
+      ],
+      "correct": 1,
+      "explanation": "Looking at the photons disturbs them, so eavesdropping shows up. That is the main promise of QKD."
+    },
+    {
+      "question": "Which of these is a problem with the magic tube?",
+      "options": [
+        "It only works over short distances (about 100 km) and needs expensive equipment",
+        "It works on any laptop or phone",
+        "It lets anyone copy the marbles unnoticed"
+      ],
+      "correct": 0,
+      "explanation": "QKD has limited range and needs special, costly hardware, and someone can also block the tube."
+    },
+    {
+      "question": "What does the magic lock (PQC) need in order to work?",
+      "options": [
+        "A special fibre between the two people",
+        "Magic marbles and a marble detector",
+        "Only regular computers"
+      ],
+      "correct": 2,
+      "explanation": "Post-quantum cryptography is maths that runs on ordinary computers, with no special hardware."
+    },
+    {
+      "question": "What do security agencies in the UK, US, France and Germany recommend?",
+      "options": [
+        "The magic marbles (QKD) for everyone",
+        "The magic lock (PQC)",
+        "Doing nothing until quantum computers arrive"
+      ],
+      "correct": 1,
+      "explanation": "All of them recommend PQC. QKD is too expensive and does not work well enough for most people."
+    }
+  ],
   "prev": "p14-l16",
   "next": "p14-l18",
   "id": "p14-l17"

@@ -51,6 +51,48 @@
       "explanation": "True. You need $O(4^n)$ measurements to reconstruct an $n$-qubit state. One measurement isn't enough."
     }
   ],
+  "beginnerQuiz": [
+    {
+      "question": "A qubit has a 60% chance of giving 0. You measure it once. What do you learn?",
+      "options": [
+        "That the chance of 0 is 60%",
+        "Just one result, a 0 or a 1",
+        "Both of its amplitudes"
+      ],
+      "correct": 1,
+      "explanation": "One measurement gives one random result, like one flip of a weighted coin. It does not tell you the odds or the amplitudes."
+    },
+    {
+      "question": "A detector is left running in an empty lab with nobody watching. Does it still measure the qubit?",
+      "options": [
+        "No, a measurement needs a person to look",
+        "Only if someone reads the result later",
+        "Yes, any physical interaction counts as a measurement"
+      ],
+      "correct": 2,
+      "explanation": "Measurement is a physical interaction with a detector or the environment. Consciousness has nothing to do with it."
+    },
+    {
+      "question": "A bit of stray light hits a qubit in the middle of a calculation. Why is that a problem?",
+      "options": [
+        "The stray light counts as a measurement of the qubit",
+        "The light makes the qubit give two answers at once",
+        "The light copies the qubit to somewhere else"
+      ],
+      "correct": 0,
+      "explanation": "Any physical interaction, including stray light, counts as a measurement. It does not need a detector or a person."
+    },
+    {
+      "question": "If collapse is not magic, what is actually going on when a qubit is measured?",
+      "options": [
+        "The qubit switches itself off for a moment",
+        "The qubit gets entangled with a big system such as a detector",
+        "The qubit reveals a value it was hiding all along"
+      ],
+      "correct": 1,
+      "explanation": "When a qubit interacts with a large system, the superposition spreads into that system. From the qubit's side this looks like collapse."
+    }
+  ],
   "prev": "p03-l06",
   "next": "p03-l08",
   "id": "p03-l07"

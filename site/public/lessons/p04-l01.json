@@ -1,8 +1,8 @@
 {
   "title": "Gates are unitaries",
-  "like5": "A gate is like rotating or flipping an object without changing its size.\n\nYou can spin it, flip it upside down, turn it inside out. As long as it stays the same size, that's a unitary transformation.\n\nUnitarity means \"reversible\": you can always undo a gate by running it backward ($U^\\dagger$).\n\n*Where the analogy breaks:* real objects have friction and can't be perfectly reversed. Quantum gates are mathematically perfect (until noise arrives).",
+  "like5": "A gate is an operation on a qubit. It's like turning or flipping an object without changing its size.\n\nPicture the qubit as an arrow of length one. That length is what makes the chances of all the outcomes add up to 100%. A gate turns the arrow but never stretches or squashes it, so the chances still add up to 100% afterwards. The technical word for a change like this is \"unitary\".\n\nGates are also reversible. Any turn can be undone by turning back the other way, so every gate can be undone by running it backward. That means no information is ever lost. You can always get back to where you started.\n\nMeasuring is the big exception. Measuring is not a gate. It collapses the qubit onto one outcome, and that can't be undone.\n\nThe \"same size\" rule also tells you what gates can't do. No gate can make one outcome more likely without making others less likely, because the total has to stay at 100%.\n\n*Where the analogy breaks:* a real object has friction, so it never reverses perfectly. A gate is exactly reversible in the maths. Real machines fall short of that because of noise, which means unwanted disturbance.",
   "standard": "As we learned in [Lesson 2.8](#/learn/p02-l09), **unitary matrices** preserve length and inner products. In quantum computing, **all gates are unitary operators**.\n\n<figure class=\"qfs-figure\" data-fig=\"p04-l01\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 200\" role=\"img\" aria-label=\"Every gate is a unitary matrix: a reversible rotation of the state. Applying U and then U dagger gets you back where you started.\" font-family=\"Archivo, 'Archivo', system-ui, sans-serif\"><rect width=\"480\" height=\"200\" fill=\"#000\"/><path d=\"M50.0 80.0 L214.0 80.0\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"44\" y=\"86\" fill=\"#FFFFFF\" font-size=\"16\" font-weight=\"400\" text-anchor=\"end\">|ψ⟩</text><text x=\"224\" y=\"86\" fill=\"#9a9a9a\" font-size=\"15\" font-weight=\"400\" text-anchor=\"start\">|ψ⟩</text><rect x=\"70.0\" y=\"62.0\" width=\"36\" height=\"36\" rx=\"4\" fill=\"#000000\" stroke=\"#FFFFFF\" stroke-width=\"2\"/><text x=\"88.0\" y=\"86\" fill=\"#FFFFFF\" font-size=\"17\" font-weight=\"700\" text-anchor=\"middle\">U</text><rect x=\"134.0\" y=\"62.0\" width=\"36\" height=\"36\" rx=\"4\" fill=\"#000000\" stroke=\"#FFFFFF\" stroke-width=\"2\"/><text x=\"152.0\" y=\"86\" fill=\"#FFFFFF\" font-size=\"17\" font-weight=\"700\" text-anchor=\"middle\">U†</text><text x=\"330\" y=\"70\" fill=\"#EEFF41\" font-size=\"18\" font-weight=\"700\" text-anchor=\"start\">U†U = I</text><text x=\"330\" y=\"100\" fill=\"#9a9a9a\" font-size=\"14\" font-weight=\"400\" text-anchor=\"start\">every gate undoes</text><text x=\"330\" y=\"120\" fill=\"#9a9a9a\" font-size=\"14\" font-weight=\"400\" text-anchor=\"start\">with its adjoint</text><text x=\"240\" y=\"180\" fill=\"#9a9a9a\" font-size=\"14\" font-weight=\"400\" text-anchor=\"middle\">Gates are reversible. Measurement is not a gate.</text></svg><figcaption>Gates are unitaries, so every gate can be undone.</figcaption></figure>\n\n$$U^\\dagger U = I$$\n\nThis ensures:\n1. **Probabilities stay normalized:** $\\sum_i |\\alpha_i|^2 = 1$\n2. **Evolution is reversible:** $U^{-1} = U^\\dagger$ (applying $U^\\dagger$ undoes $U$)\n3. **No information is lost:** unitary maps are bijective\n\n**Example:** The Pauli $X$ gate:\n\n$$X = \\begin{pmatrix} 0 & 1 \\\\ 1 & 0 \\end{pmatrix}$$\n\nCheck unitarity:\n\n$$X^\\dagger X = \\begin{pmatrix} 0 & 1 \\\\ 1 & 0 \\end{pmatrix} \\begin{pmatrix} 0 & 1 \\\\ 1 & 0 \\end{pmatrix} = \\begin{pmatrix} 1 & 0 \\\\ 0 & 1 \\end{pmatrix} = I$$\n\n✓ Unitary!\n\n### Why unitarity matters\n\n**Measurement is NOT unitary.** It collapses the state irreversibly. But **gates** are unitary, so they're reversible. This is why quantum circuits can be \"uncomputed\" (run backward) for things like phase kickback and error correction.\n\n### For quantum computing\n\nGates manipulate amplitudes via interference. The constraint that gates must be unitary limits which operations are possible. For example, you can't build a gate that \"clones\" a qubit or \"amplifies\" one amplitude without shrinking others (unitarity preserves $\\|\\psi\\| = 1$).",
-  "deeper": "Unitary gates $U \\in U(n)$ satisfy $U^\\dagger U = UU^\\dagger = I$. For single qubits, $U \\in U(2)$, and up to global phase, $U \\in SU(2)$ (special unitary, $\\det U = 1$). The Bloch sphere parametrization from [Lesson 3.9](#/learn/p03-l09) corresponds to $SU(2)$ rotations.\n\n**Time evolution:** Schrödinger's equation $i\\hbar \\frac{\\partial}{\\partial t}|\\psi\\rangle = H|\\psi\\rangle$ generates unitary evolution:\n\n$$U(t) = e^{-iHt/\\hbar}$$\n\nwhere $H$ is the Hamiltonian (Hermitian). Since $H = H^\\dagger$, the eigenvalues are real, and $U(t)$ is unitary ($U^\\dagger U = e^{iHt/\\hbar}e^{-iHt/\\hbar} = I$).\n\n**Single-qubit gates as rotations:** Any $U \\in SU(2)$ can be written as:\n\n$$U = e^{i\\alpha}R_{\\hat{n}}(\\theta) = e^{i\\alpha}e^{-i\\theta \\hat{n} \\cdot \\vec{\\sigma}/2}$$\n\nwhere $\\vec{\\sigma} = (X, Y, Z)$ are the Pauli matrices, $\\hat{n}$ is a unit vector, and $\\theta$ is the rotation angle. This is the **axis-angle representation**.\n\n**Universal gate sets:** Not all gates are equally useful. A **universal gate set** (like $\\{H, S, T, CNOT\\}$) can approximate any unitary to arbitrary precision. We'll cover this in Phase 5.\n\nFor more, see Nielsen & Chuang §4.2 (single-qubit operations), and Preskill's notes Ch. 3 (http://theory.caltech.edu/~preskill/ph229/).\n\n### Try it\n1. Verify that $H = \\frac{1}{\\sqrt{2}}\\begin{pmatrix} 1 & 1 \\\\ 1 & -1 \\end{pmatrix}$ is unitary by computing $H^\\dagger H$.\n2. Check that $H^2 = I$ (Hadamard is self-inverse).",
+  "deeper": "Unitary gates $U \\in U(n)$ satisfy $U^\\dagger U = UU^\\dagger = I$. For single qubits, $U \\in U(2)$, and up to global phase, $U \\in SU(2)$ (special unitary, $\\det U = 1$). The Bloch sphere parametrization from [Lesson 3.9](#/learn/p03-l09) corresponds to $SU(2)$ rotations.\n\n**Time evolution:** Schrödinger's equation $i\\hbar \\frac{\\partial}{\\partial t}|\\psi\\rangle = H|\\psi\\rangle$ generates unitary evolution:\n\n$$U(t) = e^{-iHt/\\hbar}$$\n\nwhere $H$ is the Hamiltonian (Hermitian). Since $H = H^\\dagger$, the eigenvalues are real, and $U(t)$ is unitary ($U^\\dagger U = e^{iHt/\\hbar}e^{-iHt/\\hbar} = I$).\n\n**Single-qubit gates as rotations:** Any $U \\in U(2)$ can be written as:\n\n$$U = e^{i\\alpha}R_{\\hat{n}}(\\theta) = e^{i\\alpha}e^{-i\\theta \\hat{n} \\cdot \\vec{\\sigma}/2}$$\n\nwhere $\\vec{\\sigma} = (X, Y, Z)$ are the Pauli matrices, $\\hat{n}$ is a unit vector, and $\\theta$ is the rotation angle. This is the **axis-angle representation**.\n\n**Universal gate sets:** Not all gates are equally useful. A **universal gate set** (like $\\{H, S, T, CNOT\\}$) can approximate any unitary to arbitrary precision. We'll cover this in Phase 5.\n\nFor more, see Nielsen & Chuang §4.2 (single-qubit operations), and Preskill's notes Ch. 3 (http://theory.caltech.edu/~preskill/ph229/).\n\n### Try it\n1. Verify that $H = \\frac{1}{\\sqrt{2}}\\begin{pmatrix} 1 & 1 \\\\ 1 & -1 \\end{pmatrix}$ is unitary by computing $H^\\dagger H$.\n2. Check that $H^2 = I$ (Hadamard is self-inverse).",
   "quiz": [
     {
       "question": "What does $U^\\dagger U = I$ mean?",
@@ -52,6 +52,48 @@
       ],
       "correct": 1,
       "explanation": "False. Measurement is non-unitary (irreversible collapse). Gates are unitary."
+    }
+  ],
+  "beginnerQuiz": [
+    {
+      "question": "After you apply any gate to a qubit, what do the chances of all the outcomes add up to?",
+      "options": [
+        "Less than 100%, since gates lose a little",
+        "Still exactly 100%",
+        "It depends on which gate you used"
+      ],
+      "correct": 1,
+      "explanation": "A gate turns the qubit's arrow without changing its size, and that size is what makes the chances add up to 100%."
+    },
+    {
+      "question": "Which of these steps in a quantum program cannot be undone?",
+      "options": [
+        "Measuring the qubit",
+        "Flipping the qubit with a gate",
+        "Rotating the qubit with a gate"
+      ],
+      "correct": 0,
+      "explanation": "Every gate is reversible, so you can run it backward. Measuring is not a gate: it collapses the qubit for good."
+    },
+    {
+      "question": "Someone wants a gate that makes the right answer more likely without making any other answer less likely. Why can't it exist?",
+      "options": [
+        "Gates are too slow to change the chances",
+        "Gates can only ever flip 0 and 1",
+        "The total chance must stay at 100%, so something else has to shrink"
+      ],
+      "correct": 2,
+      "explanation": "Gates keep the arrow the same size, so the chances always total 100%. Boosting one outcome means shrinking others."
+    },
+    {
+      "question": "Where does the picture of spinning and flipping a real object stop matching a quantum gate?",
+      "options": [
+        "Real objects change size whenever they are turned",
+        "Real objects have friction, while a gate can be reversed perfectly in the maths",
+        "Real objects can only be turned in one direction"
+      ],
+      "correct": 1,
+      "explanation": "A real object never reverses perfectly because of friction. Gates are mathematically perfect and exactly reversible, until noise arrives."
     }
   ],
   "prev": "p03-l14",

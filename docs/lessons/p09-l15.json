@@ -1,6 +1,6 @@
 {
   "title": "Practice set: QFT and Shor",
-  "like5": "This is the practice gym for Phase 9. Each problem tests one part of what you've learned:\n- Computing periods by hand\n- Applying the QFT\n- Using order-finding to factor numbers\n- Continued fractions\n- Discrete logs\n- Resource estimates\n- Grover vs AES\n- Post-quantum crypto\n- QFT circuits\n- Experimental factoring\n\nWork through them all, then check your answers in the quiz.",
+  "like5": "This is the practice gym for Phase 9. Nothing new is introduced. Before you start, here is the story of the phase in plain words.\n\nSome patterns repeat, like a melody played over and over. The length of one repeat is called the period. A Fourier transform is a tool that spots repeats: it turns a signal into a list of the notes in it. The quantum version, the QFT, does this for quantum states in very few steps, though you only get to read out one note at the end.\n\nShor's algorithm uses that tool to find the period of a particular repeating pattern, made by multiplying a number by itself and wrapping round. Once you know the period, ordinary arithmetic splits a big number into its factors. The same idea cracks a related puzzle called the discrete logarithm. Together these break the RSA and elliptic-curve locks used across the internet, but not AES, and not the new post-quantum locks.\n\nNone of this can be done at a dangerous scale today. It has been shown only on tiny numbers such as 15. A real attack needs close to a million qubits, and today's machines have around a thousand.\n\nEach problem tests one part of what you've learned:\n- Computing periods by hand\n- Applying the QFT\n- Using order-finding to factor numbers\n- Continued fractions\n- Discrete logs\n- Resource estimates\n- Grover vs AES\n- Post-quantum crypto\n- QFT circuits\n- Experimental factoring\n\nWork through them all, then check your answers in the quiz.",
   "standard": "This lesson is a collection of practice problems covering all of Phase 9: QFT, phase estimation, Shor's algorithm, and post-quantum cryptography.\n\nWork through these problems to solidify your understanding. Solutions are provided in the quiz at the end.\n\n---\n\n### Problem 1: Period of modular exponentiation\n\nCompute the period (order) $r$ of $a = 3$ modulo $N = 10$ by hand.\n\n**Hint:** Compute $3^1, 3^2, 3^3, \\ldots \\pmod{10}$ until you get 1.\n\n---\n\n### Problem 2: QFT on 1 qubit\n\nApply the 1-qubit QFT to the state $|1\\rangle$. What is the output?\n\n**Hint:** The 1-qubit QFT is the Hadamard gate.\n\n---\n\n### Problem 3: Factoring via order-finding\n\nYou want to factor $N = 21$ using Shor's algorithm. You pick $a = 2$ and find that the order is $r = 6$.\n\n(a) Compute $a^{r/2} = 2^3 \\pmod{21}$.\n\n(b) Compute $\\gcd(a^{r/2} - 1, N)$ and $\\gcd(a^{r/2} + 1, N)$.\n\n(c) What are the factors of 21?\n\n---\n\n### Problem 4: Continued fractions\n\nPhase estimation gives you the measurement $\\tilde{s} = 5$ with $2^t = 16$. Compute the continued fraction of $\\tilde{s}/2^t = 5/16$ and list the convergents.\n\n**Hint:** Use the algorithm from [Lesson 9.10](#/learn/p09-l10).\n\n---\n\n### Problem 5: Discrete logarithm\n\nFind the discrete logarithm of $h = 8$ to the base $g = 2$ modulo $p = 11$. That is, find $x$ such that $2^x \\equiv 8 \\pmod{11}$.\n\n**Hint:** Compute powers of $2 \\bmod 11$ until you find 8.\n\n---\n\n### Problem 6: Resource estimate reasoning\n\nThe 2019 Gidney & Ekerå estimate was 20 million qubits. The 2025 Gidney estimate is under a million qubits. By what factor did the estimate improve?\n\n---\n\n### Problem 7: Grover vs AES-128\n\nGrover's algorithm reduces AES-128's effective security from 128 bits to 64 bits. How many Grover iterations does it take to brute-force a 128-bit key?\n\n**Hint:** Grover uses $O(\\sqrt{N})$ queries, where $N = 2^{128}$ is the key space.\n\n---\n\n### Problem 8: Post-quantum crypto identification\n\nWhich of the following are post-quantum secure (resistant to Shor's algorithm)?\n\n(a) RSA-4096\n\n(b) ML-KEM (FIPS 203)\n\n(c) ECDSA-521\n\n(d) SHA-512\n\n(e) AES-256\n\n---\n\n### Problem 9: QFT circuit gates\n\nHow many Hadamard gates does the QFT circuit use for $n$ qubits?\n\n---\n\n### Problem 10: Factoring 15 experimentally\n\nThe 2001 Vandersypen et al. experiment factored 15 using 7 qubits. Was the circuit a general-purpose implementation of Shor's algorithm, or was it hard-coded for $N = 15$?\n\n---",
   "deeper": "**Additional problems (for Go deeper):**\n\n1. **Prove that the order $r$ divides $\\phi(N)$.** (Hint: Use Euler's theorem.)\n2. **Derive the QFT matrix for $N = 4$.** Write out all 16 entries.\n3. **Estimate the number of physical qubits needed to factor RSA-4096** (double the key size of RSA-2048). Assume the qubit count scales linearly with $\\log N$.\n\n**Further practice:** Work through Nielsen & Chuang ch. 5 exercises, or the PennyLane Codebook sections on \"Quantum Fourier Transform\" and \"Shor's Algorithm\" ([pennylane.ai/codebook](https://pennylane.ai/codebook)).",
   "quiz": [
@@ -67,9 +67,9 @@
     {
       "question": "Problem 7: How many Grover iterations to brute-force AES-128?",
       "options": [
-        "$2^{64}$",
-        "$2^{128}$",
-        "$\\sqrt{2^{128}} = 2^{64}$"
+        "About $128$ (one per key bit)",
+        "About $2^{128}$",
+        "About $\\sqrt{2^{128}} = 2^{64}$"
       ],
       "correct": 2,
       "explanation": "Grover uses $O(\\sqrt{N})$ queries. For $N=2^{128}$, that's $2^{64}$ iterations. This is why AES-128→64 bits against quantum."
@@ -102,6 +102,48 @@
       ],
       "correct": 1,
       "explanation": "The circuit was optimized specifically for $N=15$, $a=7$. It could not factor other numbers without being redesigned. The paper explicitly noted this limitation."
+    }
+  ],
+  "beginnerQuiz": [
+    {
+      "question": "What is the period of a repeating pattern?",
+      "options": [
+        "The number of different notes in it",
+        "The length of one repeat",
+        "The loudest point in the pattern"
+      ],
+      "correct": 1,
+      "explanation": "A pattern that repeats, like a melody played over and over, has a period: the length of one repeat."
+    },
+    {
+      "question": "What does Shor's algorithm use the quantum Fourier transform for?",
+      "options": [
+        "To find the period of a repeating pattern",
+        "To store the big number in fewer qubits",
+        "To correct errors in the qubits"
+      ],
+      "correct": 0,
+      "explanation": "The Fourier transform spots repeats, and Shor's algorithm uses the quantum version to find the period."
+    },
+    {
+      "question": "What happens once you know the period?",
+      "options": [
+        "The quantum computer has to run for another week",
+        "Nothing: the period is the final answer",
+        "Ordinary arithmetic splits the big number into its factors"
+      ],
+      "correct": 2,
+      "explanation": "With the period in hand, the rest is ordinary arithmetic that splits the big number into its factors."
+    },
+    {
+      "question": "Which of these is NOT broken by Shor's algorithm?",
+      "options": [
+        "AES and the new post-quantum locks",
+        "RSA",
+        "Elliptic-curve locks"
+      ],
+      "correct": 0,
+      "explanation": "Shor's algorithm breaks the RSA and elliptic-curve locks, but not AES and not the new post-quantum locks."
     }
   ],
   "prev": "p09-l14",

@@ -1,6 +1,6 @@
 {
   "title": "Inversion about the mean",
-  "like5": "Imagine four kids in a line, each holding a ball. At first, everyone holds their ball at the same height (waist-high).\n\nOne kid (the \"marked\" one) drops their ball to the ground (oracle).\n\nNow you do a trick: measure the average height of all balls (about knee-high now), and **flip everyone around that average**. Kids above the average go down, kids below go up.\n\nThe kid who dropped the ball jumps the highest, way above everyone else. When you pick randomly, you'll probably pick that kid.\n\nThat's inversion about the mean.\n\nWatch the amplitude bars animate through Grover's algorithm:\n\n<div id=\"grover-lab\"></div>\n\n*Where the analogy breaks:* balls have heights, not complex amplitudes. Amplitudes can be negative, which makes the reflection math work.",
+  "like5": "Imagine four kids in a line, each holding a ball. At first, everyone holds their ball at the same height (waist-high).\n\nOne kid (the \"marked\" one) drops their ball to the ground (oracle).\n\nNow you do a trick: measure the average height of all balls (about knee-high now), and **flip everyone around that average**. Kids above the average go down, kids below go up.\n\nThe kid who dropped the ball jumps the highest, way above everyone else. When you pick randomly, you'll probably pick that kid.\n\nThat's inversion about the mean.\n\nWith four kids, one round of this trick is enough: afterwards you are certain to pick the marked kid. With a bigger crowd, one round only helps a little, so you repeat the two steps (drop, then flip around the average) several times.\n\nWatch the amplitude bars animate through Grover's algorithm:\n\n<div id=\"grover-lab\"></div>\n\n*Where the analogy breaks:* balls have heights, not complex amplitudes. Amplitudes can be negative, which makes the reflection math work.",
   "standard": "After the oracle flips the sign of the marked item, we need to **amplify** that amplitude. That's what the **diffusion operator** (or **inversion about the mean**) does.\n\nThe diffusion operator is:\n\n$$D = 2|s\\rangle\\langle s| - I$$\n\nwhere $|s\\rangle = \\frac{1}{\\sqrt{N}}\\sum_{x=0}^{N-1}|x\\rangle$ is the uniform superposition.\n\n**What it does:** Reflect every amplitude about the mean amplitude.\n\n### Example: $N = 4$\n\nStart with the uniform superposition:\n\n$$|s\\rangle = \\frac{1}{2}(|00\\rangle + |01\\rangle + |10\\rangle + |11\\rangle)$$\n\nAll amplitudes are $1/2$. The mean is $1/2$.\n\nApply the oracle (marked item is $|11\\rangle$):\n\n$$U_f|s\\rangle = \\frac{1}{2}(|00\\rangle + |01\\rangle + |10\\rangle - |11\\rangle)$$\n\nAmplitudes: $[1/2, 1/2, 1/2, -1/2]$. Mean: $(1/2 + 1/2 + 1/2 - 1/2)/4 = 1/4$.\n\nApply inversion about the mean:\n\n$$\\alpha_x' = 2 \\cdot \\text{mean} - \\alpha_x$$\n\n$$\\alpha_{00}' = 2 \\cdot 1/4 - 1/2 = 0$$\n$$\\alpha_{01}' = 2 \\cdot 1/4 - 1/2 = 0$$\n$$\\alpha_{10}' = 2 \\cdot 1/4 - 1/2 = 0$$\n$$\\alpha_{11}' = 2 \\cdot 1/4 - (-1/2) = 1$$\n\nAfter one Grover iteration: $|\\psi\\rangle = |11\\rangle$ (marked item, with probability 1).\n\nFor $N = 4$, one iteration is enough! For larger $N$, you need more iterations (we'll calculate that in [Lesson 8.5](#/learn/p08-l05)).\n\n### Why \"inversion about the mean\"?\n\nImagine amplitudes on a number line. The mean is the center. Reflect each amplitude across that center:\n- Amplitudes above the mean get smaller\n- Amplitudes below the mean get bigger (or flip sign)\n- The marked item, which was flipped negative by the oracle, jumps the highest\n\nThis is the core of Grover: **amplify the marked item by reflecting about the mean**.\n\n### Circuit for the diffusion operator\n\n$$D = 2|s\\rangle\\langle s| - I = H^{\\otimes n}(2|0\\rangle\\langle 0| - I)H^{\\otimes n}$$\n\nSteps:\n1. Apply $H^{\\otimes n}$ (undo the uniform superposition)\n2. Apply $2|0\\rangle\\langle 0| - I$ (flip all amplitudes except $|0\\rangle$)\n3. Apply $H^{\\otimes n}$ again (restore the uniform basis)\n\nThe middle step is called a **conditional phase flip**: it's a multi-controlled $Z$ gate on $n$ qubits.\n\nYou'll see this in action in the interactive lab below.\n\n### Interactive lab: Grover amplitude bars\n\n<div id=\"grover-lab\"></div>",
   "deeper": "The diffusion operator is:\n\n$$D = 2|s\\rangle\\langle s| - I$$\n\nwhere $|s\\rangle\\langle s|$ is the **projector** onto the uniform superposition. In matrix form (for $N = 2^n$):\n\n$$(D)_{xy} = \\begin{cases} 2/N - 1 & \\text{if } x = y \\\\ 2/N & \\text{if } x \\neq y \\end{cases}$$\n\n<div id=\"grover-lab\"></div>\n\n**Eigenvalues:** $D$ has eigenvalue $1$ for $|s\\rangle$ (the uniform superposition) and eigenvalue $-1$ for all states orthogonal to $|s\\rangle$.\n\n**Geometric picture:** $D$ is a **reflection** about the hyperplane defined by $|s\\rangle$. The oracle $U_f$ is a reflection about the hyperplane orthogonal to $|\\psi\\rangle$ (the marked state). Combining them gives a **rotation** in the 2D subspace spanned by $|s\\rangle$ and $|\\psi\\rangle$ (we'll prove this in [Lesson 8.4](#/learn/p08-l04)).\n\n**Circuit depth:** Implementing $D$ needs $O(n)$ gates: $n$ Hadamards, one $n$-controlled $Z$ (which can be decomposed into $O(n)$ two-qubit gates), and $n$ more Hadamards. Total: $O(n)$ gates per iteration, $O(n\\sqrt{N})$ gates for the full algorithm (since you do $O(\\sqrt{N})$ iterations).\n\n**Why it works:** The oracle reduces the marked amplitude. Inversion about the mean flips everything so the marked amplitude becomes the largest. Repeat, and the marked amplitude grows toward 1.\n\nFor the full proof, see Nielsen & Chuang §6.1.3 (the diffusion operator) and Grover's paper ([arXiv:quant-ph/9605043](https://arxiv.org/abs/quant-ph/9605043), Theorem 1).\n\n### Try it\n1. For $N = 4$, amplitudes after the oracle are $[1/2, 1/2, 1/2, -1/2]$. Compute the mean, then invert each amplitude about the mean. Verify you get $[0, 0, 0, 1]$.\n2. Explain why the marked amplitude grows the most.",
   "quiz": [
@@ -52,6 +52,48 @@
       ],
       "correct": 1,
       "explanation": "False. The oracle flips the marked item's sign. The diffusion operator reflects all amplitudes about the mean."
+    }
+  ],
+  "beginnerQuiz": [
+    {
+      "question": "In the picture of four kids holding balls, what does the marked kid do first?",
+      "options": [
+        "Lifts their ball above everyone else's",
+        "Drops their ball to the ground",
+        "Passes their ball to the next kid"
+      ],
+      "correct": 1,
+      "explanation": "The marked kid drops their ball to the ground. That is the oracle step, which singles out the right answer."
+    },
+    {
+      "question": "What is the trick called inversion about the mean?",
+      "options": [
+        "Work out the average height, then flip everyone around that average",
+        "Pick the kid whose ball is lowest and send them home",
+        "Swap the highest ball with the lowest ball"
+      ],
+      "correct": 0,
+      "explanation": "You measure the average height of all the balls and flip everyone around it: those above go down, those below go up."
+    },
+    {
+      "question": "After the flip around the average, whose ball ends up highest?",
+      "options": [
+        "The kid who was nearest the average",
+        "All four end up at the same height again",
+        "The kid who dropped their ball"
+      ],
+      "correct": 2,
+      "explanation": "The marked kid was furthest below the average, so the flip sends them furthest above it, way above everyone else."
+    },
+    {
+      "question": "With four kids, how many rounds of the trick are needed before you are certain to pick the marked kid?",
+      "options": [
+        "Four rounds, one for each kid",
+        "One round",
+        "It never becomes certain, however many rounds you do"
+      ],
+      "correct": 1,
+      "explanation": "With four kids one round is enough. Bigger crowds need the two steps repeated several times."
     }
   ],
   "prev": "p08-l02",

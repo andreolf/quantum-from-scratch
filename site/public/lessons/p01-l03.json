@@ -1,6 +1,6 @@
 {
   "title": "The complex plane",
-  "like5": "Imagine a map with two directions: left-right (real numbers) and up-down (imaginary numbers).\n\n- If you have the number $3$, you're at position $(3, 0)$: three steps to the right, zero steps up.\n- If you have $2i$, you're at position $(0, 2)$: zero steps right, two steps up.\n- If you have $3 + 2i$, you're at $(3, 2)$: three right, two up.\n\nEvery complex number is just a point on this map. That's the complex plane.\n\nTry plotting complex numbers yourself:\n\n<div id=\"phasor-playground-lab\"></div>\n\n*Where the analogy breaks:* on a real map, \"up\" is north. On the complex plane, \"up\" is multiplying by $i$. The directions aren't physical. They're rules for how numbers combine.",
+  "like5": "Imagine a map with two directions: left-right and up-down.\n\nOrdinary numbers sit on the left-right line. Zero is in the middle, positive numbers are to the right and negative numbers are to the left. The new number i from the last lesson sits one step straight up from zero. So up-down is the direction for multiples of i, which are called imaginary numbers.\n\nA complex number has a part of each kind, and together they tell you where to stand:\n\n- The number 3 means three steps right and no steps up.\n- \"Two lots of i\" means no steps right and two steps up.\n- \"3 plus two lots of i\" means three steps right and two steps up.\n\nEvery complex number is one point on this map, and every point on the map is one complex number. The map is called the complex plane.\n\nTwo things about a point will matter later. One is how far it is from the middle. The other is which direction it lies in. Quantum computers store numbers like these, and both the distance and the direction play a part.\n\nTry placing complex numbers on the map yourself:\n\n<div id=\"phasor-playground-lab\"></div>\n\n*Where the analogy breaks:* on a real map, \"up\" is north. On the complex plane, \"up\" is where multiplying by i takes you. The directions aren't physical. They are a way of drawing the rules for how these numbers combine.",
   "standard": "If $i$ is the square root of $-1$, where does it live?\n\nThe answer: **the complex plane** (also called the Argand diagram). It's a 2D plane where:\n- The **horizontal axis** is real numbers ($\\mathbb{R}$)\n- The **vertical axis** is imaginary numbers ($i\\mathbb{R}$)\n\nEvery complex number $z = a + bi$ (where $a, b \\in \\mathbb{R}$) is a point $(a, b)$ on this plane.\n\n### Examples\n\n- $z = 3 + 2i$ $\\to$ point $(3, 2)$\n- $z = -1 + 0i = -1$ $\\to$ point $(-1, 0)$ on the real axis\n- $z = 0 + 4i = 4i$ $\\to$ point $(0, 4)$ on the imaginary axis\n- $z = 0$ $\\to$ the origin\n\nThe real numbers are the horizontal axis, the pure imaginary numbers are the vertical axis, and everything else is somewhere in the plane.\n\n### Why this matters for quantum computing\n\nIn quantum computing, every qubit amplitude is a complex number. When you plot those amplitudes on the complex plane, you can see:\n- **Magnitude** (distance from the origin): this determines probabilities via $P = |\\alpha|^2$\n- **Phase** (angle from the positive real axis): this determines how amplitudes interfere\n\nThe Bloch sphere (Phase 3) is built from this idea: qubits are unit vectors in $\\mathbb{C}^2$, and the complex plane helps you visualize what gates do to those amplitudes.\n\n### Try it (inline lab: phasor playground)\n\n<div id=\"phasor-playground-lab\"></div>\n\n1. Plot $z_1 = 1 + i$ on the complex plane. Where is it?\n2. Plot $z_2 = 2$ and $z_3 = 3i$. Notice $z_2$ is on the real axis, $z_3$ is on the imaginary axis.\n3. Add $z_2 + z_3 = 2 + 3i$. The sum is the vector sum (tip-to-tail).",
   "deeper": "Formally, $\\mathbb{C} = \\{a + bi : a,b \\in \\mathbb{R}\\}$ with addition $(a+bi) + (c+di) = (a+c) + (b+d)i$ and multiplication $(a+bi)(c+di) = (ac-bd) + (ad+bc)i$. This makes $\\mathbb{C}$ a field: every nonzero element has a multiplicative inverse.\n\nThe complex plane is $\\mathbb{C}$ visualized as $\\mathbb{R}^2$ with the identification $a+bi \\leftrightarrow (a, b)$. The real part $\\text{Re}(z) = a$ is the $x$-coordinate, the imaginary part $\\text{Im}(z) = b$ is the $y$-coordinate. Note: $\\text{Im}(z)$ is a real number (the coefficient of $i$), not $bi$.\n\n<div id=\"phasor-playground-lab\"></div>\n\nThe magnitude (or modulus or absolute value) is:\n\n$$|z| = \\sqrt{a^2 + b^2}$$\n\nThis is the Euclidean distance from the origin. The argument (or phase) $\\arg(z)$ is the angle $\\theta$ such that:\n\n$$z = |z|(\\cos\\theta + i\\sin\\theta) = |z|e^{i\\theta}$$\n\nby Euler's formula (covered in Lesson 1.6). We define $\\arg(z) \\in (-\\pi, \\pi]$ or $[0, 2\\pi)$ depending on convention. The principal value is unique modulo $2\\pi$.\n\nFor quantum computing, the state of a qubit is $|\\psi\\rangle = \\alpha|0\\rangle + \\beta|1\\rangle$ with $\\alpha, \\beta \\in \\mathbb{C}$ and $|\\alpha|^2 + |\\beta|^2 = 1$ (normalization). Plotting $\\alpha$ and $\\beta$ on the complex plane shows their magnitude and phase. The Bloch sphere parametrization $|\\psi\\rangle = \\cos(\\theta/2)|0\\rangle + e^{i\\phi}\\sin(\\theta/2)|1\\rangle$ uses polar angles $\\theta \\in [0, \\pi]$ and $\\phi \\in [0, 2\\pi)$, mapping the unit sphere $S^2$ to the qubit state space (up to global phase).\n\nFor more, see Needham's *Visual Complex Analysis* (geometry of $\\mathbb{C}$), and Nielsen & Chuang §1.2 (qubit representation).\n\n### Free resources\n[Brilliant's interactive complex numbers lessons](https://brilliant.org/courses/complex-numbers/) <small>↗</small>, and the phasor playground lab (embedded in this lesson).",
   "quiz": [
@@ -52,6 +52,48 @@
       ],
       "correct": 1,
       "explanation": "False. The imaginary part is the real number $7$ (the coefficient of $i$), not $7i$. So $\\mathrm{Im}(5 + 7i) = 7$."
+    }
+  ],
+  "beginnerQuiz": [
+    {
+      "question": "Where do the ordinary numbers sit on the map?",
+      "options": [
+        "On the left-right line",
+        "On the up-down line",
+        "Scattered all over the map"
+      ],
+      "correct": 0,
+      "explanation": "Ordinary numbers sit on the left-right line, with zero in the middle, positive numbers to the right and negative numbers to the left."
+    },
+    {
+      "question": "Where on the map is the number '3 plus two lots of i'?",
+      "options": [
+        "Two steps right and three steps up",
+        "Three steps right and two steps up",
+        "Five steps right"
+      ],
+      "correct": 1,
+      "explanation": "The ordinary part gives the steps right and the part with i gives the steps up. So it is three steps right and two steps up."
+    },
+    {
+      "question": "What is this map of numbers called?",
+      "options": [
+        "The number line",
+        "The treasure map",
+        "The complex plane"
+      ],
+      "correct": 2,
+      "explanation": "Every complex number is one point on the map, and the map is called the complex plane."
+    },
+    {
+      "question": "Which two things about a point will matter later in the course?",
+      "options": [
+        "How far it is from the middle, and which direction it lies in",
+        "Only how many steps right it is",
+        "Only whether it is above or below the left-right line"
+      ],
+      "correct": 0,
+      "explanation": "The distance from the middle and the direction both play a part in how quantum computers use these numbers."
     }
   ],
   "prev": "p01-l02",

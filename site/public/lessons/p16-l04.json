@@ -1,0 +1,103 @@
+{
+  "title": "Complexity: where quantum computers sit",
+  "like5": "Imagine a big cupboard of puzzles, sorted onto shelves by how hard they are.\n\nOn the bottom shelf are puzzles a normal computer can solve quickly. Higher up is a shelf of puzzles where checking a finished answer is quick, but finding the answer seems to take forever. A giant sudoku is like that: one glance tells you if it is filled in correctly, but filling it in is slow.\n\nPeople often say a quantum computer tries every answer at the same time and so can clear every shelf. That is not true. When you look at a quantum computer you get only one answer out, and unless the puzzle has a special hidden pattern, it is probably a wrong one.\n\nWhat a quantum computer really does is take a few particular puzzles from the hard shelves and make them quick. Breaking certain secret codes is one. For the very hardest check-quickly puzzles, like the giant sudoku, nobody knows a quick quantum way, and most experts think there is none.\n\nEven the experts have not proved where each shelf ends. Much of the map is a careful, well-tested guess.\n\n*Where the analogy breaks:* Shelves in a cupboard have clear edges, but nobody has proved that these groups of puzzles are really different from one another; it is possible, though very unlikely, that some of the shelves are secretly the same shelf.",
+  "standard": "The first lesson of this phase sorted claims into proven, expected, hoped and hype. Complexity theory makes those boxes precise. It sorts problems by how the cost of solving them grows with the size $n$ of the input.\n\n### Five classes\n\nEach class is a set of yes/no problems.\n\n- **P:** solvable by an ordinary computer in a number of steps that is a polynomial in $n$.\n- **BPP:** the same, but the computer may flip coins and may be wrong with probability at most 1/3. This is the realistic model of classical computing.\n- **NP:** a yes answer has a short proof that an ordinary computer can *check* in polynomial time, though finding it may be far harder. The **NP-complete** problems, such as satisfiability and the travelling salesman problem, are the hardest in NP.\n- **PSPACE:** solvable with a polynomial amount of memory, however long it takes.\n- **BQP:** solvable by a quantum circuit with polynomially many gates, wrong with probability at most 1/3.\n\n### What is known\n\n$$\\text{P} \\subseteq \\text{BPP} \\subseteq \\text{BQP} \\subseteq \\text{PSPACE} \\qquad \\text{and} \\qquad \\text{P} \\subseteq \\text{NP} \\subseteq \\text{PSPACE}$$\n\nThat BQP sits inside PSPACE was shown in the paper that founded the subject ([Bernstein & Vazirani 1997](https://doi.org/10.1137/S0097539796300921)). A classical computer can always simulate a quantum one, given enough time.\n\nWhat is *not* known is whether any of these containments is strict. Nobody has proved that P differs from PSPACE, so nobody has proved that BPP differs from BQP either; such a proof would be one of the largest results in computer science. That is why Shor's speedup is \"expected\".\n\nHow BQP relates to NP is also open. The common belief is that neither contains the other. Factoring is in both, but it is not believed to be NP-complete.\n\n### Two wrong sentences\n\n**\"A quantum computer tries every answer at once.\"** A register of $n$ qubits can be put in a superposition of all $2^n$ inputs, and one circuit acts on all of them. But a measurement returns one outcome at random, and the rest is gone. You gain something only if interference makes wrong answers cancel and right answers add up ([Lesson 7.1](#/learn/p07-l01)), and that needs structure in the problem.\n\n**\"Quantum computers solve NP-complete problems.\"** No efficient quantum algorithm for any NP-complete problem is known. If you treat such a problem as a search through $2^n$ candidates with no structure, Grover gives $2^{n/2}$ steps, and that is provably the best any quantum algorithm can do with black-box access ([Bennett, Bernstein, Brassard & Vazirani 1997](https://arxiv.org/abs/quant-ph/9701001); see [Lesson 8.9](#/learn/p08-l09)). Halving the exponent is useful. It is still exponential.\n\n### Oracle separations and proven separations\n\nMost rigorous quantum speedups are in the **query model** ([Lesson 7.8](#/learn/p07-l08)): the input is hidden in a black box, the oracle, and you count calls to it. Simon's problem and Grover's search are of this kind. A stronger example is an oracle problem that a quantum computer solves but that lies outside the whole polynomial hierarchy, a tower of classes built on NP ([Raz & Tal 2019](https://doi.org/10.1145/3313276.3316315)).\n\nThese are proofs about black boxes. Once the oracle is replaced by real code, a classical algorithm might exploit its structure. An oracle separation is evidence about the real world, not a theorem about it.\n\nA few unconditional separations need no oracle. The best known shows that quantum circuits of constant depth solve a problem that classical circuits of constant depth cannot ([Bravyi, Gosset & König 2018](https://arxiv.org/abs/1704.00690)). It is a theorem about very restricted circuits, not about unrestricted computers.\n\n### Sampling claims and spoofing\n\n\"Quantum advantage\" experiments ask a device to **sample** bit strings from the output distribution of a random circuit, a task with complexity-theoretic evidence of classical hardness. In 2019 Google reported doing this on 53 qubits in about 200 seconds and estimated 10,000 years for a supercomputer ([Arute et al. 2019](https://doi.org/10.1038/s41586-019-1666-5)). In the same week an IBM team argued that a supercomputer using disk storage could do it in days ([Pednault et al. 2019](https://arxiv.org/abs/1910.09534)). Two years later a tensor-network method produced a million samples of comparable fidelity in about 15 hours on 512 GPUs ([Pan, Chen & Zhang 2021](https://arxiv.org/abs/2111.03011)).\n\nTwo lessons follow. First, the classical side of such a claim is an estimate about the *best known* algorithm, and it can fall. Second, the device is noisy and is scored with a statistical test; a classical method that passes the test equally well has **spoofed** it without simulating the ideal circuit. With a fixed error rate per gate, noisy random circuit sampling can in principle be simulated classically in polynomial time ([Aharonov et al. 2022](https://arxiv.org/abs/2211.03999)), though the authors state that their algorithm is not practical and does not refute the existing experiments. The contest continues ([Lesson 10.9](#/learn/p10-l09)).\n\n| Statement | Status |\n|---|---|\n| BQP is inside PSPACE | Proven |\n| BQP is strictly larger than BPP | Believed, not proven |\n| Quantum speedups relative to an oracle | Proven, in the query model |\n| Efficient quantum algorithms for NP-complete problems | Not known, not expected |\n| Sampling experiments beyond classical reach | Claimed, repeatedly challenged |\n\n### Try it\n\n1. A search problem has $2^{80}$ candidates and no usable structure. Roughly how many Grover iterations are needed? (Answer: about $2^{40}$, around $10^{12}$. Far fewer than $2^{80}$, but still exponential in the input size.)\n2. Why would a proof that BPP differs from BQP be so significant? (Answer: both lie between P and PSPACE, so it would prove that P is not PSPACE, which is a famous open problem.)",
+  "deeper": "**Why BQP is in PSPACE.** The amplitude of an outcome is a sum over computational paths, one for each choice of intermediate basis state between gates. There are exponentially many paths, but each is a product of gate entries that can be computed in polynomial memory, and the running sum fits in polynomial memory too. The simulation takes exponential time and little space. A sharper result puts BQP inside the counting class PP ([Adleman, DeMarrais & Huang 1997](https://doi.org/10.1137/S0097539795293639)).\n\n**The search lower bound.** Bennett, Bernstein, Brassard and Vazirani show that relative to a random oracle, with probability 1, NP is not contained in quantum time $o(2^{n/2})$. Any quantum attack on NP-complete problems must therefore use their structure; superposition alone gives a quadratic gain and no more.\n\n**Why sampling is believed hard.** An efficient classical algorithm that samples *exactly* from the output distribution of a linear-optical network would collapse the polynomial hierarchy to its third level, and the argument extends to approximate sampling under two further conjectures ([Aaronson & Arkhipov 2010](https://arxiv.org/abs/1011.3245)). Similar arguments exist for random circuits. These are conditional results about nearly ideal devices.\n\n**Cross-entropy benchmarking.** Random circuit sampling is usually scored by $F_{\\text{XEB}} = 2^n \\langle p(x) \\rangle - 1$, where $p(x)$ is the ideal probability of each observed string and the average runs over the samples. A perfect device scores about 1 and uniformly random strings score 0. The largest circuits of the 2019 experiment scored roughly 0.002. Computing $p(x)$ itself needs a classical simulation, so the score at full size was extrapolated from simplified circuits. Pan, Chen and Zhang generated samples with an estimated fidelity of 0.0037.\n\n**Further reading:** Aaronson's survey \"NP-complete Problems and Physical Reality\" ([2005](https://arxiv.org/abs/quant-ph/0502072)) is readable and still accurate; Bernstein & Vazirani (1997) for the definitions.",
+  "quiz": [
+    {
+      "question": "Which chain of containments is known to be true?",
+      "options": [
+        "$\\text{P} \\subseteq \\text{BPP} \\subseteq \\text{BQP} \\subseteq \\text{PSPACE}$",
+        "$\\text{PSPACE} \\subseteq \\text{BQP} \\subseteq \\text{P}$",
+        "$\\text{NP} \\subseteq \\text{BQP} \\subseteq \\text{P}$"
+      ],
+      "correct": 0,
+      "explanation": "Classical computers are no stronger than quantum ones, and a quantum computer can be simulated classically in polynomial memory. Whether any of these containments is strict has not been proved."
+    },
+    {
+      "question": "Why is 'a quantum computer tries every answer at once' misleading?",
+      "options": [
+        "Qubits cannot be put in superposition",
+        "A measurement returns only one outcome, so you gain only if interference boosts the right answers",
+        "Quantum computers can only handle one input per day"
+      ],
+      "correct": 1,
+      "explanation": "A superposition over all $2^n$ inputs is real, but measuring gives one random outcome. A speedup needs interference, and that needs structure in the problem."
+    },
+    {
+      "question": "A problem is treated as a search through $2^n$ candidates with no structure. What is the best a quantum computer can do?",
+      "options": [
+        "About $n$ steps",
+        "About $n^2$ steps",
+        "About $2^{n/2}$ steps"
+      ],
+      "correct": 2,
+      "explanation": "Grover's algorithm needs about $2^{n/2}$ queries, and Bennett, Bernstein, Brassard and Vazirani proved that no quantum algorithm does better with black-box access. That is still exponential."
+    },
+    {
+      "question": "What does an oracle separation prove?",
+      "options": [
+        "A quantum advantage in the query model, which is evidence but not proof for real programs",
+        "That quantum computers beat classical ones on every real problem",
+        "That P is not equal to NP"
+      ],
+      "correct": 0,
+      "explanation": "Oracle results count calls to a black box. Once the box is replaced by real code, a classical algorithm might exploit its structure, so the result does not transfer automatically."
+    },
+    {
+      "question": "What happened to the 10,000-year classical estimate in the 2019 random circuit sampling claim?",
+      "options": [
+        "It was confirmed by every later study",
+        "It was shown to be too short",
+        "Better classical methods cut it sharply, to about 15 hours on 512 GPUs in one 2021 study"
+      ],
+      "correct": 2,
+      "explanation": "The estimate referred to the best classical method known at the time. Pan, Chen and Zhang later produced samples of comparable fidelity in about 15 hours on a GPU cluster."
+    }
+  ],
+  "beginnerQuiz": [
+    {
+      "question": "What is special about the giant sudoku kind of puzzle?",
+      "options": [
+        "It is quick to check a finished answer but slow to find one",
+        "It is quick to solve and slow to check",
+        "It cannot be checked at all"
+      ],
+      "correct": 0,
+      "explanation": "One glance tells you whether a filled-in sudoku is correct, but filling it in seems to take a very long time."
+    },
+    {
+      "question": "Why is it wrong to say a quantum computer tries every answer at the same time?",
+      "options": [
+        "Because it is too small",
+        "Because when you look you get only one answer out, and without a special hidden pattern it is probably wrong",
+        "Because it only works at night"
+      ],
+      "correct": 1,
+      "explanation": "You get a single answer when you look. Only puzzles with a special hidden pattern let the right answer come out."
+    },
+    {
+      "question": "What does a quantum computer really do with the puzzles?",
+      "options": [
+        "It makes every puzzle quick",
+        "It makes no puzzle quick",
+        "It makes a few particular hard puzzles quick"
+      ],
+      "correct": 2,
+      "explanation": "It helps with a few particular puzzles, such as breaking certain secret codes, not with everything."
+    },
+    {
+      "question": "Is there a known quick quantum way to solve the very hardest check-quickly puzzles?",
+      "options": [
+        "Yes, it was found long ago",
+        "No, and most experts think there is none",
+        "Yes, but it is kept secret"
+      ],
+      "correct": 1,
+      "explanation": "Nobody knows a quick quantum way for those puzzles, and most experts think none exists, though this has not been proved."
+    }
+  ],
+  "prev": "p16-l03",
+  "next": "p16-l05",
+  "id": "p16-l04"
+}

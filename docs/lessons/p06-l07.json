@@ -1,8 +1,8 @@
 {
   "title": "Bell tests in the lab (2022 Nobel)",
   "like5": "In the 1970s and 80s, physicists built experiments to test if entanglement is real or if particles have \"hidden instructions.\"\n\nJohn Clauser did the first test in 1972 and found quantum wins. Alain Aspect improved it in 1982 by switching the measurement settings super fast (while the particles were flying), making sure no hidden signal could cheat. Anton Zeilinger pushed it further, with longer distances and measurement settings picked at random while the particles were in flight.\n\nIn 2015, three teams (in Delft, Vienna and Boulder) closed the main loopholes in single experiments. Quantum mechanics is right, hidden instructions are out. The 2022 Nobel Prize honored these three for proving it.\n\n*Where the analogy breaks:* \"hidden instructions\" sounds like a conspiracy. It's just the idea that particles have definite properties before you measure. Experiments show they don't (or if they do, they'd need faster-than-light signals, which breaks physics).",
-  "standard": "A **Bell test** is an experiment that checks if quantum correlations violate Bell's inequality, ruling out local hidden variables.\n\nThe 2022 Nobel Prize in Physics went to **Alain Aspect**, **John Clauser**, and **Anton Zeilinger** \"for experiments with entangled photons, establishing the violation of Bell inequalities and pioneering quantum information science\" ([Nobel Prize press release](https://www.nobelprize.org/prizes/physics/2022/press-release/) <small>↗</small>).\n\n### Clauser's experiment (1972)\n\n**John Clauser** and Stuart Freedman performed the first experimental test of Bell's inequality using entangled photons from a calcium cascade. They measured correlations in polarization and found violations of the CHSH inequality, confirming quantum mechanics over local hidden variables ([Freedman & Clauser, Phys. Rev. Lett. 28, 938 (1972)](https://doi.org/10.1103/PhysRevLett.28.938) <small>↗</small>).\n\n**Loopholes:** The measurement settings were fixed (not random during each run), so the **locality loophole** wasn't closed.\n\n### Aspect's experiments (1981-1982)\n\n**Alain Aspect** improved the setup with **time-varying analyzers**: the measurement settings switched randomly while the photons were in flight, closing the locality loophole. His team confirmed $S \\approx 2.70 \\pm 0.05$, violating the classical bound $|S| \\leq 2$ ([Aspect et al., Phys. Rev. Lett. 49, 91 (1982)](https://doi.org/10.1103/PhysRevLett.49.91) <small>↗</small>).\n\n**Remaining loophole:** Detection efficiency was low (~10%), leaving the **detection loophole** open (missed detections could bias the sample).\n\n### Zeilinger's experiments (1990s-2000s)\n\n**Anton Zeilinger** pioneered long-distance entanglement distribution and loophole-free tests. His group demonstrated:\n- Entanglement over 144 km (between La Palma and Tenerife, 2007)\n- Loophole-free Bell tests closing locality and detection simultaneously\n- Multi-particle entanglement (GHZ states, which we won't cover here)\n\nBy the 2010s, three groups closed all loopholes independently (Delft 2015, NIST 2015, Vienna 2015). Zeilinger's Vienna experiment used entangled photons with high-efficiency detectors ([Giustina et al., Phys. Rev. Lett. 115, 250401 (2015)](https://doi.org/10.1103/PhysRevLett.115.250401) <small>↗</small>).\n\n### Why the Nobel now (2022)?\n\nBy 2022, the experiments were rock-solid: locality, detection, and free-choice loopholes all closed. Quantum mechanics is confirmed, local realism is ruled out, and quantum technologies (QKD, quantum networks) rest on this foundation. The prize recognized 50 years of experimental quantum information science, from Clauser's first test to today's quantum networks.\n\nWe'll see ETH Zurich's 2023 loophole-free test over 30 meters in [Lesson 6.8](#/learn/p06-l08).",
-  "deeper": "**Bell's inequality (CHSH form):** For any local hidden-variable theory:\n\n$$|S| \\leq 2$$\n\nwhere $S = E_{00} - E_{01} + E_{10} + E_{11}$ and $E_{xy}$ is the correlation for measurement settings $x$ and $y$. Quantum mechanics predicts $|S| = 2\\sqrt{2} \\approx 2.828$ (Tsirelson bound) for maximally entangled states.\n\n**Loopholes:**\n1. **Locality loophole:** Measurement settings must be chosen randomly and space-like separated (no signal at light speed can reach from Alice's setting to Bob's measurement). Aspect's 1982 experiment closed this by switching settings in ~10 ns while photons were ~12 m apart (40 ns light travel time).\n2. **Detection loophole (fair-sampling):** If detectors miss some particles, the detected sample could be biased. This requires detection efficiency $\\eta > 2/3 \\approx 66.7\\%$ for photons (Eberhard 1993). Early experiments had $\\eta \\sim 5-10\\%$. By 2015, superconducting nanowire detectors reached $\\eta > 75\\%$.\n3. **Free-choice (measurement-independence) loophole:** The settings $x$ and $y$ must be independent of the hidden variables. Closed by using cosmic photons (from distant quasars) to set the measurement bases, ensuring independence over billions of years ([Handsteiner et al., Phys. Rev. Lett. 118, 060401 (2017)](https://doi.org/10.1103/PhysRevLett.118.060401) <small>↗</small>).\n\n**The 2015 loophole-free experiments:**\n- **Delft (Hensen et al.):** Entangled electron spins in diamond (NV centers) 1.3 km apart, $S = 2.42 \\pm 0.20$ ([Nature 526, 682 (2015)](https://doi.org/10.1038/nature15759) <small>↗</small>).\n- **NIST (Shalm et al.):** Entangled photons with high-efficiency detectors, $S = 2.77 \\pm 0.016$ ([Phys. Rev. Lett. 115, 250402 (2015)](https://doi.org/10.1103/PhysRevLett.115.250402) <small>↗</small>).\n- **Vienna (Giustina et al.):** Entangled photons over 60 m, $S = 2.37 \\pm 0.02$ ([Phys. Rev. Lett. 115, 250401 (2015)](https://doi.org/10.1103/PhysRevLett.115.250401) <small>↗</small>).\n\nFor more, see the [2022 Nobel Prize in Physics press release](https://www.nobelprize.org/prizes/physics/2022/press-release/) <small>↗</small> and Nielsen & Chuang §2.6.\n\n### Try it\n1. What did Clauser's 1972 experiment show? (Quantum correlations violated Bell's inequality, ruling out local hidden variables.)\n2. What loophole did Aspect close in 1982? (Locality loophole, by switching measurement settings while photons were in flight.)\n3. When were all three loopholes closed simultaneously? (2015, by three independent groups.)",
+  "standard": "A **Bell test** is an experiment that checks if quantum correlations violate Bell's inequality, ruling out local hidden variables.\n\nThe 2022 Nobel Prize in Physics went to **Alain Aspect**, **John Clauser**, and **Anton Zeilinger** \"for experiments with entangled photons, establishing the violation of Bell inequalities and pioneering quantum information science\" ([Nobel Prize press release](https://www.nobelprize.org/prizes/physics/2022/press-release/) <small>↗</small>).\n\n### Clauser's experiment (1972)\n\n**John Clauser** and Stuart Freedman performed the first experimental test of Bell's inequality using entangled photons from a calcium cascade. They measured correlations in polarization and found a violation of a Bell inequality (a variant of CHSH suited to their setup) by about six standard deviations, supporting quantum mechanics over local hidden variables ([Freedman & Clauser, Phys. Rev. Lett. 28, 938 (1972)](https://doi.org/10.1103/PhysRevLett.28.938) <small>↗</small>).\n\n**Loopholes:** The measurement settings were fixed (not random during each run), so the **locality loophole** wasn't closed.\n\n### Aspect's experiments (1981-1982)\n\n**Alain Aspect** and his colleagues ran a series of sharper tests. With two-channel polarizers they measured $S = 2.697 \\pm 0.015$, violating the classical bound $|S| \\leq 2$ by more than 40 standard deviations ([Aspect, Grangier & Roger, Phys. Rev. Lett. 49, 91 (1982)](https://doi.org/10.1103/PhysRevLett.49.91) <small>↗</small>). Then, with **time-varying analyzers**, the measurement settings were switched while the photons were in flight, addressing the locality loophole; that run violated its Bell inequality by five standard deviations ([Aspect, Dalibard & Roger, Phys. Rev. Lett. 49, 1804 (1982)](https://doi.org/10.1103/PhysRevLett.49.1804) <small>↗</small>). The switching was periodic, not truly random, a gap that Zeilinger's group closed in 1998.\n\n**Remaining loophole:** Only a small fraction of the photon pairs was detected, leaving the **detection loophole** open (missed detections could bias the sample).\n\n### Zeilinger's experiments (1990s-2000s)\n\n**Anton Zeilinger** pioneered long-distance entanglement distribution and loophole-free tests. His group demonstrated:\n- A Bell test with fast, random setting choices at stations 400 m apart ([Weihs et al., Phys. Rev. Lett. 81, 5039 (1998)](https://doi.org/10.1103/PhysRevLett.81.5039) <small>↗</small>)\n- Entanglement over 144 km (between La Palma and Tenerife, 2007)\n- Loophole-free Bell tests closing locality and detection simultaneously\n- Multi-particle entanglement (GHZ states, which we won't cover here)\n\nIn 2015, three groups independently closed the locality and detection loopholes in the same experiment (Delft, NIST, Vienna). Zeilinger's Vienna experiment used entangled photons with high-efficiency detectors ([Giustina et al., Phys. Rev. Lett. 115, 250401 (2015)](https://doi.org/10.1103/PhysRevLett.115.250401) <small>↗</small>).\n\n### Why the Nobel now (2022)?\n\nBy 2022, the experiments were rock-solid: the locality and detection loopholes had been closed together, and the free-choice loophole had been squeezed hard (it can never be closed completely). Quantum mechanics is confirmed, local realism is ruled out, and quantum technologies (QKD, quantum networks) rest on this foundation. The prize recognized 50 years of experimental quantum information science, from Clauser's first test to today's quantum networks.\n\nWe'll see ETH Zurich's 2023 loophole-free test over 30 meters in [Lesson 6.8](#/learn/p06-l08).",
+  "deeper": "**Bell's inequality (CHSH form):** For any local hidden-variable theory:\n\n$$|S| \\leq 2$$\n\nwhere $S = E_{00} - E_{01} + E_{10} + E_{11}$ and $E_{xy}$ is the correlation for measurement settings $x$ and $y$. Quantum mechanics predicts $|S| = 2\\sqrt{2} \\approx 2.828$ (Tsirelson bound) for maximally entangled states.\n\n**Loopholes:**\n1. **Locality loophole:** Measurement settings must be chosen randomly and space-like separated (no signal at light speed can reach from Alice's setting to Bob's measurement). Aspect's 1982 experiment addressed this by switching settings about every 10 ns with the analyzers 12 m apart (40 ns light travel time).\n2. **Detection loophole (fair-sampling):** If detectors miss some particles, the detected sample could be biased. This requires detection efficiency $\\eta > 2/3 \\approx 66.7\\%$ for photons (Eberhard 1993). Early experiments were far below this. By 2015, superconducting single-photon detectors pushed the overall efficiency above the threshold.\n3. **Free-choice (measurement-independence) loophole:** The settings $x$ and $y$ must be independent of the hidden variables. This one can never be closed completely, only pushed back. \"Cosmic\" Bell tests set the measurement bases with light from Milky Way stars, so any hidden coordination would have to date back about 600 years ([Handsteiner et al., Phys. Rev. Lett. 118, 060401 (2017)](https://doi.org/10.1103/PhysRevLett.118.060401) <small>↗</small>), and later with light from distant quasars, pushing that back billions of years ([Rauch et al., Phys. Rev. Lett. 121, 080403 (2018)](https://doi.org/10.1103/PhysRevLett.121.080403) <small>↗</small>).\n\n**The 2015 loophole-free experiments:**\n- **Delft (Hensen et al.):** Entangled electron spins in diamond (NV centers) 1.3 km apart, $S = 2.42 \\pm 0.20$ ([Nature 526, 682 (2015)](https://doi.org/10.1038/nature15759) <small>↗</small>).\n- **NIST (Shalm et al.):** Entangled photons with high-efficiency detectors, stations about 185 m apart. Local realism rejected with p-values as small as $5.9 \\times 10^{-9}$ ([Phys. Rev. Lett. 115, 250402 (2015)](https://doi.org/10.1103/PhysRevLett.115.250402) <small>↗</small>).\n- **Vienna (Giustina et al.):** Entangled photons with stations about 58 m apart. A violation equivalent to 11.5 standard deviations ($p \\leq 3.74 \\times 10^{-31}$) ([Phys. Rev. Lett. 115, 250401 (2015)](https://doi.org/10.1103/PhysRevLett.115.250401) <small>↗</small>).\n\nThe two photon experiments tested a different Bell inequality (the CH-Eberhard form, which tolerates lower detector efficiency), so they quote p-values instead of an $S$ value.\n\nFor more, see the [2022 Nobel Prize in Physics press release](https://www.nobelprize.org/prizes/physics/2022/press-release/) <small>↗</small> and Nielsen & Chuang §2.6.\n\n### Try it\n1. What did Clauser's 1972 experiment show? (Quantum correlations violated Bell's inequality, ruling out local hidden variables.)\n2. What loophole did Aspect address in 1982? (Locality loophole, by switching measurement settings while photons were in flight.)\n3. When were the locality and detection loopholes first closed in the same experiment? (2015, by three independent groups.)",
   "quiz": [
     {
       "question": "What did the 2022 Nobel Prize in Physics recognize?",
@@ -22,27 +22,27 @@
         "Entanglement doesn't exist"
       ],
       "correct": 0,
-      "explanation": "Clauser's 1972 experiment found $S > 2$, violating the CHSH bound and ruling out local hidden variables."
+      "explanation": "Freedman and Clauser's 1972 experiment violated a Bell inequality by about six standard deviations, the first experimental evidence against local hidden variables."
     },
     {
-      "question": "What loophole did Aspect close in 1982?",
+      "question": "Which loophole did Aspect's 1982 time-varying-analyzer experiment address?",
       "options": [
         "Locality loophole",
         "Detection loophole",
         "Free-choice loophole"
       ],
       "correct": 0,
-      "explanation": "Aspect closed the locality loophole by switching measurement settings randomly while photons were in flight."
+      "explanation": "Aspect tackled the locality loophole by switching the measurement settings while the photons were in flight. The switching was periodic; truly random switching came in 1998."
     },
     {
-      "question": "When were all loopholes closed simultaneously?",
+      "question": "When were the locality and detection loopholes first closed in the same experiment?",
       "options": [
         "1982",
         "2015",
         "2022"
       ],
       "correct": 1,
-      "explanation": "2015. Three groups (Delft, NIST, Vienna) independently closed locality, detection, and free-choice loopholes."
+      "explanation": "2015. Three groups (Delft, NIST, Vienna) independently closed the locality and detection loopholes together. The free-choice loophole can only ever be pushed back, not closed."
     },
     {
       "question": "True or false: the 2022 Nobel confirmed local hidden variables are ruled out.",
@@ -52,6 +52,48 @@
       ],
       "correct": 0,
       "explanation": "True. The experiments confirmed quantum mechanics and ruled out local realism. Quantum correlations are real."
+    }
+  ],
+  "beginnerQuiz": [
+    {
+      "question": "What question were the Bell test experiments built to answer?",
+      "options": [
+        "Whether particles carry hidden instructions or entanglement is real",
+        "Whether light travels faster in a lab than in space",
+        "Whether quantum computers can be built from light"
+      ],
+      "correct": 0,
+      "explanation": "Physicists wanted to test if entanglement is real or if particles simply carry hidden instructions. Quantum won."
+    },
+    {
+      "question": "Why did Aspect switch the measurement settings while the particles were still flying?",
+      "options": [
+        "To make the experiment run faster and save money",
+        "To give the particles more time to become entangled",
+        "So that no hidden signal could tell the particles the settings in time"
+      ],
+      "correct": 2,
+      "explanation": "Switching very fast, mid-flight, made sure no hidden signal could cheat."
+    },
+    {
+      "question": "What does the phrase hidden instructions really mean here?",
+      "options": [
+        "A secret plan made by the scientists running the test",
+        "The idea that particles have definite properties before you measure them",
+        "Messages that the particles send to each other after being measured"
+      ],
+      "correct": 1,
+      "explanation": "It sounds like a conspiracy, but it is just the idea that particles have definite properties before measurement. Experiments show they don't."
+    },
+    {
+      "question": "Why were the 2015 experiments an important step?",
+      "options": [
+        "They were the first ever test of entanglement",
+        "They showed that hidden instructions were right after all",
+        "They closed the main loopholes together, each in a single experiment"
+      ],
+      "correct": 2,
+      "explanation": "In 2015 three teams closed the main loopholes in single experiments, leaving hidden instructions no room."
     }
   ],
   "prev": "p06-l06",

@@ -1,8 +1,8 @@
 {
   "title": "Hadamard",
-  "like5": "The Hadamard gate puts a qubit into 50/50 superposition.\n\nIf you start with $|0\\rangle$ (definite), $H$ gives $(|0\\rangle+|1\\rangle)/\\sqrt{2}$ (equal mix).\n\nApply $H$ again, and you're back to $|0\\rangle$ (interference).\n\n*Where the analogy breaks:* \"50/50\" sounds like classical randomness. It's not. It's superposition, which lets amplitudes interfere.",
+  "like5": "The Hadamard gate, written H, turns a definite qubit into an even mix, called a superposition.\n\nStart with a plain 0. After one Hadamard, a measurement gives 0 or 1 with one chance in two each. This mix is called the plus state. Apply Hadamard again and you are back to a plain 0.\n\nStart with a plain 1 instead and Hadamard also gives a 50/50 mix, but with a minus sign between the two parts. That's the minus state. The minus sign doesn't change the chances, but it's what lets a second Hadamard bring you back to 1 and not to 0.\n\nWhy do two Hadamards give certainty and not more randomness? Each route to an answer carries a number called an amplitude, which can be positive or negative. After the first Hadamard there are two routes to the answer 1, and their amplitudes are opposite, so they cancel. The two routes to 0 reinforce each other. Result: 0 every time. This is called interference.\n\nHadamard is the most important gate in quantum algorithms. Nearly all of them begin by using it to create superposition. It's also how you change the question a measurement asks, from \"0 or 1?\" to \"plus or minus?\".\n\n*Where the analogy breaks:* \"50/50\" sounds like a coin flip. It isn't one. Flipping a coin again could never undo the randomness, but a second Hadamard makes the result certain again.",
   "standard": "The **Hadamard gate** creates superposition:\n\n<figure class=\"qfs-figure\" data-fig=\"p04-l05\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 270\" role=\"img\" aria-label=\"The Hadamard is a half turn about the diagonal between x and z: it maps 0 to plus and 1 to minus, and doing it twice gets you back.\" font-family=\"Archivo, 'Archivo', system-ui, sans-serif\"><rect width=\"480\" height=\"270\" fill=\"#000\"/><circle cx=\"240.0\" cy=\"130\" r=\"90\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"1.6\"/><ellipse cx=\"240.0\" cy=\"130\" rx=\"90\" ry=\"28.8\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><path d=\"M240.0 40.0 L240.0 220.0\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1\" stroke-linecap=\"round\" stroke-dasharray=\"3 4\"/><text x=\"240.0\" y=\"30\" fill=\"#FFFFFF\" font-size=\"15\" font-weight=\"400\" text-anchor=\"middle\">|0⟩</text><text x=\"240.0\" y=\"242\" fill=\"#FFFFFF\" font-size=\"15\" font-weight=\"400\" text-anchor=\"middle\">|1⟩</text><path d=\"M240.0 130.0 L240.0 44.5\" fill=\"none\" stroke=\"#EEFF41\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M240.0 44.5 L235.2 54.4\" fill=\"none\" stroke=\"#EEFF41\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M240.0 44.5 L244.8 54.4\" fill=\"none\" stroke=\"#EEFF41\" stroke-width=\"3\" stroke-linecap=\"round\"/><circle cx=\"240.0\" cy=\"130\" r=\"3\" fill=\"#FFFFFF\"/><path d=\"M240.0 130.0 L330.0 130.0\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-dasharray=\"6 4\"/><path d=\"M330.0 130.0 L321.0 125.7\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><path d=\"M330.0 130.0 L321.0 134.3\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><text x=\"342.0\" y=\"148.0\" fill=\"#FFFFFF\" font-size=\"14\" font-weight=\"400\" text-anchor=\"start\">H|0⟩ = |+⟩</text><text x=\"240.0\" y=\"258\" fill=\"#9a9a9a\" font-size=\"14\" font-weight=\"400\" text-anchor=\"middle\">H swaps the z and x axes.  H·H = I</text></svg><figcaption>The Hadamard is a half turn about the diagonal between x and z: it maps 0 to plus and 1 to minus, and doing it twice gets you back.</figcaption></figure>\n\n$$H = \\frac{1}{\\sqrt{2}}\\begin{pmatrix} 1 & 1 \\\\ 1 & -1 \\end{pmatrix}$$\n\n$$H|0\\rangle = |+\\rangle = \\frac{1}{\\sqrt{2}}(|0\\rangle+|1\\rangle)$$\n$$H|1\\rangle = |-\\rangle = \\frac{1}{\\sqrt{2}}(|0\\rangle-|1\\rangle)$$\n\n**Key property:** $H^2 = I$ (Hadamard is self-inverse).\n\n$$H|+\\rangle = |0\\rangle, \\quad H|-\\rangle = |1\\rangle$$\n\nApplying $H$ twice gives back the original state.\n\n### On the Bloch sphere\n\n$H$ is a $\\pi$ rotation around the $(\\hat{x}+\\hat{z})/\\sqrt{2}$ axis (diagonal). It swaps the computational basis ($|0\\rangle, |1\\rangle$) with the X basis ($|+\\rangle, |-\\rangle$).\n\n**Example:** Start with $|0\\rangle$ (north pole) → $H$ → $|+\\rangle$ (equator, $x$-axis).\n\n### For quantum computing\n\n$H$ is the most important gate for quantum algorithms:\n- Creates superposition (start of every algorithm)\n- Changes measurement basis ($Z \\leftrightarrow X$)\n- Used in Grover, Shor, QFT, and quantum walks\n\nWe've seen it in [Lesson 0.1](#/learn/p00-l01): $HH|0\\rangle = |0\\rangle$ (interference).",
-  "deeper": "$H \\in SU(2)$ (up to global phase) satisfies:\n- $H^2 = I$ (involutory)\n- $H^\\dagger = H$ (Hermitian)\n- $\\det(H) = -1$\n\nEigenvalues: $\\pm 1$. Eigenvectors:\n\n$$|e_+\\rangle = \\frac{1}{\\sqrt{2+\\sqrt{2}}}(|0\\rangle + (1+\\sqrt{2})|1\\rangle)$$\n\n(less important than the basis-swap property).\n\n**Rotation representation:** $H = \\frac{1}{\\sqrt{2}}(X + Z)$ is a $\\pi$ rotation around $\\frac{\\hat{x}+\\hat{z}}{\\sqrt{2}}$.\n\n**Commutators:** $H$ doesn't commute with $X$ or $Z$: $HXH = Z$ and $HZH = X$. We'll use this in [Lesson 4.10](#/learn/p04-l10).\n\n**QFT connection:** The quantum Fourier transform on 1 qubit is just $H$. For $n$ qubits, QFT uses many Hadamards plus phase gates.\n\nFor more, see Nielsen & Chuang §4.2 (Hadamard gate), and Preskill's notes Ch. 3 (http://theory.caltech.edu/~preskill/ph229/).\n\n### Try it\n1. Compute $H|1\\rangle$ by hand. Check it equals $|-\\rangle$.\n2. Verify $H^2 = I$ (compute $H \\cdot H$).",
+  "deeper": "$H \\in SU(2)$ (up to global phase) satisfies:\n- $H^2 = I$ (involutory)\n- $H^\\dagger = H$ (Hermitian)\n- $\\det(H) = -1$\n\nEigenvalues: $\\pm 1$. Eigenvectors:\n\n$$|e_+\\rangle = \\cos(\\pi/8)|0\\rangle + \\sin(\\pi/8)|1\\rangle, \\quad |e_-\\rangle = -\\sin(\\pi/8)|0\\rangle + \\cos(\\pi/8)|1\\rangle$$\n\nwith $H|e_\\pm\\rangle = \\pm|e_\\pm\\rangle$. Unnormalised, $|e_+\\rangle \\propto |0\\rangle + (\\sqrt{2}-1)|1\\rangle$ and $|e_-\\rangle \\propto |0\\rangle - (\\sqrt{2}+1)|1\\rangle$. On the Bloch sphere they sit at the two ends of the rotation axis $(\\hat{x}+\\hat{z})/\\sqrt{2}$ (less important than the basis-swap property).\n\n**Rotation representation:** $H = \\frac{1}{\\sqrt{2}}(X + Z)$ is a $\\pi$ rotation around $\\frac{\\hat{x}+\\hat{z}}{\\sqrt{2}}$.\n\n**Commutators:** $H$ doesn't commute with $X$ or $Z$: $HXH = Z$ and $HZH = X$. We'll use this in [Lesson 4.10](#/learn/p04-l10).\n\n**QFT connection:** The quantum Fourier transform on 1 qubit is just $H$. For $n$ qubits, QFT uses many Hadamards plus phase gates.\n\nFor more, see Nielsen & Chuang §4.2 (Hadamard gate), and Preskill's notes Ch. 3 (http://theory.caltech.edu/~preskill/ph229/).\n\n### Try it\n1. Compute $H|1\\rangle$ by hand. Check it equals $|-\\rangle$.\n2. Verify $H^2 = I$ (compute $H \\cdot H$).",
   "quiz": [
     {
       "question": "What does $H|0\\rangle$ equal?",
@@ -52,6 +52,48 @@
       ],
       "correct": 0,
       "explanation": "True. $H^\\dagger = H$. $H$ is both unitary and Hermitian."
+    }
+  ],
+  "beginnerQuiz": [
+    {
+      "question": "You apply the Hadamard gate to a plain 1. What do you get?",
+      "options": [
+        "A plain 0",
+        "A 50/50 mix with a minus sign between its parts",
+        "A plain 1, unchanged"
+      ],
+      "correct": 1,
+      "explanation": "Hadamard turns a plain 1 into the minus state: still a 50/50 mix, but with a minus sign between the two parts."
+    },
+    {
+      "question": "Why does applying Hadamard twice to a plain 0 give 0 every time?",
+      "options": [
+        "The second Hadamard measures the qubit",
+        "The two gates are too fast to have any effect",
+        "The routes to 1 cancel and the routes to 0 reinforce"
+      ],
+      "correct": 2,
+      "explanation": "After the first Hadamard, the two routes to 1 have opposite amplitudes and cancel, while the routes to 0 add up. That is interference."
+    },
+    {
+      "question": "What shows that the 50/50 after one Hadamard is not an ordinary coin flip?",
+      "options": [
+        "A second Hadamard makes the result certain again",
+        "The qubit gives 0 slightly more often than 1",
+        "The result changes when nobody is looking"
+      ],
+      "correct": 0,
+      "explanation": "This is where '50/50' misleads. Flipping a coin again cannot undo randomness, but a second Hadamard brings back a definite 0 because amplitudes interfere."
+    },
+    {
+      "question": "What do nearly all quantum algorithms use Hadamard for at the start?",
+      "options": [
+        "To measure every qubit once",
+        "To create superposition",
+        "To copy the qubits"
+      ],
+      "correct": 1,
+      "explanation": "Hadamard turns a definite qubit into an even superposition, which is where nearly every quantum algorithm begins."
     }
   ],
   "prev": "p04-l04",

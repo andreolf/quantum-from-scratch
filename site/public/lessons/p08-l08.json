@@ -1,48 +1,48 @@
 {
   "title": "Multiple solutions",
-  "like5": "Imagine you're looking for a red ball in a box of 100 balls. If there's 1 red ball, you need about 10 Grover iterations ($\\sqrt{100} = 10$).\n\nIf there are 4 red balls, you need about 5 iterations ($\\sqrt{100/4} = 5$). More red balls = fewer iterations.\n\nIf half the balls are red, you only need about 1 iteration ($\\sqrt{100/50} \\approx 1.4$). Just reach in and you'll probably get red.\n\n*Where the analogy breaks:* finding \"more solutions\" doesn't mean you measure multiple times. You still measure once and get one ball. But the probability of getting a red ball is higher after fewer iterations.",
-  "standard": "What if there are $k > 1$ marked items (solutions) out of $N$ total?\n\n<figure class=\"qfs-figure\" data-fig=\"p08-l08\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 200\" role=\"img\" aria-label=\"With M marked items out of N, Grover needs about pi over 4 times root of N over M iterations: more answers, fewer iterations.\" font-family=\"Archivo, 'Archivo', system-ui, sans-serif\"><rect width=\"480\" height=\"200\" fill=\"#000\"/><text x=\"240\" y=\"70\" fill=\"#EEFF41\" font-size=\"24\" font-weight=\"700\" text-anchor=\"middle\">k ≈ (π/4) √(N/M)</text><text x=\"120\" y=\"130\" fill=\"#FFFFFF\" font-size=\"15\" font-weight=\"400\" text-anchor=\"middle\">N = 1,024, M = 1 → 25</text><text x=\"360\" y=\"130\" fill=\"#FFFFFF\" font-size=\"15\" font-weight=\"400\" text-anchor=\"middle\">N = 1,024, M = 16 → 6</text><text x=\"240\" y=\"180\" fill=\"#9a9a9a\" font-size=\"13\" font-weight=\"400\" text-anchor=\"middle\">More marked items: fewer steps. Unknown M: try growing guesses.</text></svg><figcaption>More solutions, fewer iterations.</figcaption></figure>\n\nGrover's algorithm still works, and it's **faster**: you need $O(\\sqrt{N/k})$ iterations instead of $O(\\sqrt{N})$.\n\n### The geometry with $k$ solutions\n\nLet $|\\psi\\rangle$ be the uniform superposition over the $k$ marked items:\n\n$$|\\psi\\rangle = \\frac{1}{\\sqrt{k}}\\sum_{\\text{marked } x}|x\\rangle$$\n\nLet $|s'\\rangle$ be the uniform superposition over the $N - k$ non-marked items.\n\nThe starting state is:\n\n$$|s\\rangle = \\frac{1}{\\sqrt{N}}\\sum_{x=0}^{N-1}|x\\rangle = \\sqrt{\\frac{k}{N}}|\\psi\\rangle + \\sqrt{\\frac{N-k}{N}}|s'\\rangle$$\n\nThe amplitude of the \"good\" subspace is $\\sqrt{k/N}$. The oracle flips the sign of all $k$ marked items. The diffusion operator still reflects about $|s\\rangle$.\n\nThe rotation angle is now $\\theta = 2\\arcsin(\\sqrt{k/N})$. For small $k/N$, $\\theta \\approx 2\\sqrt{k/N}$.\n\nThe number of iterations is:\n\n$$k_{\\text{iter}} \\approx \\frac{\\pi}{4}\\sqrt{\\frac{N}{k}}$$\n\n**Example:** $N = 1{,}000$, $k = 10$ marked items. Classical search needs $N/k = 100$ tries on average. Grover needs $\\sim \\frac{\\pi}{4}\\sqrt{1000/10} = 0.785 \\times 10 = 7.85 \\approx 8$ iterations.\n\nSpeedup: $100 / 8 = 12.5×$ (still quadratic).\n\n### When $k$ is large\n\nIf $k = N/2$ (half the items are marked), you need $\\sqrt{N/(N/2)} = \\sqrt{2} \\approx 1.41$ iterations. One iteration is enough.\n\nIf $k = N$ (all items are marked), Grover is pointless. Just measure the starting superposition and you get a marked item with certainty.\n\nThe sweet spot is $k = O(1)$ (a few solutions) or $k = O(\\sqrt{N})$ (not too many, not too few).\n\n### Unknown $k$\n\nIn practice, you often don't know $k$ beforehand. Two strategies:\n1. **Guess $k$:** Try different values $k = 1, 2, 4, 8, \\ldots$ and run Grover for $\\sim \\sqrt{N/k}$ iterations. If you find a solution, stop. Total cost: $O(\\sqrt{N})$ (the geometric series sums to $O(\\sqrt{N})$).\n2. **Quantum counting:** Use phase estimation to estimate $k$ (Boyer, Brassard, Høyer, Tapp, 1998; [arXiv:quant-ph/9805082](https://arxiv.org/abs/quant-ph/9805082)). This takes $O(\\sqrt{N})$ queries and gives you $k$, so you can run Grover with the optimal number of iterations.\n\nWe'll skip the details here: see the \"Go deeper\" section and Nielsen & Chuang §6.3.",
-  "deeper": "**Generalized rotation angle:**\n\nFor $k$ marked items, the rotation angle is:\n\n$$\\theta = 2\\arcsin\\left(\\sqrt{\\frac{k}{N}}\\right)$$\n\nFor small $k/N$, $\\arcsin(\\sqrt{k/N}) \\approx \\sqrt{k/N}$, so $\\theta \\approx 2\\sqrt{k/N}$.\n\n**Success probability after $m$ iterations:**\n\n$$P_m = \\sin^2\\left(\\left(m + \\frac{1}{2}\\right)\\theta\\right)$$\n\nOptimal $m$:\n\n$$m^* = \\left\\lfloor \\frac{\\pi}{2\\theta} - \\frac{1}{2} \\right\\rfloor \\approx \\left\\lfloor \\frac{\\pi}{4}\\sqrt{\\frac{N}{k}} \\right\\rfloor$$\n\n**Unknown $k$ strategy (geometric series):**\n\nRun Grover for $m_1 = 1$ iteration, measure. If no solution, run again for $m_2 = 2$ iterations, measure. Then $m_3 = 4, m_4 = 8, \\ldots$ until you find a solution.\n\nExpected number of oracle queries: $\\sum_{i=1}^{\\log_2(N/k)} 2^i = O(2^{\\log_2(N/k)}) = O(N/k)$. This is still $O(\\sqrt{N})$ when $k = \\Omega(1)$.\n\n**Quantum counting:** Use the Grover operator $G$ as a unitary in phase estimation. The eigenvalues of $G$ are $e^{\\pm i\\theta}$, so estimating $\\theta$ gives you $k$ (since $\\theta = 2\\arcsin(\\sqrt{k/N})$). This takes $O(\\sqrt{N})$ queries and $O(\\log N)$ ancilla qubits.\n\n**Amplitude amplification:** Brassard et al. (2000) generalized Grover to amplify *any* subspace, not just computational basis states. The same $O(\\sqrt{N/k})$ query complexity applies.\n\nFor more, see Nielsen & Chuang §6.1.7 (multiple solutions) and §6.3 (quantum counting), and Boyer et al., \"Tight bounds on quantum searching\" ([arXiv:quant-ph/9605034](https://arxiv.org/abs/quant-ph/9605034)).\n\n### Try it\n1. For $N = 256$ and $k = 16$ marked items, compute $\\sqrt{N/k}$. How many iterations do you need?\n2. Explain why more solutions means fewer iterations.",
+  "like5": "So far there has been exactly one right answer. What if there are several?\n\nImagine a box of 100 balls, and you want a red one. Any red ball will do.\n\nIf only 1 ball is red, Grover's algorithm needs about 8 rounds before you are almost sure to draw it.\n\nIf 4 balls are red, you need only about half as many rounds. The more red balls there are, the fewer rounds it takes. The pattern is: four times as many right answers, about half the work.\n\nIf half the balls are red, you hardly need a clever method at all. Just reach in: you have an even chance of red on the first try.\n\nThere is one catch. To stop at the right moment you need to know roughly how many red balls there are. If you have no idea, you can try a few different numbers of rounds and check the ball you draw each time. That costs a bit more, but still far less than checking every ball.\n\n*Where the analogy breaks:* finding \"more solutions\" doesn't mean you get several of them. You still measure once at the end and get one ball. It is just that the chance of getting a red ball is high after fewer rounds.",
+  "standard": "What if there are $M > 1$ marked items (solutions) out of $N$ total? (We write $M$ for the number of marked items and keep $k$ for the number of iterations, as in the earlier lessons.)\n\n<figure class=\"qfs-figure\" data-fig=\"p08-l08\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 200\" role=\"img\" aria-label=\"With M marked items out of N, Grover needs about pi over 4 times root of N over M iterations: more answers, fewer iterations.\" font-family=\"Archivo, 'Archivo', system-ui, sans-serif\"><rect width=\"480\" height=\"200\" fill=\"#000\"/><text x=\"240\" y=\"70\" fill=\"#EEFF41\" font-size=\"24\" font-weight=\"700\" text-anchor=\"middle\">k ≈ (π/4) √(N/M)</text><text x=\"120\" y=\"130\" fill=\"#FFFFFF\" font-size=\"15\" font-weight=\"400\" text-anchor=\"middle\">N = 1,024, M = 1 → 25</text><text x=\"360\" y=\"130\" fill=\"#FFFFFF\" font-size=\"15\" font-weight=\"400\" text-anchor=\"middle\">N = 1,024, M = 16 → 6</text><text x=\"240\" y=\"180\" fill=\"#9a9a9a\" font-size=\"13\" font-weight=\"400\" text-anchor=\"middle\">More marked items: fewer steps. Unknown M: try growing guesses.</text></svg><figcaption>More solutions, fewer iterations.</figcaption></figure>\n\nGrover's algorithm still works, and it's **faster**: you need $O(\\sqrt{N/M})$ iterations instead of $O(\\sqrt{N})$.\n\n### The geometry with $M$ solutions\n\nLet $|\\psi\\rangle$ be the uniform superposition over the $M$ marked items:\n\n$$|\\psi\\rangle = \\frac{1}{\\sqrt{M}}\\sum_{\\text{marked } x}|x\\rangle$$\n\nLet $|s'\\rangle$ be the uniform superposition over the $N - M$ non-marked items.\n\nThe starting state is:\n\n$$|s\\rangle = \\frac{1}{\\sqrt{N}}\\sum_{x=0}^{N-1}|x\\rangle = \\sqrt{\\frac{M}{N}}|\\psi\\rangle + \\sqrt{\\frac{N-M}{N}}|s'\\rangle$$\n\nThe amplitude of the \"good\" subspace is $\\sqrt{M/N}$. The oracle flips the sign of all $M$ marked items. The diffusion operator still reflects about $|s\\rangle$.\n\nThe rotation angle is now $\\theta = 2\\arcsin(\\sqrt{M/N})$. For small $M/N$, $\\theta \\approx 2\\sqrt{M/N}$.\n\nThe number of iterations is:\n\n$$k \\approx \\frac{\\pi}{4}\\sqrt{\\frac{N}{M}}$$\n\n**Example:** $N = 1{,}000$, $M = 10$ marked items. Classical search needs about $N/M = 100$ tries on average. Grover needs $\\sim \\frac{\\pi}{4}\\sqrt{1000/10} = 0.785 \\times 10 = 7.85 \\approx 8$ iterations.\n\nSpeedup: $100 / 8 = 12.5×$ (still quadratic).\n\n### When $M$ is large\n\nIf $M = N/4$ (a quarter of the items are marked), $\\theta = 2\\arcsin(1/2) = \\pi/3$, the same angle as one marked item out of four. One iteration lands exactly on the marked subspace: success with certainty.\n\nIf $M = N/2$ (half the items are marked), $\\theta = \\pi/2$ and $P_k = \\sin^2((k+1/2)\\pi/2) = 1/2$ for every $k$. Grover gives no gain at all: the chance is 50% before the first iteration and 50% after any number of them. Just measure the starting superposition and check; two tries are enough on average.\n\nIf $M = N$ (all items are marked), Grover is pointless. Just measure the starting superposition and you get a marked item with certainty.\n\nThe sweet spot is $M = O(1)$ (a few solutions) or $M = O(\\sqrt{N})$ (not too many, not too few).\n\n### Unknown $M$\n\nIn practice, you often don't know $M$ beforehand. Two strategies:\n1. **Guess $M$:** Try different guesses $M = 1, 2, 4, 8, \\ldots$ and run Grover for $\\sim \\sqrt{N/M}$ iterations each time. If you find a solution, stop. Total cost: $O(\\sqrt{N})$ (the geometric series sums to $O(\\sqrt{N})$).\n2. **Quantum counting:** Use phase estimation to estimate $M$ (Brassard, Høyer, Tapp, 1998; [arXiv:quant-ph/9805082](https://arxiv.org/abs/quant-ph/9805082)). This takes $O(\\sqrt{N})$ queries and gives you $M$, so you can run Grover with the optimal number of iterations.\n\nWe'll skip the details here: see the \"Go deeper\" section and Nielsen & Chuang §6.3.",
+  "deeper": "**Generalized rotation angle:**\n\nFor $M$ marked items, the rotation angle is:\n\n$$\\theta = 2\\arcsin\\left(\\sqrt{\\frac{M}{N}}\\right)$$\n\nFor small $M/N$, $\\arcsin(\\sqrt{M/N}) \\approx \\sqrt{M/N}$, so $\\theta \\approx 2\\sqrt{M/N}$.\n\n**Success probability after $k$ iterations:**\n\n$$P_k = \\sin^2\\left(\\left(k + \\frac{1}{2}\\right)\\theta\\right)$$\n\nOptimal $k$ (round to the nearest integer, as in Lesson 8.5):\n\n$$k^* = \\operatorname{round}\\left(\\frac{\\pi}{2\\theta} - \\frac{1}{2}\\right) = \\left\\lfloor \\frac{\\pi}{2\\theta} \\right\\rfloor \\approx \\left\\lfloor \\frac{\\pi}{4}\\sqrt{\\frac{N}{M}} \\right\\rfloor$$\n\n**Unknown $M$ strategy (geometric series):**\n\nRun Grover for 1 iteration, measure. If no solution, run again for 2 iterations, measure. Then 4, 8, $\\ldots$ until you find a solution.\n\nThe iteration counts only need to grow until they reach about $\\sqrt{N/M}$, so the expected number of oracle queries is roughly $\\sum_{i=0}^{\\log_2\\sqrt{N/M}} 2^i = O(\\sqrt{N/M})$. This is at most $O(\\sqrt{N})$. (The careful version in Boyer et al. picks each iteration count at random below a slowly growing bound, which avoids unlucky overshoots, and proves the $O(\\sqrt{N/M})$ expected cost.)\n\n**Quantum counting:** Use the Grover operator $G$ as a unitary in phase estimation. The eigenvalues of $G$ are $e^{\\pm i\\theta}$, so estimating $\\theta$ gives you $M$ (since $\\theta = 2\\arcsin(\\sqrt{M/N})$). This takes $O(\\sqrt{N})$ queries and $O(\\log N)$ ancilla qubits.\n\n**Amplitude amplification:** Brassard et al. (2000) generalized Grover to amplify *any* subspace, not just computational basis states. The same $O(\\sqrt{N/M})$ query complexity applies.\n\nFor more, see Nielsen & Chuang §6.1.7 (multiple solutions) and §6.3 (quantum counting), and Boyer et al., \"Tight bounds on quantum searching\" ([arXiv:quant-ph/9605034](https://arxiv.org/abs/quant-ph/9605034)).\n\n### Try it\n1. For $N = 256$ and $M = 16$ marked items, compute $\\sqrt{N/M}$. How many iterations do you need?\n2. Explain why more solutions means fewer iterations.",
   "quiz": [
     {
-      "question": "For $k$ marked items out of $N$, how many Grover iterations?",
+      "question": "For $M$ marked items out of $N$, how many Grover iterations?",
       "options": [
-        "$O(\\sqrt{N/k})$",
+        "$O(\\sqrt{N/M})$",
         "$O(\\sqrt{N})$",
-        "$O(N/k)$"
+        "$O(N/M)$"
       ],
       "correct": 0,
-      "explanation": "With $k$ solutions, you need $O(\\sqrt{N/k})$ iterations. More solutions = fewer iterations."
+      "explanation": "With $M$ solutions, you need $O(\\sqrt{N/M})$ iterations. More solutions = fewer iterations."
     },
     {
-      "question": "For $N=1{,}000$ and $k=10$, how many iterations?",
+      "question": "For $N=1{,}000$ items with $M=10$ of them marked, about how many Grover iterations?",
       "options": [
         "About 8",
         "About 100",
         "About 32"
       ],
       "correct": 0,
-      "explanation": "$k \\approx (\\pi/4)\\sqrt{1000/10} = 0.785 \\times 10 = 7.85 \\approx 8$ iterations."
+      "explanation": "The iteration count is $k \\approx (\\pi/4)\\sqrt{N/M} = 0.785 \\times \\sqrt{1000/10} = 7.85$, so about 8 iterations."
     },
     {
-      "question": "What if $k = N/2$ (half the items are marked)?",
+      "question": "What if $M = N/4$ (a quarter of the items are marked)?",
       "options": [
-        "You need $\\sqrt{2} \\approx 1.41$ iterations (so just 1)",
-        "You need $\\sqrt{N}$ iterations",
-        "Grover doesn't work"
+        "One iteration finds a marked item with certainty",
+        "You need about $\\sqrt{N}$ iterations",
+        "Grover gives no gain: the chance stays at 25%"
       ],
       "correct": 0,
-      "explanation": "If $k = N/2$, you need $\\sqrt{N/(N/2)} = \\sqrt{2} \\approx 1.41$ iterations. One iteration is enough."
+      "explanation": "If $M = N/4$, then $\\theta = 2\\arcsin(1/2) = \\pi/3$ and $P_1 = \\sin^2(\\pi/2) = 1$. One iteration is enough. (With $M = N/2$ it is different: the chance stays at 50% however many iterations you run.)"
     },
     {
-      "question": "What if you don't know $k$ beforehand?",
+      "question": "What if you don't know the number of marked items $M$ beforehand?",
       "options": [
-        "Try different values $k = 1, 2, 4, 8, \\ldots$ and run Grover for each",
-        "Grover doesn't work without knowing $k$",
-        "Guess $k = 1$ and hope"
+        "Try different guesses $M = 1, 2, 4, 8, \\ldots$ and run Grover for each",
+        "Grover doesn't work without knowing $M$",
+        "Guess $M = 1$ and hope"
       ],
       "correct": 0,
-      "explanation": "Try a geometric series of $k$ values. The total cost is still $O(\\sqrt{N})$."
+      "explanation": "Try a geometric series of guesses for $M$. The total cost is still $O(\\sqrt{N})$."
     },
     {
       "question": "True or false: more solutions means more iterations.",
@@ -51,7 +51,49 @@
         "False"
       ],
       "correct": 1,
-      "explanation": "False. More solutions means fewer iterations. With $k$ solutions, you need $O(\\sqrt{N/k})$ iterations."
+      "explanation": "False. More solutions means fewer iterations. With $M$ solutions, you need $O(\\sqrt{N/M})$ iterations."
+    }
+  ],
+  "beginnerQuiz": [
+    {
+      "question": "The box holds more red balls than before. What happens to the number of rounds Grover's algorithm needs?",
+      "options": [
+        "It goes down",
+        "It goes up",
+        "It stays the same"
+      ],
+      "correct": 0,
+      "explanation": "More right answers means fewer rounds. With more red balls you reach a high chance of drawing red sooner."
+    },
+    {
+      "question": "With 100 balls and only 1 red one, about how many rounds does Grover's algorithm need?",
+      "options": [
+        "About 50",
+        "About 100",
+        "About 8"
+      ],
+      "correct": 2,
+      "explanation": "With one red ball in 100 it takes about 8 rounds before you are almost sure to draw it."
+    },
+    {
+      "question": "There are four times as many right answers as before. Roughly how much work is needed now?",
+      "options": [
+        "About a quarter of the work",
+        "About half the work",
+        "About four times the work"
+      ],
+      "correct": 1,
+      "explanation": "The pattern is four times as many right answers, about half the work. That is why 4 red balls need about half the rounds that 1 red ball needs."
+    },
+    {
+      "question": "You have no idea how many red balls there are. What can you do?",
+      "options": [
+        "Try a few different numbers of rounds and check the ball you draw each time",
+        "Nothing: Grover's algorithm cannot be used at all",
+        "Run as many rounds as possible, since more is always better"
+      ],
+      "correct": 0,
+      "explanation": "You try a few different numbers of rounds and check each result. It costs a bit more, but still far less than checking every ball."
     }
   ],
   "prev": "p08-l07",
