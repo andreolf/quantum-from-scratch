@@ -1,5 +1,6 @@
 import { store } from './store.js';
 import { quizReactionHtml } from './fun.js';
+import { logEvent } from './events.js';
 import { TEST_OUTS, firstLessonOf } from './course.js';
 import { scrollBehavior } from './main.js';
 import { canUnlockCertificate } from './certificate.js';
@@ -187,6 +188,7 @@ export function renderQuiz(container, questions, lessonId, opts = {}) {
         timestamp: Date.now() 
       };
       store.set('quizAttempts', attempts);
+      logEvent(passed ? 'Quiz passed' : 'Quiz missed', { lesson: lessonId, mode: store.getMode() });
       
       if (passed && !opts.noComplete) {
         store.completeLesson(lessonId, points);
@@ -432,6 +434,8 @@ export async function renderPhaseTest(container, phaseId, questions, title = nul
         shuffleMap: attempt.shuffleMap 
       };
       store.set('phaseTests', tests);
+      logEvent(passed ? 'Phase test passed' : 'Phase test missed', { phase: String(phaseId) });
+      if (passed && !previouslyPassed && canUnlockCertificate()) logEvent('Certificate unlocked');
       
       if (points > 0) {
         const data = store.data;

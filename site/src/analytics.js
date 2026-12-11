@@ -1,4 +1,4 @@
-import { inject, pageview } from '@vercel/analytics';
+import { inject, pageview, track } from '@vercel/analytics';
 
 // Routes live in the hash: '#/learn/p03-l02' becomes path '/learn/p03-l02', route '/learn/[id]'.
 // The query part is dropped, so a certificate link never sends the learner's name.
@@ -25,4 +25,9 @@ export function initAnalytics() {
   };
   send();
   window.addEventListener('hashchange', send);
+
+  // Custom events (see events.js): send what queued up before this module loaded, then go live.
+  const sendEvent = (name, props) => { try { track(name, props); } catch { /* ignore */ } };
+  (window.__qfsEvents || []).splice(0).forEach(([name, props]) => sendEvent(name, props));
+  window.__qfsTrack = sendEvent;
 }

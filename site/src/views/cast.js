@@ -1,5 +1,6 @@
 // The cast: every character card, each linked to the lesson behind the joke.
 import { CARDS, cardHtml } from '../cards.js';
+import { logEvent } from '../events.js';
 
 export function renderCast(container) {
   container.innerHTML = `
@@ -11,6 +12,10 @@ export function renderCast(container) {
       </div>
     </div>
   `;
+  container.querySelector('.cast-grid').addEventListener('click', (e) => {
+    const a = e.target.closest('a[download]');
+    if (a) logEvent('Card saved', { card: a.getAttribute('download').replace('.png', '') });
+  });
 }
 
 // Four cards for the home page, a different four on each visit.

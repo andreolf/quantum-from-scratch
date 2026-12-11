@@ -1,6 +1,7 @@
 import { store } from '../store.js';
 import { firstLessonOf, isTestOut, STAGES } from '../course.js';
 import { mountHeroQubie, mythStripHtml, modeIcon } from '../fun.js';
+import { logEvent } from '../events.js';
 
 let heroBlochMounted = false;
 let heroBlochCleanup = null;
@@ -38,6 +39,7 @@ export function renderHome() {
     card.insertAdjacentHTML('afterbegin', `<span class="depth-face">${modeIcon(depth)}</span>`);
     card.addEventListener('click', () => {
       store.setMode(depth);
+      logEvent('Mode chosen', { mode: depth, where: 'home' });
       window.location.hash = '#/learn/p00-l01';
     });
   });
