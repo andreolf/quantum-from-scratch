@@ -48,7 +48,8 @@ class Store {
       return data;
     }
     const old = raw && raw.depthLevel;
-    data.mode = old === 'like5' ? 'beginner' : 'advanced';
+    // Someone with an old depth level keeps it; anyone new starts in Beginner.
+    data.mode = old === 'standard' || old === 'deeper' ? 'advanced' : 'beginner';
     if (old === 'deeper') data.openDeeper = true;
     delete data.depthLevel;
     return data;
@@ -56,7 +57,7 @@ class Store {
 
   getDefaults() {
     return {
-      mode: 'advanced',
+      mode: 'beginner',
       openDeeper: false,
       completedLessons: {},
       quizScores: {},
@@ -119,12 +120,12 @@ class Store {
   }
   
   setMode(mode) {
-    this.data.mode = mode === 'beginner' ? 'beginner' : 'advanced';
+    this.data.mode = mode === 'advanced' ? 'advanced' : 'beginner';
     this.save();
   }
 
   getMode() {
-    return this.data.mode === 'beginner' ? 'beginner' : 'advanced';
+    return this.data.mode === 'advanced' ? 'advanced' : 'beginner';
   }
   
   skipPhase(phaseNum, lessonId) {

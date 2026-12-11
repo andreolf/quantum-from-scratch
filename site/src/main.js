@@ -16,6 +16,7 @@ import { render404 } from './views/404.js';
 import { renderTestOut } from './views/test-out.js';
 import { TEST_OUTS } from './course.js';
 import { POSTHOG_KEY, POSTHOG_SITES } from './posthog-config.js';
+import { analyticsOff } from './optout.js';
 
 // Utility: Get scroll behavior based on user preference
 export function scrollBehavior() {
@@ -152,6 +153,11 @@ async function route() {
     pageView.hidden = false;
     const { renderCast } = await import('./views/cast.js');
     renderCast(pageView);
+  } else if (path === '/diagrams') {
+    homeView.hidden = true;
+    pageView.hidden = false;
+    const { renderDiagrams } = await import('./views/diagrams.js');
+    renderDiagrams(pageView);
   } else if (path === '/roadmap') {
     homeView.hidden = true;
     pageView.hidden = false;
@@ -243,12 +249,14 @@ window.addEventListener('hashchange', scheduleRoute);
 
 // Cookieless Vercel Web Analytics, only in Vercel builds (see vite.config.js).
 // Routes live in the hash, so each hash change is sent as its own page view.
-if (__VERCEL_ANALYTICS__) {
+// Either can be switched off for one browser with ?analytics=off (see optout.js).
+const counted = !analyticsOff();
+if (counted && __VERCEL_ANALYTICS__) {
   import('./analytics.js').then((m) => m.initAnalytics()).catch(() => {});
 }
 
 // Cookieless PostHog, only on the real site and only once a project key is set.
-if (POSTHOG_KEY && POSTHOG_SITES.includes(location.hostname)) {
+if (counted && POSTHOG_KEY && POSTHOG_SITES.includes(location.hostname)) {
   import('./posthog.js').then((m) => m.initPostHog()).catch(() => {});
 }
 window.addEventListener('popstate', scheduleRoute);

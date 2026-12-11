@@ -17,14 +17,14 @@ export function showOnboarding() {
       <div class="onboarding-options">
         <button class="onboarding-opt" data-level="beginner">
           <strong>Beginner</strong>
-          <span>Everyday pictures, no equations</span>
+          <span>Everyday pictures, no equations (default)</span>
         </button>
         <button class="onboarding-opt" data-level="advanced">
           <strong>Advanced</strong>
-          <span>Friendly maths, with optional Go deeper boxes (default)</span>
+          <span>Friendly maths, with optional Go deeper boxes</span>
         </button>
       </div>
-      <button class="btn btn-quiet onboarding-skip">Skip (use Advanced)</button>
+      <button class="btn btn-quiet onboarding-skip">Skip (use Beginner)</button>
     </div>
   `;
   
@@ -91,9 +91,9 @@ export function showOnboarding() {
     }
   });
   
-  // Focus the Advanced option (the default) first
+  // Focus the Beginner option (the default) first
   requestAnimationFrame(() => {
-    const standardBtn = overlay.querySelector('[data-level="advanced"]');
+    const standardBtn = overlay.querySelector('[data-level="beginner"]');
     if (standardBtn) standardBtn.focus();
   });
 }

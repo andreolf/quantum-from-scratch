@@ -3979,10 +3979,24 @@ input[type="range"].mz-slider:focus-visible {
 .lesson-body figure.qfs-figure figcaption { font-size: 0.9rem; opacity: 0.8; text-align: center; margin-top: 0.5rem; }
 /* Hand-drawn diagrams (SVG files in public/diagrams). On a phone the picture
    keeps a readable size and scrolls sideways; a tap opens it full size. */
-.lesson-body figure.qfs-diagram a { display: block; max-width: 720px; margin: 0 auto; overflow-x: auto; border: 1px solid var(--gray-2); border-radius: 8px; background: #000; -webkit-overflow-scrolling: touch; }
-.lesson-body figure.qfs-diagram img { display: block; width: 100%; height: auto; }
+figure.qfs-diagram { margin: 1.75rem 0; }
+figure.qfs-diagram a { display: block; max-width: 720px; margin: 0 auto; overflow-x: auto; border: 1px solid var(--gray-2); border-radius: 8px; background: #000; -webkit-overflow-scrolling: touch; }
+figure.qfs-diagram img { display: block; width: 100%; height: auto; }
+figure.qfs-diagram figcaption { font-size: 0.9rem; opacity: 0.8; text-align: center; margin-top: 0.5rem; }
 @media (max-width: 600px) {
-  .lesson-body figure.qfs-diagram img { width: 600px; max-width: none; }
+  figure.qfs-diagram img { width: 600px; max-width: none; }
+}
+/* Beginner mode: the Advanced diagrams, after the Beginner text */
+.beginner-diagrams { margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px dashed var(--gray-2); }
+.beginner-diagrams-note { opacity: 0.8; font-size: 0.95rem; }
+/* Diagrams page */
+.diagram-group { margin-top: 2.5rem; }
+.diagram-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 440px), 1fr)); gap: 1.5rem; }
+.diagram-grid figure.qfs-diagram { margin: 0; }
+.diagram-lessons { display: block; margin-top: 0.35rem; }
+.diagram-lessons a { margin: 0 0.4rem; }
+@media (max-width: 600px) {
+  .diagram-grid figure.qfs-diagram img { width: 100%; }
 }
 @media (max-width: 600px) {
   .lesson-body details.go-deeper > summary { padding: 0.8rem 0.85rem; }
@@ -4561,4 +4575,20 @@ main .cast-teaser a.cast-teaser-link:not(.btn):not(.lesson-next-link):not(.phase
 
 @media (prefers-reduced-motion: reduce) {
   .cast-card:hover { transform: none; }
+}
+
+/* Shown for a few seconds after ?analytics=off or ?analytics=on */
+.analytics-notice {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  z-index: 1000;
+  margin: 0;
+  padding: 10px 16px;
+  background: #EEFF41;
+  color: #000;
+  font-weight: 700;
+  border: 2px solid #000;
+  max-width: calc(100vw - 32px);
 }
