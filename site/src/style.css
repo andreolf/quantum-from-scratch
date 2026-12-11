@@ -4463,3 +4463,89 @@ main .glossary-letters a:not(.btn):not(.lesson-next-link):not(.phase-card):not(.
   .hero-qubie-btn .qubie-icon, .quiz-reaction.pass .qubie-icon, .hero-qubie.pop .hero-qubie-say { animation: none; }
   .myth-card:nth-child(n) { transform: none; }
 }
+
+/* ---- The cast: character cards on the home page and the Cast page ---- */
+.cast-grid,
+.cast-teaser {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.5rem;
+}
+
+.cast-teaser { grid-template-columns: repeat(4, 1fr); min-height: 22rem; }
+
+.cast-card {
+  margin: 0;
+  padding: 1.4rem 1.1rem 1.1rem;
+  background: #0b0b0b;
+  border: 2px solid var(--gray-2);
+  border-radius: 1.25rem;
+  text-align: center;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s, border-color 0.2s;
+}
+
+.cast-card:hover { transform: translateY(-4px) rotate(-0.5deg); border-color: var(--highlight); }
+
+.cast-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin: 0 0 0.25rem;
+  font-size: 1.3rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.cast-title i {
+  flex: 0 0 auto;
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50%;
+  border: 3px solid var(--highlight);
+  box-shadow: inset 0 0 0 2px #0b0b0b, inset 0 0 0 1rem var(--highlight);
+}
+
+.cast-card svg { display: block; width: 100%; height: auto; }
+
+.cast-card figcaption {
+  margin-top: 0.5rem;
+  font-size: 1rem;
+  line-height: 1.4;
+  flex: 1;
+}
+
+.cast-links {
+  display: flex;
+  justify-content: center;
+  gap: 1.25rem;
+  margin: 0.9rem 0 0;
+  font-size: 0.9rem;
+}
+
+main .cast-teaser a.cast-teaser-link:not(.btn):not(.lesson-next-link):not(.phase-card):not(.skip) { color: inherit; text-decoration: none; display: block; }
+.cast-more { text-align: center; margin-top: 2rem; }
+
+@media (max-width: 1000px) {
+  .cast-teaser { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 520px) {
+  .cast-teaser {
+    grid-template-columns: repeat(4, 78%);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 0.5rem;
+    margin: 0 -1rem;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+  .cast-teaser-link { scroll-snap-align: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cast-card:hover { transform: none; }
+}

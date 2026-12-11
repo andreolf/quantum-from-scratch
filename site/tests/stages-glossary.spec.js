@@ -90,6 +90,29 @@ for (const vp of [{ width: 1440, height: 900 }, { width: 360, height: 740 }]) {
       expect(await noSidewaysScroll(page)).toBeLessThanOrEqual(0);
     });
 
+    test('the cast page shows every character card with a working lesson link and image', async ({ page }) => {
+      await seed(page, { hasSeenOnboarding: true });
+      await page.goto('#/');
+      await expect(page.locator('#cast-teaser .cast-card svg')).toHaveCount(4);
+      expect(await noSidewaysScroll(page)).toBeLessThanOrEqual(0);
+      await page.goto('#/cast');
+      await page.waitForSelector('.cast-grid .cast-card');
+      const n = await page.locator('.cast-grid .cast-card').count();
+      expect(n).toBeGreaterThanOrEqual(14);
+      const bad = await page.evaluate(async () => {
+        const out = [];
+        for (const a of document.querySelectorAll('.cast-links a')) {
+          const h = a.getAttribute('href');
+          const url = h.startsWith('#/learn/') ? `lessons/${h.split('/').pop()}.json` : h;
+          const r = await fetch(url);
+          if (!r.ok) out.push(h);
+        }
+        return out;
+      });
+      expect(bad).toEqual([]);
+      expect(await noSidewaysScroll(page)).toBeLessThanOrEqual(0);
+    });
+
     test('an optional lesson opens, has both quizzes, and does not count toward the course', async ({ page }) => {
       await seed(page, { hasSeenOnboarding: true, mode: 'beginner' });
       await page.goto('#/learn/p16-l01');

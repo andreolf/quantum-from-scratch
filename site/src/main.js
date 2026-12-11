@@ -146,6 +146,11 @@ async function route() {
     homeView.hidden = true;
     pageView.hidden = false;
     renderGlossary(pageView);
+  } else if (path === '/cast') {
+    homeView.hidden = true;
+    pageView.hidden = false;
+    const { renderCast } = await import('./views/cast.js');
+    renderCast(pageView);
   } else if (path === '/roadmap') {
     homeView.hidden = true;
     pageView.hidden = false;
