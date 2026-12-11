@@ -69,7 +69,7 @@
     {
       "question": "What property must quantum gates have?",
       "options": [
-        "They must be invertible",
+        "They must be unitary: reversible, and they keep the length of the state at 1",
         "They must be diagonal",
         "They must have real entries"
       ],

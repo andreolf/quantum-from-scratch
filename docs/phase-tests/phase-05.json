@@ -22,11 +22,11 @@
       "correct": 1
     },
     {
-      "question": "What does a circuit with H-CNOT-H do?",
+      "question": "You put a Hadamard on the target qubit before and after a CNOT. What gate do you get?",
       "options": [
-        "Implements CNOT in a different basis",
-        "Creates a Bell state",
-        "Measures the qubit"
+        "A CZ gate",
+        "A SWAP gate",
+        "A Toffoli gate"
       ],
       "correct": 0
     },
@@ -60,7 +60,7 @@
     {
       "question": "Why can't we build arbitrary gates exactly with a finite set?",
       "options": [
-        "Rotations require infinite precision",
+        "There is a continuum of possible gates, but a finite set only gives countably many circuits",
         "Qubits are too small",
         "Measurements destroy states"
       ],
@@ -87,7 +87,7 @@
     {
       "question": "In a circuit, what does a vertical line connecting two qubits indicate?",
       "options": [
-        "A controlled gate or entanglement",
+        "A gate acting on both qubits, such as CNOT or CZ",
         "A measurement",
         "A barrier"
       ],

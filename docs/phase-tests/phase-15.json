@@ -41,17 +41,17 @@
         "Delete all encryption"
       ],
       "correct": 0,
-      "explanation": "Quantum readiness: (1) Find where you use RSA/ECC (TLS, code signing, SSH keys, etc.), (2) Assess when quantum computers threaten it (~2030s for RSA-2048), (3) Plan migration to NIST PQC (ML-KEM, ML-DSA, SLH-DSA)."
+      "explanation": "Quantum readiness: (1) Find where you use RSA/ECC (TLS, code signing, SSH keys, etc.), (2) Assess the timeline (nobody knows when a large enough quantum computer will exist; NIST plans to disallow RSA and ECC after 2035), (3) Plan migration to NIST PQC (ML-KEM, ML-DSA, SLH-DSA)."
     },
     {
       "question": "Which classical cryptographic primitives are safe from quantum attacks?",
       "options": [
-        "Symmetric encryption (AES-256) and hash functions (SHA-256) remain secure with larger key sizes",
+        "Symmetric encryption with large keys (AES-256) and hash functions (SHA-256) remain secure",
         "RSA and ECDSA remain secure",
         "Nothing is safe"
       ],
       "correct": 0,
-      "explanation": "Symmetric crypto (AES, SHA) is safe. Grover's algorithm gives only $\\sqrt{N}$ speedup, so AES-256 → $2^{128}$ security (still safe). Public-key crypto (RSA, ECC) is broken by Shor's algorithm (exponential speedup)."
+      "explanation": "Symmetric crypto (AES, SHA) is safe. Grover's algorithm gives only a $\\sqrt{N}$ speedup, so AES-256 keeps about $2^{128}$ security (still safe, no upgrade needed). Public-key crypto (RSA, ECC) is broken by Shor's algorithm (exponential speedup)."
     },
     {
       "question": "What are NIST's post-quantum cryptography standards?",
@@ -81,7 +81,7 @@
         "25%"
       ],
       "correct": 0,
-      "explanation": "After $\\pi\\sqrt{N}/4$ iterations, the target state's amplitude is ~1 (probability ~100%). For $N=8$ (3 qubits), 2 iterations give ~95% success. This is a quadratic speedup over classical random search (which needs ~$N/2$ tries on average)."
+      "explanation": "After $\\pi\\sqrt{N}/4$ iterations, the target state's amplitude is ~1 (probability ~100%). For $N=8$ (3 qubits), 2 iterations give about 94.5% success. This is a quadratic speedup over classical random search (which needs ~$N/2$ tries on average)."
     },
     {
       "question": "What does a 3-qubit circuit look like for quantum teleportation?",

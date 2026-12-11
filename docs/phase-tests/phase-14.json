@@ -94,14 +94,14 @@
       "explanation": "All major security agencies recommend PQC (ML-KEM, ML-DSA, SLH-DSA). QKD is not recommended for general use due to cost, range limits, and authentication issues."
     },
     {
-      "question": "When does NIST recommend disallowing RSA-2048 for new systems?",
+      "question": "When does NIST plan to disallow RSA-2048?",
       "options": [
         "2025 (immediately)",
-        "2035 (deprecate by 2030, disallow new systems by 2035)",
+        "After 2035 (deprecated after 2030, disallowed after 2035)",
         "2050 (never)"
       ],
       "correct": 1,
-      "explanation": "NIST IR 8547: deprecate RSA-2048 by 2030 (discourage), disallow by 2035 for new systems. Begin migration 2025–2030 to protect against harvest-now-decrypt-later."
+      "explanation": "NIST IR 8547: RSA-2048 is deprecated after 2030 (discouraged) and disallowed after 2035. Begin migration now to protect against harvest-now-decrypt-later."
     }
   ]
 }

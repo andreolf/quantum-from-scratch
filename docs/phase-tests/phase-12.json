@@ -41,7 +41,7 @@
         "Cheaper fabrication"
       ],
       "correct": 1,
-      "explanation": "Ion traps: all-to-all connectivity (any ion pair can interact via motional modes, zero SWAPs) and $T_2$ ≈ seconds ($1000\\times$ longer than superconducting). Trade-off: $500\\times$ slower gates."
+      "explanation": "Ion traps: all-to-all connectivity (any ion pair can interact via motional modes, zero SWAPs) and $T_2$ ≈ seconds (about $10{,}000\\times$ longer than superconducting). Trade-off: gates thousands of times slower."
     },
     {
       "question": "Roughly what two-qubit gate fidelity do IBM Heron processors reach?",

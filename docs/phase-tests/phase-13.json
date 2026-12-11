@@ -41,7 +41,7 @@
         "Python is expensive"
       ],
       "correct": 0,
-      "explanation": "Qiskit is free (open-source). The cost is hardware time: \\$1.60/s on IBM Quantum Premium. 1000 circuits × 10 s = \\$16,000. This is why 'Qiskit is expensive' refers to hardware, not software."
+      "explanation": "Qiskit is free (open-source). The cost is hardware time: \\$1.60/s (\\$96/minute) on IBM's Pay-As-You-Go plan. 1000 circuits × 10 s = \\$16,000. This is why 'Qiskit is expensive' refers to hardware, not software."
     },
     {
       "question": "What is PennyLane's killer feature?",
@@ -61,7 +61,7 @@
         "A type of qubit"
       ],
       "correct": 0,
-      "explanation": "OpenQASM 3: quantum assembly language (like x86 for CPUs). Qiskit compiles to OpenQASM, then each vendor translates to native pulses. Portable across IBM, IonQ, Rigetti."
+      "explanation": "OpenQASM 3: quantum assembly language (like x86 for CPUs). Qiskit can export it (qiskit.qasm3.dumps), IBM uses it natively, and other platforms such as Amazon Braket accept it."
     },
     {
       "question": "Why are GPUs faster than CPUs for quantum simulation?",
@@ -84,13 +84,13 @@
       "explanation": "Poor transpilation (bad layout, excessive SWAPs) doubles circuit depth. Each extra gate layer adds 1–2% error. 100 extra gates → 50% fidelity loss. This is why optimization_level=3 matters."
     },
     {
-      "question": "True or false: CUDA-Q can simulate 35 qubits on a single A100 GPU.",
+      "question": "True or false: a full 35-qubit statevector fits on a single 80 GB A100 GPU.",
       "options": [
         "True",
         "False"
       ],
-      "correct": 0,
-      "explanation": "True. 35 qubits = $2^{35}$ amplitudes = 512 GB (compressed to fit 80 GB A100 with tricks). Beyond 35, you need multiple GPUs or tensor networks."
+      "correct": 1,
+      "explanation": "False. $2^{35}$ amplitudes at 8 bytes each (single precision) is 256 GB. One 80 GB GPU tops out around 32 to 33 qubits; beyond that you split the state across GPUs or use tensor networks."
     },
     {
       "question": "Why is Rust used in quantum computing?",

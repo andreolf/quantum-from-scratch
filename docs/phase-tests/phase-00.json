@@ -67,11 +67,11 @@
       "correct": 1
     },
     {
-      "question": "What are the three depth levels in each lesson?",
+      "question": "What are the two reading modes of each lesson?",
       "options": [
-        "Beginner, Intermediate, Advanced",
-        "Like I'm 5, Standard, Go deeper",
-        "Quick, Normal, Detailed"
+        "Quick and Detailed",
+        "Beginner and Advanced",
+        "Theory and Practice"
       ],
       "correct": 1
     },
