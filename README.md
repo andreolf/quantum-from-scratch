@@ -15,11 +15,11 @@
 
 ## What is this?
 
-A free quantum computing course with no paywall, no signup, and no tracking. 193 lessons across 16 phases, from complex numbers to Shor's algorithm, then on to noise, error correction, real hardware, the software stack and post-quantum cryptography. Every lesson comes in two modes, Beginner and Advanced (with optional Go deeper boxes), so you can skim or dive deep. Interactive 3D labs you can break, quizzes, phase tests, and a free certificate when you finish. MIT license: fork it, teach it, translate it.
+A free quantum computing course with no paywall, no signup, and no cookies. 193 lessons across 16 phases, from complex numbers to Shor's algorithm, then on to noise, error correction, real hardware, the software stack and post-quantum cryptography. Every lesson comes in two modes, Beginner and Advanced (with optional Go deeper boxes), so you can skim or dive deep. Interactive 3D labs you can break, quizzes, phase tests, and a free certificate when you finish. MIT license: fork it, teach it, translate it.
 
 For software developers who want to understand quantum computing from first principles, with real maths and working code. Not the pop-sci version. Not the "trust me, it's magic" version. The version where you derive it by hand and implement it from scratch.
 
-You progress at your own pace. Everything stays in your browser. No server, no signup, no tracking.
+You progress at your own pace. Your progress stays in your browser. No signup, no cookies; the site only counts anonymous page views and quiz results.
 
 ## Features
 
@@ -30,7 +30,7 @@ You progress at your own pace. Everything stays in your browser. No server, no s
 - **Quizzes and phase tests**: check your understanding as you go. Beginner mode has its own quiz in plain words, answerable from the Beginner text alone; Advanced mode has the full quiz. Passing either completes the lesson
 - **Hand-drawn sketches** in Beginner mode (Phase 0 so far) and a **glossary** of the core terms in plain words
 - **Certificate**: free certificate of completion when you pass all phase tests
-- **Completely free**: no paywall, no signup, no tracking, MIT license
+- **Completely free**: no paywall, no signup, no cookies, MIT license
 
 ## Screenshots
 
@@ -573,7 +573,7 @@ This is a solo project by Francesco Andreoli. If you spot an error or have a sug
 - Three.js for 3D labs
 - Mobile-first CSS
 - Archivo font, #EEFF41 accent, black background
-- No cookies, no accounts, no ad or cross-site tracking. The Vercel build sends anonymous page counts and a few anonymous events (quiz passed, phase test passed, mode chosen); see `site/src/events.js`
+- No cookies, no accounts, no ad or cross-site tracking. The live site sends anonymous page counts and a few anonymous events (quiz passed, phase test passed, mode chosen) to Vercel Web Analytics and, when a project key is set in `site/src/posthog-config.js`, to PostHog in cookieless mode (nothing stored in the browser, no person profiles, no recordings); see `site/src/events.js` and `site/src/posthog.js`
 
 ## License
 

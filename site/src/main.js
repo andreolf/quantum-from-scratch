@@ -15,6 +15,7 @@ import { renderPhaseTestView } from './views/phase-test.js';
 import { render404 } from './views/404.js';
 import { renderTestOut } from './views/test-out.js';
 import { TEST_OUTS } from './course.js';
+import { POSTHOG_KEY, POSTHOG_SITES } from './posthog-config.js';
 
 // Utility: Get scroll behavior based on user preference
 export function scrollBehavior() {
@@ -244,6 +245,11 @@ window.addEventListener('hashchange', scheduleRoute);
 // Routes live in the hash, so each hash change is sent as its own page view.
 if (__VERCEL_ANALYTICS__) {
   import('./analytics.js').then((m) => m.initAnalytics()).catch(() => {});
+}
+
+// Cookieless PostHog, only on the real site and only once a project key is set.
+if (POSTHOG_KEY && POSTHOG_SITES.includes(location.hostname)) {
+  import('./posthog.js').then((m) => m.initPostHog()).catch(() => {});
 }
 window.addEventListener('popstate', scheduleRoute);
 

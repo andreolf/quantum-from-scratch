@@ -284,9 +284,14 @@ export async function renderLesson(lessonId, container) {
     lessonAbortController.abort();
   }
   lessonAbortController = new AbortController();
+  // If the reader moves on while this lesson is still loading, stop: a late
+  // render must not overwrite the page they went to.
+  const mine = lessonAbortController;
+  const stale = () => lessonAbortController !== mine;
   
   try {
     const lesson = await fetchLesson(lessonId);
+    if (stale()) return;
     if (!lesson) {
       container.innerHTML = '<div class="wrap"><h1>Lesson not found</h1></div>';
       return;
@@ -299,6 +304,7 @@ export async function renderLesson(lessonId, container) {
     const bodyHtml = mode === 'beginner'
       ? await withSketch(lessonId, renderMarkdown(lesson.beginner || lesson.like5 || lesson.standard))
       : buildAdvancedHtml(lesson, !!store.get('openDeeper'));
+    if (stale()) return;
     
     // No lab extraction/injection needed here - labs are already in the JSON from build-lessons.mjs
     
@@ -511,6 +517,7 @@ export async function renderLesson(lessonId, container) {
     
     renderMath(container);
   } catch (e) {
+    if (stale()) return;
     console.error('Error rendering lesson:', e);
     container.innerHTML = '<div class="wrap"><h1>Error loading lesson</h1></div>';
   }

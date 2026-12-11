@@ -1,6 +1,6 @@
 // The lighter side of the site: Qubie on the home page, the myth strip,
 // and Qubie's reaction when a quiz is marked. Same hand-drawn kit as the
-// Beginner sketches, original character, no tracking, no sound.
+// Beginner sketches, original character, no sound.
 import { INK, HI, NO, DIM, lines, qubie, bubble, sparkle, frame } from './sketches/kit.js';
 
 const ROUGH = `<defs><filter id="qb-rough" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.6"/></filter></defs>`;
@@ -24,7 +24,7 @@ const HERO_LINES = [
   ['sleepy', 'Some of my cousins are kept colder than outer space. I just work here.'],
   ['happy', 'Hobbies: spinning, interfering, being misquoted in headlines.'],
   ['dizzy', 'Someone applied a gate to me. Give me a moment.'],
-  ['smug', 'No signup, no tracking. Nobody is measuring you either.'],
+  ['smug', 'No signup, no cookies. Nobody knows who you are, least of all me.'],
 ];
 
 export function mountHeroQubie(host) {
@@ -102,7 +102,7 @@ const PASS_LINES = [
   'Correct, and you did not even need a fridge.',
 ];
 const FAIL_LINES = [
-  'Close. Have another go, nothing is recorded anywhere.',
+  'Close. Have another go, nobody is keeping score.',
   'A bit of noise crept in. Reread the bit you guessed and retry.',
   'Not this time. Even real qubits need a few shots.',
 ];

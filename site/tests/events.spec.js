@@ -30,3 +30,13 @@ test('passing a Beginner quiz and switching mode log anonymous events', async ({
   // Nothing personal: only short ids and labels.
   for (const [, props] of events) for (const v of Object.values(props)) expect(String(v)).toMatch(/^[a-z0-9-]{1,20}$/);
 });
+
+test('PostHog stays off outside the real site: no requests, no cookies', async ({ page, context }) => {
+  const hits = [];
+  page.on('request', (r) => { if (/posthog/i.test(new URL(r.url()).hostname)) hits.push(r.url()); });
+  await page.goto('#/learn/p00-l01');
+  await page.waitForSelector('article.lesson');
+  await page.waitForTimeout(500);
+  expect(hits).toEqual([]);
+  expect(await context.cookies()).toEqual([]);
+});
