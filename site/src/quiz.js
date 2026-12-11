@@ -1,4 +1,5 @@
 import { store } from './store.js';
+import { quizReactionHtml } from './fun.js';
 import { TEST_OUTS, firstLessonOf } from './course.js';
 import { scrollBehavior } from './main.js';
 import { canUnlockCertificate } from './certificate.js';
@@ -63,6 +64,7 @@ export function renderQuiz(container, questions, lessonId, opts = {}) {
         ${attempt.passed ? '✓ Passed' : '✗ Try again'}
         ${attempt.pointsEarned ? `<span class="points-earned">+${attempt.pointsEarned} points</span>` : ''}
       </div>
+      ${quizReactionHtml(attempt.passed, lessonId.length + attempt.score + (attempt.attempts || 0))}
     </div>`;
     
     // Show skip gate for self-check lessons
