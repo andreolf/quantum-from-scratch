@@ -1,38 +1,38 @@
 {
   "title": "Simon's problem",
-  "like5": "Imagine a function with a secret \"period\" $s = 101$: if you give it $x$, it gives you the same answer as $x \\oplus 101$ (flip the bits where $s$ has 1s). So $f(000) = f(101)$, $f(001) = f(100)$, etc. Everything comes in pairs.\n\nClassically, finding the period takes about $2^{n/2}$ random guesses (like finding two matching birthdays in a room).\n\nQuantum: you query the function in superposition, measure the output (which collapses to a pair $x$ and $x \\oplus s$), do some interference, and you get a \"clue\" about $s$. After $n$ clues, you solve for $s$. **Exponentially faster.**\n\n*Where the analogy breaks:* birthdays are truly random. The quantum algorithm exploits structure (the period $s$) via interference.",
-  "standard": "**Simon's algorithm** (1994) finds a hidden period $s \\in \\{0,1\\}^n$ with $O(n)$ queries (quantum) vs $O(2^{n/2})$ queries (classical). It's an **exponential speedup** and was the direct inspiration for Shor's factoring algorithm.\n\n### The problem\n\nGiven $f: \\{0,1\\}^n \\to \\{0,1\\}^n$ that's **promised** to satisfy:\n\n$$f(x) = f(y) \\iff y = x \\text{ or } y = x \\oplus s$$\n\nfor some hidden $s \\in \\{0,1\\}^n$ (where $\\oplus$ is bitwise XOR). The function is **2-to-1** except when $s = 0^n$ (then it's 1-to-1).\n\n**Task:** Find $s$.\n\n**Classical:** Best randomized algorithm needs $\\Omega(2^{n/2})$ queries (birthday bound). For $n=20$, that's about 1 million queries.\n\n**Quantum:** $O(n)$ queries.\n\n### The algorithm\n\n**Step 1:** Prepare $|0\\rangle^{\\otimes n}|0\\rangle^{\\otimes n}$, then $H^{\\otimes n} \\otimes I$:\n\n$$\\frac{1}{\\sqrt{2^n}}\\sum_x |x\\rangle|0\\rangle$$\n\n**Step 2:** Query the oracle $U_f$ (standard oracle, not phase):\n\n$$\\frac{1}{\\sqrt{2^n}}\\sum_x |x\\rangle|f(x)\\rangle$$\n\n**Step 3:** Measure the second register. You get some value $f(x_0)$. The first register collapses to:\n\n$$\\frac{1}{\\sqrt{2}}(|x_0\\rangle + |x_0 \\oplus s\\rangle)$$\n\n(Since $f(x_0) = f(x_0 \\oplus s)$, both are equally likely.)\n\n**Step 4:** Apply $H^{\\otimes n}$ to the first register:\n\n$$\\frac{1}{\\sqrt{2}}\\left(H^{\\otimes n}|x_0\\rangle + H^{\\otimes n}|x_0 \\oplus s\\rangle\\right)$$\n\nUsing $H^{\\otimes n}|x\\rangle = \\frac{1}{\\sqrt{2^n}}\\sum_z (-1)^{x \\cdot z}|z\\rangle$:\n\n$$= \\frac{1}{\\sqrt{2^{n+1}}}\\sum_z \\left[(-1)^{x_0 \\cdot z} + (-1)^{(x_0 \\oplus s) \\cdot z}\\right]|z\\rangle$$\n\nThe two terms add or cancel:\n- If $s \\cdot z = 0 \\mod 2$: they add (constructive)\n- If $s \\cdot z = 1 \\mod 2$: they cancel (destructive)\n\nSo measuring gives a random $z$ satisfying $s \\cdot z = 0 \\mod 2$.\n\n**Step 5:** Repeat $O(n)$ times to collect $n$ linearly independent equations $s \\cdot z_i = 0$. Solve the system (Gaussian elimination) to get $s$.",
-  "deeper": "**Detailed analysis:**\n\nAfter measuring the second register and getting $f(x_0)$, the first register is:\n\n$$|\\psi\\rangle = \\frac{1}{\\sqrt{2}}(|x_0\\rangle + |x_0 \\oplus s\\rangle)$$\n\nApply $H^{\\otimes n}$:\n\n$$H^{\\otimes n}|\\psi\\rangle = \\frac{1}{\\sqrt{2}}\\left[\\frac{1}{\\sqrt{2^n}}\\sum_z (-1)^{x_0 \\cdot z}|z\\rangle + \\frac{1}{\\sqrt{2^n}}\\sum_z (-1)^{(x_0 \\oplus s) \\cdot z}|z\\rangle\\right]$$\n\nNote $(x_0 \\oplus s) \\cdot z = x_0 \\cdot z \\oplus s \\cdot z$ (mod 2), so:\n\n$$= \\frac{1}{\\sqrt{2^{n+1}}}\\sum_z (-1)^{x_0 \\cdot z}\\left[1 + (-1)^{s \\cdot z}\\right]|z\\rangle$$\n\nIf $s \\cdot z = 0$: amplitude = $\\frac{2}{\\sqrt{2^{n+1}}} = \\sqrt{\\frac{2}{2^{n+1}}}$. If $s \\cdot z = 1$: amplitude = 0 (cancels).\n\nSo measuring gives a uniformly random $z$ from the set $\\{z : s \\cdot z = 0\\}$. This set is a $(n-1)$-dimensional subspace (the orthogonal complement of $s$).\n\nAfter $n$ measurements (with $O(n)$ queries total), you have $n$ equations $s \\cdot z_i = 0$ mod 2. With high probability, they're linearly independent, so you can solve for $s$ via Gaussian elimination.\n\n**Historical note:** D. R. Simon, \"On the power of quantum computation\", SIAM J. Comput. 26(5):1474 (1997), [doi:10.1137/S0097539796298637](https://doi.org/10.1137/S0097539796298637) introduced this algorithm. Peter Shor saw it and immediately generalized the idea to find **periods in modular arithmetic**, leading to his factoring algorithm (1994).\n\n**Complexity:** Classical randomized algorithms need $\\Omega(2^{n/2})$ queries (Simon, \"On the Power of Quantum Computation\", SIAM J. Comput. 26(5):1474–1483 (1997), [doi:10.1137/S0097539796298637](https://doi.org/10.1137/S0097539796298637)). Quantum takes $O(n)$ queries and $O(n^3)$ classical post-processing (solving a linear system). This is an **exponential speedup**.\n\nFor more, see Nielsen & Chuang §6.3 (Simon's algorithm) and Preskill's notes Ch. 6 (http://theory.caltech.edu/~preskill/ph229/ <small>↗</small>).\n\n### Try it\n1. For $n=20$, how many classical queries? ($\\Omega(2^{10}) \\approx 1024$.)\n2. How many quantum queries? ($O(20)$, about 20.)\n3. After one quantum query, what do you learn? (One equation $s \\cdot z = 0$ mod 2.)",
+  "like5": "Imagine a magic box with a secret pattern (its \"period\"), say 101. Give it any 3-bit input, and it gives exactly the same answer as it does for a partner input: the one you get by flipping the bits where the pattern has 1s. So 000 and 101 get the same answer, 001 and 100 get the same answer, and so on. Everything comes in pairs. Your job is to find the pattern.\n\nClassically, you keep trying inputs until two of them happen to give the same answer (like finding two matching birthdays in a room). The number of tries you need roughly doubles each time the input gets two bits longer.\n\nQuantum: you query the box in superposition and measure its answer, which leaves you holding one pair of partners at once. Some interference then gives you a \"clue\" about the pattern. Collect roughly as many clues as the input has bits, then solve for the pattern. **Exponentially faster.**\n\nWhat is a clue? Each run ends with a random string that obeys one simple rule involving the pattern. Strings that break the rule cancel out, so you never see them. One clue doesn't pin the pattern down, but put enough of them together and only one pattern fits. Working that out is ordinary school-style equation solving, which a classical computer does easily.\n\nSo the algorithm is a team effort: a quantum part that produces clues, and a classical part that combines them. This idea was the direct inspiration for Shor's factoring algorithm, which you'll meet later.\n\n*Where the analogy breaks:* birthdays are truly random. The quantum algorithm exploits structure (the hidden pattern) via interference.",
+  "standard": "**Simon's algorithm** (1994) finds a hidden period $s \\in \\{0,1\\}^n$ with $O(n)$ queries (quantum) vs about $2^{n/2}$ queries (classical). It's an **exponential speedup** and was the direct inspiration for Shor's factoring algorithm.\n\n### The problem\n\nGiven $f: \\{0,1\\}^n \\to \\{0,1\\}^n$ that's **promised** to satisfy:\n\n$$f(x) = f(y) \\iff y = x \\text{ or } y = x \\oplus s$$\n\nfor some hidden $s \\in \\{0,1\\}^n$ (where $\\oplus$ is bitwise XOR). The function is **2-to-1** except when $s = 0^n$ (then it's 1-to-1).\n\n**Task:** Find $s$.\n\n**Classical:** Best randomized algorithm needs $\\Omega(2^{n/2})$ queries (birthday bound). For $n=20$, that's about a thousand queries ($2^{10} = 1024$); for $n=200$ it is about $10^{30}$.\n\n**Quantum:** $O(n)$ queries.\n\n### The algorithm\n\n**Step 1:** Prepare $|0\\rangle^{\\otimes n}|0\\rangle^{\\otimes n}$, then $H^{\\otimes n} \\otimes I$:\n\n$$\\frac{1}{\\sqrt{2^n}}\\sum_x |x\\rangle|0\\rangle$$\n\n**Step 2:** Query the oracle $U_f$ (standard oracle, not phase):\n\n$$\\frac{1}{\\sqrt{2^n}}\\sum_x |x\\rangle|f(x)\\rangle$$\n\n**Step 3:** Measure the second register. You get some value $f(x_0)$. The first register collapses to:\n\n$$\\frac{1}{\\sqrt{2}}(|x_0\\rangle + |x_0 \\oplus s\\rangle)$$\n\n(Since $f(x_0) = f(x_0 \\oplus s)$, both are equally likely.)\n\n**Step 4:** Apply $H^{\\otimes n}$ to the first register:\n\n$$\\frac{1}{\\sqrt{2}}\\left(H^{\\otimes n}|x_0\\rangle + H^{\\otimes n}|x_0 \\oplus s\\rangle\\right)$$\n\nUsing $H^{\\otimes n}|x\\rangle = \\frac{1}{\\sqrt{2^n}}\\sum_z (-1)^{x \\cdot z}|z\\rangle$:\n\n$$= \\frac{1}{\\sqrt{2^{n+1}}}\\sum_z \\left[(-1)^{x_0 \\cdot z} + (-1)^{(x_0 \\oplus s) \\cdot z}\\right]|z\\rangle$$\n\nThe two terms add or cancel:\n- If $s \\cdot z = 0 \\mod 2$: they add (constructive)\n- If $s \\cdot z = 1 \\mod 2$: they cancel (destructive)\n\nSo measuring gives a random $z$ satisfying $s \\cdot z = 0 \\mod 2$.\n\n**Step 5:** Repeat $O(n)$ times to collect $n-1$ linearly independent equations $s \\cdot z_i = 0$. Solve the system (Gaussian elimination) to get the one non-zero $s$ that satisfies them all.",
+  "deeper": "**Detailed analysis:**\n\nAfter measuring the second register and getting $f(x_0)$, the first register is:\n\n$$|\\psi\\rangle = \\frac{1}{\\sqrt{2}}(|x_0\\rangle + |x_0 \\oplus s\\rangle)$$\n\nApply $H^{\\otimes n}$:\n\n$$H^{\\otimes n}|\\psi\\rangle = \\frac{1}{\\sqrt{2}}\\left[\\frac{1}{\\sqrt{2^n}}\\sum_z (-1)^{x_0 \\cdot z}|z\\rangle + \\frac{1}{\\sqrt{2^n}}\\sum_z (-1)^{(x_0 \\oplus s) \\cdot z}|z\\rangle\\right]$$\n\nNote $(x_0 \\oplus s) \\cdot z = x_0 \\cdot z \\oplus s \\cdot z$ (mod 2), so:\n\n$$= \\frac{1}{\\sqrt{2^{n+1}}}\\sum_z (-1)^{x_0 \\cdot z}\\left[1 + (-1)^{s \\cdot z}\\right]|z\\rangle$$\n\nIf $s \\cdot z = 0$: amplitude = $\\pm\\frac{2}{\\sqrt{2^{n+1}}} = \\pm\\frac{1}{\\sqrt{2^{n-1}}}$. If $s \\cdot z = 1$: amplitude = 0 (cancels).\n\nSo measuring gives a uniformly random $z$ from the set $\\{z : s \\cdot z = 0\\}$. This set is a $(n-1)$-dimensional subspace (the orthogonal complement of $s$).\n\nEvery $z$ lies in that $(n-1)$-dimensional subspace, so at most $n-1$ of them can be linearly independent, and $n-1$ independent equations $s \\cdot z_i = 0$ mod 2 are exactly what is needed to pin down $s$. Each new sample is independent of the earlier ones with probability at least 1/2, so $O(n)$ runs are enough with high probability. Gaussian elimination then gives $s$.\n\n**Historical note:** D. R. Simon, \"On the power of quantum computation\", SIAM J. Comput. 26(5):1474 (1997), [doi:10.1137/S0097539796298637](https://doi.org/10.1137/S0097539796298637) introduced this algorithm. Peter Shor saw it and immediately generalized the idea to find **periods in modular arithmetic**, leading to his factoring algorithm (1994).\n\n**Complexity:** Classical randomized algorithms need $\\Omega(2^{n/2})$ queries (Simon, \"On the Power of Quantum Computation\", SIAM J. Comput. 26(5):1474–1483 (1997), [doi:10.1137/S0097539796298637](https://doi.org/10.1137/S0097539796298637)). Quantum takes $O(n)$ queries and $O(n^3)$ classical post-processing (solving a linear system). This is an **exponential speedup**.\n\nFor more, see Nielsen & Chuang §5.4 (period-finding and the hidden subgroup problem, of which Simon's problem is a special case) and Preskill's notes Ch. 6 (http://theory.caltech.edu/~preskill/ph229/ <small>↗</small>).\n\n### Try it\n1. For $n=20$, how many classical queries? ($\\Omega(2^{10}) \\approx 1024$.)\n2. How many quantum queries? ($O(20)$, about 20.)\n3. After one quantum query, what do you learn? (One equation $s \\cdot z = 0$ mod 2.)",
   "quiz": [
     {
       "question": "What is Simon's problem?",
       "options": [
-        "Find the hidden period s where f(x) = f(x ⊕ s)",
+        "Find the hidden period $s$ where $f(x) = f(x \\oplus s)$",
         "Factor a number",
         "Search a database"
       ],
       "correct": 0,
-      "explanation": "Find the hidden period s where f(x) = f(y) iff y = x or y = x ⊕ s. The function is 2-to-1 (except when s = 0)."
+      "explanation": "Find the hidden period $s$ where $f(x) = f(y)$ iff $y = x$ or $y = x \\oplus s$. The function is 2-to-1 (except when $s = 0$)."
     },
     {
-      "question": "How many classical queries (randomized)?",
+      "question": "Roughly how many queries does the best classical randomised algorithm need?",
       "options": [
-        "O(n)",
-        "O(2^(n/2))",
-        "O(2^n)"
+        "$O(n)$",
+        "About $2^{n/2}$",
+        "About $2^n$"
       ],
       "correct": 1,
-      "explanation": "Ω(2^(n/2)) queries (birthday bound). For n=20, that's ~1024 queries."
+      "explanation": "About $2^{n/2}$ queries are needed and enough (birthday bound). For $n=20$, that's ~1024 queries."
     },
     {
       "question": "How many quantum queries?",
       "options": [
-        "1",
-        "O(n)",
-        "O(2^n)"
+        "$1$",
+        "$O(n)$",
+        "$O(2^n)$"
       ],
       "correct": 1,
-      "explanation": "O(n) queries. Each query gives one equation s·z = 0, and after n equations you can solve for s."
+      "explanation": "$O(n)$ queries. Each query gives one equation $s \\cdot z = 0$, and once you have $n-1$ independent equations you can solve for $s$."
     },
     {
       "question": "What inspired Shor's factoring algorithm?",
@@ -51,7 +51,49 @@
         "False"
       ],
       "correct": 0,
-      "explanation": "True. O(n) quantum queries vs Ω(2^(n/2)) classical. This is exponential and was the first exponential speedup for a natural problem."
+      "explanation": "True. $O(n)$ quantum queries vs $\\Omega(2^{n/2})$ classical. This is exponential, and it was the first exponential separation from classical algorithms that are allowed to make errors (in the query model)."
+    }
+  ],
+  "beginnerQuiz": [
+    {
+      "question": "The secret pattern is 110. Which input is the partner of 001, giving the same answer from the box?",
+      "options": [
+        "110",
+        "000",
+        "111"
+      ],
+      "correct": 2,
+      "explanation": "Flip the bits of 001 where the pattern 110 has 1s (the first two) and you get 111."
+    },
+    {
+      "question": "Why is the classical search so slow?",
+      "options": [
+        "You must wait until two inputs happen to give the same answer, like a birthday match",
+        "The box takes longer to answer each time you ask",
+        "You are only allowed to ask the box one question"
+      ],
+      "correct": 0,
+      "explanation": "With no better plan, you try inputs until two happen to collide, and the tries needed grow very quickly with the input size."
+    },
+    {
+      "question": "You run the quantum part once and get one clue. Do you know the pattern now?",
+      "options": [
+        "Yes, a single clue is the pattern itself",
+        "No, you need roughly one clue per bit and then you solve them together",
+        "No, the clues are random, so they never help"
+      ],
+      "correct": 1,
+      "explanation": "One clue doesn't pin the pattern down. Collect enough of them and a classical computer solves for the one pattern that fits."
+    },
+    {
+      "question": "Where does the matching-birthdays picture break down?",
+      "options": [
+        "Birthdays repeat every year, but the box never repeats",
+        "Birthdays are truly random, while the quantum algorithm exploits the hidden pattern",
+        "Birthdays can't be written in bits"
+      ],
+      "correct": 1,
+      "explanation": "Birthdays have no structure to use. The box does have one, the hidden pattern, and interference takes advantage of it."
     }
   ],
   "prev": "p07-l06",

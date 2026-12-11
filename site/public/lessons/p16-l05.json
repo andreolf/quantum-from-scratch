@@ -1,0 +1,103 @@
+{
+  "title": "Quantum annealing and adiabatic computing",
+  "like5": "Imagine a marble resting at the bottom of a smooth, round bowl. Finding the lowest point is easy: the marble is already there.\n\nNow suppose the bowl is made of soft clay, and you slowly reshape it into a bumpy landscape with many dips and hollows. One hollow is the deepest, and that deepest hollow stands for the best answer to a hard question, such as the best way to arrange a timetable.\n\nIf you reshape the clay very slowly, the marble has time to follow the lowest point as it moves, and it finishes in the deepest hollow. If you reshape too quickly, the marble gets left behind in some shallow dip, and you get an answer that is fine but not the best.\n\nA quantum annealer is a machine built on this idea. You describe your question as a landscape, the machine reshapes it, and you read off where things end up.\n\nThe trouble is that nobody can tell in advance how slowly you must go. For the hardest questions it may be impossibly slow. So far these machines have not been shown to beat ordinary computers on the everyday problems people care about.\n\n*Where the analogy breaks:* A marble is always in one place, but the quantum system is spread across many hollows at once and can pass through thin walls between them; whether that actually helps on real problems is exactly what has not been shown.",
+  "standard": "Everything so far in this course used the gate model: a sequence of discrete operations on qubits. A second way to compute uses no gates. You encode a problem in the energies of a physical system and let the system settle towards its lowest-energy state. The commercial machines built this way, quantum annealers, have thousands of qubits, which causes frequent confusion.\n\n### The adiabatic idea\n\nTake two Hamiltonians on $n$ qubits:\n\n- $H_0$, whose lowest-energy state (ground state) is easy to prepare. The usual choice is $H_0 = -\\sum_i X_i$, with ground state $|+\\rangle^{\\otimes n}$, the equal superposition of all bit strings.\n- $H_P$, the **problem Hamiltonian**, whose ground state encodes the answer you want.\n\nStart in the ground state of $H_0$ and change the Hamiltonian slowly from one to the other over a total time $T$:\n\n$$H(s) = (1-s)\\,H_0 + s\\,H_P, \\qquad s = t/T$$\n\nThe **adiabatic theorem** says that if the change is slow enough, the system stays in the ground state of $H(s)$ the whole way, and so ends in the ground state of $H_P$. Measuring then gives the answer. This is the adiabatic algorithm ([Farhi, Goldstone, Gutmann & Sipser 2000](https://arxiv.org/abs/quant-ph/0001106)). The closely related idea of quantum annealing came slightly earlier ([Kadowaki & Nishimori 1998](https://arxiv.org/abs/cond-mat/9804280)).\n\n### The gap decides everything\n\n\"Slow enough\" depends on the **spectral gap** $\\Delta(s)$, the energy difference between the ground state and the first excited state. Where the gap is small, the system easily jumps to the excited state. The required time grows as a power of the inverse of the smallest gap, and the commonly quoted rule is\n\n$$T \\gg \\frac{1}{\\Delta_{\\min}^2}$$\n\nin suitable units. If $\\Delta_{\\min}$ shrinks only polynomially as $n$ grows, the algorithm is efficient; if it shrinks exponentially, it needs exponential time. For hard optimisation problems nobody knows how to compute the gap in general, as the original paper says plainly.\n\n### Encoding a problem: Ising and QUBO\n\nAnnealers accept problems in **Ising** form:\n\n$$H_P = \\sum_i h_i Z_i + \\sum_{i<j} J_{ij} Z_i Z_j$$\n\nEach $Z_i$ takes the value $z_i = \\pm 1$ on a classical bit string, so finding the ground state means finding the assignment of $\\pm 1$ values that minimises the energy. The same thing written with bits $x_i \\in \\{0,1\\}$ is a **QUBO** (quadratic unconstrained binary optimisation): minimise $\\sum_{i \\le j} Q_{ij} x_i x_j$. The two are related by $x_i = (1 - z_i)/2$.\n\nExample: Max-Cut asks you to split the nodes of a graph into two groups so that as many edges as possible cross between the groups. Give each node a value $z_i = \\pm 1$ for its group and minimise $\\sum_{(i,j) \\in \\text{edges}} z_i z_j$. Every cut edge contributes $-1$.\n\nMany NP-hard problems can be written this way ([Lucas 2014](https://arxiv.org/abs/1302.5843)). There is a practical cost: the hardware only couples certain pairs of qubits, so one variable often needs a chain of several physical qubits. A machine with thousands of qubits handles far fewer fully connected variables.\n\n### Annealers and the gate model\n\n| | Ideal adiabatic computer | Today's quantum annealer | Gate-model computer |\n|---|---|---|---|\n| Hamiltonians | Any | Transverse-field Ising only | Any, built from gates |\n| Universal? | Yes | No | Yes |\n| Runs Shor's algorithm? | In principle | No | Yes, once large enough |\n\nThe ideal adiabatic model is as powerful as the gate model: each can simulate the other with polynomial overhead ([Aharonov et al. 2004](https://arxiv.org/abs/quant-ph/0405098)). Real annealers are a restricted, noisy version. D-Wave's machines use superconducting qubits and only the Ising-type Hamiltonian above, and they do not stay in the ground state; in practice you run the anneal many times and keep the best result. The company states that its Advantage2 system, made generally available in May 2025, has more than 4,400 qubits, each coupled to up to 20 others. These qubits are not error-corrected and cannot run gate-model algorithms, so the number cannot be compared with gate-model qubit counts.\n\n### What is and is not established\n\n- **Established:** the adiabatic model is universal in principle. An adiabatic version of Grover's search reaches the same $\\sqrt{N}$ scaling as the gate version, no better ([Roland & Cerf 2002](https://arxiv.org/abs/quant-ph/0107015)). For specially constructed oracle problems, annealing-type evolutions are provably much faster than any classical algorithm ([Somma, Nagaj & Kieferová 2012](https://arxiv.org/abs/1202.6257); [Hastings 2020](https://arxiv.org/abs/2005.03791)).\n- **Not established:** a speed-up on optimisation problems people need solved. A careful benchmark on a 503-qubit D-Wave Two found no evidence of quantum speed-up on random spin-glass problems ([Rønnow et al. 2014](https://arxiv.org/abs/1401.2910)). More recently, a scaling advantage over a leading classical heuristic was reported for approximately solving one family of spin-glass problems ([Munoz-Bauza & Lidar 2025](https://arxiv.org/abs/2401.07184)). That is one problem family and one competitor, not a general result.\n- **Contested:** in 2025 D-Wave researchers reported simulating the quantum dynamics of magnetic materials beyond the reach of the classical methods they tested ([King et al. 2025](https://arxiv.org/abs/2403.00910)). In the same month, two groups posted classical simulations of some of the same models at comparable accuracy ([Tindall et al. 2025](https://arxiv.org/abs/2503.05693); [Mauron & Carleo 2025](https://arxiv.org/abs/2503.08247)). Where the boundary lies is still argued over.\n- **Not expected:** solving NP-complete problems efficiently. Writing a problem as an Ising model does not make it easy; if the gap closes exponentially, the anneal fails or takes exponentially long.\n\n### Try it\n\n1. Write the QUBO term $x_1 x_2$ in Ising variables. (Answer: $x_1 x_2 = (1 - z_1)(1 - z_2)/4 = (1 - z_1 - z_2 + z_1 z_2)/4$.)\n2. For a triangle, what is the minimum of $z_1 z_2 + z_2 z_3 + z_1 z_3$, and how many edges are cut? (Answer: $-1$, with two edges cut. Two of the three nodes must share a group, so one edge always contributes $+1$.)",
+  "deeper": "**The adiabatic condition.** A common textbook form is $T \\gg \\max_s |\\langle 1(s)| \\partial_s H |0(s)\\rangle| / \\Delta_{\\min}^2$, where $|0(s)\\rangle$ and $|1(s)\\rangle$ are the ground and first excited states. Rigorous versions need care: depending on how smoothly $H(s)$ changes, the proven dependence on the gap ranges from $1/\\Delta^2$ to $1/\\Delta^3$ ([Jansen, Ruskai & Seiler 2007](https://arxiv.org/abs/quant-ph/0603175)).\n\n**Adiabatic Grover.** For search among $N$ items the gap is $\\Delta(s) = \\sqrt{1 - 4(1 - 1/N)s(1-s)}$, with minimum $1/\\sqrt{N}$ at $s = 1/2$. Moving at a constant rate gives $T \\sim N$, no better than classical. Roland and Cerf slow down only near $s = 1/2$, matching the speed to the local gap, and recover $T \\sim \\sqrt{N}$.\n\n**Stoquastic Hamiltonians.** The transverse-field Ising Hamiltonian has no \"sign problem\": its off-diagonal elements are all non-positive, which often lets classical quantum Monte Carlo methods simulate it well. This is one reason speed-ups for annealers have been hard to establish. It is not a proof that none exist, since Hastings's oracle separation holds for exactly this class. Universal adiabatic computation needs more general interactions than annealers provide.\n\n**Why gaps close.** For random instances of NP-complete problems there are arguments that exponentially small gaps appear near the end of the anneal ([Altshuler, Krovi & Roland 2010](https://arxiv.org/abs/0912.0746)). How generally this applies has been debated since.\n\n**Relation to QAOA.** Splitting the slow evolution into $p$ alternating steps of $H_P$ and $H_0$ gives the circuit used by QAOA ([Lesson 13.13](#/learn/p13-l13)), a gate-model relative of annealing with the same open questions.\n\n**Further reading:** Albash & Lidar's review ([2018](https://arxiv.org/abs/1611.04471)) for the theory; Rønnow et al. (2014) on how to test for a speed-up fairly.",
+  "quiz": [
+    {
+      "question": "What does the adiabatic theorem say?",
+      "options": [
+        "A system always ends in its highest-energy state",
+        "If the Hamiltonian changes slowly enough, a system that starts in the ground state stays in the ground state",
+        "Measurement never disturbs a quantum state"
+      ],
+      "correct": 1,
+      "explanation": "Starting in the ground state of $H_0$ and changing slowly to $H_P$ leaves the system in the ground state of $H_P$, which encodes the answer."
+    },
+    {
+      "question": "What decides how slowly the Hamiltonian must change?",
+      "options": [
+        "The minimum spectral gap $\\Delta_{\\min}$ between the ground state and the first excited state",
+        "The number of gates in the circuit",
+        "The colour of the chip"
+      ],
+      "correct": 0,
+      "explanation": "The commonly quoted rule is $T \\gg 1/\\Delta_{\\min}^2$. An exponentially small gap means exponentially long running time."
+    },
+    {
+      "question": "How are QUBO bits $x_i$ related to Ising values $z_i = \\pm 1$?",
+      "options": [
+        "$x_i = z_i^2$",
+        "$x_i = 2 z_i$",
+        "$x_i = (1 - z_i)/2$"
+      ],
+      "correct": 2,
+      "explanation": "With $x_i = (1 - z_i)/2$, the value $z_i = +1$ gives $x_i = 0$ and $z_i = -1$ gives $x_i = 1$. A QUBO and an Ising problem are the same problem in different variables."
+    },
+    {
+      "question": "Which statement about today's quantum annealers is correct?",
+      "options": [
+        "They are universal and can run Shor's algorithm",
+        "They are error-corrected gate-model machines",
+        "They implement a restricted Ising-type Hamiltonian and are used as heuristic optimisers, not universal computers"
+      ],
+      "correct": 2,
+      "explanation": "The ideal adiabatic model is universal, but real annealers are noisy, restricted to transverse-field Ising Hamiltonians and cannot run gate-model algorithms."
+    },
+    {
+      "question": "What is the state of the evidence for annealing speed-ups?",
+      "options": [
+        "Provable speed-ups exist for constructed oracle problems, but no speed-up has been established for practical optimisation in general",
+        "Annealers have been proved to solve NP-complete problems efficiently",
+        "Annealing has been proved never to help on any problem"
+      ],
+      "correct": 0,
+      "explanation": "Oracle separations and an adiabatic Grover speedup of $\\sqrt{N}$ are established. Benchmarks on practical problems have not shown a general advantage, and individual claims remain narrow or contested."
+    }
+  ],
+  "beginnerQuiz": [
+    {
+      "question": "In the story, what does the deepest hollow stand for?",
+      "options": [
+        "The best answer to a hard question",
+        "A broken part of the machine",
+        "The place where the marble starts"
+      ],
+      "correct": 0,
+      "explanation": "The landscape describes the question, and its deepest hollow stands for the best answer."
+    },
+    {
+      "question": "What happens if you reshape the clay too quickly?",
+      "options": [
+        "The marble always finds the deepest hollow anyway",
+        "The marble gets left behind in a shallow dip, giving an answer that is not the best",
+        "The marble disappears"
+      ],
+      "correct": 1,
+      "explanation": "Going too fast leaves the marble stuck somewhere that is fine but not the deepest point."
+    },
+    {
+      "question": "What is the main trouble with this way of computing?",
+      "options": [
+        "Marbles are expensive",
+        "The clay dries out",
+        "Nobody can tell in advance how slowly you must go, and for the hardest questions it may be impossibly slow"
+      ],
+      "correct": 2,
+      "explanation": "The speed you need is not known ahead of time, and for the hardest questions it may be far too slow to be useful."
+    },
+    {
+      "question": "Have these machines been shown to beat ordinary computers on everyday problems people care about?",
+      "options": [
+        "Yes, on every problem",
+        "Not so far",
+        "Yes, but only for timetables"
+      ],
+      "correct": 1,
+      "explanation": "The lesson says that so far they have not been shown to beat ordinary computers on such problems."
+    }
+  ],
+  "prev": "p16-l04",
+  "next": "p16-l06",
+  "id": "p16-l05"
+}

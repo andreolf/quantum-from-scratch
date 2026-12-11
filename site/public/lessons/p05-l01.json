@@ -1,8 +1,8 @@
 {
   "title": "Two qubits, four amplitudes",
-  "like5": "Think of a coin flip. One coin can land heads or tails. Two coins together can land in four ways: both heads, first heads and second tails, first tails and second heads, or both tails. With qubits, instead of \"heads or tails,\" we track how much of each possibility lives in the quantum state. One qubit tracks two amplitudes (how much zero, how much one). Two qubits track four amplitudes, one for each of the four possible outcomes. When you measure, you get exactly one outcome, and the four probabilities always add up to 1, just like rolling two dice always gives you one pair of numbers.",
+  "like5": "Think of a coin flip. One coin can land heads or tails. Two coins together can land in four ways: both heads, first heads and second tails, first tails and second heads, or both tails. With qubits, instead of \"heads or tails,\" we track how much of each possibility lives in the quantum state. One qubit tracks two amplitudes (how much zero, how much one). Two qubits track four amplitudes, one for each of the four possible outcomes. When you measure, you get exactly one outcome, and the four probabilities always add up to 1, just like rolling two dice always gives you one pair of numbers.\n\nHere are two examples. If all four amplitudes are equal, each of the four outcomes shows up a quarter of the time. That state is simply two separate qubits, each in its own even mix of zero and one.\n\nNow take a state where only two of the amplitudes are not zero: half the weight sits on \"both zero\" and half on \"both one\". Measure it and you'll see 00 or 11, never 01 or 10. This state can't be described as \"the first qubit is doing this and the second is doing that\". The two qubits only make sense together. That's called entanglement, and you'll see a lot more of it soon.",
   "standard": "A single qubit lives in a 2D state space (two amplitudes). **Two qubits live in a 4D space**: four amplitudes.\n\n<figure class=\"qfs-figure\" data-fig=\"p05-l01\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 220\" role=\"img\" aria-label=\"Two qubits need four amplitudes, one for each of 00, 01, 10 and 11. The uniform superposition gives each a quarter probability.\" font-family=\"Archivo, 'Archivo', system-ui, sans-serif\"><rect width=\"480\" height=\"220\" fill=\"#000\"/><path d=\"M40.0 160.0 L440.0 160.0\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><rect x=\"60.0\" y=\"130.0\" width=\"60.0\" height=\"30.0\" rx=\"2\" fill=\"#EEFF41\" stroke=\"#EEFF41\" stroke-width=\"2\"/><text x=\"90.0\" y=\"180\" fill=\"#FFFFFF\" font-size=\"15\" font-weight=\"400\" text-anchor=\"middle\">|00⟩</text><text x=\"90.0\" y=\"122.0\" fill=\"#9a9a9a\" font-size=\"13\" font-weight=\"400\" text-anchor=\"middle\">0.25</text><rect x=\"160.0\" y=\"130.0\" width=\"60.0\" height=\"30.0\" rx=\"2\" fill=\"#EEFF41\" stroke=\"#EEFF41\" stroke-width=\"2\"/><text x=\"190.0\" y=\"180\" fill=\"#FFFFFF\" font-size=\"15\" font-weight=\"400\" text-anchor=\"middle\">|01⟩</text><text x=\"190.0\" y=\"122.0\" fill=\"#9a9a9a\" font-size=\"13\" font-weight=\"400\" text-anchor=\"middle\">0.25</text><rect x=\"260.0\" y=\"130.0\" width=\"60.0\" height=\"30.0\" rx=\"2\" fill=\"#EEFF41\" stroke=\"#EEFF41\" stroke-width=\"2\"/><text x=\"290.0\" y=\"180\" fill=\"#FFFFFF\" font-size=\"15\" font-weight=\"400\" text-anchor=\"middle\">|10⟩</text><text x=\"290.0\" y=\"122.0\" fill=\"#9a9a9a\" font-size=\"13\" font-weight=\"400\" text-anchor=\"middle\">0.25</text><rect x=\"360.0\" y=\"130.0\" width=\"60.0\" height=\"30.0\" rx=\"2\" fill=\"#EEFF41\" stroke=\"#EEFF41\" stroke-width=\"2\"/><text x=\"390.0\" y=\"180\" fill=\"#FFFFFF\" font-size=\"15\" font-weight=\"400\" text-anchor=\"middle\">|11⟩</text><text x=\"390.0\" y=\"122.0\" fill=\"#9a9a9a\" font-size=\"13\" font-weight=\"400\" text-anchor=\"middle\">0.25</text><text x=\"240.0\" y=\"28\" fill=\"#9a9a9a\" font-size=\"14\" font-weight=\"400\" text-anchor=\"middle\">H on both qubits: four amplitudes of ½, odds ¼ each</text><text x=\"240\" y=\"210\" fill=\"#EEFF41\" font-size=\"15\" font-weight=\"700\" text-anchor=\"middle\">n qubits → 2ⁿ amplitudes</text></svg><figcaption>Two qubits, four amplitudes.</figcaption></figure>\n\n### The state of two qubits\n\nThe computational basis for two qubits:\n\n$$|00\\rangle, |01\\rangle, |10\\rangle, |11\\rangle$$\n\nEach basis state corresponds to a classical bit-string. The general state is:\n\n$$|\\psi\\rangle = \\alpha|00\\rangle + \\beta|01\\rangle + \\gamma|10\\rangle + \\delta|11\\rangle$$\n\nwhere $|\\alpha|^2 + |\\beta|^2 + |\\gamma|^2 + |\\delta|^2 = 1$.\n\n### Born rule for two qubits\n\nMeasuring gives:\n- $|00\\rangle$ with probability $|\\alpha|^2$\n- $|01\\rangle$ with probability $|\\beta|^2$\n- $|10\\rangle$ with probability $|\\gamma|^2$\n- $|11\\rangle$ with probability $|\\delta|^2$\n\n### Example: separable state\n\n$$|\\psi\\rangle = \\frac{1}{2}(|00\\rangle + |01\\rangle + |10\\rangle + |11\\rangle)$$\n\nThis equals $|+\\rangle \\otimes |+\\rangle$ (both qubits in $|+\\rangle$).\n\n### Example: entangled state\n\n$$|\\Phi^+\\rangle = \\frac{1}{\\sqrt{2}}(|00\\rangle + |11\\rangle)$$\n\nThis **cannot** be written as qubit A $\\otimes$ qubit B. It's entangled.",
-  "deeper": "The state space is $\\mathbb{C}^2 \\otimes \\mathbb{C}^2 = \\mathbb{C}^4$. The tensor product builds the composite system.\n\nA **product state** (separable) can be written as $|\\psi_A\\rangle \\otimes |\\psi_B\\rangle$. If not, it's **entangled**.\n\nFor $n$ qubits, the state space is $\\mathbb{C}^{2^n}$ (exponential growth).\n\n**Next:** We'll draw circuits and apply gates to these 4-amplitude states.\n\n### Free resources\n\n[Qiskit Textbook: Multiple Qubits](https://qiskit.org/textbook/ch-gates/multiple-qubits-entangled-states.html) <small>↗</small>",
+  "deeper": "The state space is $\\mathbb{C}^2 \\otimes \\mathbb{C}^2 = \\mathbb{C}^4$. The tensor product builds the composite system.\n\nA **product state** (separable) can be written as $|\\psi_A\\rangle \\otimes |\\psi_B\\rangle$. If not, it's **entangled**.\n\nFor $n$ qubits, the state space is $\\mathbb{C}^{2^n}$ (exponential growth).\n\n**Next:** We'll draw circuits and apply gates to these 4-amplitude states.\n\n### Free resources\n\n[Qiskit Textbook: Multiple Qubits](https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information) <small>↗</small>",
   "quiz": [
     {
       "question": "How many amplitudes does a 2-qubit state have?",
@@ -12,36 +12,36 @@
         "8"
       ],
       "correct": 1,
-      "explanation": "2 qubits → 2² = 4 basis states, so 4 amplitudes."
+      "explanation": "2 qubits → $2^2 = 4$ basis states, so 4 amplitudes."
     },
     {
       "question": "What are the computational basis states for 2 qubits?",
       "options": [
-        "|0⟩, |1⟩",
-        "|00⟩, |01⟩, |10⟩, |11⟩",
-        "|+⟩, |−⟩"
+        "$|0\\rangle, |1\\rangle$",
+        "$|00\\rangle, |01\\rangle, |10\\rangle, |11\\rangle$",
+        "$|+\\rangle, |-\\rangle$"
       ],
       "correct": 1,
-      "explanation": "2 qubits have 4 computational basis states: |00⟩, |01⟩, |10⟩, |11⟩."
+      "explanation": "2 qubits have 4 computational basis states: $|00\\rangle, |01\\rangle, |10\\rangle, |11\\rangle$."
     },
     {
-      "question": "True or false: (1/√2)(|00⟩ + |11⟩) is a product state.",
+      "question": "True or false: $\\frac{1}{\\sqrt{2}}(|00\\rangle + |11\\rangle)$ is a product state.",
       "options": [
         "True",
         "False"
       ],
       "correct": 1,
-      "explanation": "False. This state is entangled - it cannot be factored as (qubit A) ⊗ (qubit B)."
+      "explanation": "False. This state is entangled - it cannot be factored as (qubit A) $\\otimes$ (qubit B)."
     },
     {
-      "question": "If a 2-qubit state has amplitude α for |00⟩, what's the probability of measuring |00⟩?",
+      "question": "If a 2-qubit state has amplitude $\\alpha$ for $|00\\rangle$, what's the probability of measuring $|00\\rangle$?",
       "options": [
-        "α",
-        "|α|",
-        "|α|²"
+        "$\\alpha$",
+        "$|\\alpha|$",
+        "$|\\alpha|^2$"
       ],
       "correct": 2,
-      "explanation": "Born rule: probability = |amplitude|²."
+      "explanation": "Born rule: $\\text{probability} = |\\text{amplitude}|^2$."
     },
     {
       "question": "How many amplitudes does a 3-qubit state have?",
@@ -51,7 +51,49 @@
         "8"
       ],
       "correct": 2,
-      "explanation": "3 qubits → 2³ = 8 basis states, so 8 amplitudes."
+      "explanation": "3 qubits → $2^3 = 8$ basis states, so 8 amplitudes."
+    }
+  ],
+  "beginnerQuiz": [
+    {
+      "question": "Why does a pair of qubits need four amplitudes?",
+      "options": [
+        "There is one for each possible outcome: 00, 01, 10 and 11",
+        "Each qubit needs two for zero and two for one",
+        "Two are spares in case of errors"
+      ],
+      "correct": 0,
+      "explanation": "Two qubits have four possible outcomes, like two coins, and the state tracks how much of each possibility it holds."
+    },
+    {
+      "question": "All four amplitudes of a two-qubit state are equal. What do you see when you measure many times?",
+      "options": [
+        "Only 00 and 11, half the time each",
+        "Always the same outcome",
+        "Each of the four outcomes about a quarter of the time"
+      ],
+      "correct": 2,
+      "explanation": "Equal amplitudes mean equal chances, so 00, 01, 10 and 11 each come up a quarter of the time."
+    },
+    {
+      "question": "A state has half its weight on 'both zero' and half on 'both one'. What is special about it?",
+      "options": [
+        "It gives 01 and 10 more often than anything else",
+        "It cannot be described one qubit at a time; the two only make sense together",
+        "It is really just two separate coins"
+      ],
+      "correct": 1,
+      "explanation": "You only ever see 00 or 11, and there is no way to say what each qubit is doing on its own. That is entanglement."
+    },
+    {
+      "question": "You measure a pair of qubits once. What do you get?",
+      "options": [
+        "All four amplitudes",
+        "Two of the four outcomes at once",
+        "Exactly one of the four outcomes"
+      ],
+      "correct": 2,
+      "explanation": "A measurement gives exactly one outcome, and the chances of the four outcomes always add up to 1."
     }
   ],
   "prev": "p04-l12",

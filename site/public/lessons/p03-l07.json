@@ -5,13 +5,13 @@
   "deeper": "**No-cloning theorem (Wootters & Zurek 1982, [Nature](https://www.nature.com/articles/299802a0); Dieks 1982):** There is no unitary operator that copies an unknown state: $U|00\\rangle = |00\\rangle$ and $U|10\\rangle = |11\\rangle$ (copy $|0\\rangle$ and $|1\\rangle$). But by linearity, $U(\\alpha|0\\rangle + \\beta|1\\rangle)|0\\rangle = \\alpha|00\\rangle + \\beta|11\\rangle \\neq (\\alpha|0\\rangle + \\beta|1\\rangle)^{\\otimes 2}$. So cloning fails for superpositions.\n\nImplications: quantum key distribution (BB84) is secure because Eve can't copy the qubits without introducing detectable errors. Quantum teleportation isn't cloning (the original state is destroyed). Quantum error correction works by encoding one logical qubit into multiple physical qubits, not by copying the state.\n\n**Decoherence (Zurek 2003, [Rev. Mod. Phys.](https://doi.org/10.1103/RevModPhys.75.715)):** When a system interacts with an environment (bath of oscillators, thermal photons, etc.), the system-environment state becomes entangled:\n\n$$|\\psi\\rangle_S |E_0\\rangle_E \\to \\alpha|0\\rangle_S|E_0\\rangle_E + \\beta|1\\rangle_S|E_1\\rangle_E$$\n\nwhere $|E_0\\rangle$ and $|E_1\\rangle$ are orthogonal environment states. Tracing out the environment gives a **mixed state** (density matrix $\\rho = |\\alpha|^2|0\\rangle\\langle 0| + |\\beta|^2|1\\rangle\\langle 1|$), which looks classical. No observer needed. Just the environment.\n\nDecoherence timescales: superconducting qubits at 10 mK have $T_2 \\approx 100$ μs. Trapped ions: $T_2 \\approx 1$ s. Macroscopic objects: $T_2 \\approx 10^{-20}$ s (too fast to observe superposition).\n\n**Non-locality and no-signaling (Bell 1964, [Physics](https://doi.org/10.1103/PhysicsPhysiqueFizika.1.195)):** For entangled state $(|00\\rangle + |11\\rangle)/\\sqrt{2}$, measuring qubit 1 in basis $Z$ gives 0 or 1 (50/50). If Alice gets 0, Bob's qubit collapses to $|0\\rangle$. This happens instantly (non-local). But Bob doesn't know his qubit collapsed until Alice tells him classically (which takes time). So no faster-than-light signaling.\n\n**Quantum state tomography:** To estimate $|\\psi\\rangle = \\alpha|0\\rangle + \\beta|1\\rangle$, measure many copies in multiple bases ($Z, X, Y$) and reconstruct the density matrix $\\rho$ from the statistics. For $n$ qubits, this takes $O(4^n)$ measurements (exponential!), which is why reading out a quantum state is hard.\n\nFor more, see Nielsen & Chuang §2.2.6 (no-cloning), §8.3 (decoherence), and Preskill's notes Ch. 3 (http://theory.caltech.edu/~preskill/ph229/).\n\n### Try it\n1. Read the [no-cloning theorem proof](https://en.wikipedia.org/wiki/No-cloning_theorem) <small>↗</small>. One sentence: why can't you clone $\\alpha|0\\rangle + \\beta|1\\rangle$?\n2. Estimate the decoherence time $T_2$ for a qubit at room temperature (~300 K). (Hint: thermal photon energy $k_B T \\approx 25$ meV, $\\hbar \\omega \\approx 10$ GHz → $T_2 \\sim$ ns.)",
   "quiz": [
     {
-      "question": "Can you read the amplitudes α and β by measuring once?",
+      "question": "Can you read the amplitudes $\\alpha$ and $\\beta$ by measuring once?",
       "options": [
         "Yes",
         "No, you get one classical result (0 or 1)"
       ],
       "correct": 1,
-      "explanation": "No. Measurement gives 0 or 1, not the amplitudes. You'd need many measurements to estimate α and β."
+      "explanation": "No. Measurement gives 0 or 1, not the amplitudes. You'd need many measurements to estimate $\\alpha$ and $\\beta$."
     },
     {
       "question": "What is the no-cloning theorem?",
@@ -48,7 +48,49 @@
         "False"
       ],
       "correct": 0,
-      "explanation": "True. You need O(4ⁿ) measurements to reconstruct an n-qubit state. One measurement isn't enough."
+      "explanation": "True. You need $O(4^n)$ measurements to reconstruct an $n$-qubit state. One measurement isn't enough."
+    }
+  ],
+  "beginnerQuiz": [
+    {
+      "question": "A qubit has a 60% chance of giving 0. You measure it once. What do you learn?",
+      "options": [
+        "That the chance of 0 is 60%",
+        "Just one result, a 0 or a 1",
+        "Both of its amplitudes"
+      ],
+      "correct": 1,
+      "explanation": "One measurement gives one random result, like one flip of a weighted coin. It does not tell you the odds or the amplitudes."
+    },
+    {
+      "question": "A detector is left running in an empty lab with nobody watching. Does it still measure the qubit?",
+      "options": [
+        "No, a measurement needs a person to look",
+        "Only if someone reads the result later",
+        "Yes, any physical interaction counts as a measurement"
+      ],
+      "correct": 2,
+      "explanation": "Measurement is a physical interaction with a detector or the environment. Consciousness has nothing to do with it."
+    },
+    {
+      "question": "A bit of stray light hits a qubit in the middle of a calculation. Why is that a problem?",
+      "options": [
+        "The stray light counts as a measurement of the qubit",
+        "The light makes the qubit give two answers at once",
+        "The light copies the qubit to somewhere else"
+      ],
+      "correct": 0,
+      "explanation": "Any physical interaction, including stray light, counts as a measurement. It does not need a detector or a person."
+    },
+    {
+      "question": "If collapse is not magic, what is actually going on when a qubit is measured?",
+      "options": [
+        "The qubit switches itself off for a moment",
+        "The qubit gets entangled with a big system such as a detector",
+        "The qubit reveals a value it was hiding all along"
+      ],
+      "correct": 1,
+      "explanation": "When a qubit interacts with a large system, the superposition spreads into that system. From the qubit's side this looks like collapse."
     }
   ],
   "prev": "p03-l06",

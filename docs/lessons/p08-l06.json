@@ -1,8 +1,8 @@
 {
   "title": "Overshooting",
-  "like5": "Imagine you're on a swing. Each push (Grover iteration) swings you higher.\n\nAt the perfect moment, you're at the top (the marked answer). That's when you jump off and win.\n\nIf you keep pushing, you swing past the top and come back down. Push too many times, and you're back at the bottom.\n\nGrover is the same: stop at the right number of iterations, or you overshoot and lose.\n\nWatch the oscillation in action:\n\n<div id=\"grover-lab\"></div>\n\n*Where the analogy breaks:* swings slow down (friction). Grover's rotation is lossless: no decoherence, no energy loss. The state keeps rotating forever (in theory).",
+  "like5": "Imagine you're on a swing. Each push (one round of Grover's algorithm) swings you higher.\n\nAt the perfect moment, you're at the top. That is the point where looking gives you the marked answer, so that's when you jump off and win.\n\nIf you keep pushing, you do not stay at the top. You swing past it and come back down. Push enough extra times, and you're back at the bottom, no better off than when you started. Keep going further still and you rise again: the chance of success goes up and down in a regular cycle.\n\nGrover is the same. More rounds are not always better. You work out the right number of rounds in advance and stop there, or you overshoot and lose.\n\nA small example: with four items, one round gives you the right answer every time. A second round drops your chance back to one in four, which is what a blind guess would give.\n\nWith a very long list there is more leeway. Each round changes things only slightly, so being one or two rounds off hardly matters.\n\nWatch the oscillation in action:\n\n<div id=\"grover-lab\"></div>\n\n*Where the analogy breaks:* swings slow down (friction). Grover's rotation is lossless: no decoherence, no energy loss. The state keeps rotating forever (in theory).",
   "standard": "What happens if you do **too many** Grover iterations?\n\nThe state keeps rotating past $|\\psi\\rangle$ (the marked item). The success probability drops.\n\n### The rotation keeps going\n\nAfter $k$ iterations, the state is rotated by $(k+1/2)\\theta$ from the starting position. The probability of measuring $|\\psi\\rangle$ is:\n\n$$P_k = \\sin^2((k+1/2)\\theta)$$\n\nThis is maximized when $(k+1/2)\\theta = \\pi/2$ (pointing directly at $|\\psi\\rangle$). But if you keep going:\n- At $(k+1/2)\\theta = \\pi$, the state points opposite to $|\\psi\\rangle$. $P_k = 0$ (you'll never measure the marked item).\n- At $(k+1/2)\\theta = 3\\pi/2$, you're back pointing at $|\\psi\\rangle$. $P_k = 1$ again.\n\nThe probability oscillates like $\\sin^2(\\cdot)$.\n\n### Example: $N = 4$\n\nFor $N = 4$, $\\theta = \\pi/3$. Optimal $k = 1$.\n\n| Iterations | Angle | $P_k$ |\n|---|---|---|\n| 0 | $\\pi/6$ | 25% (uniform superposition) |\n| 1 | $\\pi/2$ | 100% (perfect) |\n| 2 | $5\\pi/6$ | 25% (overshot) |\n| 3 | $7\\pi/6$ | 25% |\n\nAfter 1 iteration, you get the marked item with certainty. After 2, you're back to 25%. The lab (L07) shows this visually.\n\n### Why this matters\n\nIn practice:\n- If you know $N$ exactly, you can compute the optimal $k$ and stop there.\n- If you don't know $N$ (or if $N$ varies), you risk overshooting. Use **fixed-point search** (Yoder et al., 2014; [arXiv:1409.3305](https://arxiv.org/abs/1409.3305)) or run multiple times with different $k$ values.\n\nFor large $N$, overshooting is less of a problem: the optimal $k$ is large ($\\sim \\sqrt{N}$), so being off by one or two iterations doesn't hurt much.\n\n### Interactive lab: see overshooting\n\n<div id=\"grover-lab\"></div>",
-  "deeper": "**Oscillation:** The success probability is:\n\n$$P_k = \\sin^2((k+1/2)\\theta)$$\n\nThis oscillates with period $\\Delta k = \\pi/\\theta = \\frac{\\pi}{2\\arcsin(1/\\sqrt{N})} \\approx \\frac{\\pi\\sqrt{N}}{2}$ iterations.\n\nFor $N = 4$, the period is $\\Delta k = \\pi/(\\pi/3) = 3$ iterations. For $N = 1{,}000{,}000$, the period is about $1{,}570$ iterations.\n\n<div id=\"grover-lab\"></div>\n\n**Why overshooting happens:** The Grover operator $G$ is unitary and periodic: $G^m = I$ for some $m$. After $m$ iterations, you're back to the start. For small $N$, $m$ is small, so overshooting is obvious. For large $N$, $m$ is huge, so you have a wide window around the optimal $k$.\n\n**Fixed-point search:** Yoder, Low, and Chuang (2014) proposed a variant that uses an ancilla to \"lock\" the state once it reaches $|\\psi\\rangle$. This avoids overshooting but needs more qubits and gates.\n\n**Amplitude amplification:** Brassard et al. (2000) generalized Grover to amplify any \"good\" subspace. The same overshooting issue applies: too many iterations reduce the success probability.\n\n**Practical advice:** For large $N$, run for $k = \\lfloor \\pi\\sqrt{N}/4 \\rfloor$ iterations. The success probability is at least 1/2 (often much higher). If you don't find the answer, repeat.\n\nFor more, see Nielsen & Chuang §6.1.6 (overshooting and robustness) and Grover's paper ([arXiv:quant-ph/9605043](https://arxiv.org/abs/quant-ph/9605043)).\n\n### Try it\n1. For $N = 4$, $\\theta = \\pi/3$. Compute $P_k = \\sin^2((k+1/2)\\theta)$ for $k = 0, 1, 2, 3$. What is the period?\n2. Explain why overshooting is less of a problem for large $N$.",
+  "deeper": "**Oscillation:** The success probability is:\n\n$$P_k = \\sin^2((k+1/2)\\theta)$$\n\nThis oscillates with period $\\Delta k = \\pi/\\theta = \\frac{\\pi}{2\\arcsin(1/\\sqrt{N})} \\approx \\frac{\\pi\\sqrt{N}}{2}$ iterations.\n\nFor $N = 4$, the period is $\\Delta k = \\pi/(\\pi/3) = 3$ iterations. For $N = 1{,}000{,}000$, the period is about $1{,}570$ iterations.\n\n<div id=\"grover-lab\"></div>\n\n**Why overshooting happens:** In the 2D plane, the Grover operator $G$ is a rotation by the fixed angle $\\theta$. A rotation never stops at its target: it carries the state past $|\\psi\\rangle$ and, after about $\\pi/\\theta$ iterations, back close to where it began. (It returns *exactly*, $G^m = I$, only when $\\theta$ is a rational multiple of $\\pi$, as for $N = 4$ where $G^6 = I$. In general it only comes close.) For small $N$, the cycle is short, so overshooting is obvious. For large $N$, the cycle is long, so you have a wide window around the optimal $k$.\n\n**Fixed-point search:** Yoder, Low, and Chuang (2014) proposed a variant that uses an ancilla to \"lock\" the state once it reaches $|\\psi\\rangle$. This avoids overshooting but needs more qubits and gates.\n\n**Amplitude amplification:** Brassard et al. (2000) generalized Grover to amplify any \"good\" subspace. The same overshooting issue applies: too many iterations reduce the success probability.\n\n**Practical advice:** For large $N$, run for $k = \\lfloor \\pi\\sqrt{N}/4 \\rfloor$ iterations. The success probability is at least 1/2 (often much higher). If you don't find the answer, repeat.\n\nFor more, see Nielsen & Chuang §6.1.6 (overshooting and robustness) and Grover's paper ([arXiv:quant-ph/9605043](https://arxiv.org/abs/quant-ph/9605043)).\n\n### Try it\n1. For $N = 4$, $\\theta = \\pi/3$. Compute $P_k = \\sin^2((k+1/2)\\theta)$ for $k = 0, 1, 2, 3$. What is the period?\n2. Explain why overshooting is less of a problem for large $N$.",
   "quiz": [
     {
       "question": "What happens if you do too many Grover iterations?",
@@ -12,46 +12,88 @@
         "The algorithm crashes"
       ],
       "correct": 1,
-      "explanation": "The state keeps rotating past |ψ⟩. The success probability oscillates and drops if you overshoot."
+      "explanation": "The state keeps rotating past $|\\psi\\rangle$. The success probability oscillates and drops if you overshoot."
     },
     {
-      "question": "For N=4, the optimal k is 1. What is P_2 (after 2 iterations)?",
+      "question": "For $N=4$, the optimal $k$ is 1. What is $P_2$ (after 2 iterations)?",
       "options": [
         "100%",
         "25%",
         "0%"
       ],
       "correct": 1,
-      "explanation": "After 2 iterations, the angle is 5π/6, and P_2 = sin²(5π/6) = 1/4 = 25%. You overshot."
+      "explanation": "After 2 iterations, the angle is $5\\pi/6$, and $P_2 = \\sin^2(5\\pi/6) = 1/4 = 25\\%$. You overshot."
     },
     {
-      "question": "What is the formula for the success probability after k iterations?",
+      "question": "What is the formula for the success probability after $k$ iterations?",
       "options": [
-        "P_k = sin²((k+1/2)θ)",
-        "P_k = k/N",
-        "P_k = 1 - 1/N"
+        "$P_k = \\sin^2((k+1/2)\\theta)$",
+        "$P_k = k/N$",
+        "$P_k = 1 - 1/N$"
       ],
       "correct": 0,
-      "explanation": "P_k = sin²((k+1/2)θ). This oscillates as k increases."
+      "explanation": "$P_k = \\sin^2((k+1/2)\\theta)$. This oscillates as $k$ increases."
     },
     {
-      "question": "Why is overshooting less of a problem for large N?",
+      "question": "Why is overshooting less of a problem for large $N$?",
       "options": [
-        "Because the optimal k is large, so being off by a few iterations doesn't hurt much",
-        "Because large N means no overshooting",
-        "Because the angle θ is large"
+        "Because the optimal $k$ is large, so being off by a few iterations doesn't hurt much",
+        "Because large $N$ means no overshooting",
+        "Because the angle $\\theta$ is large"
       ],
       "correct": 0,
-      "explanation": "For large N, k ≈ 0.785√N is large, so k ± 1 or k ± 2 still gives high success probability."
+      "explanation": "For large $N$, $k \\approx 0.785\\sqrt{N}$ is large, so $k \\pm 1$ or $k \\pm 2$ still gives high success probability."
     },
     {
-      "question": "True or false: the Grover operator is unitary and periodic.",
+      "question": "True or false: if you keep iterating, the success probability keeps oscillating up and down; it does not settle at 100%.",
       "options": [
         "True",
         "False"
       ],
       "correct": 0,
-      "explanation": "True. G is unitary, so G^m = I for some m. The state returns to the start after m iterations."
+      "explanation": "True. $G$ is a rotation by a fixed angle $\\theta$, so $P_k = \\sin^2((k+1/2)\\theta)$ rises and falls with period $\\pi/\\theta$ iterations. Extra rounds carry the state past the marked item."
+    }
+  ],
+  "beginnerQuiz": [
+    {
+      "question": "What happens if you run more rounds of Grover's algorithm than the right number?",
+      "options": [
+        "Your chance of the right answer goes down again",
+        "Nothing: once you reach the top you stay there",
+        "The answer becomes more and more certain"
+      ],
+      "correct": 0,
+      "explanation": "Like a swing going past the top, extra rounds carry you away from the right answer and your chance of success drops."
+    },
+    {
+      "question": "With four items, one round gives the right answer every time. What is your chance after a second round?",
+      "options": [
+        "Still certain",
+        "Zero",
+        "One in four"
+      ],
+      "correct": 2,
+      "explanation": "The second round overshoots. The chance drops back to one in four, the same as a blind guess among four items."
+    },
+    {
+      "question": "Suppose you just keep running rounds without stopping. What does the chance of success do?",
+      "options": [
+        "It climbs slowly until it is certain",
+        "It goes up and down in a regular cycle",
+        "It falls to zero and stays there"
+      ],
+      "correct": 1,
+      "explanation": "The chance rises to a peak, falls back, then rises again. It keeps cycling, so stopping at the right moment is what matters."
+    },
+    {
+      "question": "Why is overshooting less of a worry with a very long list?",
+      "options": [
+        "Each round changes things only slightly, so being a round or two off hardly matters",
+        "Long lists cannot be overshot at all",
+        "With a long list every item is a right answer"
+      ],
+      "correct": 0,
+      "explanation": "With a long list each round is a tiny step, so stopping one or two rounds early or late costs very little."
     }
   ],
   "prev": "p08-l05",

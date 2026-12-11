@@ -1,38 +1,38 @@
 {
   "title": "Magnitude and conjugate",
-  "like5": "**Magnitude:** How far is a number from zero? For $3 + 4i$, draw a line from the origin $(0,0)$ to $(3, 4)$. The length of that line is the magnitude: 5.\n\n**Conjugate:** Flip the number across the horizontal line. If you have $3 + 4i$ (3 right, 4 up), the conjugate is $3 - 4i$ (3 right, 4 down).\n\n*Where the analogy breaks:* flipping across a line is easy to visualize. But the conjugate has special algebra: $z\\bar{z}$ is always real and equals $|z|^2$. That's not obvious from the picture.",
-  "standard": "Two operations you'll use constantly: **magnitude** (size) and **conjugate** (flip the imaginary part).\n\n### Magnitude: |z|\n\nThe **magnitude** (or modulus or absolute value) of $z = a + bi$ is:\n\n$$|z| = \\sqrt{a^2 + b^2}$$\n\nThis is the distance from the origin to the point $(a, b)$ on the complex plane. It's always a non-negative real number.\n\n**Examples:**\n- $|3 + 4i| = \\sqrt{9 + 16} = 5$\n- $|5| = 5$ (real numbers have zero imaginary part)\n- $|7i| = 7$ (pure imaginary: $|0 + 7i| = \\sqrt{0 + 49} = 7$)\n\n### Conjugate: z*\n\nThe **conjugate** of $z = a + bi$ is:\n\n$$\\bar{z} = a - bi$$\n\nYou flip the sign of the imaginary part. On the complex plane, this is **reflection across the real axis**.\n\n<figure class=\"qfs-figure\" data-fig=\"p01-l05\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 300\" role=\"img\" aria-label=\"z equals 3 plus 4i has magnitude 5, the distance from the origin. Its conjugate 3 minus 4i is the mirror image across the real axis.\" font-family=\"Archivo, 'Archivo', system-ui, sans-serif\"><rect width=\"480\" height=\"300\" fill=\"#000\"/><path d=\"M60.0 150.0 L300.0 150.0\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><path d=\"M300.0 150.0 L292.8 146.5\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><path d=\"M300.0 150.0 L292.8 153.5\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><path d=\"M90.0 300.0 L90.0 0.0\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><path d=\"M90.0 0.0 L86.5 7.2\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><path d=\"M90.0 0.0 L93.5 7.2\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"296\" y=\"170\" fill=\"#9a9a9a\" font-size=\"13\" font-weight=\"400\" text-anchor=\"end\">Re</text><text x=\"100\" y=\"12\" fill=\"#9a9a9a\" font-size=\"13\" font-weight=\"400\" text-anchor=\"start\">Im</text><path d=\"M90.0 150.0 L180.0 30.0\" fill=\"none\" stroke=\"#EEFF41\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><path d=\"M180.0 30.0 L171.1 34.6\" fill=\"none\" stroke=\"#EEFF41\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><path d=\"M180.0 30.0 L178.1 39.8\" fill=\"none\" stroke=\"#EEFF41\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><text x=\"190\" y=\"34\" fill=\"#EEFF41\" font-size=\"16\" font-weight=\"700\" text-anchor=\"start\">z = 3 + 4i</text><path d=\"M90.0 150.0 L180.0 270.0\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-dasharray=\"6 4\"/><path d=\"M180.0 270.0 L178.1 260.2\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M180.0 270.0 L171.1 265.4\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"3\" stroke-linecap=\"round\"/><text x=\"190\" y=\"274\" fill=\"#FFFFFF\" font-size=\"16\" font-weight=\"400\" text-anchor=\"start\">z̄ = 3 − 4i</text><path d=\"M180.0 30.0 L180.0 270.0\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1\" stroke-linecap=\"round\" stroke-dasharray=\"2 4\"/><text x=\"118.0\" y=\"84\" fill=\"#FFFFFF\" font-size=\"15\" font-weight=\"700\" text-anchor=\"end\">|z| = 5</text><text x=\"380\" y=\"120\" fill=\"#9a9a9a\" font-size=\"15\" font-weight=\"400\" text-anchor=\"middle\">mirror across</text><text x=\"380\" y=\"142\" fill=\"#9a9a9a\" font-size=\"15\" font-weight=\"400\" text-anchor=\"middle\">the real axis</text><text x=\"380\" y=\"200\" fill=\"#EEFF41\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\">z · z̄ = 25 = |z|²</text></svg><figcaption>Magnitude is length. Conjugate is the mirror image.</figcaption></figure>\n\n**Examples:**\n- $\\overline{3 + 4i} = 3 - 4i$\n- $\\overline{5} = 5$ (real numbers are their own conjugate)\n- $\\overline{7i} = -7i$\n\n### Why these matter\n\n**1. Magnitude squared:** $|z|^2 = z \\bar{z}$\n\nProof:\n\n$$z\\bar{z} = (a+bi)(a-bi) = a^2 - abi + abi - b^2i^2 = a^2 + b^2 = |z|^2$$\n\nThis is how you compute probabilities in quantum computing: $P(0) = |\\alpha|^2 = \\alpha \\bar{\\alpha}$.\n\n**2. Division:** To divide by $z$, multiply by $\\bar{z}/|z|^2$:\n\n$$\\frac{1}{z} = \\frac{\\bar{z}}{|z|^2}$$\n\n**Example:** $\\frac{1}{3+4i} = \\frac{3-4i}{25} = \\frac{3}{25} - \\frac{4i}{25}$.\n\n**3. Quantum gates:** Many quantum gates are **Hermitian** ($U^\\dagger = U$) or **unitary** ($U^\\dagger U = I$), where $U^\\dagger$ is the conjugate transpose. The conjugate operation shows up everywhere.",
+  "like5": "Back to the map, where a complex number is a point: some steps right and some steps up.\n\n**Magnitude** means size. It is how far the point is from the middle of the map, in a straight line. Take the number that is 3 right and 4 up. Draw a straight line from the middle to that point. The line is 5 steps long, so the magnitude is 5. A magnitude is a distance, so it is never negative.\n\n**Conjugate** means mirror image. Imagine the left-right line is the surface of a still lake. The conjugate of a number is its reflection in the water: the same steps right, but up becomes down. So the conjugate of \"3 right, 4 up\" is \"3 right, 4 down\". A number that sits on the left-right line is its own reflection, so every ordinary number is its own conjugate.\n\nThe two ideas are linked. Multiply a number by its mirror image and the answer is always an ordinary number: the magnitude multiplied by itself. For our example that is 5 times 5, which is 25.\n\nQuantum computing uses this all the time. The chance of seeing a particular result is worked out in exactly this way, as a magnitude multiplied by itself.\n\n*Where the analogy breaks:* flipping across a line is easy to picture. But the picture doesn't show why a number times its mirror image always lands on the left-right line. That takes a little algebra, which the Advanced version works through.",
+  "standard": "Two operations you'll use constantly: **magnitude** (size) and **conjugate** (flip the imaginary part).\n\n### Magnitude: |z|\n\nThe **magnitude** (or modulus or absolute value) of $z = a + bi$ is:\n\n$$|z| = \\sqrt{a^2 + b^2}$$\n\nThis is the distance from the origin to the point $(a, b)$ on the complex plane. It's always a non-negative real number.\n\n**Examples:**\n- $|3 + 4i| = \\sqrt{9 + 16} = 5$\n- $|5| = 5$ (real numbers have zero imaginary part)\n- $|7i| = 7$ (pure imaginary: $|0 + 7i| = \\sqrt{0 + 49} = 7$)\n\n### Conjugate: z*\n\nThe **conjugate** of $z = a + bi$ is:\n\n$$\\bar{z} = a - bi$$\n\nYou flip the sign of the imaginary part. On the complex plane, this is **reflection across the real axis**.\n\n<figure class=\"qfs-figure\" data-fig=\"p01-l05\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 300\" role=\"img\" aria-label=\"z equals 3 plus 4i has magnitude 5, the distance from the origin. Its conjugate 3 minus 4i is the mirror image across the real axis.\" font-family=\"Archivo, 'Archivo', system-ui, sans-serif\"><rect width=\"480\" height=\"300\" fill=\"#000\"/><path d=\"M60.0 150.0 L300.0 150.0\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><path d=\"M300.0 150.0 L292.8 146.5\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><path d=\"M300.0 150.0 L292.8 153.5\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><path d=\"M90.0 300.0 L90.0 0.0\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><path d=\"M90.0 0.0 L86.5 7.2\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><path d=\"M90.0 0.0 L93.5 7.2\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"296\" y=\"170\" fill=\"#9a9a9a\" font-size=\"13\" font-weight=\"400\" text-anchor=\"end\">Re</text><text x=\"100\" y=\"12\" fill=\"#9a9a9a\" font-size=\"13\" font-weight=\"400\" text-anchor=\"start\">Im</text><path d=\"M90.0 150.0 L180.0 30.0\" fill=\"none\" stroke=\"#EEFF41\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><path d=\"M180.0 30.0 L171.1 34.6\" fill=\"none\" stroke=\"#EEFF41\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><path d=\"M180.0 30.0 L178.1 39.8\" fill=\"none\" stroke=\"#EEFF41\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><text x=\"190\" y=\"34\" fill=\"#EEFF41\" font-size=\"16\" font-weight=\"700\" text-anchor=\"start\">z = 3 + 4i</text><path d=\"M90.0 150.0 L180.0 270.0\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-dasharray=\"6 4\"/><path d=\"M180.0 270.0 L178.1 260.2\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M180.0 270.0 L171.1 265.4\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"3\" stroke-linecap=\"round\"/><text x=\"190\" y=\"274\" fill=\"#FFFFFF\" font-size=\"16\" font-weight=\"400\" text-anchor=\"start\">z̄ = 3 − 4i</text><path d=\"M180.0 30.0 L180.0 270.0\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1\" stroke-linecap=\"round\" stroke-dasharray=\"2 4\"/><text x=\"118.0\" y=\"84\" fill=\"#FFFFFF\" font-size=\"15\" font-weight=\"700\" text-anchor=\"end\">|z| = 5</text><text x=\"380\" y=\"120\" fill=\"#9a9a9a\" font-size=\"15\" font-weight=\"400\" text-anchor=\"middle\">mirror across</text><text x=\"380\" y=\"142\" fill=\"#9a9a9a\" font-size=\"15\" font-weight=\"400\" text-anchor=\"middle\">the real axis</text><text x=\"380\" y=\"200\" fill=\"#EEFF41\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\">z · z̄ = 25 = |z|²</text></svg><figcaption>Magnitude is length. Conjugate is the mirror image.</figcaption></figure>\n\n**Examples:**\n- $\\overline{3 + 4i} = 3 - 4i$\n- $\\overline{5} = 5$ (real numbers are their own conjugate)\n- $\\overline{7i} = -7i$\n\n### Why these matter\n\n**1. Magnitude squared:** $|z|^2 = z \\bar{z}$\n\nProof:\n\n$$z\\bar{z} = (a+bi)(a-bi) = a^2 - abi + abi - b^2i^2 = a^2 + b^2 = |z|^2$$\n\nThis is how you compute probabilities in quantum computing: $P(0) = |\\alpha|^2 = \\alpha \\bar{\\alpha}$.\n\n**2. Division:** To divide by $z$, multiply by $\\bar{z}/|z|^2$:\n\n$$\\frac{1}{z} = \\frac{\\bar{z}}{|z|^2}$$\n\n**Example:** $\\frac{1}{3+4i} = \\frac{3-4i}{25} = \\frac{3}{25} - \\frac{4i}{25}$.\n\n**3. Quantum gates:** Every quantum gate is **unitary** ($U^\\dagger U = I$), and many are also **Hermitian** ($U^\\dagger = U$), where $U^\\dagger$ is the conjugate transpose. The conjugate operation shows up everywhere.",
   "deeper": "For $z = a + bi$, we have $|z|^2 = a^2 + b^2$ and $\\bar{z} = a - bi$. The conjugate is an **involution**: $\\overline{\\overline{z}} = z$. It's also a field automorphism of $\\mathbb{C}$ fixing $\\mathbb{R}$:\n\n$$\\overline{z_1 + z_2} = \\bar{z}_1 + \\bar{z}_2, \\quad \\overline{z_1 z_2} = \\bar{z}_1 \\bar{z}_2$$\n\nProof of the second: $(a+bi)(c+di) = (ac-bd) + (ad+bc)i$, so $\\overline{(a+bi)(c+di)} = (ac-bd) - (ad+bc)i$. And $(a-bi)(c-di) = (ac-bd) - (ad+bc)i$. QED.\n\nIn polar form, if $z = re^{i\\theta}$, then $\\bar{z} = re^{-i\\theta}$ (flip the angle). So $z\\bar{z} = r^2 e^{i(\\theta - \\theta)} = r^2$, confirming $|z|^2 = r^2$.\n\nFor quantum mechanics, the inner product of two states $|\\psi\\rangle$ and $|\\phi\\rangle$ is $\\langle \\psi | \\phi \\rangle = \\sum_i \\bar{\\alpha}_i \\beta_i$, using the conjugate of the first vector. The Born rule $P(x) = |\\langle x | \\psi \\rangle|^2 = \\langle \\psi | x \\rangle \\langle x | \\psi \\rangle$ uses $\\bar{\\alpha} \\alpha = |\\alpha|^2$.\n\nFor unitary operators, $U^\\dagger U = I$ means $(U^\\dagger U)_{ij} = \\sum_k \\overline{U_{ki}} U_{kj} = \\delta_{ij}$. The conjugate transpose (adjoint) is central to quantum gates.\n\nFor more, see Axler's *Linear Algebra Done Right* (inner products on $\\mathbb{C}^n$), and Nielsen & Chuang §2.1.3 (Hermitian and unitary operators).\n\n### Try it\n1. Compute $|1 + i|$ and $(1+i)\\overline{(1+i)}$. Verify they give $|1+i|^2 = 2$.\n2. Use the conjugate to compute $\\frac{1}{2+i}$ as a standard-form complex number.",
   "quiz": [
     {
-      "question": "What is |3 + 4i|?",
+      "question": "What is $|3 + 4i|$?",
       "options": [
-        "7",
-        "5",
-        "1"
+        "$7$",
+        "$5$",
+        "$1$"
       ],
       "correct": 1,
-      "explanation": "|z| = √(3² + 4²) = √25 = 5."
+      "explanation": "$|z| = \\sqrt{3^2 + 4^2} = \\sqrt{25} = 5$."
     },
     {
-      "question": "What is the conjugate of 5 − 6i?",
+      "question": "What is the conjugate of $5 - 6i$?",
       "options": [
-        "−5 + 6i",
-        "5 + 6i",
-        "−5 − 6i"
+        "$-5 + 6i$",
+        "$5 + 6i$",
+        "$-5 - 6i$"
       ],
       "correct": 1,
-      "explanation": "Conjugate flips the sign of the imaginary part: conj(5 − 6i) = 5 + 6i."
+      "explanation": "Conjugate flips the sign of the imaginary part: $\\overline{5 - 6i} = 5 + 6i$."
     },
     {
-      "question": "What is z · conj(z) for z = 3 + 4i?",
+      "question": "What is $z \\cdot \\overline{z}$ for $z = 3 + 4i$?",
       "options": [
-        "0",
-        "25",
-        "9 + 16i"
+        "$0$",
+        "$25$",
+        "$9 + 16i$"
       ],
       "correct": 1,
-      "explanation": "z·conj(z) = |z|² = 3² + 4² = 25."
+      "explanation": "$z \\cdot \\overline{z} = |z|^2 = 3^2 + 4^2 = 25$."
     },
     {
       "question": "True or false: the conjugate of a real number is itself.",
@@ -41,17 +41,59 @@
         "False"
       ],
       "correct": 0,
-      "explanation": "True. Real numbers have zero imaginary part, so flipping the sign doesn't change them: conj(a) = a."
+      "explanation": "True. Real numbers have zero imaginary part, so flipping the sign doesn't change them: $\\overline{a} = a$."
     },
     {
-      "question": "How do you compute 1/z for a complex number z?",
+      "question": "How do you compute $1/z$ for a complex number $z$?",
       "options": [
-        "1/z = conj(z)",
-        "1/z = conj(z) / |z|²",
-        "1/z = |z|² / conj(z)"
+        "$1/z = \\overline{z}$",
+        "$1/z = \\overline{z} / |z|^2$",
+        "$1/z = |z|^2 / \\overline{z}$"
       ],
       "correct": 1,
-      "explanation": "1/z = conj(z) / |z|². This clears the imaginary part from the denominator."
+      "explanation": "$1/z = \\overline{z} / |z|^2$. This clears the imaginary part from the denominator."
+    }
+  ],
+  "beginnerQuiz": [
+    {
+      "question": "What is the magnitude of a complex number?",
+      "options": [
+        "The straight-line distance from the middle of the map to its point",
+        "The steps right added to the steps up",
+        "The number of steps up only"
+      ],
+      "correct": 0,
+      "explanation": "Magnitude means size: how far the point is from the middle, measured in a straight line."
+    },
+    {
+      "question": "What is the magnitude of the number that is 3 right and 4 up?",
+      "options": [
+        "7",
+        "5",
+        "12"
+      ],
+      "correct": 1,
+      "explanation": "The straight line from the middle to that point is 5 steps long. It is shorter than walking 3 and then 4, because it goes directly."
+    },
+    {
+      "question": "What is the conjugate of the number '3 right, 4 up'?",
+      "options": [
+        "3 left, 4 up",
+        "4 right, 3 up",
+        "3 right, 4 down"
+      ],
+      "correct": 2,
+      "explanation": "The conjugate is the mirror image in the left-right line. The steps right stay the same and up becomes down."
+    },
+    {
+      "question": "What do you get when you multiply a number by its mirror image?",
+      "options": [
+        "Always zero",
+        "An ordinary number: the magnitude multiplied by itself",
+        "The same number you started with"
+      ],
+      "correct": 1,
+      "explanation": "A number times its conjugate is always an ordinary number, equal to the magnitude multiplied by itself. For 3 right and 4 up that is 5 times 5, which is 25."
     }
   ],
   "prev": "p01-l04",

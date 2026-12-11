@@ -1,28 +1,28 @@
 {
   "title": "Unitary matrices: rotations that keep length",
-  "like5": "A unitary matrix is like spinning an object without changing its size.\n\nImagine you have a stick of length 1. You can rotate it, flip it, turn it upside down. As long as it stays length 1, that's a unitary transformation.\n\nQuantum gates rotate qubits on the [Bloch sphere](#/learn/p03-l09) without changing their \"length\" (normalization).\n\n*Where the analogy breaks:* sticks are physical objects. Quantum state vectors live in $\\mathbb{C}^{2^n}$, a complex vector space you can't visualize beyond 3D.",
+  "like5": "A unitary matrix is a machine that turns arrows without ever changing their length.\n\nPicture a stick exactly one metre long, held at one end. You can swing it round to point anywhere you like. You can flip it over. What you cannot do is stretch it or squash it. Any move that keeps the stick's length is the kind of move a unitary matrix makes.\n\nWhy does a quantum computer care? A qubit's state is an arrow of length exactly one. That length stands for a simple fact: the chances of all the possible measurement results add up to one hundred per cent. If a gate stretched the arrow, the chances would no longer add up. So every quantum gate has to be unitary. Gates turn the state; they never stretch it.\n\nThere is a second consequence. Any turn of a stick can be undone by turning it back. In the same way every gate can be reversed, and no information is lost along the way.\n\nMeasurement is the exception. Reading out a qubit is not a gentle turn. It forces the state into one definite result and cannot be undone. Measurement is not a gate, and it is not unitary.\n\n*Where the analogy breaks:* a stick lives in ordinary space. A quantum state lives in a space built from complex numbers, with many more directions once you have several qubits, and that cannot be pictured.",
   "standard": "A matrix $U$ is **unitary** if:\n\n<figure class=\"qfs-figure\" data-fig=\"p02-l09\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 240\" role=\"img\" aria-label=\"A unitary matrix rotates vectors without changing their length: an arrow of length 1 stays on the unit circle.\" font-family=\"Archivo, 'Archivo', system-ui, sans-serif\"><rect width=\"480\" height=\"240\" fill=\"#000\"/><circle cx=\"140\" cy=\"125\" r=\"90\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1.5\" stroke-dasharray=\"4 4\"/><circle cx=\"140\" cy=\"125\" r=\"3\" fill=\"#FFFFFF\"/><path d=\"M140.0 125.0 L226.9 101.7\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M226.9 101.7 L217.1 99.8\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M226.9 101.7 L219.4 108.2\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"3\" stroke-linecap=\"round\"/><text x=\"234.93332436601617\" y=\"105.70628594077314\" fill=\"#FFFFFF\" font-size=\"16\" font-weight=\"700\" text-anchor=\"start\">v</text><path d=\"M140.0 125.0 L124.4 36.4\" fill=\"none\" stroke=\"#EEFF41\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><path d=\"M124.4 36.4 L121.7 46.0\" fill=\"none\" stroke=\"#EEFF41\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><path d=\"M124.4 36.4 L130.2 44.5\" fill=\"none\" stroke=\"#EEFF41\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><text x=\"118.37166400997627\" y=\"28.36730222890128\" fill=\"#EEFF41\" font-size=\"16\" font-weight=\"700\" text-anchor=\"end\">Uv</text><path d=\"M178.6 114.6 A40 40 0 0 0 133.1 85.6\" fill=\"none\" stroke=\"#EEFF41\" stroke-width=\"2\"/><text x=\"360\" y=\"100\" fill=\"#EEFF41\" font-size=\"18\" font-weight=\"700\" text-anchor=\"middle\">U†U = I</text><text x=\"360\" y=\"132\" fill=\"#FFFFFF\" font-size=\"15\" font-weight=\"400\" text-anchor=\"middle\">length in = length out</text><text x=\"360\" y=\"158\" fill=\"#9a9a9a\" font-size=\"14\" font-weight=\"400\" text-anchor=\"middle\">probabilities still add to 1</text></svg><figcaption>Unitary: turns the arrow, never stretches it.</figcaption></figure>\n\n$$U^\\dagger U = I$$\n\nwhere $U^\\dagger$ (pronounced \"U dagger\") is the **conjugate transpose** (also called Hermitian adjoint): flip rows/columns and take the complex conjugate of every entry.\n\n### Why unitary matters\n\nUnitary matrices preserve:\n- **Length:** $\\|Uv\\| = \\|v\\|$ for all $v$\n- **Inner products:** $\\langle Uu | Uv \\rangle = \\langle u | v \\rangle$\n\nGeometrically, they're **rotations** (possibly with reflections). They don't stretch or shrink.\n\n### Example: Hadamard\n\n$$H = \\frac{1}{\\sqrt{2}} \\begin{pmatrix} 1 & 1 \\\\ 1 & -1 \\end{pmatrix}$$\n\nConjugate transpose (all entries are real, so conjugate does nothing):\n\n$$H^\\dagger = \\frac{1}{\\sqrt{2}} \\begin{pmatrix} 1 & 1 \\\\ 1 & -1 \\end{pmatrix} = H$$\n\nCheck $H^\\dagger H$:\n\n$$H^2 = \\frac{1}{2} \\begin{pmatrix} 1 & 1 \\\\ 1 & -1 \\end{pmatrix} \\begin{pmatrix} 1 & 1 \\\\ 1 & -1 \\end{pmatrix} = \\frac{1}{2} \\begin{pmatrix} 2 & 0 \\\\ 0 & 2 \\end{pmatrix} = I$$\n\n✓ Unitary!\n\n### For quantum computing\n\n**All quantum gates are unitary.** This ensures:\n- Probabilities stay normalized ($\\sum_i |\\alpha_i|^2 = 1$)\n- Evolution is reversible ($U^{-1} = U^\\dagger$)\n- No information is lost\n\nMeasurement is **not** unitary (it collapses the state). But gates are.",
   "deeper": "$U \\in U(n)$ (the unitary group) if $U^\\dagger U = UU^\\dagger = I$. This implies $U^{-1} = U^\\dagger$ (inverse = adjoint). Unitary matrices satisfy:\n\n1. $\\|Uv\\| = \\|v\\|$ (isometry)\n2. $\\langle Uu | Uv \\rangle = \\langle u | U^\\dagger U v \\rangle = \\langle u | v \\rangle$ (preserves inner product)\n3. Columns of $U$ form an orthonormal basis\n\nFor single qubits, $U \\in U(2)$, and up to global phase, $U \\in SU(2)$ (special unitary, $\\det U = 1$). The Bloch sphere parametrization $|\\psi\\rangle = \\cos(\\theta/2)|0\\rangle + e^{i\\phi}\\sin(\\theta/2)|1\\rangle$ uses $SU(2)$ rotations.\n\nFor quantum mechanics, the Schrödinger equation $i\\hbar \\frac{\\partial}{\\partial t}|\\psi\\rangle = H|\\psi\\rangle$ generates unitary time evolution $U(t) = e^{-iHt/\\hbar}$ when $H$ is Hermitian (observables are Hermitian operators).\n\nFor more, see Nielsen & Chuang §2.1.8 (unitary operators) and §4.1 (quantum gates must be unitary).\n\n### Try it\n1. Verify that $X = \\begin{pmatrix} 0 & 1 \\\\ 1 & 0 \\end{pmatrix}$ is unitary by computing $X^\\dagger X$.\n2. Check that $Z = \\begin{pmatrix} 1 & 0 \\\\ 0 & -1 \\end{pmatrix}$ preserves length: compute $\\|Z(1,0)^T\\|$ and $\\|Z(0,1)^T\\|$.",
   "quiz": [
     {
-      "question": "What is U† (conjugate transpose)?",
+      "question": "What is $U^\\dagger$ (conjugate transpose)?",
       "options": [
         "Transpose only",
         "Conjugate only",
         "Transpose AND take complex conjugate of every entry"
       ],
       "correct": 2,
-      "explanation": "U† = (Uᵀ with every entry conjugated). Both operations."
+      "explanation": "$U^\\dagger$ = ($U^T$ with every entry conjugated). Both operations."
     },
     {
-      "question": "When is a matrix U unitary?",
+      "question": "When is a matrix $U$ unitary?",
       "options": [
-        "When U² = I",
-        "When U†U = I",
-        "When U + U† = 0"
+        "When $U^2 = I$",
+        "When $U^\\dagger U = I$",
+        "When $U + U^\\dagger = 0$"
       ],
       "correct": 1,
-      "explanation": "Unitary means U†U = I. This ensures U preserves length and inner products."
+      "explanation": "Unitary means $U^\\dagger U = I$. This ensures $U$ preserves length and inner products."
     },
     {
       "question": "What do unitary matrices preserve?",
@@ -32,7 +32,7 @@
         "Both magnitudes and inner products"
       ],
       "correct": 2,
-      "explanation": "Unitary matrices preserve both ‖v‖ and ⟨u|v⟩. They're isometries."
+      "explanation": "Unitary matrices preserve both $\\| v\\|$ and $\\langle u|v\\rangle$. They're isometries."
     },
     {
       "question": "Are all quantum gates unitary?",
@@ -45,13 +45,55 @@
       "explanation": "All quantum gates are unitary. Measurement is not unitary (it collapses the state)."
     },
     {
-      "question": "True or false: for unitary U, U⁻¹ = U†.",
+      "question": "True or false: for unitary $U$, $U^{-1} = U^\\dagger$.",
       "options": [
         "True",
         "False"
       ],
       "correct": 0,
-      "explanation": "True. U†U = I means U† is the inverse of U. Applying U† undoes U."
+      "explanation": "True. $U^\\dagger U = I$ means $U^\\dagger$ is the inverse of $U$. Applying $U^\\dagger$ undoes $U$."
+    }
+  ],
+  "beginnerQuiz": [
+    {
+      "question": "What does a unitary matrix never change about an arrow?",
+      "options": [
+        "Its direction",
+        "Its length",
+        "Its starting point"
+      ],
+      "correct": 1,
+      "explanation": "A unitary matrix turns arrows but never stretches or squashes them, like swinging a stick of fixed length."
+    },
+    {
+      "question": "Why must a quantum gate keep the state's length at exactly one?",
+      "options": [
+        "So the chances of all possible results still add up to one hundred per cent",
+        "So the qubit uses less energy",
+        "So the gate runs faster"
+      ],
+      "correct": 0,
+      "explanation": "The length of one stands for the chances adding up to one hundred per cent. Stretching the arrow would break that."
+    },
+    {
+      "question": "Can the effect of a quantum gate be undone?",
+      "options": [
+        "No, every gate loses some information",
+        "Only if the qubit is measured first",
+        "Yes, like turning a stick back to where it was"
+      ],
+      "correct": 2,
+      "explanation": "Any turn can be reversed by turning back, so every gate can be undone and no information is lost."
+    },
+    {
+      "question": "Is measurement a unitary operation?",
+      "options": [
+        "No, it forces one definite result and cannot be undone",
+        "Yes, it is a gate like any other",
+        "Yes, but only for a single qubit"
+      ],
+      "correct": 0,
+      "explanation": "Measurement is the exception: it is not a gentle turn, it is not a gate, and it cannot be reversed."
     }
   ],
   "prev": "p02-l08",

@@ -1,21 +1,21 @@
 {
   "title": "Global vs relative phase",
-  "like5": "Global phase is like spinning the whole globe: every point moves together, so it looks the same.\n\nRelative phase is like moving one city: now the map looks different.\n\nFor qubits, global phase $e^{i\\theta}$ multiplies the whole state, so it's invisible. Relative phase (the sign or angle between $\\alpha$ and $\\beta$) changes what you measure, so it matters.\n\n*Where the analogy breaks:* globes are physical objects. Phase is a mathematical property of complex amplitudes.",
-  "standard": "Two qubit states are **physically identical** if they differ only by a **global phase**:\n\n<figure class=\"qfs-figure\" data-fig=\"p03-l08\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 230\" role=\"img\" aria-label=\"Global phase changes nothing you can measure. Relative phase moves the arrow around the equator of the Bloch sphere: plus and minus have the same odds in Z but are opposite points.\" font-family=\"Archivo, 'Archivo', system-ui, sans-serif\"><rect width=\"480\" height=\"230\" fill=\"#000\"/><circle cx=\"120\" cy=\"120\" r=\"70\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"1.6\"/><ellipse cx=\"120\" cy=\"120\" rx=\"70\" ry=\"22.400000000000002\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><path d=\"M120.0 50.0 L120.0 190.0\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1\" stroke-linecap=\"round\" stroke-dasharray=\"3 4\"/><text x=\"120\" y=\"40\" fill=\"#FFFFFF\" font-size=\"15\" font-weight=\"400\" text-anchor=\"middle\">|0⟩</text><text x=\"120\" y=\"212\" fill=\"#FFFFFF\" font-size=\"15\" font-weight=\"400\" text-anchor=\"middle\">|1⟩</text><path d=\"M120.0 120.0 L190.0 120.0\" fill=\"none\" stroke=\"#EEFF41\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M190.0 120.0 L180.1 115.2\" fill=\"none\" stroke=\"#EEFF41\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M190.0 120.0 L180.1 124.8\" fill=\"none\" stroke=\"#EEFF41\" stroke-width=\"3\" stroke-linecap=\"round\"/><circle cx=\"120\" cy=\"120\" r=\"3\" fill=\"#FFFFFF\"/><text x=\"204.0\" y=\"112.0\" fill=\"#EEFF41\" font-size=\"15\" font-weight=\"700\" text-anchor=\"start\">|+⟩</text><path d=\"M120.0 120.0 L50.0 120.0\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-dasharray=\"6 4\"/><path d=\"M50.0 120.0 L59.0 124.3\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><path d=\"M50.0 120.0 L59.0 115.7\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><text x=\"38.0\" y=\"138.0\" fill=\"#FFFFFF\" font-size=\"14\" font-weight=\"400\" text-anchor=\"end\">|−⟩</text><text x=\"330\" y=\"70\" fill=\"#FFFFFF\" font-size=\"15\" font-weight=\"700\" text-anchor=\"middle\">global: e^(iγ)|ψ⟩ = same state</text><text x=\"330\" y=\"110\" fill=\"#EEFF41\" font-size=\"15\" font-weight=\"700\" text-anchor=\"middle\">relative: |0⟩ + e^(iφ)|1⟩</text><text x=\"330\" y=\"134\" fill=\"#9a9a9a\" font-size=\"14\" font-weight=\"400\" text-anchor=\"middle\">turns the arrow around</text><text x=\"330\" y=\"154\" fill=\"#9a9a9a\" font-size=\"14\" font-weight=\"400\" text-anchor=\"middle\">the equator</text></svg><figcaption>Only relative phase moves the arrow. Global phase is invisible.</figcaption></figure>\n\n$$|\\psi\\rangle \\equiv e^{i\\theta}|\\psi\\rangle$$\n\nfor any real $\\theta$. The factor $e^{i\\theta}$ is unobservable: it doesn't change probabilities, measurement outcomes, or any physical predictions.\n\n### Why global phase doesn't matter\n\nThe Born rule gives $P(0) = |\\alpha|^2$. If we multiply the whole state by $e^{i\\theta}$:\n\n$$|\\psi'\\rangle = e^{i\\theta}|\\psi\\rangle = e^{i\\theta}(\\alpha|0\\rangle + \\beta|1\\rangle)$$\n\nThen:\n\n$$P'(0) = |e^{i\\theta}\\alpha|^2 = |e^{i\\theta}|^2 |\\alpha|^2 = |\\alpha|^2 = P(0)$$\n\nSame probability! Global phase has no effect.\n\n### Relative phase matters\n\nBut the **relative phase** between $\\alpha$ and $\\beta$ **does** matter:\n\n$$|\\psi_1\\rangle = \\frac{1}{\\sqrt{2}}(|0\\rangle + |1\\rangle) = |+\\rangle$$\n$$|\\psi_2\\rangle = \\frac{1}{\\sqrt{2}}(|0\\rangle - |1\\rangle) = |-\\rangle$$\n\nSame magnitudes ($|\\alpha| = |\\beta| = 1/\\sqrt{2}$), but different relative phase. These are **physically different** states:\n- Measure $|\\psi_1\\rangle$ in the $X$ basis: get $+$ (100%)\n- Measure $|\\psi_2\\rangle$ in the $X$ basis: get $-$ (100%)\n\nThe minus sign (phase difference) makes them orthogonal.\n\n### For quantum computing\n\nGates like $Z$ add relative phase: $Z|\\psi\\rangle = \\alpha|0\\rangle - \\beta|1\\rangle$ (flips the sign of $|1\\rangle$). This changes interference patterns, which is how phase gates work.\n\nWe'll see this on the Bloch sphere in [Lesson 3.9](#/learn/p03-l09): global phase rotates around the sphere's surface, relative phase changes the state's location.",
-  "deeper": "The state space is the **projective Hilbert space** $\\mathbb{CP}^1 = (\\mathbb{C}^2 \\setminus \\{0\\})/\\mathbb{C}^*$, where we quotient by global phase. Two vectors $|\\psi\\rangle$ and $|\\psi'\\rangle$ represent the same state iff $|\\psi'\\rangle = c|\\psi\\rangle$ for some $c \\in \\mathbb{C}^*$.\n\nFor a single qubit, the state is determined by **two real degrees of freedom** (up to normalization and global phase):\n\n$$|\\psi\\rangle = \\cos(\\theta/2)|0\\rangle + e^{i\\phi}\\sin(\\theta/2)|1\\rangle$$\n\nwhere $\\theta \\in [0, \\pi]$ and $\\phi \\in [0, 2\\pi)$. This parametrizes the **Bloch sphere** $S^2$ (we'll cover this in [Lesson 3.9](#/learn/p03-l09)).\n\nGlobal phase is unobservable in **single-system measurements**, but it **can** affect interference when systems are combined. Example: controlled-$Z$ gate $CZ = \\text{diag}(1,1,1,-1)$ adds a relative phase between $|11\\rangle$ and other states. This phase is \"global\" for each qubit individually, but \"relative\" for the two-qubit system, so it's observable.\n\nFor density matrices, global phase disappears entirely: $|\\psi\\rangle\\langle\\psi| = |e^{i\\theta}\\psi\\rangle\\langle e^{i\\theta}\\psi| = e^{i\\theta}e^{-i\\theta}|\\psi\\rangle\\langle\\psi| = |\\psi\\rangle\\langle\\psi|$. This is why mixed states (classical mixtures) lose all phase information.\n\nFor more, see Nielsen & Chuang §2.2.5 (global vs relative phase), and Preskill's notes Ch. 2 (http://theory.caltech.edu/~preskill/ph229/).\n\n### Try it\n1. Verify that $|+\\rangle$ and $e^{i\\pi/4}|+\\rangle$ give the same measurement probabilities in the $Z$ basis.\n2. Show that $|+\\rangle$ and $|-\\rangle$ are orthogonal: compute $\\langle +|-\\rangle$.",
+  "like5": "A qubit has two amplitudes, one for 0 and one for 1. An amplitude is a number that sets how likely that result is. Each amplitude also has a phase. Think of the phase as its sign or, more generally, a twist.\n\nA global phase gives both amplitudes exactly the same twist. It's like spinning a whole globe: every city moves together, so the map looks the same. Nothing you can measure changes: same chances, same results, in every experiment. Two states that differ only by a global phase count as the very same state.\n\nA relative phase is a twist given to just one of the two parts. It's like moving one city: now the map is different.\n\nHere's an example. Take an even mix of 0 and 1 with a plus sign between the parts, and the same mix with a minus sign. Ask \"0 or 1?\" and both give 50/50, so they look alike. Ask a different question, \"plus or minus?\", and the first says plus every time while the second says minus every time. They are different states.\n\nSome gates work by changing the relative phase. The Z gate flips the sign of the 1 part and leaves the 0 part alone. That changes how amplitudes cancel and add later on.\n\n*Where the analogy breaks:* a globe is a physical object you can hold. Phase is a property of the maths, not a thing you can point at.",
+  "standard": "Two qubit states are **physically identical** if they differ only by a **global phase**:\n\n<figure class=\"qfs-figure\" data-fig=\"p03-l08\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 230\" role=\"img\" aria-label=\"Global phase changes nothing you can measure. Relative phase moves the arrow around the equator of the Bloch sphere: plus and minus have the same odds in Z but are opposite points.\" font-family=\"Archivo, 'Archivo', system-ui, sans-serif\"><rect width=\"480\" height=\"230\" fill=\"#000\"/><circle cx=\"120\" cy=\"120\" r=\"70\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"1.6\"/><ellipse cx=\"120\" cy=\"120\" rx=\"70\" ry=\"22.400000000000002\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><path d=\"M120.0 50.0 L120.0 190.0\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1\" stroke-linecap=\"round\" stroke-dasharray=\"3 4\"/><text x=\"120\" y=\"40\" fill=\"#FFFFFF\" font-size=\"15\" font-weight=\"400\" text-anchor=\"middle\">|0⟩</text><text x=\"120\" y=\"212\" fill=\"#FFFFFF\" font-size=\"15\" font-weight=\"400\" text-anchor=\"middle\">|1⟩</text><path d=\"M120.0 120.0 L190.0 120.0\" fill=\"none\" stroke=\"#EEFF41\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M190.0 120.0 L180.1 115.2\" fill=\"none\" stroke=\"#EEFF41\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M190.0 120.0 L180.1 124.8\" fill=\"none\" stroke=\"#EEFF41\" stroke-width=\"3\" stroke-linecap=\"round\"/><circle cx=\"120\" cy=\"120\" r=\"3\" fill=\"#FFFFFF\"/><text x=\"204.0\" y=\"112.0\" fill=\"#EEFF41\" font-size=\"15\" font-weight=\"700\" text-anchor=\"start\">|+⟩</text><path d=\"M120.0 120.0 L50.0 120.0\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-dasharray=\"6 4\"/><path d=\"M50.0 120.0 L59.0 124.3\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><path d=\"M50.0 120.0 L59.0 115.7\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><text x=\"38.0\" y=\"138.0\" fill=\"#FFFFFF\" font-size=\"14\" font-weight=\"400\" text-anchor=\"end\">|−⟩</text><text x=\"330\" y=\"70\" fill=\"#FFFFFF\" font-size=\"15\" font-weight=\"700\" text-anchor=\"middle\">global: e^(iγ)|ψ⟩ = same state</text><text x=\"330\" y=\"110\" fill=\"#EEFF41\" font-size=\"15\" font-weight=\"700\" text-anchor=\"middle\">relative: |0⟩ + e^(iφ)|1⟩</text><text x=\"330\" y=\"134\" fill=\"#9a9a9a\" font-size=\"14\" font-weight=\"400\" text-anchor=\"middle\">turns the arrow around</text><text x=\"330\" y=\"154\" fill=\"#9a9a9a\" font-size=\"14\" font-weight=\"400\" text-anchor=\"middle\">the equator</text></svg><figcaption>Only relative phase moves the arrow. Global phase is invisible.</figcaption></figure>\n\n$$|\\psi\\rangle \\equiv e^{i\\theta}|\\psi\\rangle$$\n\nfor any real $\\theta$. The factor $e^{i\\theta}$ is unobservable: it doesn't change probabilities, measurement outcomes, or any physical predictions.\n\n### Why global phase doesn't matter\n\nThe Born rule gives $P(0) = |\\alpha|^2$. If we multiply the whole state by $e^{i\\theta}$:\n\n$$|\\psi'\\rangle = e^{i\\theta}|\\psi\\rangle = e^{i\\theta}(\\alpha|0\\rangle + \\beta|1\\rangle)$$\n\nThen:\n\n$$P'(0) = |e^{i\\theta}\\alpha|^2 = |e^{i\\theta}|^2 |\\alpha|^2 = |\\alpha|^2 = P(0)$$\n\nSame probability! Global phase has no effect.\n\n### Relative phase matters\n\nBut the **relative phase** between $\\alpha$ and $\\beta$ **does** matter:\n\n$$|\\psi_1\\rangle = \\frac{1}{\\sqrt{2}}(|0\\rangle + |1\\rangle) = |+\\rangle$$\n$$|\\psi_2\\rangle = \\frac{1}{\\sqrt{2}}(|0\\rangle - |1\\rangle) = |-\\rangle$$\n\nSame magnitudes ($|\\alpha| = |\\beta| = 1/\\sqrt{2}$), but different relative phase. These are **physically different** states:\n- Measure $|\\psi_1\\rangle$ in the $X$ basis: get $+$ (100%)\n- Measure $|\\psi_2\\rangle$ in the $X$ basis: get $-$ (100%)\n\nThe minus sign (phase difference) makes them orthogonal.\n\n### For quantum computing\n\nGates like $Z$ add relative phase: $Z|\\psi\\rangle = \\alpha|0\\rangle - \\beta|1\\rangle$ (flips the sign of $|1\\rangle$). This changes interference patterns, which is how phase gates work.\n\nWe'll see this on the Bloch sphere in [Lesson 3.9](#/learn/p03-l09): a global phase doesn't move the state's point at all, while relative phase changes its location.",
+  "deeper": "The state space is the **projective Hilbert space** $\\mathbb{CP}^1 = (\\mathbb{C}^2 \\setminus \\{0\\})/\\mathbb{C}^*$, where we quotient by global phase. Two vectors $|\\psi\\rangle$ and $|\\psi'\\rangle$ represent the same state iff $|\\psi'\\rangle = c|\\psi\\rangle$ for some $c \\in \\mathbb{C}^*$.\n\nFor a single qubit, the state is determined by **two real degrees of freedom** (up to normalization and global phase):\n\n$$|\\psi\\rangle = \\cos(\\theta/2)|0\\rangle + e^{i\\phi}\\sin(\\theta/2)|1\\rangle$$\n\nwhere $\\theta \\in [0, \\pi]$ and $\\phi \\in [0, 2\\pi)$. This parametrizes the **Bloch sphere** $S^2$ (we'll cover this in [Lesson 3.9](#/learn/p03-l09)).\n\nA true global phase is **never** observable, however many systems you combine. What can happen is that a phase which would be global on one qubit alone becomes **relative** once it is conditioned on another qubit. Example: $Z|1\\rangle = -|1\\rangle$ is just a global phase. But the controlled-$Z$ gate $CZ = \\text{diag}(1,1,1,-1)$ applies that $-1$ only to $|11\\rangle$, so it's a relative phase between $|11\\rangle$ and the other basis states of the two-qubit system, and it's observable. This is the idea behind phase kickback.\n\nFor density matrices, global phase disappears entirely: $|\\psi\\rangle\\langle\\psi| = |e^{i\\theta}\\psi\\rangle\\langle e^{i\\theta}\\psi| = e^{i\\theta}e^{-i\\theta}|\\psi\\rangle\\langle\\psi| = |\\psi\\rangle\\langle\\psi|$. Relative phase survives: it lives in the off-diagonal terms of $\\rho$. Only the global phase drops out.\n\nFor more, see Nielsen & Chuang §2.2.5 (global vs relative phase), and Preskill's notes Ch. 2 (http://theory.caltech.edu/~preskill/ph229/).\n\n### Try it\n1. Verify that $|+\\rangle$ and $e^{i\\pi/4}|+\\rangle$ give the same measurement probabilities in the $Z$ basis.\n2. Show that $|+\\rangle$ and $|-\\rangle$ are orthogonal: compute $\\langle +|-\\rangle$.",
   "quiz": [
     {
       "question": "What is a global phase?",
       "options": [
-        "A factor e^(iθ) multiplying the whole state",
+        "A factor $e^{i\\theta}$ multiplying the whole state",
         "The phase of one amplitude",
         "A measurement outcome"
       ],
       "correct": 0,
-      "explanation": "Global phase: e^(iθ)|ψ⟩. It multiplies the whole state and is unobservable."
+      "explanation": "Global phase: $e^{i\\theta}|\\psi\\rangle$. It multiplies the whole state and is unobservable."
     },
     {
-      "question": "Are |ψ⟩ and e^(iθ)|ψ⟩ physically different?",
+      "question": "Are $|\\psi\\rangle$ and $e^{i\\theta}|\\psi\\rangle$ physically different?",
       "options": [
         "Yes",
         "No, they're the same state"
@@ -26,21 +26,21 @@
     {
       "question": "What is relative phase?",
       "options": [
-        "The phase difference between α and β",
+        "The phase difference between $\\alpha$ and $\\beta$",
         "The phase of the whole state",
         "A gate"
       ],
       "correct": 0,
-      "explanation": "Relative phase: the angle/sign between α and β (e.g. |0⟩+|1⟩ vs |0⟩−|1⟩). This matters!"
+      "explanation": "Relative phase: the angle/sign between $\\alpha$ and $\\beta$ (e.g. $|0\\rangle+|1\\rangle$ vs $|0\\rangle-|1\\rangle$). This matters!"
     },
     {
-      "question": "Do |+⟩ and |−⟩ differ only by global phase?",
+      "question": "Do $|+\\rangle$ and $|-\\rangle$ differ only by global phase?",
       "options": [
         "Yes",
         "No, they differ by relative phase"
       ],
       "correct": 1,
-      "explanation": "No. |+⟩ = (|0⟩+|1⟩)/√2 and |−⟩ = (|0⟩−|1⟩)/√2 differ by a minus sign (relative phase). They're orthogonal."
+      "explanation": "No. $|+\\rangle = \\frac{|0\\rangle+|1\\rangle}{\\sqrt{2}}$ and $|-\\rangle = \\frac{|0\\rangle-|1\\rangle}{\\sqrt{2}}$ differ by a minus sign (relative phase). They're orthogonal."
     },
     {
       "question": "True or false: global phase affects measurement probabilities.",
@@ -49,7 +49,49 @@
         "False"
       ],
       "correct": 1,
-      "explanation": "False. Global phase e^(iθ) cancels in |α|²: |e^(iθ)α|² = |α|². It's unobservable."
+      "explanation": "False. Global phase $e^{i\\theta}$ cancels in $|\\alpha|^2$: $|e^{i\\theta}\\alpha|^2 = |\\alpha|^2$. It's unobservable."
+    }
+  ],
+  "beginnerQuiz": [
+    {
+      "question": "Both of a qubit's amplitudes are given exactly the same twist. What changes in what you can measure?",
+      "options": [
+        "Nothing changes at all",
+        "0 and 1 swap places",
+        "The results become fully random"
+      ],
+      "correct": 0,
+      "explanation": "That is a global phase, like spinning the whole globe. Every chance and every result stays the same, so it is invisible."
+    },
+    {
+      "question": "Two qubits are both even mixes of 0 and 1, one with a plus sign between the parts and one with a minus sign. How can you tell them apart?",
+      "options": [
+        "Ask '0 or 1?', since one always gives 0",
+        "You cannot, because they are the same state",
+        "Ask 'plus or minus?', since they give opposite answers"
+      ],
+      "correct": 2,
+      "explanation": "Asked '0 or 1?', both give 50/50. Asked 'plus or minus?', one says plus every time and the other minus every time, so they are different states."
+    },
+    {
+      "question": "The Z gate flips the sign of the 1 part and leaves the 0 part alone. What kind of change is that?",
+      "options": [
+        "A global phase, so nothing really happens",
+        "A relative phase, so the state really changes",
+        "A measurement, so the qubit collapses"
+      ],
+      "correct": 1,
+      "explanation": "Only one of the two parts is twisted, like moving one city on the map. That is a relative phase and it changes how amplitudes cancel and add later."
+    },
+    {
+      "question": "Where does the globe picture stop matching what phase really is?",
+      "options": [
+        "A globe is a physical object, while phase is a property of the maths",
+        "A globe can spin, while phase can never change",
+        "A globe has two poles, while phase has three"
+      ],
+      "correct": 0,
+      "explanation": "The globe is something you can hold. Phase is a mathematical property of the amplitudes, not a physical thing you can point at."
     }
   ],
   "prev": "p03-l07",

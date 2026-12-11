@@ -4,44 +4,44 @@
   "passingScore": 8,
   "questions": [
     {
-      "question": "What does T₁ measure?",
+      "question": "What does $T_1$ measure?",
       "options": [
-        "How long |1⟩ takes to relax to |0⟩ (energy relaxation)",
+        "How long $|1\\rangle$ takes to relax to $|0\\rangle$ (energy relaxation)",
         "How long a gate takes to run",
         "How long until a superposition picks a random phase without losing energy"
       ],
       "correct": 0,
-      "explanation": "T₁ is the energy relaxation time: an excited qubit leaks energy to its environment and decays from |1⟩ to |0⟩. Losing phase information without losing energy is dephasing, which is what T₂ tracks."
+      "explanation": "$T_1$ is the energy relaxation time: an excited qubit leaks energy to its environment and decays from $|1\\rangle$ to $|0\\rangle$. Losing phase information without losing energy is dephasing, which is what $T_2$ tracks."
     },
     {
-      "question": "Which relation between T₁ and T₂ always holds?",
+      "question": "Which relation between $T_1$ and $T_2$ always holds?",
       "options": [
-        "T₂ ≤ 2T₁",
-        "T₂ ≥ 10 T₁",
-        "T₁ = T₂"
+        "$T_2 \\le 2T_1$",
+        "$T_2 \\ge 10 T_1$",
+        "$T_1 = T_2$"
       ],
       "correct": 0,
-      "explanation": "Energy relaxation also destroys phase coherence, so T₂ can never exceed 2T₁. Pure dephasing only pushes T₂ lower."
+      "explanation": "Energy relaxation also destroys phase coherence, so $T_2$ can never exceed $2T_1$. Pure dephasing only pushes $T_2$ lower."
     },
     {
-      "question": "What does a bit-flip channel with probability p do to a qubit?",
+      "question": "What does a bit-flip channel with probability $p$ do to a qubit?",
       "options": [
-        "Applies X with probability p and leaves the qubit alone otherwise",
-        "Measures the qubit with probability p",
-        "Applies Z with probability p and leaves the qubit alone otherwise"
+        "Applies $X$ with probability $p$ and leaves the qubit alone otherwise",
+        "Measures the qubit with probability $p$",
+        "Applies $Z$ with probability $p$ and leaves the qubit alone otherwise"
       ],
       "correct": 0,
-      "explanation": "The bit-flip channel is ρ → (1−p)ρ + pXρX. Applying Z instead would be the phase-flip channel."
+      "explanation": "The bit-flip channel is $\\rho \\to (1-p)\\rho + pX\\rho X$. Applying $Z$ instead would be the phase-flip channel."
     },
     {
-      "question": "What does single-qubit depolarising noise with probability p do?",
+      "question": "What does single-qubit depolarising noise with probability $p$ do?",
       "options": [
-        "With probability p, it replaces the state with the maximally mixed state I/2",
+        "With probability $p$, it replaces the state with the maximally mixed state $I/2$",
         "It always flips the qubit",
         "It only changes the global phase"
       ],
       "correct": 0,
-      "explanation": "Depolarising noise shrinks the Bloch vector towards the centre: with probability p you get the completely random state I/2. It's the standard worst-case-ish model for gate noise."
+      "explanation": "Depolarising noise shrinks the Bloch vector towards the centre: with probability $p$ you get the completely random state $I/2$. It's the standard worst-case-ish model for gate noise."
     },
     {
       "question": "Why does Phase 10 bring in density matrices?",
@@ -51,14 +51,14 @@
         "Because density matrices make simulation faster"
       ],
       "correct": 0,
-      "explanation": "Once noise acts, you only know the qubit is in one of several states with some probabilities. A density matrix ρ = Σ pᵢ|ψᵢ⟩⟨ψᵢ| captures that; a state vector can't."
+      "explanation": "Once noise acts, you only know the qubit is in one of several states with some probabilities. A density matrix $\\rho = \\sum_i p_i|\\psi_i\\rangle\\langle\\psi_i|$ captures that; a state vector can't."
     },
     {
-      "question": "You prepare |0⟩ thousands of times and read '1' about 2% of the time. What kind of error is that, mostly?",
+      "question": "You prepare $|0\\rangle$ thousands of times and read '1' about 2% of the time. What kind of error is that, mostly?",
       "options": [
         "Readout (measurement) error",
         "A two-qubit gate error",
-        "T₂ dephasing"
+        "$T_2$ dephasing"
       ],
       "correct": 0,
       "explanation": "With no gates applied, a wrong answer comes from the measurement itself (plus a little state preparation error). Readout error mitigation calibrates exactly this."
@@ -71,7 +71,7 @@
         "About 5% of the time"
       ],
       "correct": 1,
-      "explanation": "Errors compound: 0.995¹⁰⁰ ≈ 0.61. That's why two-qubit gate fidelity and circuit depth matter so much on today's hardware."
+      "explanation": "Errors compound: $0.995^{100} \\approx 0.61$. That's why two-qubit gate fidelity and circuit depth matter so much on today's hardware."
     },
     {
       "question": "What's the key difference between error mitigation and error correction?",
@@ -91,7 +91,7 @@
         "Run the circuit once with error correction switched on"
       ],
       "correct": 0,
-      "explanation": "ZNE amplifies noise on purpose (for example by gate folding, U → U U† U), measures how the expectation value drifts, and extrapolates to the zero-noise limit."
+      "explanation": "ZNE amplifies noise on purpose (for example by gate folding, $U \\to U U^\\dagger U$), measures how the expectation value drifts, and extrapolates to the zero-noise limit."
     },
     {
       "question": "What does NISQ stand for?",

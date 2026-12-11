@@ -1,0 +1,103 @@
+{
+  "title": "Optimisation and machine learning: the honest state",
+  "like5": "Imagine a shop selling a \"magic backpack\" that makes any hike faster. You ask a few plain questions. Faster than what, a strong hiker with good boots, or someone walking backwards? Does the time include packing the bag? When you arrive, do you actually get to see the view, or only one quick peek through a keyhole?\n\nThat is the state of quantum computing for two popular jobs: finding the best choice among many (like the shortest delivery route) and teaching computers to learn from examples.\n\nThere are clever quantum recipes for both. But each comes with small print. Some only help if your information is already packed in a special quantum form, and packing it can take as long as doing the job the ordinary way. Some hand back an answer you can only peek at. And a few times, after a quantum recipe was announced, someone found an ordinary recipe that was nearly as fast, using the same trick.\n\nSo today nobody has shown a quantum computer doing these two jobs better than normal computers in a way that matters. It might happen. It has not happened yet.\n\n*Where the analogy breaks:* A backpack either works or it does not, but quantum recipes for these jobs are real, correct mathematics; the open question is only whether their small print can ever be satisfied on problems people care about.",
+  "standard": "Optimisation and machine learning are where most quantum marketing lives, and where the evidence is weakest. This lesson gives you the main ideas and a checklist for reading any claimed speedup.\n\n**The short version:** no quantum algorithm is known to give a large, practical speedup for general optimisation or for machine learning on ordinary classical data. Some provable speedups exist for carefully built problems. Whether any of them matter in practice is an open question.\n\n### Optimisation\n\n**Grover-style speedups.** Many optimisation methods contain a search step that Grover's algorithm can speed up quadratically. That is real, but as the first lesson of this phase showed, a quadratic speedup is easily cancelled by the slowness of error-corrected gates.\n\n**QAOA.** The Quantum Approximate Optimization Algorithm ([Farhi, Goldstone & Gutmann 2014](https://arxiv.org/abs/1411.4028)) alternates $p$ layers of a problem-dependent circuit and a mixing circuit, with angles tuned by a classical optimiser. It is a heuristic: there is no proof that it beats the best classical algorithms on any practical problem, and experiments so far have not convincingly shown that it does.\n\n**Annealing.** Quantum annealers attack the same kind of problem with analogue hardware. They get their own lesson later in this phase. The summary is the same: no demonstrated general speedup for optimisation.\n\n### Machine learning\n\n**HHL and its fine print.** The Harrow-Hassidim-Lloyd algorithm ([Harrow, Hassidim & Lloyd 2008](https://arxiv.org/abs/0811.3171)) \"solves\" a linear system $Ax = b$ of size $N$ in time that grows like a polynomial in $\\log N$, where classical methods need time at least proportional to $N$ just to write the answer down. That sounds like an exponential speedup for a core task of data science. The caveats, set out in a well-known commentary ([Aaronson 2015](https://doi.org/10.1038/nphys3272)), are:\n\n1. **Input:** you must prepare $b$ as a quantum state $|b\\rangle$. Loading general classical data can itself cost time proportional to $N$.\n2. **Structure:** $A$ must be sparse or otherwise easy to simulate.\n3. **Conditioning:** the runtime grows with the condition number $\\kappa$ of $A$, which must stay small.\n4. **Output:** you get a quantum state $|x\\rangle$, not the list of numbers $x$. Reading all $N$ entries takes about $N$ repetitions. You can only learn a summary, such as one expectation value.\n\nIf any one of these fails, the exponential speedup disappears.\n\n**Dequantisation.** Several quantum machine-learning algorithms assumed a special data structure for loading input. Ewin Tang showed that with the *same* kind of access, a classical randomised algorithm solves the recommendation-system problem almost as fast, so the claimed exponential quantum speedup was not there ([Tang 2018](https://arxiv.org/abs/1807.04271)). Similar \"quantum-inspired\" classical algorithms followed for other low-rank problems. Dequantisation does not kill every proposal (HHL on sparse, high-rank matrices has not been dequantised), but it removed several headline examples.\n\n**Barren plateaus.** Variational quantum models are trained by following gradients. For randomly initialised circuits of sufficient depth, the gradient is close to zero almost everywhere, with a variance that shrinks exponentially in the number of qubits $n$ ([McClean et al. 2018](https://arxiv.org/abs/1803.11173)). Estimating such a tiny gradient needs exponentially many measurements. Structured circuits and careful initialisation can avoid this, but researchers are debating whether circuits that avoid plateaus are also easy to simulate classically. That question is not settled.\n\n### How to read a claimed speedup\n\nAsk these five questions:\n\n1. **Compared with what?** The best classical algorithm, tuned well, on good hardware? Or a weak baseline?\n2. **How does the data get in?** If it needs quantum RAM or a special data structure, is that cost counted?\n3. **What comes out?** A full answer, or a quantum state you can only sample from?\n4. **Is it proven or heuristic?** A proof in a restricted model, or a plot on small instances?\n5. **What is the scaling?** A demonstration at one small size says nothing about advantage; you need the trend.\n\n### Try it\n\n1. An HHL run produces $|x\\rangle$ for $N = 10^9$. Roughly how many repetitions would you need to estimate every entry of $x$? (Answer: on the order of $N = 10^9$ or more, which removes the speedup.)\n2. A paper reports QAOA matching a classical solver on a 12-node graph. Which checklist questions does it fail? (Answer: at least questions 1 and 5: the baseline at that size is trivial and there is no scaling trend.)",
+  "deeper": "**HHL stated more carefully.** For an $s$-sparse, $N \\times N$ Hermitian matrix $A$ with condition number $\\kappa$, HHL prepares a state close to $|x\\rangle \\propto A^{-1}|b\\rangle$ in time roughly $\\tilde{O}(\\log(N)\\, s^2 \\kappa^2 / \\epsilon)$, where $\\epsilon$ is the target error. Classical conjugate-gradient methods take about $O(N s \\sqrt{\\kappa} \\log(1/\\epsilon))$ for positive-definite $A$. The exponential gap in $N$ is genuine, and the original paper argues that a classical algorithm matching it in general would let classical computers simulate quantum ones efficiently. The price is polynomial dependence on $\\kappa$ and $1/\\epsilon$ and the input and output restrictions above.\n\n**What dequantisation assumes.** Tang's algorithm assumes \"sample and query\" access: you can read entries of the data and sample an index with probability proportional to its squared magnitude. This is the classical analogue of the state-preparation assumption the quantum algorithm made. Under it, the classical algorithm runs in time polylogarithmic in the matrix dimensions, with a worse polynomial dependence on the other parameters than the quantum algorithm. So the remaining quantum speedup is at most polynomial, and it applies to low-rank problems.\n\n**Barren plateaus stated precisely.** McClean et al. show that if the parametrised circuit is random enough to match the Haar distribution up to second moments (a \"2-design\"), then the gradient of the cost with respect to any angle has mean zero and variance that decays exponentially in $n$. By Chebyshev's inequality, the chance of seeing a gradient larger than a fixed size is then exponentially small.\n\n**Where advantage is on firmer ground.** Learning problems can be constructed that have a provable quantum speedup under standard cryptographic assumptions, typically by building them on a problem Shor's algorithm solves. These show that advantage is possible in principle. They are not evidence of advantage on natural data sets. The case is also stronger when the *data itself is quantum*, for example states produced by a quantum experiment, because then no classical loading step is needed.\n\n**Further reading:** Aaronson's \"Read the fine print\" (2015) is short and still the best starting point; Tang (2018); McClean et al. (2018).",
+  "quiz": [
+    {
+      "question": "What kind of algorithm is QAOA?",
+      "options": [
+        "A heuristic with tunable angles and no proof that it beats the best classical methods on practical problems",
+        "A proven exponential speedup for all optimisation problems",
+        "A classical algorithm inspired by quantum ideas"
+      ],
+      "correct": 0,
+      "explanation": "QAOA alternates $p$ layers of problem and mixing circuits with classically tuned angles. It is a heuristic; no practical advantage has been shown."
+    },
+    {
+      "question": "Which of these is a caveat of the HHL algorithm?",
+      "options": [
+        "It only works when $N$ is a prime number",
+        "It needs no input at all",
+        "The output is a quantum state $|x\\rangle$, so you can only learn a summary of the solution, not every entry"
+      ],
+      "correct": 2,
+      "explanation": "HHL returns $|x\\rangle$. Reading all $N$ entries would take about $N$ repetitions, which removes the speedup. Input loading, sparsity and the condition number $\\kappa$ are the other caveats."
+    },
+    {
+      "question": "What did Tang's 2018 dequantisation result show?",
+      "options": [
+        "That all quantum algorithms can be simulated classically",
+        "That with the same kind of data access, a classical algorithm solves the recommendation problem almost as fast",
+        "That HHL is incorrect"
+      ],
+      "correct": 1,
+      "explanation": "Given the same data-access assumption the quantum algorithm used, a classical randomised algorithm is nearly as fast, so the claimed exponential speedup was not there."
+    },
+    {
+      "question": "What is a barren plateau?",
+      "options": [
+        "A region where the hardware is too cold",
+        "A classical algorithm for optimisation",
+        "A training landscape where gradients are nearly zero, with variance shrinking exponentially in the number of qubits $n$"
+      ],
+      "correct": 2,
+      "explanation": "For sufficiently random parametrised circuits, gradients vanish exponentially in $n$, so estimating them needs exponentially many measurements."
+    },
+    {
+      "question": "A paper shows a quantum method matching a classical solver on one small problem size. What is missing?",
+      "options": [
+        "Nothing; that proves quantum advantage",
+        "A strong classical baseline and evidence of how the comparison scales with size",
+        "A larger font"
+      ],
+      "correct": 1,
+      "explanation": "A single small instance says nothing about advantage. You need the best classical competitor and the scaling trend."
+    }
+  ],
+  "beginnerQuiz": [
+    {
+      "question": "What two jobs is this lesson about?",
+      "options": [
+        "Breaking codes and telling the time",
+        "Finding the best choice among many, and teaching computers to learn from examples",
+        "Cooking and cleaning"
+      ],
+      "correct": 1,
+      "explanation": "The lesson covers finding the best choice among many and teaching computers to learn from examples."
+    },
+    {
+      "question": "What is one piece of small print on the quantum recipes?",
+      "options": [
+        "Your information must first be packed in a special quantum form, which can take as long as doing the job the ordinary way",
+        "They only work on Tuesdays",
+        "They need a very large backpack"
+      ],
+      "correct": 0,
+      "explanation": "Getting ordinary information into quantum form can be so slow that it cancels any gain."
+    },
+    {
+      "question": "What happened a few times after a quantum recipe was announced?",
+      "options": [
+        "Everyone switched to it at once",
+        "It was banned",
+        "Someone found an ordinary recipe that was nearly as fast"
+      ],
+      "correct": 2,
+      "explanation": "Ordinary methods using the same trick turned out to be nearly as fast, so the quantum advantage was not what it first seemed."
+    },
+    {
+      "question": "Has anyone shown a quantum computer doing these two jobs better than normal computers in a way that matters?",
+      "options": [
+        "Yes, many times",
+        "No, not yet, though it might happen",
+        "It has been proven impossible"
+      ],
+      "correct": 1,
+      "explanation": "The honest state today is: it has not happened yet, and whether it will is an open question."
+    }
+  ],
+  "prev": "p16-l02",
+  "next": "p16-l04",
+  "id": "p16-l03"
+}

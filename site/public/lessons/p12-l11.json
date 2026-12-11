@@ -1,28 +1,28 @@
 {
   "title": "Comparing platforms honestly",
-  "like5": "Each platform is like a **different tool** for building a quantum computer:\n\n- **Superconducting:** Fast hammer (quick gates, but you need to work fast before it wobbles).\n- **Ions:** Precise tweezers (slow but accurate).\n- **Photons:** Invisible paint (room temperature, but hard to control).\n- **Neutral atoms:** LEGO with remote control (rearrange the grid, but pieces sometimes fall off).\n- **Spin:** Tiny screwdriver (made in regular factories, but hard to use).\n\nNo tool is perfect. We'll see which one wins by building bigger and bigger systems.",
-  "standard": "| Platform | Gate time | T₂ | Gate fidelity (2-qubit) | Qubit count (2024) | Connectivity | Main challenge |\n|---|---|---|---|---|---|---|\n| **Superconducting** | 20 ns | 70 μs | 99.5–99.8% | 105 (Willow), 1121 (Condor) | 2D nearest-neighbor | Short T₂, scaling connectivity |\n| **Trapped ion** | 100 μs | 1 s | 99.7–99.9% | 32–56 | All-to-all | Slow gates, scaling >50 ions |\n| **Photonic** | ~0 | ∞ | N/A (probabilistic) | 216 (Borealis, squeezed modes) | Flexible | No deterministic 2-qubit gates |\n| **Neutral atom** | 1 μs | ~1 s | 99.5% | 256 (QuEra), 1180 (Atom Computing) | Reconfigurable | Atom loss (~1%), scaling fidelity |\n| **Spin (silicon)** | ~1 μs | 1 ms | ~99% | <10 (demos) | Nearest-neighbor | Low fidelity, complex control |\n\n**No clear winner yet.** Each platform has trade-offs:\n\n- **Superconducting:** Fast, below threshold (Google Willow), but short T₂.\n- **Ions:** Highest fidelity, long T₂, but slow and hard to scale.\n- **Photons:** Room temperature, no decoherence, but no universal gates.\n- **Neutral atoms:** Reconfigurable, scalable, but atom loss and lower fidelity.\n- **Spin:** CMOS-compatible, but lowest fidelity (so far).\n\n**My prediction (2026):** Superconducting will dominate the 2020s (first to 1000+ logical qubits). Ions will catch up in the 2030s (better for long computations). Photons may be niche (communication, sampling). Neutral atoms and spin qubits are wildcards (could surprise us if fidelity improves).",
-  "deeper": "**Coherence ratio:** $r = T_2 / t_{\\text{gate}}$ quantifies how many gates you can run before decoherence dominates. Superconducting: $r \\approx 3500$. Ions: $r \\approx 10^4$. Neutral atoms: $r \\approx 10^6$. All are in the same ballpark (~$10^3$ to $10^5$), which is why all platforms are viable for NISQ and early fault tolerance.\n\n**Scaling bottlenecks:**\n- Superconducting: **Wiring** (need 250 cables per 100 qubits, all running from 300 K to 20 mK). And **connectivity** (2D grid limits circuit depth). Solution: 3D wiring, modular chips, or cryogenic CMOS control.\n- Ions: **Motional modes** (beyond ~50 ions, the modes crowd and cross-talk increases). Solution: QCCD (shuttle ions between zones) or 2D trap arrays.\n- Photons: **Loss** (1% per element kills the signal). Solution: Error correction (surface code with photonic qubits, PsiQuantum approach).\n- Neutral atoms: **Atom loss** (1% per circuit). Solution: Error correction or reload atoms mid-circuit.\n\n**Hybrid approaches:** Some groups are exploring **hybrid** systems: ions for high-fidelity storage, superconducting for fast gates, photons for communication. This is active research (ETH, Yale, etc.).\n\n**Further reading:** Bruzewicz et al., trapped-ion review ([Appl. Phys. Rev. 2019](https://doi.org/10.1063/1.5088164)); Blais et al., superconducting review ([Rev. Mod. Phys. 2021](https://doi.org/10.1103/RevModPhys.93.025005)); Saffman et al., neutral-atom review ([Rev. Mod. Phys. 2010](https://doi.org/10.1103/RevModPhys.82.2313)); Chatterjee et al., spin qubits ([Nat. Rev. Phys. 2021](https://doi.org/10.1038/s42254-021-00283-9)).\n\n### Try it\n\n1. Which platform has the fastest gates? (Answer: Superconducting (~20 ns).)\n2. Which platform has the longest T₂? (Answer: Ions and neutral atoms (~1 s).)\n3. Which platform has the highest gate fidelity? (Answer: Trapped ions (~99.9%).)",
+  "like5": "Each platform is like a **different tool** for building a quantum computer:\n\n- **Superconducting:** Fast hammer (quick gates, but you need to work fast before it wobbles).\n- **Ions:** Precise tweezers (slow but accurate).\n- **Photons:** Invisible paint (room temperature, but hard to control).\n- **Neutral atoms:** LEGO with remote control (rearrange the grid, but pieces sometimes fall off).\n- **Spin:** Tiny screwdriver (made in regular factories, but hard to use).\n\nNo tool is perfect. We'll see which one wins by building bigger and bigger systems.\n\nWhy \"honestly\"? Because it is easy to pick the one number where your favourite platform looks best. A fair comparison looks at several things at once:\n\n- **Speed:** how long one gate takes. Superconducting is fastest, ions are slowest.\n- **Memory:** how long a qubit stays steady. Ions and neutral atoms last about a second, superconducting far less.\n- **Accuracy:** how often a two-qubit gate goes right. Ions are best. Spin qubits have shown good accuracy only on a handful of qubits.\n- **Who can talk to whom:** superconducting and spin qubits only link with next-door neighbours, any ion can link with any other, and neutral atoms can be rearranged.\n- **Main headache:** short memory (superconducting), slow gates and growing past about fifty (ions), no dependable two-qubit gate (photons), lost atoms (neutral atoms), very few qubits so far (spin).\n\nA big qubit count on its own tells you very little. A thousand qubits that make frequent mistakes can be less useful than fifty careful ones.\n\nThe course author's own guess is that superconducting machines lead for now and ions catch up later for long calculations. That is a prediction, not a result.\n\n*Where the analogy breaks:* a toolbox lets you use every tool on the same job. A quantum computer is mostly built from one kind of qubit, so each team has to live with its tool's weak spot.",
+  "standard": "| Platform | Gate time | $T_2$ | Gate fidelity (2-qubit) | Qubit count (2024) | Connectivity | Main challenge |\n|---|---|---|---|---|---|---|\n| **Superconducting** | $20\\ \\text{ns}$ | $70\\ \\mu\\text{s}$ | 99.5–99.8% | 105 (Willow), 1121 (Condor) | 2D nearest-neighbor | Short $T_2$, scaling connectivity |\n| **Trapped ion** | $100\\ \\mu\\text{s}$ | $1\\ \\text{s}$ | 99.7–99.9% | 32–56 | All-to-all | Slow gates, scaling >50 ions |\n| **Photonic** | ~0 | Not the limit (loss is) | N/A (probabilistic) | 216 (Borealis, squeezed modes) | Flexible | No deterministic 2-qubit gates |\n| **Neutral atom** | $1\\ \\mu\\text{s}$ | ~$1\\ \\text{s}$ | 99.5% | 256 (QuEra), 1180 (Atom Computing) | Reconfigurable | Atom loss (~1%), scaling fidelity |\n| **Spin (silicon)** | ~$1\\ \\mu\\text{s}$ | $1\\ \\text{ms}$ | 99–99.8% (two-qubit devices) | 6–12 (demos) | Nearest-neighbor | Few qubits, complex control |\n\nThe qubit counts are a 2024 snapshot. By late 2026 the largest trapped-ion machine had 98 qubits (Quantinuum Helios) and the largest neutral-atom array held 6,100 atoms (Caltech, no two-qubit gates yet).\n\n**No clear winner yet.** Each platform has trade-offs:\n\n- **Superconducting:** Fast, below threshold (Google Willow), but short $T_2$.\n- **Ions:** Highest fidelity, long $T_2$, but slow and hard to scale.\n- **Photons:** Mostly room temperature, almost no decoherence, but photon loss and no deterministic two-qubit gates.\n- **Neutral atoms:** Reconfigurable, scalable, but atom loss and lower fidelity.\n- **Spin:** CMOS-compatible, but fewest qubits (so far).\n\n**My prediction (2026):** Superconducting will dominate the 2020s (first to 1000+ logical qubits). Ions will catch up in the 2030s (better for long computations). Photons may be niche (communication, sampling). Neutral atoms and spin qubits are wildcards (could surprise us if fidelity improves).",
+  "deeper": "**Coherence ratio:** $r = T_2 / t_{\\text{gate}}$ quantifies how many gates you can run before decoherence dominates. Superconducting: $r \\approx 3500$. Ions: $r \\approx 10^4$. Neutral atoms: $r \\approx 10^6$. That is a spread from $10^3$ to $10^6$, and every platform clears $10^3$, which is why all of them are viable for NISQ and early fault tolerance. In practice control errors, not $T_2$ alone, set the gate fidelity, so the ranking by $r$ is not the ranking by fidelity.\n\n**Scaling bottlenecks:**\n- Superconducting: **Wiring** (need 250 cables per 100 qubits, all running from 300 K to 20 mK). And **connectivity** (2D grid limits circuit depth). Solution: 3D wiring, modular chips, or cryogenic CMOS control.\n- Ions: **Motional modes** (beyond ~50 ions, the modes crowd and cross-talk increases). Solution: QCCD (shuttle ions between zones) or 2D trap arrays.\n- Photons: **Loss** (1% per element kills the signal). Solution: Error correction (surface code with photonic qubits, PsiQuantum approach).\n- Neutral atoms: **Atom loss** (1% per circuit). Solution: Error correction or reload atoms mid-circuit.\n\n**Hybrid approaches:** Some groups are exploring **hybrid** systems: ions for high-fidelity storage, superconducting for fast gates, photons for communication. This is early-stage research.\n\n**Further reading:** Bruzewicz et al., trapped-ion review ([Appl. Phys. Rev. 2019](https://doi.org/10.1063/1.5088164)); Blais et al., superconducting review ([Rev. Mod. Phys. 2021](https://doi.org/10.1103/RevModPhys.93.025005)); Saffman et al., neutral-atom review ([Rev. Mod. Phys. 2010](https://doi.org/10.1103/RevModPhys.82.2313)); Chatterjee et al., spin qubits ([Nat. Rev. Phys. 2021](https://doi.org/10.1038/s42254-021-00283-9)).\n\n### Try it\n\n1. Which platform has the fastest gates? (Answer: Superconducting (~20 ns).)\n2. Which platform has the longest $T_2$? (Answer: Ions and neutral atoms (~1 s).)\n3. Which platform has the highest gate fidelity? (Answer: Trapped ions (~99.9%).)",
   "quiz": [
     {
       "question": "Which platform has the fastest gates?",
       "options": [
-        "Superconducting (~20 ns)",
-        "Trapped ions (~100 μs)",
-        "Neutral atoms (~1 μs)"
+        "Superconducting (~$20\\,\\text{ns}$)",
+        "Trapped ions (~$100\\,\\mu\\text{s}$)",
+        "Neutral atoms (~$1\\,\\mu\\text{s}$)"
       ],
       "correct": 0,
-      "explanation": "Superconducting qubits: ~20 ns gates. 1000× faster than ions. This is why Google and IBM use superconducting."
+      "explanation": "Superconducting qubits: ~$20\\,\\text{ns}$ gates. Thousands of times faster than ion two-qubit gates. This is why Google and IBM use superconducting."
     },
     {
-      "question": "Which platform has the longest T₂?",
+      "question": "Which platform has the longest $T_2$?",
       "options": [
-        "Superconducting (~70 μs)",
-        "Trapped ions and neutral atoms (~1 s)",
-        "Photons (∞)"
+        "Superconducting (~$70\\,\\mu\\text{s}$)",
+        "Trapped ions and neutral atoms (~$1\\,\\text{s}$)",
+        "Spin qubits in silicon (~$1\\,\\text{ms}$)"
       ],
       "correct": 1,
-      "explanation": "Trapped ions and neutral atoms: T₂ ~ 1 s. Photons have T₂ = ∞ (in flight), but they're hard to store."
+      "explanation": "Trapped ions and neutral atoms: $T_2 \\sim 1\\,\\text{s}$. Spin qubits reach about $1\\,\\text{ms}$ and superconducting qubits about $70\\,\\mu\\text{s}$. (Photons barely decohere in flight, but they get lost and can't be stored, so $T_2$ is not what limits them.)"
     },
     {
       "question": "Which platform has the highest two-qubit gate fidelity (2024)?",
@@ -37,12 +37,12 @@
     {
       "question": "What is the main challenge for superconducting qubits?",
       "options": [
-        "Short T₂ (~70 μs) and wiring complexity (250 cables per 100 qubits)",
+        "Short $T_2$ (~$70\\,\\mu\\text{s}$) and wiring complexity (250 cables per 100 qubits)",
         "Slow gates",
         "High cost"
       ],
       "correct": 0,
-      "explanation": "Superconducting: short T₂ and wiring bottleneck (all cables run from 300 K to 20 mK). Solutions: cryo-CMOS, modular chips."
+      "explanation": "Superconducting: short $T_2$ and wiring bottleneck (all cables run from 300 K to 20 mK). Solutions: cryo-CMOS, modular chips."
     },
     {
       "question": "True or false: No platform is clearly winning (2024).",
@@ -52,6 +52,48 @@
       ],
       "correct": 0,
       "explanation": "True. Each platform has trade-offs. Superconducting is ahead in scale (Google Willow below threshold), but ions have better fidelity. The race is open."
+    }
+  ],
+  "beginnerQuiz": [
+    {
+      "question": "Why is it unfair to compare platforms using qubit count alone?",
+      "options": [
+        "Qubit counts are secret, so nobody really knows them",
+        "Many error-prone qubits can be less useful than a few careful ones",
+        "Every platform has exactly the same number of qubits anyway"
+      ],
+      "correct": 1,
+      "explanation": "A fair comparison also looks at speed, memory, accuracy and which qubits can link up, not just how many there are."
+    },
+    {
+      "question": "You need to link any qubit directly with any other, without rearranging anything. Which platform offers that?",
+      "options": [
+        "Superconducting chips",
+        "Spin qubits in silicon",
+        "Trapped ions"
+      ],
+      "correct": 2,
+      "explanation": "Any ion can link with any other. Superconducting and spin qubits only link with next-door neighbours."
+    },
+    {
+      "question": "In the tool picture, why are superconducting qubits a \"fast hammer\"?",
+      "options": [
+        "Their gates are quick, but you must finish before the qubits wobble",
+        "They are heavy, so only one can fit on a chip",
+        "They are accurate but take a long time for every gate"
+      ],
+      "correct": 0,
+      "explanation": "Superconducting gates are the fastest, but the qubits have a short memory, so the work has to be done quickly."
+    },
+    {
+      "question": "Where does the toolbox picture break down?",
+      "options": [
+        "Real tools are cheap, but all qubits cost the same",
+        "In a toolbox, every tool is equally good at every job",
+        "You can swap tools mid-job, but a machine is mostly built from one kind of qubit"
+      ],
+      "correct": 2,
+      "explanation": "The note says each team has to live with its platform's weak spot, because you can't just reach for another tool."
     }
   ],
   "prev": "p12-l10",

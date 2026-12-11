@@ -1,8 +1,8 @@
 {
   "title": "Correlations that aren't signals",
-  "like5": "Alice and Bob each have one half of a magic pair of coins. When Alice flips hers, it lands heads or tails, 50/50 random. Same for Bob.\n\nBut if they compare notes later, they see that their coins **always** match: both heads or both tails, every time.\n\nThe trick: Bob can't tell if Alice flipped her coin yet. His coin looks totally random either way. The correlation only shows up when they talk.\n\nQuantum entanglement works the same way: perfect correlations, but no way to send a message faster than light.\n\n*Where the analogy breaks:* real coins can't do this without a hidden instruction like \"both land heads.\" Bell's theorem (next lesson) shows quantum correlations are stronger than any hidden instruction.",
+  "like5": "Alice and Bob each have one half of a magic pair of coins. When Alice flips hers, it lands heads or tails, 50/50 random. Same for Bob.\n\nBut if they compare notes later, they see that their coins **always** match: both heads or both tails, every time.\n\nThe trick: Bob can't tell if Alice flipped her coin yet. His coin looks totally random either way. The correlation only shows up when they talk.\n\nQuantum entanglement works the same way: perfect correlations, but no way to send a message faster than light.\n\nWhy can't Alice sneak a message through? To send even a simple \"yes\" or \"no\", she would need to control what Bob sees. She can't. She doesn't get to choose heads or tails, and whether she flips or not, Bob sees the same random mix. The only way Bob learns what Alice got is if she tells him the ordinary way, with a phone call or a radio signal, and those never travel faster than light.\n\n*Where the analogy breaks:* real coins can't do this without a hidden instruction like \"both land heads.\" Bell's theorem (coming up in Lesson 6.7) shows quantum correlations are stronger than any hidden instruction.",
   "standard": "Entanglement creates correlations: measuring one qubit instantly affects the probabilities for the other. But you **cannot** use this to send information faster than light.\n\n<figure class=\"qfs-figure\" data-fig=\"p06-l03\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 220\" role=\"img\" aria-label=\"Entangled correlations are not signals: whatever Bob does, Alice alone sees a 50/50 random bit. Only comparing notes over a normal channel reveals the match.\" font-family=\"Archivo, 'Archivo', system-ui, sans-serif\"><rect width=\"480\" height=\"220\" fill=\"#000\"/><rect x=\"20\" y=\"40\" width=\"160\" height=\"110\" rx=\"6\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2\"/><text x=\"100\" y=\"70\" fill=\"#FFFFFF\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\">Alice</text><text x=\"100\" y=\"100\" fill=\"#FFFFFF\" font-size=\"14\" font-weight=\"400\" text-anchor=\"middle\">0, 1, 1, 0, 1…</text><text x=\"100\" y=\"128\" fill=\"#9a9a9a\" font-size=\"13\" font-weight=\"400\" text-anchor=\"middle\">looks random</text><rect x=\"300\" y=\"40\" width=\"160\" height=\"110\" rx=\"6\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2\"/><text x=\"380\" y=\"70\" fill=\"#FFFFFF\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\">Bob</text><text x=\"380\" y=\"100\" fill=\"#FFFFFF\" font-size=\"14\" font-weight=\"400\" text-anchor=\"middle\">0, 1, 1, 0, 1…</text><text x=\"380\" y=\"128\" fill=\"#9a9a9a\" font-size=\"13\" font-weight=\"400\" text-anchor=\"middle\">looks random</text><path d=\"M185.0 95.0 L295.0 95.0\" fill=\"none\" stroke=\"#EEFF41\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-dasharray=\"6 5\"/><text x=\"240\" y=\"86\" fill=\"#EEFF41\" font-size=\"13\" font-weight=\"400\" text-anchor=\"middle\">correlated</text><text x=\"240\" y=\"190\" fill=\"#9a9a9a\" font-size=\"13\" font-weight=\"400\" text-anchor=\"middle\">The match only shows up when they compare notes (at light speed or slower).</text></svg><figcaption>Matching results, but no message gets through.</figcaption></figure>\n\n**Example:** Alice and Bob share $|\\Phi^+\\rangle = \\frac{1}{\\sqrt{2}}(|00\\rangle + |11\\rangle)$.\n\nAlice measures her qubit in the $Z$ basis. She gets 0 or 1, each with probability 1/2. If she gets 0, the state collapses to $|00\\rangle$, so Bob's qubit is now definitely $|0\\rangle$. If she gets 1, Bob's is $|1\\rangle$.\n\n**Can Bob tell if Alice measured?** No. Before Alice measures, Bob's reduced density matrix is:\n\n$$\\rho_B = \\text{Tr}_A(|\\Phi^+\\rangle\\langle\\Phi^+|) = \\frac{1}{2}(|0\\rangle\\langle 0| + |1\\rangle\\langle 1|) = I/2$$\n\nAfter Alice measures (but before she tells Bob the result), Bob's reduced density matrix is **still** $I/2$ (a 50/50 mixture of $|0\\rangle$ and $|1\\rangle$). Measuring his qubit gives 0 or 1, each with probability 1/2, exactly as before.\n\n**The correlation only appears when Alice and Bob compare their results.** If they both measure in the $Z$ basis, they'll see that their outcomes match 100% of the time. But Bob's local measurement statistics don't change whether Alice measured or not.\n\n### Why no signaling\n\nTo send a bit (0 or 1), Alice would need to control what Bob sees. But she can't:\n- If she measures, Bob sees random 0s and 1s.\n- If she doesn't measure, Bob still sees random 0s and 1s (because his reduced state is $I/2$ either way).\n\nThe only way Bob learns Alice's outcome is if she sends it classically (phone call, radio, etc.), which is limited by the speed of light.\n\nThis is the **no-signaling theorem**: entanglement doesn't let you send information faster than light. It creates correlations, not communication.\n\nWe'll see in [Lesson 6.6](#/learn/p06-l06) that these correlations are **stronger** than any classical hidden-variable model, but they're still not usable for FTL signals.",
-  "deeper": "**No-signaling from the reduced density matrix:** Given a bipartite state $\\rho_{AB}$, the reduced state for Bob is $\\rho_B = \\text{Tr}_A(\\rho_{AB})$. Any operation Alice does on her subsystem (including measurement) is a local operation $\\mathcal{E}_A$, which acts as:\n\n$$\\rho_{AB} \\to (\\mathcal{E}_A \\otimes I_B)(\\rho_{AB})$$\n\nThe reduced state for Bob is:\n\n$$\\rho_B' = \\text{Tr}_A[(\\mathcal{E}_A \\otimes I_B)(\\rho_{AB})]$$\n\nBy the properties of the partial trace, $\\rho_B' = \\rho_B$ (Bob's reduced state is unchanged). This holds for any local operation on Alice's side, including projective measurement.\n\n**Proof sketch for $|\\Phi^+\\rangle$:** Alice measures in the $Z$ basis. With probability 1/2, the global state becomes $|00\\rangle$; with probability 1/2, it becomes $|11\\rangle$. Bob's reduced state is:\n\n$$\\rho_B = \\frac{1}{2}|0\\rangle\\langle 0| + \\frac{1}{2}|1\\rangle\\langle 1| = I/2$$\n\nThis is the same as before the measurement. Only when Alice sends Bob the classical outcome (via a channel slower than light) can they compare and see the correlation.\n\n**No-cloning and no-signaling:** These are related but distinct. No-cloning (which we'll cover in [Lesson 6.5](#/learn/p06-l05)) says you can't copy an unknown quantum state. No-signaling says you can't use entanglement for FTL communication. Both follow from the linearity of quantum mechanics.\n\nFor more, see Nielsen & Chuang §2.2.7 (no-signaling) and Preskill's notes Ch. 4 (http://theory.caltech.edu/~preskill/ph229/).\n\n### Try it\n1. Alice and Bob share $|\\Psi^+\\rangle = \\frac{1}{\\sqrt{2}}(|01\\rangle + |10\\rangle)$. Alice measures in the $Z$ basis. What is Bob's reduced density matrix before the measurement? After? (Answer: $I/2$ both times.)\n2. If entanglement could send signals FTL, what would that break in physics? (Answer: causality. You could send information into your own past.)",
+  "deeper": "**No-signaling from the reduced density matrix:** Given a bipartite state $\\rho_{AB}$, the reduced state for Bob is $\\rho_B = \\text{Tr}_A(\\rho_{AB})$. Any operation Alice does on her subsystem (including measurement) is a local operation $\\mathcal{E}_A$, which acts as:\n\n$$\\rho_{AB} \\to (\\mathcal{E}_A \\otimes I_B)(\\rho_{AB})$$\n\nThe reduced state for Bob is:\n\n$$\\rho_B' = \\text{Tr}_A[(\\mathcal{E}_A \\otimes I_B)(\\rho_{AB})]$$\n\nBy the properties of the partial trace, $\\rho_B' = \\rho_B$ (Bob's reduced state is unchanged). This holds for any local operation on Alice's side, including projective measurement.\n\n**Proof sketch for $|\\Phi^+\\rangle$:** Alice measures in the $Z$ basis. With probability 1/2, the global state becomes $|00\\rangle$; with probability 1/2, it becomes $|11\\rangle$. Bob's reduced state is:\n\n$$\\rho_B = \\frac{1}{2}|0\\rangle\\langle 0| + \\frac{1}{2}|1\\rangle\\langle 1| = I/2$$\n\nThis is the same as before the measurement. Only when Alice sends Bob the classical outcome (via a channel slower than light) can they compare and see the correlation.\n\n**No-cloning and no-signaling:** These are related but distinct. No-cloning (which we'll cover in [Lesson 6.5](#/learn/p06-l05)) says you can't copy an unknown quantum state. No-signaling says you can't use entanglement for FTL communication. Both follow from the linearity of quantum mechanics.\n\nFor more, see Nielsen & Chuang §2.4.3 (the reduced density operator) and Preskill's notes Ch. 4 (http://theory.caltech.edu/~preskill/ph229/).\n\n### Try it\n1. Alice and Bob share $|\\Psi^+\\rangle = \\frac{1}{\\sqrt{2}}(|01\\rangle + |10\\rangle)$. Alice measures in the $Z$ basis. What is Bob's reduced density matrix before the measurement? After? (Answer: $I/2$ both times.)\n2. If entanglement could send signals FTL, what would that break in physics? (Answer: causality. You could send information into your own past.)",
   "quiz": [
     {
       "question": "Can entanglement be used to send information faster than light?",
@@ -15,24 +15,24 @@
       "explanation": "No. Entanglement creates correlations, but Bob's local measurement statistics are unchanged by Alice's measurement. No signaling is possible."
     },
     {
-      "question": "For |Φ⁺⟩, what is Bob's reduced density matrix ρ_B before Alice measures?",
+      "question": "For $|\\Phi^+\\rangle$, what is Bob's reduced density matrix $\\rho_B$ before Alice measures?",
       "options": [
-        "I/2 (maximally mixed)",
-        "|0⟩⟨0|",
-        "|+⟩⟨+|"
+        "$I/2$ (maximally mixed)",
+        "$|0\\rangle\\langle 0|$",
+        "$|+\\rangle\\langle +|$"
       ],
       "correct": 0,
-      "explanation": "ρ_B = I/2. Bob's qubit is in a maximally mixed state: 50/50 for 0 or 1."
+      "explanation": "$\\rho_B = I/2$. Bob's qubit is in a maximally mixed state: 50/50 for 0 or 1."
     },
     {
-      "question": "After Alice measures her qubit (but before she tells Bob), what is ρ_B?",
+      "question": "After Alice measures her qubit (but before she tells Bob), what is $\\rho_B$?",
       "options": [
-        "Still I/2",
-        "|0⟩⟨0| or |1⟩⟨1|, depending on Alice's outcome",
-        "It collapses to |0⟩⟨0|"
+        "Still $I/2$",
+        "$|0\\rangle\\langle 0|$ or $|1\\rangle\\langle 1|$, depending on Alice's outcome",
+        "It collapses to $|0\\rangle\\langle 0|$"
       ],
       "correct": 0,
-      "explanation": "Still I/2. Bob's reduced state doesn't change. He can't tell if Alice measured."
+      "explanation": "Still $I/2$. Bob's reduced state doesn't change. He can't tell if Alice measured."
     },
     {
       "question": "When do Alice and Bob see the correlation?",
@@ -52,6 +52,48 @@
       ],
       "correct": 0,
       "explanation": "True. Entanglement gives correlations stronger than classical, but can't be used for signaling. This is the no-signaling theorem."
+    }
+  ],
+  "beginnerQuiz": [
+    {
+      "question": "Bob looks only at his own results, flip after flip. What does he see?",
+      "options": [
+        "More heads than tails once Alice has flipped",
+        "A random mix of heads and tails, whether or not Alice has flipped",
+        "The same face every time, because the coins are linked"
+      ],
+      "correct": 1,
+      "explanation": "Bob's coin looks totally random either way, so his own results tell him nothing about what Alice has done."
+    },
+    {
+      "question": "Why can't Alice use the magic coins to send Bob a quick yes or no?",
+      "options": [
+        "She can't choose which face comes up, and Bob's results look random either way",
+        "The coins stop matching once they are far apart",
+        "Bob is not allowed to look at his coin until Alice phones him"
+      ],
+      "correct": 0,
+      "explanation": "To send a message Alice would need to control what Bob sees, and she can't: her own result is random too."
+    },
+    {
+      "question": "When does the perfect matching between the coins actually become visible?",
+      "options": [
+        "The moment Alice flips her coin",
+        "The moment Bob flips his coin",
+        "Only when Alice and Bob compare their results"
+      ],
+      "correct": 2,
+      "explanation": "The correlation only shows up when they talk, and talking uses ordinary signals that can't beat light."
+    },
+    {
+      "question": "How could two ordinary coins always match, and why is that not the full quantum story?",
+      "options": [
+        "They couldn't match at all, so the picture is useless",
+        "With a hidden instruction, but quantum links are stronger than any hidden instruction",
+        "By sending each other a signal, which is exactly what qubits do"
+      ],
+      "correct": 1,
+      "explanation": "Real coins would need a hidden instruction like both land heads. Quantum correlations are stronger than any such instruction."
     }
   ],
   "prev": "p06-l02",

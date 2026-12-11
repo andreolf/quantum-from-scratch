@@ -18,9 +18,9 @@ async function answerAll(page, sel, questions, nCorrect) {
   await page.evaluate(([s, qs, n]) => {
     const box = document.querySelector(s);
     qs.forEach((q, i) => {
-      const want = i < n ? q.options[q.correct] : q.options[(q.correct + 1) % q.options.length];
-      const label = [...box.querySelectorAll(`.quiz-question[data-qid="${i}"] .quiz-option`)].find(l => l.querySelector('span').innerHTML === want);
-      label.querySelector('input').click();
+      // Options are typeset maths, so pick by the option's index, not its text
+      const want = i < n ? q.correct : (q.correct + 1) % q.options.length;
+      box.querySelector(`.quiz-question[data-qid="${i}"] .quiz-option input[value="${want}"]`).click();
     });
   }, [sel, questions, nCorrect]);
 }
@@ -126,16 +126,23 @@ for (const vp of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
       expect((await saved(page)).mode).toBe('advanced');
     });
 
-    test('Beginner mode folds quizzes written in Advanced maths', async ({ page }) => {
+    test('Beginner mode gets its own plain-words quiz, and passing it completes the lesson', async ({ page }) => {
       await seed(page, { hasSeenOnboarding: true, mode: 'beginner' });
       await page.goto('#/learn/p02-l04');
-      await page.waitForSelector('.lesson-quiz-container .beginner-quiz-gate');
-      await expect(page.locator('.lesson-quiz-container .quiz-question').first()).toBeHidden();
-      await page.click('.beginner-quiz-gate summary');
-      await expect(page.locator('.lesson-quiz-container .quiz-question').first()).toBeVisible();
-      await page.click('.gate-advanced');
-      await expect(page.locator('.depth-switcher [data-mode="advanced"]')).toHaveClass(/active/);
+      await page.waitForSelector('.lesson-quiz-container .quiz-question');
       await expect(page.locator('.beginner-quiz-gate')).toHaveCount(0);
+      await expect(page.locator('.lesson-quiz-container .quiz-question')).toHaveCount(4);
+      await expect(page.locator('.lesson-quiz-container .katex')).toHaveCount(0);
+      const beginnerText = await page.locator('.lesson-quiz-container .quiz-question').first().innerText();
+      const quiz = await page.evaluate(() => fetch('lessons/p02-l04.json').then(r => r.json()).then(l => l.beginnerQuiz));
+      await answerAll(page, '.lesson-quiz-container', quiz, quiz.length);
+      await page.click('.lesson-quiz-container .quiz-submit');
+      await expect.poll(async () => Object.keys((await saved(page)).completedLessons || {})).toContain('p02-l04');
+      // Advanced mode still shows the full quiz, with different questions
+      await page.locator('.depth-switcher [data-mode="advanced"]').click();
+      await expect(page.locator('.depth-switcher [data-mode="advanced"]')).toHaveClass(/active/);
+      await page.waitForSelector('.lesson-quiz-container .quiz-question');
+      expect(await page.locator('.lesson-quiz-container .quiz-question').first().innerText()).not.toBe(beginnerText);
     });
 
     test('Previous and Next skip the test-outs across phase boundaries', async ({ page }) => {

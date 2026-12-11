@@ -1,48 +1,48 @@
 {
   "title": "Eigenvalues and eigenvectors",
-  "like5": "An eigenvector is a special direction that a matrix doesn't rotate. It only stretches or shrinks.\n\nImagine a matrix that rotates most arrows but leaves one arrow pointing the same direction (just longer or shorter). That arrow is an eigenvector.\n\nFor quantum computing, measuring an observable finds which eigenvector the state is \"closest to,\" and gives you that eigenvector's eigenvalue.\n\n*Where the analogy breaks:* arrows are real and 2D/3D. Quantum eigenvectors live in complex vector spaces ($\\mathbb{C}^{2^n}$), which you can't visualize for $n > 1$.",
+  "like5": "Most arrows change direction when a matrix acts on them. An eigenvector is a special arrow that does not. The matrix may make it longer or shorter, but it stays on the same line. The amount it is stretched by is called the eigenvalue.\n\nPicture a rubber sheet with arrows drawn on it. Pull the sheet sideways until it is twice as wide. An arrow drawn left to right still points left to right, only twice as long. It is an eigenvector, and its eigenvalue is two. An arrow drawn straight up is not changed at all. It is an eigenvector too, with eigenvalue one. A diagonal arrow gets tilted towards the horizontal. Its direction has changed, so it is not an eigenvector.\n\nWhy this matters: the last lesson said a measurement is described by a matrix. The eigenvalues of that matrix are the possible readings. Its eigenvectors are the states for which the reading is certain. If the qubit is in one of those special states, the measurement gives that state's eigenvalue every time. If the qubit is in a blend of them, the result is random: one of the eigenvalues comes up, and afterwards the qubit is left in the matching special state.\n\n*Where the analogy breaks:* the rubber sheet uses ordinary numbers. Quantum eigenvectors are made of complex numbers, and an eigenvalue can be negative, which flips the arrow round instead of stretching it.",
   "standard": "An **eigenvector** of matrix $A$ is a vector $|v\\rangle$ that $A$ just scales (doesn't rotate):\n\n<figure class=\"qfs-figure\" data-fig=\"p02-l11\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 250\" role=\"img\" aria-label=\"Eigenvectors keep their direction under a matrix. For X, the plus state is unchanged with eigenvalue 1 and the minus state is flipped with eigenvalue minus 1, while the 0 state is moved to 1.\" font-family=\"Archivo, 'Archivo', system-ui, sans-serif\"><rect width=\"480\" height=\"250\" fill=\"#000\"/><path d=\"M120.0 140.0 L176.6 83.4\" fill=\"none\" stroke=\"#EEFF41\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><path d=\"M176.6 83.4 L167.1 86.7\" fill=\"none\" stroke=\"#EEFF41\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><path d=\"M176.6 83.4 L173.3 92.9\" fill=\"none\" stroke=\"#EEFF41\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><text x=\"182.5685424949238\" y=\"77.4314575050762\" fill=\"#EEFF41\" font-size=\"15\" font-weight=\"700\" text-anchor=\"start\">|+⟩ → |+⟩</text><path d=\"M120.0 140.0 L176.6 196.6\" fill=\"none\" stroke=\"#EEFF41\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M176.6 196.6 L173.3 187.1\" fill=\"none\" stroke=\"#EEFF41\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M176.6 196.6 L167.1 193.3\" fill=\"none\" stroke=\"#EEFF41\" stroke-width=\"3\" stroke-linecap=\"round\"/><text x=\"182.5685424949238\" y=\"210.5685424949238\" fill=\"#EEFF41\" font-size=\"15\" font-weight=\"700\" text-anchor=\"start\">|−⟩ → −|−⟩</text><path d=\"M120.0 140.0 L200.0 140.0\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-dasharray=\"5 4\"/><path d=\"M200.0 140.0 L191.0 135.7\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M200.0 140.0 L191.0 144.3\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"208\" y=\"145\" fill=\"#FFFFFF\" font-size=\"14\" font-weight=\"400\" text-anchor=\"start\">|0⟩ → |1⟩ (moves)</text><text x=\"370\" y=\"60\" fill=\"#EEFF41\" font-size=\"22\" font-weight=\"700\" text-anchor=\"middle\">X</text><text x=\"370\" y=\"90\" fill=\"#FFFFFF\" font-size=\"15\" font-weight=\"400\" text-anchor=\"middle\">eigenvalues +1, −1</text><text x=\"240\" y=\"238\" fill=\"#9a9a9a\" font-size=\"14\" font-weight=\"400\" text-anchor=\"middle\">An eigenvector only gets scaled: X|v⟩ = λ|v⟩</text></svg><figcaption>Eigenvectors are the directions a matrix only stretches or flips.</figcaption></figure>\n\n$$A|v\\rangle = \\lambda |v\\rangle$$\n\nThe scaling factor $\\lambda$ is the **eigenvalue**.\n\n### Example\n\n$$A = \\begin{pmatrix} 2 & 0 \\\\ 0 & 3 \\end{pmatrix}, \\quad |v\\rangle = \\begin{pmatrix} 1 \\\\ 0 \\end{pmatrix}$$\n\n$$A|v\\rangle = \\begin{pmatrix} 2 \\\\ 0 \\end{pmatrix} = 2|v\\rangle$$\n\nSo $|v\\rangle = (1, 0)$ is an eigenvector with eigenvalue $\\lambda = 2$.\n\n### Finding eigenvalues\n\nSolve $\\det(A - \\lambda I) = 0$ (the characteristic equation).\n\n**Example:** For $Z = \\begin{pmatrix} 1 & 0 \\\\ 0 & -1 \\end{pmatrix}$:\n\n$$\\det \\begin{pmatrix} 1-\\lambda & 0 \\\\ 0 & -1-\\lambda \\end{pmatrix} = (1-\\lambda)(-1-\\lambda) = 0$$\n\nSo $\\lambda = 1$ or $\\lambda = -1$. Eigenvectors: $(1, 0)$ for $\\lambda=1$, $(0, 1)$ for $\\lambda=-1$.\n\n### For quantum computing\n\n**Measuring an observable** projects onto an eigenvector and returns the eigenvalue. For example:\n- Measure $Z$ on state $|0\\rangle$: get outcome $+1$ (eigenvalue of $|0\\rangle$)\n- Measure $Z$ on state $|1\\rangle$: get outcome $-1$ (eigenvalue of $|1\\rangle$)\n\nThe [Bloch sphere](#/learn/p03-l09) shows eigenvectors as poles.",
-  "deeper": "Eigenvalue equation: $A|v\\rangle = \\lambda|v\\rangle$ with $|v\\rangle \\neq 0$. Rewrite as $(A - \\lambda I)|v\\rangle = 0$, which has nontrivial solutions iff $\\det(A - \\lambda I) = 0$ (characteristic polynomial).\n\nFor $n \\times n$ matrices over $\\mathbb{C}$, there are $n$ eigenvalues (counted with multiplicity) by the Fundamental Theorem of Algebra. If $A$ is Hermitian, eigenvalues are real and eigenvectors are orthogonal.\n\nSpectral decomposition for Hermitian $H$:\n\n$$H = \\sum_i \\lambda_i |i\\rangle\\langle i|$$\n\nwhere $|i\\rangle$ are orthonormal eigenvectors. Measuring $H$ gives $\\lambda_i$ with probability $|\\langle i | \\psi \\rangle|^2$.\n\nFor quantum gates, eigenvalues have $|\\lambda| = 1$ (unitary preserves norm). For example, $H$ has eigenvalues $\\pm 1$, so it's unitary and Hermitian (involutory: $H^2 = I$).\n\nFor more, see Axler §5 (eigenvalues and eigenvectors), and Nielsen & Chuang §2.1.9 (measurement and eigenvalues).\n\n### Try it\n1. Find eigenvalues and eigenvectors of $X = \\begin{pmatrix} 0 & 1 \\\\ 1 & 0 \\end{pmatrix}$.\n2. Verify that $H|+\\rangle = |+\\rangle$ and $H|-\\rangle = -|-\\rangle$, where $|+\\rangle = (1,1)^T/\\sqrt{2}$ and $|-\\rangle = (1,-1)^T/\\sqrt{2}$.",
+  "deeper": "Eigenvalue equation: $A|v\\rangle = \\lambda|v\\rangle$ with $|v\\rangle \\neq 0$. Rewrite as $(A - \\lambda I)|v\\rangle = 0$, which has nontrivial solutions iff $\\det(A - \\lambda I) = 0$ (characteristic polynomial).\n\nFor $n \\times n$ matrices over $\\mathbb{C}$, there are $n$ eigenvalues (counted with multiplicity) by the Fundamental Theorem of Algebra. If $A$ is Hermitian, eigenvalues are real and eigenvectors are orthogonal.\n\nSpectral decomposition for Hermitian $H$:\n\n$$H = \\sum_i \\lambda_i |i\\rangle\\langle i|$$\n\nwhere $|i\\rangle$ are orthonormal eigenvectors. Measuring $H$ gives $\\lambda_i$ with probability $|\\langle i | \\psi \\rangle|^2$.\n\nFor quantum gates, eigenvalues have $|\\lambda| = 1$ (unitary preserves norm). For example, $H$ is both unitary and Hermitian, so $H^2 = I$ and its eigenvalues are $\\pm 1$.\n\nFor more, see Axler §5 (eigenvalues and eigenvectors), and Nielsen & Chuang §2.1.9 (measurement and eigenvalues).\n\n### Try it\n1. Find eigenvalues and eigenvectors of $X = \\begin{pmatrix} 0 & 1 \\\\ 1 & 0 \\end{pmatrix}$.\n2. Verify that $X|+\\rangle = |+\\rangle$ and $X|-\\rangle = -|-\\rangle$, where $|+\\rangle = (1,1)^T/\\sqrt{2}$ and $|-\\rangle = (1,-1)^T/\\sqrt{2}$.",
   "quiz": [
     {
-      "question": "What does A|v⟩ = λ|v⟩ mean?",
+      "question": "What does $A|v\\rangle = \\lambda|v\\rangle$ mean?",
       "options": [
-        "|v⟩ is an eigenvector with eigenvalue λ",
-        "A and v are equal",
-        "λ is a vector"
+        "$|v\\rangle$ is an eigenvector with eigenvalue $\\lambda$",
+        "$A$ and $v$ are equal",
+        "$\\lambda$ is a vector"
       ],
       "correct": 0,
-      "explanation": "|v⟩ is an eigenvector: A scales it by λ without rotating it."
+      "explanation": "$|v\\rangle$ is an eigenvector: $A$ scales it by $\\lambda$ without rotating it."
     },
     {
-      "question": "What are the eigenvalues of Z = [[1,0],[0,−1]]?",
+      "question": "What are the eigenvalues of $Z = \\begin{pmatrix} 1 & 0 \\\\ 0 & -1 \\end{pmatrix}$?",
       "options": [
-        "1 and 0",
-        "1 and −1",
-        "0 and −1"
+        "$1$ and $0$",
+        "$1$ and $-1$",
+        "$0$ and $-1$"
       ],
       "correct": 1,
-      "explanation": "Z|0⟩ = |0⟩ (λ=1), Z|1⟩ = −|1⟩ (λ=−1). Eigenvalues: +1, −1."
+      "explanation": "$Z|0\\rangle = |0\\rangle$ ($\\lambda=1$), $Z|1\\rangle = -|1\\rangle$ ($\\lambda=-1$). Eigenvalues: $+1, -1$."
     },
     {
-      "question": "When you measure observable A on state |ψ⟩, what do you get?",
+      "question": "When you measure observable $A$ on state $|\\psi\\rangle$, what do you get?",
       "options": [
-        "An eigenvalue of A",
+        "An eigenvalue of $A$",
         "A new matrix",
-        "The norm of |ψ⟩"
+        "The norm of $|\\psi\\rangle$"
       ],
       "correct": 0,
-      "explanation": "Measurement projects |ψ⟩ onto an eigenvector and returns the corresponding eigenvalue."
+      "explanation": "Measurement projects $|\\psi\\rangle$ onto an eigenvector and returns the corresponding eigenvalue."
     },
     {
       "question": "For unitary matrices, what can you say about eigenvalues?",
       "options": [
         "They're real",
-        "They have magnitude 1 (|λ| = 1)",
+        "They have magnitude 1 ($|\\lambda| = 1$)",
         "They're always zero"
       ],
       "correct": 1,
-      "explanation": "Unitary matrices preserve norm, so eigenvalues satisfy |λ| = 1. They lie on the unit circle in ℂ."
+      "explanation": "Unitary matrices preserve norm, so eigenvalues satisfy $|\\lambda| = 1$. They lie on the unit circle in $\\mathbb{C}$."
     },
     {
       "question": "True or false: eigenvectors of a Hermitian matrix are orthogonal.",
@@ -52,6 +52,48 @@
       ],
       "correct": 0,
       "explanation": "True. Hermitian matrices have orthogonal eigenvectors (from the spectral theorem)."
+    }
+  ],
+  "beginnerQuiz": [
+    {
+      "question": "What is an eigenvector of a matrix?",
+      "options": [
+        "An arrow the matrix turns by a quarter turn",
+        "An arrow that stays on the same line, only getting longer or shorter",
+        "Any arrow of length one"
+      ],
+      "correct": 1,
+      "explanation": "Most arrows change direction under a matrix. An eigenvector is special because it stays on its line and is only stretched or shrunk."
+    },
+    {
+      "question": "What is an eigenvalue?",
+      "options": [
+        "The amount by which the eigenvector is stretched",
+        "The angle the arrow turns through",
+        "The number of rows in the matrix"
+      ],
+      "correct": 0,
+      "explanation": "The eigenvalue is the stretch factor. On the rubber sheet pulled to twice its width, the left-to-right arrow has eigenvalue two."
+    },
+    {
+      "question": "A rubber sheet is pulled sideways until it is twice as wide. Which arrow is not an eigenvector?",
+      "options": [
+        "The arrow drawn left to right",
+        "The arrow drawn straight up",
+        "The diagonal arrow"
+      ],
+      "correct": 2,
+      "explanation": "The diagonal arrow gets tilted, so its direction changes. The other two keep their direction."
+    },
+    {
+      "question": "A qubit is in one of the eigenvector states of a measurement. What does the measurement give?",
+      "options": [
+        "A random result each time",
+        "That state's eigenvalue, every time",
+        "No result at all"
+      ],
+      "correct": 1,
+      "explanation": "The eigenvectors are the states for which the reading is certain. Only a blend of them gives a random result."
     }
   ],
   "prev": "p02-l10",

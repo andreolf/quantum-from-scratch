@@ -1,8 +1,8 @@
 {
   "title": "Control electronics and wiring",
-  "like5": "The qubit is like a tiny radio that listens to 5 GHz (5 billion waves per second). You have a **microwave station** at room temperature that sends the signal. But the cable between them is long and leaky, so you have to be very careful.\n\nYou put **sponges** (attenuators) along the cable to soak up extra heat. And you use a **super-precise clock** to make sure all the signals arrive at exactly the right time (within a billionth of a second).",
-  "standard": "Qubits live at 20 mK. Control electronics (microwave generators, digitizers, FPGAs) live at room temperature (300 K). The challenge: send precisely timed pulses down 2 meters of cables without adding too much heat or noise.\n\n### The control stack\n\n**Room temperature (300 K):**\n- **Arbitrary waveform generators (AWGs):** Generate control pulses (Gaussian envelopes, DRAG corrections, etc.). Sample rate: 1–10 GSa/s (giga-samples per second).\n- **Upconversion mixers:** Mix the AWG signal (baseband, ~100 MHz) with a local oscillator (LO, ~5 GHz) to produce the microwave pulse at the qubit frequency.\n- **Field-programmable gate arrays (FPGAs):** Real-time control, timing, conditional logic (for mid-circuit measurement and feedback). Latency: ~100 ns to 1 μs.\n\n**4 K stage:**\n- **HEMT amplifiers:** Amplify the readout signal from the qubit. Gain: ~30 dB. Noise temperature: ~3 K (adds ~40 photons of noise).\n\n**Mixing chamber (20 mK):**\n- **Qubit chip:** Superconducting transmons on a silicon or sapphire substrate.\n- **Input lines:** Coax cables with attenuators at each stage.\n- **Output lines:** Low-loss coax (or superconducting niobium) to preserve the weak readout signal.\n\n### Wiring\n\nA 100-qubit system needs:\n- **~100 input lines** (one per qubit for single-qubit gates)\n- **~50 flux lines** (for tunable couplers or frequency tuning)\n- **~100 readout lines** (one per qubit)\n\n**Total: ~250 cables** running from 300 K to 20 mK. Each cable must be:\n- **Attenuated** (to absorb heat)\n- **Filtered** (to block noise above the qubit frequency)\n- **Thermally anchored** (clamped at each stage to conduct heat to that stage, not to the next)\n\n### Timing and synchronization\n\nQuantum gates must be synchronized to ~1 ns precision. A two-qubit gate involves pulses on two qubits **and** a coupler. If the timing is off by 10 ns, the gate fidelity drops by ~1%.\n\n**Solution:** Use a **master clock** (10 MHz reference) distributed to all AWGs and FPGAs. Each device phase-locks its internal oscillator to the master clock. Jitter: <100 ps (picoseconds).\n\n### Mid-circuit measurement and feedback\n\nFor error correction, you must:\n1. Measure ancilla qubits (syndrome measurement)\n2. Decode the syndrome (classical computation)\n3. Apply corrections (conditional gates)\n\n**Latency budget:**\n- **Measurement:** ~1 μs (readout + digitization)\n- **Decoding:** ~1 μs (FPGA or ASIC computes the correction)\n- **Feedback:** ~100 ns (FPGA triggers the correction pulse)\n\n**Total:** ~2 μs. During this time, the data qubits must stay coherent ($T_2 \\gg 2\\ \\mu\\text{s}$). For superconducting qubits with $T_2 \\approx 70\\ \\mu\\text{s}$, this is feasible. For Google Willow (Dec 2024), the decoding latency was <1 μs (using a custom ASIC).",
-  "deeper": "**DRAG pulses:** Standard Gaussian pulses cause leakage (unwanted population in $|2\\rangle$). **Derivative Removal by Adiabatic Gate (DRAG)** pulses add a quadrature component (90° phase-shifted) to cancel the leakage. The pulse is:\n\n$$\\Omega(t) = \\Omega_I(t) + i \\frac{\\dot{\\Omega}_I(t)}{2\\alpha}$$\n\nwhere $\\Omega_I(t)$ is the in-phase envelope (Gaussian), $\\alpha$ is the anharmonicity (~150 MHz), and $\\dot{\\Omega}_I$ is the time derivative. This suppresses leakage to ~0.01% per gate. See Motzoi et al. ([Phys. Rev. Lett. 2009](https://doi.org/10.1103/PhysRevLett.103.110501)).\n\n**Optimal control:** Use numerical optimization (GRAPE, GOAT, etc.) to find the pulse shape that maximizes gate fidelity. For two-qubit gates, optimal control can reduce the gate time from ~60 ns to ~12 ns (Google Willow uses optimized pulses). See Khaneja et al. ([J. Magn. Reson. 2005](https://doi.org/10.1016/j.jmr.2004.11.004)).\n\n**Quantum control hardware vendors:**\n- **Zurich Instruments (SHFQC, SHFSG):** Integrated control system with AWG, upconversion, and digitizer in one box. Sample rate: 2 GSa/s. Used by IBM, ETH Zurich, and many academic labs. ([zhinst.com](https://www.zhinst.com/))\n- **Quantum Machines (OPX+):** Modular control system with FPGAs. Real-time feedback latency: ~180 ns. ([quantum-machines.co](https://www.quantum-machines.co/))\n- **Keysight / Qblox / others:** AWGs and digitizers (not quantum-specific, but used in many labs).\n\n**Cryogenic CMOS:** Some groups (Intel, CEA-Leti) are developing **cryo-CMOS** electronics that operate at 4 K, reducing cable count and latency. But heat dissipation is a challenge (CMOS at 4 K still generates ~1 mW per chip, which is a large heat load for the 4 K stage).\n\n**Further reading:** Krantz et al. quantum control guide ([Appl. Phys. Rev. 2019](https://doi.org/10.1063/1.5089550)); Motzoi et al. DRAG pulses ([Phys. Rev. Lett. 2009](https://doi.org/10.1103/PhysRevLett.103.110501)); Rol et al., \"Fast, high-fidelity conditional-phase gate\" ([Phys. Rev. Lett. 2019](https://doi.org/10.1103/PhysRevLett.123.120502)); Zurich Instruments documentation ([zhinst.com](https://www.zhinst.com/)).\n\n### Try it\n\n1. What is the latency for mid-circuit measurement + feedback? (Answer: ~2 μs (measurement ~1 μs, decoding ~1 μs, feedback ~100 ns).)\n2. Why do you need attenuators on the cables? (Answer: To absorb heat at each stage, preventing too much heat from reaching the mixing chamber.)\n3. What is DRAG? (Answer: Derivative Removal by Adiabatic Gate. A pulse correction that cancels leakage to |2⟩.)",
+  "like5": "The qubit is like a tiny radio that listens to 5 GHz (5 billion waves per second). You have a **microwave station** at room temperature that sends the signal. But the cable between them is long and leaky, so you have to be very careful.\n\nYou put **sponges** (attenuators) along the cable to soak up extra heat. And you use a **super-precise clock** to make sure all the signals arrive at exactly the right time (within a billionth of a second).\n\nOne cable is not enough. Every qubit needs a line to send it instructions and a line to hear its answer, plus some extra lines for tuning. A chip with a hundred qubits ends up with around 250 cables running from the warm room down to the cold chip, and every one of them needs its sponges.\n\nTiming matters because gates are team efforts. A gate between two qubits needs pulses to arrive at both qubits, and at the link between them, at the same instant. If one pulse is late by even a few billionths of a second, the gate comes out noticeably worse. So every box of electronics listens to one shared master clock, like an orchestra following one conductor.\n\nThe electronics also have to think fast. To fix errors, the machine measures some helper qubits, works out what went wrong, and sends a correction, all in about two millionths of a second. It has to be that quick because the other qubits are waiting, and they forget.\n\n*Where the analogy breaks:* a radio only listens. A qubit also has to answer back, and its reply is so faint that it needs its own carefully built return line.",
+  "standard": "Qubits live at 20 mK. Control electronics (microwave generators, digitizers, FPGAs) live at room temperature (300 K). The challenge: send precisely timed pulses down 2 meters of cables without adding too much heat or noise.\n\n### The control stack\n\n**Room temperature (300 K):**\n- **Arbitrary waveform generators (AWGs):** Generate control pulses (Gaussian envelopes, DRAG corrections, etc.). Sample rate: 1–10 GSa/s (giga-samples per second).\n- **Upconversion mixers:** Mix the AWG signal (baseband, ~100 MHz) with a local oscillator (LO, ~5 GHz) to produce the microwave pulse at the qubit frequency.\n- **Field-programmable gate arrays (FPGAs):** Real-time control, timing, conditional logic (for mid-circuit measurement and feedback). Latency: ~$100\\ \\text{ns}$ to $1\\ \\mu\\text{s}$.\n\n**4 K stage:**\n- **HEMT amplifiers:** Amplify the readout signal from the qubit. Gain: ~40 dB. Noise temperature: ~2–4 K (about 10 photons of added noise at a 6–7 GHz readout frequency).\n\n**Mixing chamber (20 mK):**\n- **Qubit chip:** Superconducting transmons on a silicon or sapphire substrate.\n- **Input lines:** Coax cables with attenuators at each stage.\n- **Output lines:** Low-loss coax (or superconducting niobium-titanium) to preserve the weak readout signal.\n\n### Wiring\n\nA 100-qubit system needs:\n- **~100 input lines** (one per qubit for single-qubit gates)\n- **~50 flux lines** (for tunable couplers or frequency tuning)\n- **~100 readout lines** (one per qubit in this simple count; frequency multiplexing, [Lesson 12.5](#/learn/p12-l05), lets several qubits share one)\n\n**Total: ~250 cables** running from 300 K to 20 mK. Each cable must be:\n- **Attenuated** (to absorb room-temperature noise and signal power before they reach the chip)\n- **Filtered** (to block noise above the qubit frequency)\n- **Thermally anchored** (clamped at each stage to conduct heat to that stage, not to the next)\n\n### Timing and synchronization\n\nQuantum gates must be synchronized to ~1 ns precision. A two-qubit gate involves pulses on two qubits **and** a coupler. If the pulses are misaligned by even a few nanoseconds, the gate picks up a visible error.\n\n**Solution:** Use a **master clock** (10 MHz reference) distributed to all AWGs and FPGAs. Each device phase-locks its internal oscillator to the master clock. Jitter: <100 ps (picoseconds).\n\n### Mid-circuit measurement and feedback\n\nFor error correction, you must:\n1. Measure ancilla qubits (syndrome measurement)\n2. Decode the syndrome (classical computation)\n3. Apply corrections (conditional gates)\n\n**Latency budget (the target):**\n- **Measurement:** ~$1\\ \\mu\\text{s}$ (readout + digitization)\n- **Decoding:** ~$1\\ \\mu\\text{s}$ (FPGA or ASIC computes the correction)\n- **Feedback:** ~100 ns (FPGA triggers the correction pulse)\n\n**Total:** ~$2\\ \\mu\\text{s}$. During this time, the data qubits must stay coherent ($T_2 \\gg 2\\ \\mu\\text{s}$). For superconducting qubits with $T_2 \\approx 70\\ \\mu\\text{s}$, this is feasible. Real decoders are not there yet: in Google's Willow experiments (2024) the real-time decoder for a distance-5 code ran in software with an average latency of about $63\\ \\mu\\text{s}$, against a $1.1\\ \\mu\\text{s}$ error-correction cycle ([Google Quantum AI, Nature 2025](https://doi.org/10.1038/s41586-024-08449-y)). A memory experiment can live with that, because corrections can be tracked in software and applied later. Logic that branches on decoded results needs the whole loop to be fast.",
+  "deeper": "**DRAG pulses:** Standard Gaussian pulses cause leakage (unwanted population in $|2\\rangle$). **Derivative Removal by Adiabatic Gate (DRAG)** pulses add a quadrature component ($90^\\circ$ phase-shifted) to cancel the leakage. The pulse is:\n\n$$\\Omega(t) = \\Omega_I(t) + i \\frac{\\dot{\\Omega}_I(t)}{2\\alpha}$$\n\nwhere $\\Omega_I(t)$ is the in-phase envelope (Gaussian), $\\alpha$ is the anharmonicity ($|\\alpha|/2\\pi \\approx$ 200–300 MHz), and $\\dot{\\Omega}_I$ is the time derivative. This suppresses leakage to ~0.01% per gate. See Motzoi et al. ([Phys. Rev. Lett. 2009](https://doi.org/10.1103/PhysRevLett.103.110501)).\n\n**Optimal control:** Use numerical optimization (GRAPE, GOAT, etc.) to find the pulse shape that maximizes gate fidelity. In practice most processors use simple parametrised pulse shapes tuned by closed-loop calibration, with optimal control as a design aid. See Khaneja et al. ([J. Magn. Reson. 2005](https://doi.org/10.1016/j.jmr.2004.11.004)).\n\n**Quantum control hardware vendors:**\n- **Zurich Instruments (SHFQC, SHFSG):** Integrated control system with AWG, upconversion, and digitizer in one box. Sample rate: 2 GSa/s. Used at ETH Zurich and in many academic and industrial labs. ([zhinst.com](https://www.zhinst.com/))\n- **Quantum Machines (OPX+):** Modular control system with FPGAs. Real-time feedback latency: a couple of hundred nanoseconds (the vendor quotes 224 ns for a conditional pulse on the OPX+, as of December 2026). ([quantum-machines.co](https://www.quantum-machines.co/))\n- **Qblox, Keysight and others:** Qblox builds modular controllers specifically for qubits; Keysight sells general-purpose AWGs and digitizers as well as a quantum control system.\n\n**Cryogenic CMOS:** Some groups (Intel, CEA-Leti) are developing **cryo-CMOS** electronics that operate at 4 K, reducing cable count and latency. But heat dissipation is a challenge (today's cryo-CMOS controllers dissipate on the order of milliwatts per qubit, so thousands of qubits would use up the ~1.5 W available at the 4 K stage).\n\n**Further reading:** Krantz et al. quantum control guide ([Appl. Phys. Rev. 2019](https://doi.org/10.1063/1.5089550)); Motzoi et al. DRAG pulses ([Phys. Rev. Lett. 2009](https://doi.org/10.1103/PhysRevLett.103.110501)); Rol et al., \"Fast, high-fidelity conditional-phase gate\" ([Phys. Rev. Lett. 2019](https://doi.org/10.1103/PhysRevLett.123.120502)); Zurich Instruments documentation ([zhinst.com](https://www.zhinst.com/)).\n\n### Try it\n\n1. What is the latency for mid-circuit measurement + feedback? (Answer: ~$2\\ \\mu\\text{s}$ (measurement ~$1\\ \\mu\\text{s}$, decoding ~$1\\ \\mu\\text{s}$, feedback ~$100\\ \\text{ns}$).)\n2. Why do you need attenuators on the cables? (Answer: To absorb room-temperature noise and signal power at each stage, so neither reaches the mixing chamber.)\n3. What is DRAG? (Answer: Derivative Removal by Adiabatic Gate. A pulse correction that cancels leakage to $|2\\rangle$.)",
   "quiz": [
     {
       "question": "Where are the control electronics located?",
@@ -22,22 +22,22 @@
         "Generate control pulses"
       ],
       "correct": 0,
-      "explanation": "The HEMT amplifier (at 4 K) amplifies the readout signal (gain ~30 dB). It's at 4 K, not 20 mK, because it generates heat."
+      "explanation": "The HEMT amplifier (at 4 K) amplifies the readout signal (gain ~40 dB). It's at 4 K, not 20 mK, because it generates heat."
     },
     {
       "question": "What is the latency for mid-circuit measurement + feedback?",
       "options": [
-        "~2 μs",
-        "~20 ns",
-        "~1 ms"
+        "~$2\\,\\mu\\text{s}$",
+        "~$20\\,\\text{ns}$",
+        "~$1\\,\\text{ms}$"
       ],
       "correct": 0,
-      "explanation": "~2 μs (measurement ~1 μs + decoding ~1 μs + feedback ~100 ns). This is feasible for superconducting qubits with T₂ ~ 70 μs."
+      "explanation": "~$2\\,\\mu\\text{s}$ (measurement ~$1\\,\\mu\\text{s}$ + decoding ~$1\\,\\mu\\text{s}$ + feedback ~$100\\,\\text{ns}$). This is feasible for superconducting qubits with $T_2 \\sim 70\\,\\mu\\text{s}$."
     },
     {
       "question": "What is DRAG?",
       "options": [
-        "Derivative Removal by Adiabatic Gate (pulse correction to cancel leakage to |2⟩)",
+        "Derivative Removal by Adiabatic Gate (pulse correction to cancel leakage to $|2\\rangle$)",
         "A type of qubit",
         "A measurement technique"
       ],
@@ -52,6 +52,48 @@
       ],
       "correct": 0,
       "explanation": "True. ~100 input lines + ~50 flux lines + ~100 readout lines ≈ 250 cables. Each must be attenuated and thermally anchored."
+    }
+  ],
+  "beginnerQuiz": [
+    {
+      "question": "Why do all the control electronics follow one shared master clock?",
+      "options": [
+        "So that the fridge knows when to switch its cooling on and off",
+        "So that each qubit can be given a different speed of time",
+        "So that pulses meant to arrive together really do arrive together"
+      ],
+      "correct": 2,
+      "explanation": "A two-qubit gate needs several pulses to land at the same instant. One clock for everything, like one conductor for an orchestra, keeps them in step."
+    },
+    {
+      "question": "A chip with a hundred qubits needs roughly 250 cables. Why so many more cables than qubits?",
+      "options": [
+        "Each qubit needs a line in and a line out, and there are extra tuning lines too",
+        "Most of the cables are spares in case one breaks while the fridge is cold",
+        "Each qubit needs one cable for every other qubit on the chip"
+      ],
+      "correct": 0,
+      "explanation": "Every qubit has a line for instructions and a line for its answer, plus extra lines for tuning, which adds up to about 250."
+    },
+    {
+      "question": "When fixing errors, why must the measure, work-it-out and correct steps finish in about two millionths of a second?",
+      "options": [
+        "Because the cables overheat if a signal lasts any longer than that",
+        "Because the other qubits are waiting and will forget their state",
+        "Because the master clock stops ticking after that much time"
+      ],
+      "correct": 1,
+      "explanation": "Qubits have a short memory, so the correction has to arrive before the waiting qubits forget what they held."
+    },
+    {
+      "question": "What job do the \"sponges\" along the cable do?",
+      "options": [
+        "They make the signal louder on its way down",
+        "They keep the master clock in time with the chip",
+        "They soak up extra heat before it reaches the chip"
+      ],
+      "correct": 2,
+      "explanation": "The sponges (attenuators) absorb extra heat coming down the cable from the warm room so it doesn't disturb the cold qubit."
     }
   ],
   "prev": "p12-l03",

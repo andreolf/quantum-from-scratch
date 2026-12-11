@@ -1,6 +1,6 @@
 {
   "title": "Superdense coding",
-  "like5": "Alice and Bob share a pair of magic coins (entangled qubits). Alice wants to send Bob two bits: 00, 01, 10, or 11.\n\nShe flips, spins, or leaves her coin alone (depending on which two bits she wants to send), then mails it to Bob. Bob now has both coins, flips them in a special way, and reads off the two bits perfectly.\n\nThe trick: the two coins were already linked. Alice's choice of \"flip/spin/nothing\" encodes two bits of information into the pair, and Bob can decode it by looking at both coins together.\n\nOne coin sent, two bits received. That's superdense coding.\n\n*Where the analogy breaks:* real coins can't be entangled. The \"extra\" bit comes from the quantum correlation, which classical coins don't have.",
+  "like5": "Alice and Bob share a pair of magic coins (entangled qubits). Alice wants to send Bob two bits: 00, 01, 10, or 11.\n\nShe flips, spins, or leaves her coin alone (depending on which two bits she wants to send), then mails it to Bob. Bob now has both coins, flips them in a special way, and reads off the two bits perfectly.\n\nThe trick: the two coins were already linked. Alice's choice of \"flip/spin/nothing\" encodes two bits of information into the pair, and Bob can decode it by looking at both coins together.\n\nOne coin sent, two bits received. That's superdense coding.\n\nWhy does it work? Alice has four possible messages and four possible moves: leave the coin alone, flip it, spin it, or do both. Each move leaves the pair in a different joint state, and the four states are so distinct that Bob can tell them apart without ever making a mistake, as long as he holds both coins.\n\nIt isn't a free lunch. The linked pair has to be shared ahead of time, and one pair is used up for every two bits. Alice still needs a real way to deliver her coin to Bob. And what arrives is two ordinary bits, not a quantum state.\n\n*Where the analogy breaks:* real coins can't be entangled. The \"extra\" bit comes from the quantum correlation, which classical coins don't have.",
   "standard": "**Superdense coding** lets Alice send **two classical bits** to Bob by transmitting **one qubit**, using a pre-shared entangled pair.\n\n<figure class=\"qfs-figure\" data-fig=\"p06-l09\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 176\" role=\"img\" aria-label=\"Superdense coding: Alice applies one of I, X, Z or ZX to her half of a Bell pair, sends that one qubit, and Bob reads two bits with a CNOT and an H.\" font-family=\"Archivo, 'Archivo', system-ui, sans-serif\"><rect width=\"480\" height=\"176\" fill=\"#000\"/><path d=\"M60.0 40.0 L492.0 40.0\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"54\" y=\"46\" fill=\"#FFFFFF\" font-size=\"16\" font-weight=\"400\" text-anchor=\"end\">A</text><path d=\"M60.0 96.0 L492.0 96.0\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"54\" y=\"102\" fill=\"#FFFFFF\" font-size=\"16\" font-weight=\"400\" text-anchor=\"end\">B</text><rect x=\"70.0\" y=\"22.0\" width=\"36\" height=\"36\" rx=\"4\" fill=\"#000000\" stroke=\"#FFFFFF\" stroke-width=\"2\"/><text x=\"88.0\" y=\"46\" fill=\"#FFFFFF\" font-size=\"17\" font-weight=\"700\" text-anchor=\"middle\">H</text><path d=\"M132.0 40.0 L132.0 96.0\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2\" stroke-linecap=\"round\"/><circle cx=\"132.0\" cy=\"40\" r=\"6\" fill=\"#FFFFFF\"/><circle cx=\"132.0\" cy=\"96\" r=\"13\" fill=\"#000000\" stroke=\"#FFFFFF\" stroke-width=\"2\"/><path d=\"M119.0 96.0 L145.0 96.0\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M132.0 83.0 L132.0 109.0\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M176.0 18.0 L176.0 118.0\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-dasharray=\"4 4\"/><rect x=\"202.0\" y=\"22.0\" width=\"36\" height=\"36\" rx=\"4\" fill=\"#000000\" stroke=\"#EEFF41\" stroke-width=\"2\"/><text x=\"220.0\" y=\"46\" fill=\"#EEFF41\" font-size=\"17\" font-weight=\"700\" text-anchor=\"middle\">X?</text><rect x=\"246.0\" y=\"22.0\" width=\"36\" height=\"36\" rx=\"4\" fill=\"#000000\" stroke=\"#EEFF41\" stroke-width=\"2\"/><text x=\"264.0\" y=\"46\" fill=\"#EEFF41\" font-size=\"17\" font-weight=\"700\" text-anchor=\"middle\">Z?</text><path d=\"M308.0 18.0 L308.0 118.0\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-dasharray=\"4 4\"/><path d=\"M352.0 40.0 L352.0 96.0\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2\" stroke-linecap=\"round\"/><circle cx=\"352.0\" cy=\"40\" r=\"6\" fill=\"#FFFFFF\"/><circle cx=\"352.0\" cy=\"96\" r=\"13\" fill=\"#000000\" stroke=\"#FFFFFF\" stroke-width=\"2\"/><path d=\"M339.0 96.0 L365.0 96.0\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M352.0 83.0 L352.0 109.0\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2\" stroke-linecap=\"round\"/><rect x=\"378.0\" y=\"22.0\" width=\"36\" height=\"36\" rx=\"4\" fill=\"#000000\" stroke=\"#FFFFFF\" stroke-width=\"2\"/><text x=\"396.0\" y=\"46\" fill=\"#FFFFFF\" font-size=\"17\" font-weight=\"700\" text-anchor=\"middle\">H</text><rect x=\"422.0\" y=\"22.0\" width=\"36\" height=\"36\" rx=\"4\" fill=\"#000000\" stroke=\"#FFFFFF\" stroke-width=\"2\"/><path d=\"M429.0 47 A13 13 0 0 1 451.0 47\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2\"/><path d=\"M440.0 47.0 L448.0 32.0\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2\" stroke-linecap=\"round\"/><rect x=\"422.0\" y=\"78.0\" width=\"36\" height=\"36\" rx=\"4\" fill=\"#000000\" stroke=\"#FFFFFF\" stroke-width=\"2\"/><path d=\"M429.0 103 A13 13 0 0 1 451.0 103\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2\"/><path d=\"M440.0 103.0 L448.0 88.0\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"240.0\" y=\"160\" fill=\"#9a9a9a\" font-size=\"14\" font-weight=\"400\" text-anchor=\"middle\">share a Bell pair · Alice encodes 2 bits · Bob decodes</text></svg><figcaption>Superdense coding: Alice applies one of I, X, Z or ZX to her half of a Bell pair, sends that one qubit, and Bob reads two bits with a CNOT and an H.</figcaption></figure>\n\n### Protocol\n\n**Setup:** Alice and Bob share $|\\Phi^+\\rangle = \\frac{1}{\\sqrt{2}}(|00\\rangle + |11\\rangle)$. Alice has the first qubit, Bob has the second.\n\n**Alice's encoding:** She wants to send two bits $b_1b_2 \\in \\{00, 01, 10, 11\\}$. She applies a gate to her qubit:\n- $00$: do nothing (apply $I$) → state stays $|\\Phi^+\\rangle$\n- $01$: apply $X$ → state becomes $|\\Psi^+\\rangle = \\frac{1}{\\sqrt{2}}(|01\\rangle + |10\\rangle)$\n- $10$: apply $Z$ → state becomes $|\\Phi^-\\rangle = \\frac{1}{\\sqrt{2}}(|00\\rangle - |11\\rangle)$\n- $11$: apply $Y = iXZ$ → state becomes $|\\Psi^-\\rangle = \\frac{1}{\\sqrt{2}}(|01\\rangle - |10\\rangle)$\n\n(The four Bell states.)\n\n**Alice sends her qubit** to Bob (via any quantum channel).\n\n**Bob's decoding:** Bob now has both qubits. He performs a **Bell measurement** (measure in the Bell basis) by:\n1. Apply CNOT (Alice's qubit as control, Bob's as target)\n2. Apply $H$ to Alice's qubit\n3. Measure both qubits in the computational basis\n\nThe two measurement outcomes give $b_1$ and $b_2$ perfectly, with no errors (assuming no noise).\n\n### Why it works\n\nThe four Bell states are orthogonal and form a basis. Alice's encoding maps the two bits to one of the four Bell states. Bob's Bell measurement projects onto that basis and reads off the two bits.\n\n**Key point:** Alice only sends **one qubit**, but Bob learns **two classical bits**. The \"extra\" bit comes from the pre-shared entanglement.\n\n### Why it matters\n\nSuperdense coding shows that entanglement is a **resource**. If Alice and Bob share entangled pairs in advance, they can double the classical communication capacity of a quantum channel (1 qubit → 2 cbits).\n\n**Limitations:**\n- Requires pre-shared entanglement (not free: you have to distribute it earlier)\n- Only sends classical bits (no quantum superposition)\n- Requires a quantum channel for Alice to send her qubit to Bob\n\nSuperdense coding complements teleportation ([Lesson 6.10](#/learn/p06-l10)): one doubles classical capacity, the other transmits quantum states.",
   "deeper": "**Detailed encoding:**\nStarting from $|\\Phi^+\\rangle = \\frac{1}{\\sqrt{2}}(|00\\rangle + |11\\rangle)$:\n- $I \\otimes I |\\Phi^+\\rangle = |\\Phi^+\\rangle$\n- $X \\otimes I |\\Phi^+\\rangle = \\frac{1}{\\sqrt{2}}(X|0\\rangle|0\\rangle + X|1\\rangle|1\\rangle) = \\frac{1}{\\sqrt{2}}(|10\\rangle + |01\\rangle) = |\\Psi^+\\rangle$\n- $Z \\otimes I |\\Phi^+\\rangle = \\frac{1}{\\sqrt{2}}(|00\\rangle - |11\\rangle) = |\\Phi^-\\rangle$\n- $Y \\otimes I |\\Phi^+\\rangle$: since $Y = iXZ$, this is $i \\cdot \\frac{1}{\\sqrt{2}}(X|0\\rangle|0\\rangle - X|1\\rangle|1\\rangle) = \\frac{i}{\\sqrt{2}}(|10\\rangle - |01\\rangle) = -i|\\Psi^-\\rangle$. The $-i$ is a global phase, so it doesn't change any measurement.\n\n**Bell measurement circuit:**\n1. CNOT: control = Alice's qubit (now with Bob), target = Bob's original qubit\n2. $H \\otimes I$: Hadamard on Alice's qubit\n3. Measure both in the $Z$ basis\n\nHere's how Bob's circuit decodes each of the four states. CNOT flips the second qubit when the first is $|1\\rangle$, then $H$ on the first qubit turns $|+\\rangle$ into $|0\\rangle$ and $|-\\rangle$ into $|1\\rangle$:\n\n| Alice applied | State Bob holds | After CNOT | After $H \\otimes I$ | Bob reads |\n|---|---|---|---|---|\n| $I$ | $\\frac{1}{\\sqrt{2}}(\\lvert 00\\rangle + \\lvert 11\\rangle)$ | $\\lvert +\\rangle\\lvert 0\\rangle$ | $\\lvert 00\\rangle$ | 00 |\n| $X$ | $\\frac{1}{\\sqrt{2}}(\\lvert 01\\rangle + \\lvert 10\\rangle)$ | $\\lvert +\\rangle\\lvert 1\\rangle$ | $\\lvert 01\\rangle$ | 01 |\n| $Z$ | $\\frac{1}{\\sqrt{2}}(\\lvert 00\\rangle - \\lvert 11\\rangle)$ | $\\lvert -\\rangle\\lvert 0\\rangle$ | $\\lvert 10\\rangle$ | 10 |\n| $Y$ | $-i \\cdot \\frac{1}{\\sqrt{2}}(\\lvert 01\\rangle - \\lvert 10\\rangle)$ | $\\lvert -\\rangle\\lvert 1\\rangle$ (up to phase) | $\\lvert 11\\rangle$ (up to phase) | 11 |\n\nEach of Alice's four choices lands on a different two-bit outcome with certainty, so one qubit carries two classical bits. (Nielsen & Chuang §2.3 walks through the same circuit.)\n\n**Historical note:** Superdense coding was proposed by Bennett & Wiesner in 1992 ([Phys. Rev. Lett. 69, 2881 (1992)](https://doi.org/10.1103/PhysRevLett.69.2881) <small>↗</small>) and experimentally demonstrated by Mattle et al. in 1996 ([Phys. Rev. Lett. 76, 4656 (1996)](https://doi.org/10.1103/PhysRevLett.76.4656) <small>↗</small>).\n\nFor more, see Nielsen & Chuang §2.3 (superdense coding) and Preskill's notes Ch. 4 (http://theory.caltech.edu/~preskill/ph229/ <small>↗</small>).\n\n### Try it\n1. How many qubits does Alice send to Bob? (One)\n2. How many classical bits does Bob learn? (Two)\n3. What resource makes this possible? (Pre-shared entanglement)",
   "quiz": [
@@ -27,22 +27,22 @@
     {
       "question": "What gate does Alice apply to send the bits 01?",
       "options": [
-        "I (do nothing)",
-        "X",
-        "Z"
+        "$I$ (do nothing)",
+        "$X$",
+        "$Z$"
       ],
       "correct": 1,
-      "explanation": "Alice applies X to her qubit to encode 01, transforming |Φ⁺⟩ into |Ψ⁺⟩."
+      "explanation": "Alice applies $X$ to her qubit to encode 01, transforming $|\\Phi^+\\rangle$ into $|\\Psi^+\\rangle$."
     },
     {
       "question": "What measurement does Bob perform?",
       "options": [
-        "Measure both qubits in the Z basis",
-        "Bell measurement (CNOT, H, then Z measurement)",
+        "Measure both qubits in the $Z$ basis",
+        "Bell measurement (CNOT, $H$, then $Z$ measurement)",
         "No measurement needed"
       ],
       "correct": 1,
-      "explanation": "Bob performs a Bell measurement: CNOT, then H on Alice's qubit, then measures both in the Z basis."
+      "explanation": "Bob performs a Bell measurement: CNOT, then $H$ on Alice's qubit, then measures both in the $Z$ basis."
     },
     {
       "question": "True or false: superdense coding requires pre-shared entanglement.",
@@ -52,6 +52,48 @@
       ],
       "correct": 0,
       "explanation": "True. Without the pre-shared entangled pair, Alice can only send one classical bit per qubit."
+    }
+  ],
+  "beginnerQuiz": [
+    {
+      "question": "Why does Alice need four different moves?",
+      "options": [
+        "One for each coin, and two spare in case of mistakes",
+        "One for each of the four possible two-bit messages",
+        "Because each move only works a quarter of the time"
+      ],
+      "correct": 1,
+      "explanation": "There are four two-bit messages (00, 01, 10, 11), and each move leaves the pair in a different state that stands for one of them."
+    },
+    {
+      "question": "Alice's coin arrives, but Bob has lost his own half of the pair. Can he read the two bits?",
+      "options": [
+        "No, he has to look at both coins together",
+        "Yes, Alice's coin carries both bits by itself",
+        "Yes, but he only gets them right half the time"
+      ],
+      "correct": 0,
+      "explanation": "The message lives in the pair. Bob decodes it by looking at both coins together."
+    },
+    {
+      "question": "Tomorrow Alice wants to send Bob another two bits the same way. What do they need?",
+      "options": [
+        "Nothing new; the same pair can be reused for ever",
+        "Two phone calls instead of a coin",
+        "A fresh linked pair, shared ahead of time"
+      ],
+      "correct": 2,
+      "explanation": "One linked pair is used up for every two bits, so each new message needs a new pair."
+    },
+    {
+      "question": "Where does the coin picture break down?",
+      "options": [
+        "Real coins are too heavy to post",
+        "Real coins can't be entangled, and the extra bit comes from that quantum link",
+        "Real coins can carry two bits each, so no trick is needed"
+      ],
+      "correct": 1,
+      "explanation": "Classical coins have no quantum correlation. The extra bit comes from the entanglement the pair already shares."
     }
   ],
   "prev": "p06-l08",

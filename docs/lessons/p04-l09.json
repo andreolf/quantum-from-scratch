@@ -1,38 +1,38 @@
 {
   "title": "Composing gates",
-  "like5": "Composing gates is like following directions: \"turn left, then walk forward, then turn right.\"\n\nYou do them **in order**, and the order matters. \"Walk forward then turn left\" ends up in a different place than \"turn left then walk forward.\"\n\nFor math: if you do $U$ first, then $V$, you write $VU$ (backward order).\n\n*Where the analogy breaks:* walking and turning are physical. Gates are mathematical transformations of vectors.",
+  "like5": "Composing gates means doing one after another. It's like following directions: \"turn left, then walk forward, then turn right.\"\n\nYou do them in order, and the order matters. \"Walk forward, then turn left\" ends up in a different place than \"turn left, then walk forward.\"\n\nHere's an example with real gates. Picture the qubit as a point on a globe, with a plain 0 at the North Pole. Apply the Hadamard gate and the point moves to the equator, to a state called plus. Then apply the Z gate and the point swings to the opposite side of the equator, a state called minus. Each gate picks up where the last one left off.\n\nNow swap two gates. \"Hadamard, then X\" and \"X, then Hadamard\" are two different combined gates. Just as with the walking directions, the same steps in a different order take you somewhere else.\n\nOne thing to watch. In a circuit diagram you read the gates from left to right, in the order they happen. In the written maths it is the other way round, with the first gate on the right.\n\nEvery quantum algorithm is a long sequence of gates like this, and people work hard to make those sequences as short as possible.\n\n*Where the analogy breaks:* walking and turning are physical. Gates are mathematical changes to the state of the qubit.",
   "standard": "Gates compose via **matrix multiplication**. If you apply gate $U$, then gate $V$, the combined gate is $VU$ (note the reverse order!):\n\n<figure class=\"qfs-figure\" data-fig=\"p04-l09\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 120\" role=\"img\" aria-label=\"Gates compose right to left in maths but left to right in a circuit: this circuit applies H, then Z, then H, which equals X.\" font-family=\"Archivo, 'Archivo', system-ui, sans-serif\"><rect width=\"480\" height=\"120\" fill=\"#000\"/><path d=\"M60.0 40.0 L288.0 40.0\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"54\" y=\"46\" fill=\"#FFFFFF\" font-size=\"16\" font-weight=\"400\" text-anchor=\"end\">|0⟩</text><text x=\"298\" y=\"46\" fill=\"#9a9a9a\" font-size=\"15\" font-weight=\"400\" text-anchor=\"start\">|1⟩</text><rect x=\"80.0\" y=\"22.0\" width=\"36\" height=\"36\" rx=\"4\" fill=\"#000000\" stroke=\"#FFFFFF\" stroke-width=\"2\"/><text x=\"98.0\" y=\"46\" fill=\"#FFFFFF\" font-size=\"17\" font-weight=\"700\" text-anchor=\"middle\">H</text><rect x=\"144.0\" y=\"22.0\" width=\"36\" height=\"36\" rx=\"4\" fill=\"#000000\" stroke=\"#FFFFFF\" stroke-width=\"2\"/><text x=\"162.0\" y=\"46\" fill=\"#FFFFFF\" font-size=\"17\" font-weight=\"700\" text-anchor=\"middle\">Z</text><rect x=\"208.0\" y=\"22.0\" width=\"36\" height=\"36\" rx=\"4\" fill=\"#000000\" stroke=\"#FFFFFF\" stroke-width=\"2\"/><text x=\"226.0\" y=\"46\" fill=\"#FFFFFF\" font-size=\"17\" font-weight=\"700\" text-anchor=\"middle\">H</text><text x=\"240.0\" y=\"104\" fill=\"#9a9a9a\" font-size=\"14\" font-weight=\"400\" text-anchor=\"middle\">Circuit reads left to right. The matrix is H·Z·H (rightmost first).</text></svg><figcaption>Gates compose right to left in maths but left to right in a circuit: this circuit applies H, then Z, then H, which equals X.</figcaption></figure>\n\n$$(VU)|\\psi\\rangle = V(U|\\psi\\rangle)$$\n\n**Example:** Apply $H$, then $X$:\n\n$$XH = \\begin{pmatrix} 0 & 1 \\\\ 1 & 0 \\end{pmatrix} \\frac{1}{\\sqrt{2}}\\begin{pmatrix} 1 & 1 \\\\ 1 & -1 \\end{pmatrix} = \\frac{1}{\\sqrt{2}}\\begin{pmatrix} 1 & -1 \\\\ 1 & 1 \\end{pmatrix}$$\n\nThis is **different** from $HX$:\n\n$$HX = \\frac{1}{\\sqrt{2}}\\begin{pmatrix} 1 & 1 \\\\ 1 & -1 \\end{pmatrix} \\begin{pmatrix} 0 & 1 \\\\ 1 & 0 \\end{pmatrix} = \\frac{1}{\\sqrt{2}}\\begin{pmatrix} 1 & 1 \\\\ -1 & 1 \\end{pmatrix}$$\n\n**Order matters!** (Matrix multiplication is not commutative.)\n\n### On the Bloch sphere\n\nComposing gates = composing rotations. Example:\n1. Start at $|0\\rangle$ (north pole)\n2. Apply $H$: rotate to $|+\\rangle$ (equator, $x$-axis)\n3. Apply $Z$: rotate to $|-\\rangle$ (equator, $-x$-axis)\n\nResult: $ZH|0\\rangle = |-\\rangle$.\n\n### For quantum computing\n\nGate sequences build algorithms:\n- **Grover:** $(H^{\\otimes n})(R)(H^{\\otimes n})$ repeated\n- **QFT:** cascading $H$ and controlled rotations\n- **VQE ansatz:** $R_y(\\theta_1)R_z(\\theta_2)R_y(\\theta_3)\\cdots$\n\nOptimizing gate count (depth, T-count) matters for NISQ and fault-tolerant systems.",
-  "deeper": "Gate composition is function composition: $(V \\circ U)(|\\psi\\rangle) = V(U(|\\psi\\rangle))$. In matrix form, this is $(VU)|\\psi\\rangle$.\n\n**Non-commutativity:** Gates $U$ and $V$ commute iff $[U, V] = UV - VU = 0$. Example: $X$ and $Z$ **don't** commute: $XZ = -iY \\neq ZX = iY$.\n\n**Gate depth:** Circuit depth is the longest path of sequential gates (gates on different qubits in parallel don't add depth). Minimizing depth reduces decoherence time.\n\n**T-depth:** In fault-tolerant implementations, T gates are slow (need magic state distillation). T-depth is the longest path of T gates. Minimizing T-depth is a major optimization ([Amy et al., arXiv:1206.0758](https://arxiv.org/abs/1206.0758)).\n\n**Compilation:** Turning a high-level algorithm into hardware gates is \"transpilation\" or \"compilation.\" Qiskit's transpiler optimizes depth, gate count, and connectivity constraints.\n\nFor more, see Nielsen & Chuang §4.5 (quantum circuits), and Preskill's notes Ch. 4 (http://theory.caltech.edu/~preskill/ph229/).\n\n### Try it\n1. Compute $ZH|0\\rangle$ by hand. Check it equals $|-\\rangle$.\n2. Verify that $XZ \\neq ZX$ by computing both products.",
+  "deeper": "Gate composition is function composition: $(V \\circ U)(|\\psi\\rangle) = V(U(|\\psi\\rangle))$. In matrix form, this is $(VU)|\\psi\\rangle$.\n\n**Non-commutativity:** Gates $U$ and $V$ commute iff $[U, V] = UV - VU = 0$. Example: $X$ and $Z$ **don't** commute: $XZ = -iY \\neq ZX = iY$.\n\n**Gate depth:** Circuit depth is the longest path of sequential gates (gates on different qubits in parallel don't add depth). Minimizing depth reduces exposure to decoherence (the circuit finishes sooner).\n\n**T-depth:** In fault-tolerant implementations, $T$ gates are slow (need magic state distillation). T-depth is the longest path of $T$ gates. Minimizing T-depth is a major optimization ([Amy et al., arXiv:1206.0758](https://arxiv.org/abs/1206.0758)).\n\n**Compilation:** Turning a high-level algorithm into hardware gates is \"transpilation\" or \"compilation.\" Qiskit's transpiler optimizes depth, gate count, and connectivity constraints.\n\nFor more, see Nielsen & Chuang §4.5 (quantum circuits), and Preskill's notes Ch. 4 (http://theory.caltech.edu/~preskill/ph229/).\n\n### Try it\n1. Compute $ZH|0\\rangle$ by hand. Check it equals $|-\\rangle$.\n2. Verify that $XZ \\neq ZX$ by computing both products.",
   "quiz": [
     {
-      "question": "If you apply U then V, what is the combined gate?",
+      "question": "If you apply $U$ then $V$, what is the combined gate?",
       "options": [
-        "UV",
-        "VU (reverse order)",
-        "U + V"
+        "$UV$",
+        "$VU$ (reverse order)",
+        "$U + V$"
       ],
       "correct": 1,
-      "explanation": "Combined gate is VU (reverse order). You apply U first, then V: (VU)|ψ⟩ = V(U|ψ⟩)."
+      "explanation": "Combined gate is $VU$ (reverse order). You apply $U$ first, then $V$: $(VU)|\\psi\\rangle = V(U|\\psi\\rangle)$."
     },
     {
       "question": "Do all gates commute?",
       "options": [
-        "Yes, UV = VU always",
+        "Yes, $UV = VU$ always",
         "No, matrix multiplication is not commutative in general",
         "Only Pauli gates commute"
       ],
       "correct": 1,
-      "explanation": "No. Most gates don't commute: XZ ≠ ZX. Order matters!"
+      "explanation": "No. Most gates don't commute: $XZ \\ne ZX$. Order matters!"
     },
     {
-      "question": "What is ZH|0⟩?",
+      "question": "What is $ZH|0\\rangle$?",
       "options": [
-        "|+⟩",
-        "|−⟩",
-        "|0⟩"
+        "$|+\\rangle$",
+        "$|-\\rangle$",
+        "$|0\\rangle$"
       ],
       "correct": 1,
-      "explanation": "H|0⟩ = |+⟩, then Z|+⟩ = |−⟩. So ZH|0⟩ = |−⟩."
+      "explanation": "$H|0\\rangle = |+\\rangle$, then $Z|+\\rangle = |-\\rangle$. So $ZH|0\\rangle = |-\\rangle$."
     },
     {
       "question": "What is gate depth?",
@@ -45,13 +45,55 @@
       "explanation": "Depth is the longest sequential path. Parallel gates don't add depth."
     },
     {
-      "question": "True or false: XZ = ZX.",
+      "question": "True or false: $XZ = ZX$.",
       "options": [
         "True",
         "False"
       ],
       "correct": 1,
-      "explanation": "False. XZ = −iY and ZX = iY. They differ by a sign ([Z,X] = 2iY)."
+      "explanation": "False. $XZ = -iY$ and $ZX = iY$. They differ by a sign ($[Z,X] = 2iY$)."
+    }
+  ],
+  "beginnerQuiz": [
+    {
+      "question": "You start with a plain 0, apply Hadamard, and then apply Z. What state do you end up in?",
+      "options": [
+        "The plus state",
+        "The minus state",
+        "A plain 1"
+      ],
+      "correct": 1,
+      "explanation": "Hadamard takes 0 to the plus state, and Z then swings it to the opposite side of the equator, the minus state."
+    },
+    {
+      "question": "You build 'Hadamard, then X' and a friend builds 'X, then Hadamard'. How do the two compare?",
+      "options": [
+        "They are two different combined gates",
+        "They are always exactly the same gate",
+        "The second one cannot be built at all"
+      ],
+      "correct": 0,
+      "explanation": "Order matters. Like 'turn left, then walk' and 'walk, then turn left', the same steps in a different order end up somewhere else."
+    },
+    {
+      "question": "A circuit diagram shows an X gate on the left and a Hadamard gate to its right. Which acts on the qubit first?",
+      "options": [
+        "The Hadamard, because diagrams are read right to left",
+        "Both act at exactly the same moment",
+        "The X, because diagrams are read left to right"
+      ],
+      "correct": 2,
+      "explanation": "Circuit diagrams run left to right in the order things happen. Only the written maths puts the first gate on the right."
+    },
+    {
+      "question": "Where does the 'following directions' picture stop matching gates?",
+      "options": [
+        "Directions can be followed in any order with the same result",
+        "Walking and turning are physical, while gates are mathematical changes",
+        "Directions can never be undone once followed"
+      ],
+      "correct": 1,
+      "explanation": "Walking is something physical. A gate is a mathematical transformation of the qubit's arrow."
     }
   ],
   "prev": "p04-l08",

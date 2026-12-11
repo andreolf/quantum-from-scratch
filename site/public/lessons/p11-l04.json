@@ -1,57 +1,99 @@
 {
   "title": "The phase-flip code",
-  "like5": "The bit-flip code protects against \"oops, the qubit flipped\" (X error). The phase-flip code protects against \"oops, the phase flipped\" (Z error).\n\nThey're like two different kinds of insurance: one for your car getting dented (X), one for your engine breaking (Z). You need both to be fully protected.",
-  "standard": "The 3-qubit bit-flip code corrects $X$ errors. The **phase-flip code** corrects **$Z$ errors** (phase-flips).\n\n<figure class=\"qfs-figure\" data-fig=\"p11-l04\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 232\" role=\"img\" aria-label=\"The phase-flip code: the same encoder followed by Hadamards, so phase flips look like bit flips in the plus and minus basis.\" font-family=\"Archivo, 'Archivo', system-ui, sans-serif\"><rect width=\"480\" height=\"232\" fill=\"#000\"/><path d=\"M60.0 40.0 L288.0 40.0\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"54\" y=\"46\" fill=\"#FFFFFF\" font-size=\"16\" font-weight=\"400\" text-anchor=\"end\">|ψ⟩</text><path d=\"M60.0 96.0 L288.0 96.0\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"54\" y=\"102\" fill=\"#FFFFFF\" font-size=\"16\" font-weight=\"400\" text-anchor=\"end\">|0⟩</text><path d=\"M60.0 152.0 L288.0 152.0\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"54\" y=\"158\" fill=\"#FFFFFF\" font-size=\"16\" font-weight=\"400\" text-anchor=\"end\">|0⟩</text><path d=\"M98.0 40.0 L98.0 96.0\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2\" stroke-linecap=\"round\"/><circle cx=\"98.0\" cy=\"40\" r=\"6\" fill=\"#FFFFFF\"/><circle cx=\"98.0\" cy=\"96\" r=\"13\" fill=\"#000000\" stroke=\"#FFFFFF\" stroke-width=\"2\"/><path d=\"M85.0 96.0 L111.0 96.0\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M98.0 83.0 L98.0 109.0\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M162.0 40.0 L162.0 152.0\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2\" stroke-linecap=\"round\"/><circle cx=\"162.0\" cy=\"40\" r=\"6\" fill=\"#FFFFFF\"/><circle cx=\"162.0\" cy=\"152\" r=\"13\" fill=\"#000000\" stroke=\"#FFFFFF\" stroke-width=\"2\"/><path d=\"M149.0 152.0 L175.0 152.0\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M162.0 139.0 L162.0 165.0\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2\" stroke-linecap=\"round\"/><rect x=\"208.0\" y=\"22.0\" width=\"36\" height=\"36\" rx=\"4\" fill=\"#000000\" stroke=\"#FFFFFF\" stroke-width=\"2\"/><text x=\"226.0\" y=\"46\" fill=\"#FFFFFF\" font-size=\"17\" font-weight=\"700\" text-anchor=\"middle\">H</text><rect x=\"208.0\" y=\"78.0\" width=\"36\" height=\"36\" rx=\"4\" fill=\"#000000\" stroke=\"#FFFFFF\" stroke-width=\"2\"/><text x=\"226.0\" y=\"102\" fill=\"#FFFFFF\" font-size=\"17\" font-weight=\"700\" text-anchor=\"middle\">H</text><rect x=\"208.0\" y=\"134.0\" width=\"36\" height=\"36\" rx=\"4\" fill=\"#000000\" stroke=\"#FFFFFF\" stroke-width=\"2\"/><text x=\"226.0\" y=\"158\" fill=\"#FFFFFF\" font-size=\"17\" font-weight=\"700\" text-anchor=\"middle\">H</text><text x=\"240.0\" y=\"216\" fill=\"#9a9a9a\" font-size=\"14\" font-weight=\"400\" text-anchor=\"middle\">bit-flip code + Hadamards = phase-flip code</text></svg><figcaption>The phase-flip code: the same encoder followed by Hadamards, so phase flips look like bit flips in the plus and minus basis.</figcaption></figure>\n\n### Encoding\n\n**Logical 0:** $|0_L\\rangle = |+++\\rangle$ (three qubits in $|+\\rangle$)  \n**Logical 1:** $|1_L\\rangle = |{-}{-}{-}\\rangle$ (three qubits in $|-\\rangle$)\n\nRecall: $|+\\rangle = \\frac{1}{\\sqrt{2}}(|0\\rangle + |1\\rangle)$ and $|-\\rangle = \\frac{1}{\\sqrt{2}}(|0\\rangle - |1\\rangle)$.\n\nAn arbitrary logical state encodes as:\n\n$$|\\psi_L\\rangle = \\alpha|+++\\rangle + \\beta|{-}{-}{-}\\rangle$$\n\n### Why this works\n\nA $Z$ error on the $i$-th qubit flips $|+\\rangle \\leftrightarrow |-\\rangle$. So if $Z_2$ occurs:\n\n$$Z_2(\\alpha|+++\\rangle + \\beta|{-}{-}{-}\\rangle) = \\alpha|+{-}+\\rangle + \\beta|{-}+{-}\\rangle$$\n\n**Syndrome measurement:** Measure $X_1 X_2$ and $X_2 X_3$. These stabilizers detect which qubit had a phase-flip.\n\n| Error | $X_1 X_2$ | $X_2 X_3$ | Syndrome |\n|---|---|---|---|\n| None | +1 | +1 | 00 |\n| $Z_1$ | -1 | +1 | 10 |\n| $Z_2$ | -1 | -1 | 11 |\n| $Z_3$ | +1 | -1 | 01 |\n\nFor syndrome 11, apply $Z_2$ to correct.\n\n### Relation to the bit-flip code\n\nThe phase-flip code is **equivalent** to the bit-flip code in the $X$ basis. Apply $H$ to each qubit of the bit-flip code:\n\n$$H^{\\otimes 3}|000\\rangle = |+++\\rangle, \\quad H^{\\otimes 3}|111\\rangle = |{-}{-}{-}\\rangle$$\n\nA $Z$ error in the phase-flip code is equivalent to an $X$ error in the bit-flip code (after the Hadamard transform).\n\n### Circuit\n\n**Encoding:**\n\n```\nq0: ─H───●───●───  (data qubit, then H)\n         │   │\nq1: ─H───⊕───│───\n             │\nq2: ─H───────⊕───\n```\n\nThis maps $|0\\rangle \\to |+++\\rangle$ and $|1\\rangle \\to |{-}{-}{-}\\rangle$.\n\n### Limitations\n\n**Only protects against phase-flips:** The phase-flip code corrects $Z$ errors but **not** $X$ errors. If an $X$ error occurs, the code fails.\n\n**Combining both codes:** To correct **both** $X$ and $Z$ errors, concatenate the bit-flip code and the phase-flip code. This gives **Shor's 9-qubit code** ([Lesson 11.5](#/learn/p11-l05)).",
-  "deeper": "**Stabilizers:** The phase-flip code is defined by:\n\n$$S_1 = X_1 X_2, \\quad S_2 = X_2 X_3$$\n\nThe codewords $|+++\\rangle$ and $|{-}{-}{-}\\rangle$ are +1 eigenstates of $S_1$ and $S_2$:\n\n$$X|+\\rangle = |+\\rangle, \\quad X|-\\rangle = |-\\rangle$$\n\nSo $X_1 X_2|+++\\rangle = |+++\\rangle$ (eigenvalue +1).\n\nIf a $Z$ error occurs on qubit $i$, the eigenvalue of the stabilizers changes (because $Z|+\\rangle = |-\\rangle$ and $Z|-\\rangle = |+\\rangle$). The syndrome detects the error location.\n\n**Hadamard equivalence:** The phase-flip code is obtained from the bit-flip code by conjugating with $H^{\\otimes 3}$:\n\n$$H^{\\otimes 3} \\cdot (\\text{bit-flip code}) \\cdot H^{\\otimes 3}$$\n\nThis maps $Z \\leftrightarrow X$ (because $HZH = X$ and $HXH = Z$). So $X$ errors in the bit-flip code become $Z$ errors in the phase-flip code.\n\n**Why we need both:** Quantum noise has **two degrees of freedom**: bit-flips ($X$) and phase-flips ($Z$). Classical noise has only one (bit-flips). To fully protect a qubit, you need to correct both $X$ and $Z$. The 3-qubit bit-flip code corrects only $X$. The 3-qubit phase-flip code corrects only $Z$. Shor's 9-qubit code (next lesson) corrects both.\n\n**Pauli errors:** Any single-qubit error can be written as a linear combination of $I, X, Y, Z$. The Pauli $Y = iXZ$ is both a bit-flip and a phase-flip. So if you can correct $X$ and $Z$, you can also correct $Y$ (by correcting $X$ and $Z$ independently).\n\n**Further reading:** Nielsen & Chuang §10.1.2 (phase-flip code); Preskill §7.3 ([arXiv:quant-ph/9712048](https://arxiv.org/abs/quant-ph/9712048)); Gottesman's review ([arXiv:quant-ph/9705052](https://arxiv.org/abs/quant-ph/9705052)).\n\n### Try it\n\n1. What is the encoded state of $\\frac{1}{\\sqrt{2}}(|0\\rangle + |1\\rangle)$ in the phase-flip code? (Answer: $\\frac{1}{\\sqrt{2}}(|+++\\rangle + |{-}{-}{-}\\rangle)$.)\n2. If $Z_1$ occurs, what are the syndromes? (Answer: $X_1 X_2 = -1$, $X_2 X_3 = +1$. Syndrome: 10.)\n3. How is the phase-flip code related to the bit-flip code? (Answer: Apply $H^{\\otimes 3}$ to the bit-flip code. This swaps $X \\leftrightarrow Z$.)",
+  "like5": "A qubit can go wrong in two different ways. In a **bit-flip**, a 0 turns into a 1 or the other way round. In a **phase-flip**, the 0 and 1 stay put, but the way they are blended changes: a \"plus\" blend becomes a \"minus\" blend. Ordinary bits have no such thing as a phase-flip, so this error is purely quantum.\n\nThe bit-flip code from the last lesson cannot see phase-flips at all. The **phase-flip code** is its mirror image. It again uses three qubits for one, but stores the information in the plus-or-minus blends instead of in 0s and 1s. A phase-flip on one qubit then makes that qubit disagree with its neighbours, and the same kind of \"do you match?\" checks find it. You get this code from the bit-flip code by applying one extra simple gate to each qubit. Seen this way, a phase-flip is just a bit-flip viewed from another angle.\n\nThe catch is that the swap goes both ways. The phase-flip code fixes phase-flips but is now blind to bit-flips.\n\nThink of two insurance policies: one covers your car getting dented, the other covers the engine failing. Each is useful, and neither covers everything. To be fully protected you need both together. The next lesson combines the two codes to do exactly that.\n\n*Where the analogy breaks:* dents and engine faults are unrelated. Bit-flips and phase-flips are two faces of the same thing, which is why one code turns into the other so easily.",
+  "standard": "The 3-qubit bit-flip code corrects $X$ errors. The **phase-flip code** corrects **$Z$ errors** (phase-flips).\n\n<figure class=\"qfs-figure\" data-fig=\"p11-l04\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 232\" role=\"img\" aria-label=\"The phase-flip code: the same encoder followed by Hadamards, so phase flips look like bit flips in the plus and minus basis.\" font-family=\"Archivo, 'Archivo', system-ui, sans-serif\"><rect width=\"480\" height=\"232\" fill=\"#000\"/><path d=\"M60.0 40.0 L288.0 40.0\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"54\" y=\"46\" fill=\"#FFFFFF\" font-size=\"16\" font-weight=\"400\" text-anchor=\"end\">|ψ⟩</text><path d=\"M60.0 96.0 L288.0 96.0\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"54\" y=\"102\" fill=\"#FFFFFF\" font-size=\"16\" font-weight=\"400\" text-anchor=\"end\">|0⟩</text><path d=\"M60.0 152.0 L288.0 152.0\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"54\" y=\"158\" fill=\"#FFFFFF\" font-size=\"16\" font-weight=\"400\" text-anchor=\"end\">|0⟩</text><path d=\"M98.0 40.0 L98.0 96.0\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2\" stroke-linecap=\"round\"/><circle cx=\"98.0\" cy=\"40\" r=\"6\" fill=\"#FFFFFF\"/><circle cx=\"98.0\" cy=\"96\" r=\"13\" fill=\"#000000\" stroke=\"#FFFFFF\" stroke-width=\"2\"/><path d=\"M85.0 96.0 L111.0 96.0\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M98.0 83.0 L98.0 109.0\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M162.0 40.0 L162.0 152.0\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2\" stroke-linecap=\"round\"/><circle cx=\"162.0\" cy=\"40\" r=\"6\" fill=\"#FFFFFF\"/><circle cx=\"162.0\" cy=\"152\" r=\"13\" fill=\"#000000\" stroke=\"#FFFFFF\" stroke-width=\"2\"/><path d=\"M149.0 152.0 L175.0 152.0\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M162.0 139.0 L162.0 165.0\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2\" stroke-linecap=\"round\"/><rect x=\"208.0\" y=\"22.0\" width=\"36\" height=\"36\" rx=\"4\" fill=\"#000000\" stroke=\"#FFFFFF\" stroke-width=\"2\"/><text x=\"226.0\" y=\"46\" fill=\"#FFFFFF\" font-size=\"17\" font-weight=\"700\" text-anchor=\"middle\">H</text><rect x=\"208.0\" y=\"78.0\" width=\"36\" height=\"36\" rx=\"4\" fill=\"#000000\" stroke=\"#FFFFFF\" stroke-width=\"2\"/><text x=\"226.0\" y=\"102\" fill=\"#FFFFFF\" font-size=\"17\" font-weight=\"700\" text-anchor=\"middle\">H</text><rect x=\"208.0\" y=\"134.0\" width=\"36\" height=\"36\" rx=\"4\" fill=\"#000000\" stroke=\"#FFFFFF\" stroke-width=\"2\"/><text x=\"226.0\" y=\"158\" fill=\"#FFFFFF\" font-size=\"17\" font-weight=\"700\" text-anchor=\"middle\">H</text><text x=\"240.0\" y=\"216\" fill=\"#9a9a9a\" font-size=\"14\" font-weight=\"400\" text-anchor=\"middle\">bit-flip code + Hadamards = phase-flip code</text></svg><figcaption>The phase-flip code: the same encoder followed by Hadamards, so phase flips look like bit flips in the plus and minus basis.</figcaption></figure>\n\n### Encoding\n\n**Logical 0:** $|0_L\\rangle = |+++\\rangle$ (three qubits in $|+\\rangle$)  \n**Logical 1:** $|1_L\\rangle = |{-}{-}{-}\\rangle$ (three qubits in $|-\\rangle$)\n\nRecall: $|+\\rangle = \\frac{1}{\\sqrt{2}}(|0\\rangle + |1\\rangle)$ and $|-\\rangle = \\frac{1}{\\sqrt{2}}(|0\\rangle - |1\\rangle)$.\n\nAn arbitrary logical state encodes as:\n\n$$|\\psi_L\\rangle = \\alpha|+++\\rangle + \\beta|{-}{-}{-}\\rangle$$\n\n### Why this works\n\nA $Z$ error on the $i$-th qubit flips $|+\\rangle \\leftrightarrow |-\\rangle$. So if $Z_2$ occurs:\n\n$$Z_2(\\alpha|+++\\rangle + \\beta|{-}{-}{-}\\rangle) = \\alpha|+{-}+\\rangle + \\beta|{-}+{-}\\rangle$$\n\n**Syndrome measurement:** Measure $X_1 X_2$ and $X_2 X_3$. These stabilizers detect which qubit had a phase-flip.\n\n| Error | $X_1 X_2$ | $X_2 X_3$ | Syndrome |\n|---|---|---|---|\n| None | +1 | +1 | 00 |\n| $Z_1$ | -1 | +1 | 10 |\n| $Z_2$ | -1 | -1 | 11 |\n| $Z_3$ | +1 | -1 | 01 |\n\nFor syndrome 11, apply $Z_2$ to correct.\n\n### Relation to the bit-flip code\n\nThe phase-flip code is **equivalent** to the bit-flip code in the $X$ basis. Apply $H$ to each qubit of the bit-flip code:\n\n$$H^{\\otimes 3}|000\\rangle = |+++\\rangle, \\quad H^{\\otimes 3}|111\\rangle = |{-}{-}{-}\\rangle$$\n\nA $Z$ error in the phase-flip code is equivalent to an $X$ error in the bit-flip code (after the Hadamard transform).\n\n### Circuit\n\n**Encoding:**\n\n```\nq0: ───●───●───H───  (data qubit)\n       │   │\nq1: ───⊕───│───H───  (starts in |0⟩)\n           │\nq2: ───────⊕───H───  (starts in |0⟩)\n```\n\nThe two CNOTs come first (the bit-flip encoding, $|0\\rangle \\to |000\\rangle$ and $|1\\rangle \\to |111\\rangle$), then one $H$ on every qubit.\n\nThis maps $|0\\rangle \\to |+++\\rangle$ and $|1\\rangle \\to |{-}{-}{-}\\rangle$.\n\n### Limitations\n\n**Only protects against phase-flips:** The phase-flip code corrects $Z$ errors but **not** $X$ errors. If an $X$ error occurs, the code fails.\n\n**Combining both codes:** To correct **both** $X$ and $Z$ errors, concatenate the bit-flip code and the phase-flip code. This gives **Shor's 9-qubit code** ([Lesson 11.5](#/learn/p11-l05)).",
+  "deeper": "**Stabilizers:** The phase-flip code is defined by:\n\n$$S_1 = X_1 X_2, \\quad S_2 = X_2 X_3$$\n\nThe codewords $|+++\\rangle$ and $|{-}{-}{-}\\rangle$ are +1 eigenstates of $S_1$ and $S_2$:\n\n$$X|+\\rangle = |+\\rangle, \\quad X|-\\rangle = -|-\\rangle$$\n\nSo $X_1 X_2|+++\\rangle = |+++\\rangle$ and $X_1 X_2|{-}{-}{-}\\rangle = (-1)(-1)|{-}{-}{-}\\rangle = |{-}{-}{-}\\rangle$ (eigenvalue +1 in both cases: the two minus signs cancel).\n\nIf a $Z$ error occurs on qubit $i$, the eigenvalue of the stabilizers changes (because $Z|+\\rangle = |-\\rangle$ and $Z|-\\rangle = |+\\rangle$). The syndrome detects the error location.\n\n**Hadamard equivalence:** The phase-flip code is obtained from the bit-flip code by conjugating with $H^{\\otimes 3}$:\n\n$$H^{\\otimes 3} \\cdot (\\text{bit-flip code}) \\cdot H^{\\otimes 3}$$\n\nThis maps $Z \\leftrightarrow X$ (because $HZH = X$ and $HXH = Z$). So $X$ errors in the bit-flip code become $Z$ errors in the phase-flip code.\n\n**Why we need both:** Quantum noise has **two degrees of freedom**: bit-flips ($X$) and phase-flips ($Z$). Classical noise has only one (bit-flips). To fully protect a qubit, you need to correct both $X$ and $Z$. The 3-qubit bit-flip code corrects only $X$. The 3-qubit phase-flip code corrects only $Z$. Shor's 9-qubit code (next lesson) corrects both.\n\n**Pauli errors:** Any single-qubit error can be written as a linear combination of $I, X, Y, Z$. The Pauli $Y = iXZ$ is both a bit-flip and a phase-flip. So if you can correct $X$ and $Z$, you can also correct $Y$ (by correcting $X$ and $Z$ independently).\n\n**Further reading:** Nielsen & Chuang §10.1.2 (phase-flip code); Preskill §7.3 ([arXiv:quant-ph/9712048](https://arxiv.org/abs/quant-ph/9712048)); Gottesman's review ([arXiv:quant-ph/9705052](https://arxiv.org/abs/quant-ph/9705052)).\n\n### Try it\n\n1. What is the encoded state of $\\frac{1}{\\sqrt{2}}(|0\\rangle + |1\\rangle)$ in the phase-flip code? (Answer: $\\frac{1}{\\sqrt{2}}(|+++\\rangle + |{-}{-}{-}\\rangle)$.)\n2. If $Z_1$ occurs, what are the syndromes? (Answer: $X_1 X_2 = -1$, $X_2 X_3 = +1$. Syndrome: 10.)\n3. How is the phase-flip code related to the bit-flip code? (Answer: Apply $H^{\\otimes 3}$ to the bit-flip code. This swaps $X \\leftrightarrow Z$.)",
   "quiz": [
     {
       "question": "What are the codewords of the phase-flip code?",
       "options": [
-        "|0_L⟩ = |+++⟩, |1_L⟩ = |---⟩",
-        "|0_L⟩ = |000⟩, |1_L⟩ = |111⟩",
-        "|0_L⟩ = |0⟩, |1_L⟩ = |1⟩"
+        "$|0_L\\rangle = |+++\\rangle$, $|1_L\\rangle = |---\\rangle$",
+        "$|0_L\\rangle = |000\\rangle$, $|1_L\\rangle = |111\\rangle$",
+        "$|0_L\\rangle = |0\\rangle$, $|1_L\\rangle = |1\\rangle$"
       ],
       "correct": 0,
-      "explanation": "The phase-flip code uses |0_L⟩ = |+++⟩ and |1_L⟩ = |---⟩ (all qubits in |+⟩ or |-⟩)."
+      "explanation": "The phase-flip code uses $|0_L\\rangle = |+++\\rangle$ and $|1_L\\rangle = |---\\rangle$ (all qubits in $|+\\rangle$ or $|-\\rangle$)."
     },
     {
       "question": "What errors does the phase-flip code correct?",
       "options": [
-        "One phase-flip (Z) error",
-        "One bit-flip (X) error",
-        "Both X and Z errors"
+        "One phase-flip ($Z$) error",
+        "One bit-flip ($X$) error",
+        "Both $X$ and $Z$ errors"
       ],
       "correct": 0,
-      "explanation": "The phase-flip code corrects one Z error. It does NOT correct X errors."
+      "explanation": "The phase-flip code corrects one $Z$ error. It does NOT correct $X$ errors."
     },
     {
       "question": "What stabilizers does the phase-flip code use?",
       "options": [
-        "X₁X₂ and X₂X₃",
-        "Z₁Z₂ and Z₂Z₃",
-        "H₁H₂ and H₂H₃"
+        "$X_1X_2$ and $X_2X_3$",
+        "$Z_1Z_2$ and $Z_2Z_3$",
+        "$H_1H_2$ and $H_2H_3$"
       ],
       "correct": 0,
-      "explanation": "The phase-flip code uses X₁X₂ and X₂X₃ as stabilizers (dual of the bit-flip code, which uses Z₁Z₂ and Z₂Z₃)."
+      "explanation": "The phase-flip code uses $X_1X_2$ and $X_2X_3$ as stabilizers (dual of the bit-flip code, which uses $Z_1Z_2$ and $Z_2Z_3$)."
     },
     {
       "question": "How is the phase-flip code related to the bit-flip code?",
       "options": [
-        "Apply H⊗³ to the bit-flip code (swaps X ↔ Z)",
+        "Apply $H^{\\otimes 3}$ to the bit-flip code (swaps $X \\leftrightarrow Z$)",
         "They're completely different",
         "One is the inverse of the other"
       ],
       "correct": 0,
-      "explanation": "The phase-flip code = H⊗³ (bit-flip code) H⊗³. Hadamard swaps X ↔ Z, so Z errors become X errors and vice versa."
+      "explanation": "The phase-flip code $= H^{\\otimes 3}$ (bit-flip code) $H^{\\otimes 3}$. Hadamard swaps $X \\leftrightarrow Z$, so $Z$ errors become $X$ errors and vice versa."
     },
     {
-      "question": "True or false: The phase-flip code corrects both X and Z errors.",
+      "question": "True or false: The phase-flip code corrects both $X$ and $Z$ errors.",
       "options": [
         "True",
         "False"
       ],
       "correct": 1,
-      "explanation": "False. The phase-flip code corrects only Z errors. To correct both X and Z, you need Shor's 9-qubit code (concatenation of bit-flip + phase-flip)."
+      "explanation": "False. The phase-flip code corrects only $Z$ errors. To correct both $X$ and $Z$, you need Shor's 9-qubit code (concatenation of bit-flip + phase-flip)."
+    }
+  ],
+  "beginnerQuiz": [
+    {
+      "question": "What is a phase-flip?",
+      "options": [
+        "A 0 turning into a 1",
+        "The blend of 0 and 1 changing from \"plus\" to \"minus\", while the 0 and 1 themselves stay put",
+        "The qubit losing all of its energy"
+      ],
+      "correct": 1,
+      "explanation": "In a phase-flip the 0 and 1 do not swap. What changes is the way they are blended."
+    },
+    {
+      "question": "How does the phase-flip code store its information?",
+      "options": [
+        "In the plus-or-minus blends of three qubits",
+        "In three copies of a plain 0 or 1",
+        "In one extra-well-shielded qubit"
+      ],
+      "correct": 0,
+      "explanation": "It uses three qubits for one, like the bit-flip code, but keeps the information in the plus-or-minus blends."
+    },
+    {
+      "question": "What is the weakness of the phase-flip code?",
+      "options": [
+        "It needs nine qubits",
+        "It cannot tell which qubit had the phase-flip",
+        "It is blind to bit-flips"
+      ],
+      "correct": 2,
+      "explanation": "The swap goes both ways: the code that catches phase-flips can no longer see bit-flips."
+    },
+    {
+      "question": "What does a qubit need to be fully protected?",
+      "options": [
+        "Only the phase-flip code, since phase-flips are the only quantum error",
+        "Both kinds of protection combined",
+        "Only the bit-flip code, used twice"
+      ],
+      "correct": 1,
+      "explanation": "Like two insurance policies, each code covers one kind of damage, so full protection needs both together."
     }
   ],
   "prev": "p11-l03",

@@ -1,6 +1,6 @@
 {
   "title": "The qubit as a unit vector",
-  "like5": "A qubit is an arrow in a 2D space, but with complex numbers.\n\nThe arrow must have length 1 (like a point on a circle). The arrow's direction tells you \"how much 0\" and \"how much 1\" the qubit is.\n\nYou can add, rotate, and flip the arrow (that's what gates do). When you measure, the arrow collapses to either $|0\\rangle$ or $|1\\rangle$, and you get one classical bit.\n\n*Where the analogy breaks:* arrows are real and 2D. Qubits use complex numbers, so the \"arrow\" lives in a 4D real space (2 complex dimensions). We visualize it on the Bloch sphere (Phase 3) instead.",
+  "like5": "A qubit is the quantum version of a bit. A good first picture is an arrow drawn on a sheet of paper.\n\nPicture two signposts at right angles, one marked 0 and one marked 1. The arrow starts where they meet and can point anywhere between them. Its direction tells you how much 0 and how much 1 the qubit is. An arrow pointing exactly along a signpost is a definite 0 or a definite 1. An arrow pointing in between is a blend of the two, called a superposition. An arrow pointing exactly halfway gives 0 and 1 the same chance.\n\nThe arrow always has length one. Why? When you measure, the chance of seeing 0 and the chance of seeing 1 must add up to 100%. The length rule is what guarantees that.\n\nGates are the operations of a quantum computer. They turn or flip the arrow without changing its length. Measuring is different. It forces the arrow onto one of the two signposts, and you get one ordinary bit: a 0 or a 1. You never see the in-between direction itself.\n\nSo a qubit isn't simply \"0 or 1\". The qubit is the arrow.\n\n*Where the analogy breaks:* an arrow on paper is flat and uses ordinary numbers. A qubit uses complex numbers, a richer kind of number, so its arrow needs more room than a flat drawing can show. Later lessons use a globe-shaped picture instead.",
   "standard": "In Phase 2, we learned that vectors can have complex entries and that their length is $\\|v\\| = \\sqrt{\\langle v|v \\rangle}$. Now we apply that to qubits.\n\n<figure class=\"qfs-figure\" data-fig=\"p03-l01\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 260\" role=\"img\" aria-label=\"A qubit as a unit vector: an arrow of length 1 with amplitude alpha along 0 and beta along 1, so alpha squared plus beta squared equals 1.\" font-family=\"Archivo, 'Archivo', system-ui, sans-serif\"><rect width=\"480\" height=\"260\" fill=\"#000\"/><path d=\"M110.0 210.0 L286.0 210.0\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><path d=\"M286.0 210.0 L278.8 206.5\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><path d=\"M286.0 210.0 L278.8 213.5\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><path d=\"M110.0 210.0 L110.0 34.0\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><path d=\"M110.0 34.0 L106.5 41.2\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><path d=\"M110.0 34.0 L113.5 41.2\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"286.0\" y=\"230\" fill=\"#FFFFFF\" font-size=\"15\" font-weight=\"400\" text-anchor=\"end\">|0⟩</text><text x=\"100\" y=\"44.0\" fill=\"#FFFFFF\" font-size=\"15\" font-weight=\"400\" text-anchor=\"end\">|1⟩</text><path d=\"M270 210 A160 160 0 0 0 110 50\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1.2\" stroke-dasharray=\"4 4\"/><path d=\"M110.0 210.0 L241.1 118.2\" fill=\"none\" stroke=\"#EEFF41\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><path d=\"M241.1 118.2 L231.2 119.8\" fill=\"none\" stroke=\"#EEFF41\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><path d=\"M241.1 118.2 L236.2 127.0\" fill=\"none\" stroke=\"#EEFF41\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><text x=\"249.06432708623868\" y=\"114.22777018383263\" fill=\"#EEFF41\" font-size=\"16\" font-weight=\"700\" text-anchor=\"start\">|ψ⟩</text><text x=\"175.53216354311934\" y=\"230\" fill=\"#EEFF41\" font-size=\"15\" font-weight=\"400\" text-anchor=\"middle\">α</text><text x=\"96\" y=\"164.1138850919163\" fill=\"#EEFF41\" font-size=\"15\" font-weight=\"400\" text-anchor=\"end\">β</text><text x=\"380\" y=\"110\" fill=\"#FFFFFF\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\">length 1:</text><text x=\"380\" y=\"138\" fill=\"#EEFF41\" font-size=\"16\" font-weight=\"400\" text-anchor=\"middle\">|α|² + |β|² = 1</text></svg><figcaption>A qubit is a length-1 arrow. Its two coordinates are the amplitudes.</figcaption></figure>\n\nA **qubit state** is a 2D complex vector with length 1:\n\n$$|\\psi\\rangle = \\begin{pmatrix} \\alpha \\\\ \\beta \\end{pmatrix}, \\quad |\\alpha|^2 + |\\beta|^2 = 1$$\n\nWe call $\\alpha$ and $\\beta$ **probability amplitudes** (or just amplitudes). They're complex numbers that encode both magnitude and phase.\n\n### The computational basis\n\nThe two **basis states** are:\n\n$$|0\\rangle = \\begin{pmatrix} 1 \\\\ 0 \\end{pmatrix}, \\quad |1\\rangle = \\begin{pmatrix} 0 \\\\ 1 \\end{pmatrix}$$\n\nAny qubit state is a **linear combination** (superposition) of these:\n\n$$|\\psi\\rangle = \\alpha|0\\rangle + \\beta|1\\rangle$$\n\n**Example:**\n\n$$|\\psi\\rangle = \\frac{1}{\\sqrt{2}}|0\\rangle + \\frac{1}{\\sqrt{2}}|1\\rangle = \\frac{1}{\\sqrt{2}}\\begin{pmatrix} 1 \\\\ 1 \\end{pmatrix}$$\n\nThis is the $|+\\rangle$ state (we'll see it again in [Lesson 3.10](#/learn/p03-l10)).\n\n### Why unit length?\n\nThe constraint $|\\alpha|^2 + |\\beta|^2 = 1$ ensures probabilities sum to 1 when you measure (we'll cover that in [Lesson 3.4](#/learn/p03-l04)).\n\n**Key point:** A qubit isn't \"0 or 1.\" It's a unit vector in $\\mathbb{C}^2$. Gates rotate this vector, measurement projects it.",
   "deeper": "The qubit state space is the **projective Hilbert space** $\\mathbb{CP}^1 \\cong S^2$ (the 2-sphere). Physically distinct states differ by more than a global phase: $|\\psi\\rangle$ and $e^{i\\theta}|\\psi\\rangle$ are the same state (we'll cover this in [Lesson 3.8](#/learn/p03-l08)).\n\nNormalization: $\\langle\\psi|\\psi\\rangle = |\\alpha|^2 + |\\beta|^2 = 1$. This ensures $\\text{Tr}(\\rho) = 1$ for the density matrix $\\rho = |\\psi\\rangle\\langle\\psi|$ (pure state).\n\nFor $n$ qubits, the state space is $(\\mathbb{C}^2)^{\\otimes n} = \\mathbb{C}^{2^n}$ (exponential growth). A 50-qubit state needs $2^{50} \\approx 10^{15}$ complex amplitudes (more than you can store classically). This is why quantum computers aren't just fast classical computers: the state space is exponentially large.\n\nFor more, see Nielsen & Chuang §2.2 (the postulates of quantum mechanics), and Preskill's notes Ch. 2 (http://theory.caltech.edu/~preskill/ph229/).\n\n### Try it\n1. Verify that $|\\psi\\rangle = (3/5)|0\\rangle + (4/5)|1\\rangle$ is normalized: check $(3/5)^2 + (4/5)^2 = 1$.\n2. Write $|1\\rangle$ as a column vector. Check its length is 1.",
   "quiz": [
@@ -8,41 +8,41 @@
       "question": "What is a qubit state?",
       "options": [
         "A bit that is 0 or 1",
-        "A unit vector in ℂ²",
+        "A unit vector in $\\mathbb{C}^2$",
         "A real number"
       ],
       "correct": 1,
-      "explanation": "A qubit is a 2D complex unit vector: |ψ⟩ = α|0⟩ + β|1⟩ with |α|² + |β|² = 1."
+      "explanation": "A qubit is a 2D complex unit vector: $|\\psi\\rangle = \\alpha|0\\rangle + \\beta|1\\rangle$ with $|\\alpha|^2 + |\\beta|^2 = 1$."
     },
     {
-      "question": "What are α and β called?",
+      "question": "What are $\\alpha$ and $\\beta$ called?",
       "options": [
         "Probabilities",
         "Amplitudes",
         "Eigenvalues"
       ],
       "correct": 1,
-      "explanation": "α and β are probability amplitudes. Squaring them gives probabilities: P(0) = |α|², P(1) = |β|²."
+      "explanation": "$\\alpha$ and $\\beta$ are probability amplitudes. Squaring them gives probabilities: $P(0) = |\\alpha|^2$, $P(1) = |\\beta|^2$."
     },
     {
-      "question": "Why must |α|² + |β|² = 1?",
+      "question": "Why must $|\\alpha|^2 + |\\beta|^2 = 1$?",
       "options": [
         "So probabilities sum to 1 when you measure",
         "Because the math is easier",
-        "It doesn't have to be 1"
+        "It doesn't have to be $1$"
       ],
       "correct": 0,
-      "explanation": "Normalization ensures P(0) + P(1) = |α|² + |β|² = 1. Total probability must be 1."
+      "explanation": "Normalization ensures $P(0) + P(1) = |\\alpha|^2 + |\\beta|^2 = 1$. Total probability must be $1$."
     },
     {
-      "question": "What are |0⟩ and |1⟩?",
+      "question": "What are $|0\\rangle$ and $|1\\rangle$?",
       "options": [
         "The computational basis states",
         "Probabilities",
         "Gates"
       ],
       "correct": 0,
-      "explanation": "|0⟩ and |1⟩ are the computational basis states: [1,0]ᵀ and [0,1]ᵀ."
+      "explanation": "$|0\\rangle$ and $|1\\rangle$ are the computational basis states: $[1,0]^T$ and $[0,1]^T$."
     },
     {
       "question": "True or false: a qubit is secretly 0 or 1 before you measure.",
@@ -52,6 +52,48 @@
       ],
       "correct": 1,
       "explanation": "False. A qubit is a superposition-a unit vector-until measurement collapses it. This is a common misconception (see Lesson 3.3)."
+    }
+  ],
+  "beginnerQuiz": [
+    {
+      "question": "In the arrow picture, what does the direction of the arrow tell you?",
+      "options": [
+        "How fast the qubit can be measured",
+        "How much 0 and how much 1 the qubit is",
+        "How many bits the qubit can store"
+      ],
+      "correct": 1,
+      "explanation": "The direction of the arrow says how much 0 and how much 1 the qubit is. Its length is always 1, so the direction carries the information."
+    },
+    {
+      "question": "Why does the arrow always have to have length 1?",
+      "options": [
+        "So the chances of seeing 0 and of seeing 1 add up to 100%",
+        "So the arrow is short enough to fit inside the computer",
+        "So the qubit always gives the same answer when measured"
+      ],
+      "correct": 0,
+      "explanation": "The length-1 rule guarantees that the chance of 0 plus the chance of 1 is exactly 100% when you measure."
+    },
+    {
+      "question": "An arrow points somewhere between the 0 signpost and the 1 signpost. What happens when you measure it?",
+      "options": [
+        "You see the arrow's exact direction",
+        "You get a value halfway between 0 and 1",
+        "It lands on 0 or on 1 and you get one bit"
+      ],
+      "correct": 2,
+      "explanation": "Measuring forces the arrow onto one of the two signposts, so you get a plain 0 or 1, one classical bit, not the in-between direction."
+    },
+    {
+      "question": "Where does the picture of an ordinary arrow drawn on paper stop matching a real qubit?",
+      "options": [
+        "A real qubit has no direction at all",
+        "A qubit uses complex numbers, so it needs more room than a flat drawing",
+        "A real qubit's arrow keeps growing longer over time"
+      ],
+      "correct": 1,
+      "explanation": "Arrows on paper are flat and use ordinary numbers. A qubit uses complex numbers, so its 'arrow' lives in a bigger space than a flat page can show."
     }
   ],
   "prev": "p02-l15",

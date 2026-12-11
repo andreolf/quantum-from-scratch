@@ -1,28 +1,28 @@
 {
   "title": "Adding and multiplying",
-  "like5": "**Adding:** If you have $3 + 2i$ (walk 3 right, 2 up) and $1 + 4i$ (walk 1 right, 4 up), adding them means walking both paths in a row: $4 + 6i$ (4 right, 6 up total).\n\n**Multiplying:** This one's trickier. Multiplying stretches and spins. If you multiply by $2$, you double the distance from the origin. If you multiply by $i$, you spin 90°. If you multiply by $2i$, you spin 90° *and* double the distance. That's why multiplying is more powerful than adding.\n\n*Where the analogy breaks:* walking is commutative ($A$ then $B$ = $B$ then $A$). Multiplying is too, but *spinning* isn't always obvious. The key: spins (rotations) add up when you multiply.",
-  "standard": "Complex numbers add and multiply. The rules are straightforward, but the geometry is interesting.\n\n### Addition: component-wise\n\n$$(a + bi) + (c + di) = (a+c) + (b+d)i$$\n\nYou add the real parts, add the imaginary parts, done. On the complex plane, this is **vector addition** (tip-to-tail).\n\n**Example:** $(3 + 2i) + (1 + 4i) = 4 + 6i$.\n\n<figure class=\"qfs-figure\" data-fig=\"p01-l04\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 300\" role=\"img\" aria-label=\"Adding 3 plus 2i and 1 plus 4i on the complex plane: place the arrows tip to tail and you land on 4 plus 6i.\" font-family=\"Archivo, 'Archivo', system-ui, sans-serif\"><rect width=\"480\" height=\"300\" fill=\"#000\"/><path d=\"M60.0 260.0 L352.0 260.0\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><path d=\"M352.0 260.0 L344.8 256.5\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><path d=\"M352.0 260.0 L344.8 263.5\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><path d=\"M80.0 280.0 L80.0 22.0\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><path d=\"M80.0 22.0 L76.5 29.2\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><path d=\"M80.0 22.0 L83.5 29.2\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"348\" y=\"280\" fill=\"#9a9a9a\" font-size=\"13\" font-weight=\"400\" text-anchor=\"end\">Re</text><text x=\"90\" y=\"34\" fill=\"#9a9a9a\" font-size=\"13\" font-weight=\"400\" text-anchor=\"start\">Im</text><path d=\"M114.0 257.0 L114.0 263.0\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1\" stroke-linecap=\"round\"/><path d=\"M77.0 226.0 L83.0 226.0\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1\" stroke-linecap=\"round\"/><path d=\"M148.0 257.0 L148.0 263.0\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1\" stroke-linecap=\"round\"/><path d=\"M77.0 192.0 L83.0 192.0\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1\" stroke-linecap=\"round\"/><path d=\"M182.0 257.0 L182.0 263.0\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1\" stroke-linecap=\"round\"/><path d=\"M77.0 158.0 L83.0 158.0\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1\" stroke-linecap=\"round\"/><path d=\"M216.0 257.0 L216.0 263.0\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1\" stroke-linecap=\"round\"/><path d=\"M77.0 124.0 L83.0 124.0\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1\" stroke-linecap=\"round\"/><path d=\"M250.0 257.0 L250.0 263.0\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1\" stroke-linecap=\"round\"/><path d=\"M77.0 90.0 L83.0 90.0\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1\" stroke-linecap=\"round\"/><path d=\"M284.0 257.0 L284.0 263.0\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1\" stroke-linecap=\"round\"/><path d=\"M77.0 56.0 L83.0 56.0\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1\" stroke-linecap=\"round\"/><path d=\"M80.0 260.0 L182.0 192.0\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M182.0 192.0 L172.1 193.4\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M182.0 192.0 L176.9 200.6\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"3\" stroke-linecap=\"round\"/><text x=\"190\" y=\"210\" fill=\"#FFFFFF\" font-size=\"15\" font-weight=\"400\" text-anchor=\"start\">3 + 2i</text><path d=\"M182.0 192.0 L216.0 56.0\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-dasharray=\"6 4\"/><path d=\"M216.0 56.0 L209.6 63.7\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M216.0 56.0 L218.0 65.8\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"3\" stroke-linecap=\"round\"/><text x=\"213.0\" y=\"134\" fill=\"#FFFFFF\" font-size=\"15\" font-weight=\"400\" text-anchor=\"start\">1 + 4i</text><path d=\"M80.0 260.0 L216.0 56.0\" fill=\"none\" stroke=\"#EEFF41\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><path d=\"M216.0 56.0 L207.4 61.1\" fill=\"none\" stroke=\"#EEFF41\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><path d=\"M216.0 56.0 L214.6 65.9\" fill=\"none\" stroke=\"#EEFF41\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><text x=\"226\" y=\"60\" fill=\"#EEFF41\" font-size=\"17\" font-weight=\"700\" text-anchor=\"start\">4 + 6i</text><text x=\"360\" y=\"120\" fill=\"#FFFFFF\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\">Add: tip to tail.</text><text x=\"360\" y=\"146\" fill=\"#9a9a9a\" font-size=\"15\" font-weight=\"400\" text-anchor=\"middle\">Multiply: scale and</text><text x=\"360\" y=\"168\" fill=\"#9a9a9a\" font-size=\"15\" font-weight=\"400\" text-anchor=\"middle\">rotate (next lessons).</text></svg><figcaption>Addition is just arrows placed tip to tail.</figcaption></figure>\n\n### Multiplication: FOIL and simplify\n\n$$(a + bi)(c + di) = ac + adi + bci + bdi^2 = (ac - bd) + (ad + bc)i$$\n\nRemember $i^2 = -1$, so the $bdi^2$ term becomes $-bd$. \n\n**Example:** $(3 + 2i)(1 + 4i) = 3 + 12i + 2i + 8i^2 = 3 + 14i - 8 = -5 + 14i$.\n\n### Why multiplication is interesting\n\nAddition is boring. It's just vector addition. **Multiplication is rotation + scaling.** If you multiply two complex numbers:\n- Their **magnitudes multiply**: $|z_1 z_2| = |z_1| |z_2|$\n- Their **angles add**: $\\arg(z_1 z_2) = \\arg(z_1) + \\arg(z_2)$\n\nThis is why $e^{i\\theta_1} \\cdot e^{i\\theta_2} = e^{i(\\theta_1 + \\theta_2)}$: multiplying rotations adds angles. We'll prove this in Lesson 1.6 (Euler's formula).\n\n### For quantum computing\n\nQuantum gates multiply amplitudes. When you apply gate $U$ to state $|\\psi\\rangle$, you're multiplying complex numbers. And because multiplication = rotation, gates rotate the qubit on the Bloch sphere. That's why the $Z$ gate changes phase (rotates around the $z$-axis) and the $X$ gate flips (rotates 180° around the $x$-axis).",
+  "like5": "Keep the map from the last lesson, where every complex number is a point: so many steps right and so many steps up.\n\n**Adding** is walking. Take one number that says \"3 right, 2 up\" and another that says \"1 right, 4 up\". To add them, walk the first path and then the second. You end up 4 right and 6 up. That is all adding does: the rights add together and the ups add together.\n\n**Multiplying** is trickier. It stretches and spins. Picture each number as an arrow from the middle of the map to its point.\n\n- Multiply by 2 and the arrow becomes twice as long, pointing the same way.\n- Multiply by i and the arrow makes a quarter turn anticlockwise, keeping its length.\n- Multiply by \"two lots of i\" and it does both: a quarter turn and double the length.\n\nThe general rule works the same way. Every number has a length and a direction. When you multiply two numbers, the lengths multiply and the turns add up.\n\nThat is why multiplying is more powerful than adding, and why it matters here: a quantum computer's steps involve a great deal of multiplying numbers like these, so turning shows up all through this course.\n\n*Where the analogy breaks:* walking two paths is easy to picture. The \"spin\" of a number is harder, because nothing physically rotates. The turning is a rule for how the numbers combine, drawn on the map so we can see it.",
+  "standard": "Complex numbers add and multiply. The rules are straightforward, but the geometry is interesting.\n\n### Addition: component-wise\n\n$$(a + bi) + (c + di) = (a+c) + (b+d)i$$\n\nYou add the real parts, add the imaginary parts, done. On the complex plane, this is **vector addition** (tip-to-tail).\n\n**Example:** $(3 + 2i) + (1 + 4i) = 4 + 6i$.\n\n<figure class=\"qfs-figure\" data-fig=\"p01-l04\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 300\" role=\"img\" aria-label=\"Adding 3 plus 2i and 1 plus 4i on the complex plane: place the arrows tip to tail and you land on 4 plus 6i.\" font-family=\"Archivo, 'Archivo', system-ui, sans-serif\"><rect width=\"480\" height=\"300\" fill=\"#000\"/><path d=\"M60.0 260.0 L352.0 260.0\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><path d=\"M352.0 260.0 L344.8 256.5\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><path d=\"M352.0 260.0 L344.8 263.5\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><path d=\"M80.0 280.0 L80.0 22.0\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><path d=\"M80.0 22.0 L76.5 29.2\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><path d=\"M80.0 22.0 L83.5 29.2\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"348\" y=\"280\" fill=\"#9a9a9a\" font-size=\"13\" font-weight=\"400\" text-anchor=\"end\">Re</text><text x=\"90\" y=\"34\" fill=\"#9a9a9a\" font-size=\"13\" font-weight=\"400\" text-anchor=\"start\">Im</text><path d=\"M114.0 257.0 L114.0 263.0\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1\" stroke-linecap=\"round\"/><path d=\"M77.0 226.0 L83.0 226.0\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1\" stroke-linecap=\"round\"/><path d=\"M148.0 257.0 L148.0 263.0\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1\" stroke-linecap=\"round\"/><path d=\"M77.0 192.0 L83.0 192.0\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1\" stroke-linecap=\"round\"/><path d=\"M182.0 257.0 L182.0 263.0\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1\" stroke-linecap=\"round\"/><path d=\"M77.0 158.0 L83.0 158.0\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1\" stroke-linecap=\"round\"/><path d=\"M216.0 257.0 L216.0 263.0\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1\" stroke-linecap=\"round\"/><path d=\"M77.0 124.0 L83.0 124.0\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1\" stroke-linecap=\"round\"/><path d=\"M250.0 257.0 L250.0 263.0\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1\" stroke-linecap=\"round\"/><path d=\"M77.0 90.0 L83.0 90.0\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1\" stroke-linecap=\"round\"/><path d=\"M284.0 257.0 L284.0 263.0\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1\" stroke-linecap=\"round\"/><path d=\"M77.0 56.0 L83.0 56.0\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1\" stroke-linecap=\"round\"/><path d=\"M80.0 260.0 L182.0 192.0\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M182.0 192.0 L172.1 193.4\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M182.0 192.0 L176.9 200.6\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"3\" stroke-linecap=\"round\"/><text x=\"190\" y=\"210\" fill=\"#FFFFFF\" font-size=\"15\" font-weight=\"400\" text-anchor=\"start\">3 + 2i</text><path d=\"M182.0 192.0 L216.0 56.0\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-dasharray=\"6 4\"/><path d=\"M216.0 56.0 L209.6 63.7\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M216.0 56.0 L218.0 65.8\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"3\" stroke-linecap=\"round\"/><text x=\"213.0\" y=\"134\" fill=\"#FFFFFF\" font-size=\"15\" font-weight=\"400\" text-anchor=\"start\">1 + 4i</text><path d=\"M80.0 260.0 L216.0 56.0\" fill=\"none\" stroke=\"#EEFF41\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><path d=\"M216.0 56.0 L207.4 61.1\" fill=\"none\" stroke=\"#EEFF41\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><path d=\"M216.0 56.0 L214.6 65.9\" fill=\"none\" stroke=\"#EEFF41\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><text x=\"226\" y=\"60\" fill=\"#EEFF41\" font-size=\"17\" font-weight=\"700\" text-anchor=\"start\">4 + 6i</text><text x=\"360\" y=\"120\" fill=\"#FFFFFF\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\">Add: tip to tail.</text><text x=\"360\" y=\"146\" fill=\"#9a9a9a\" font-size=\"15\" font-weight=\"400\" text-anchor=\"middle\">Multiply: scale and</text><text x=\"360\" y=\"168\" fill=\"#9a9a9a\" font-size=\"15\" font-weight=\"400\" text-anchor=\"middle\">rotate (next lessons).</text></svg><figcaption>Addition is just arrows placed tip to tail.</figcaption></figure>\n\n### Multiplication: FOIL and simplify\n\n$$(a + bi)(c + di) = ac + adi + bci + bdi^2 = (ac - bd) + (ad + bc)i$$\n\nRemember $i^2 = -1$, so the $bdi^2$ term becomes $-bd$. \n\n**Example:** $(3 + 2i)(1 + 4i) = 3 + 12i + 2i + 8i^2 = 3 + 14i - 8 = -5 + 14i$.\n\n### Why multiplication is interesting\n\nAddition is boring. It's just vector addition. **Multiplication is rotation + scaling.** If you multiply two complex numbers:\n- Their **magnitudes multiply**: $|z_1 z_2| = |z_1| |z_2|$\n- Their **angles add**: $\\arg(z_1 z_2) = \\arg(z_1) + \\arg(z_2)$\n\nThis is why $e^{i\\theta_1} \\cdot e^{i\\theta_2} = e^{i(\\theta_1 + \\theta_2)}$: multiplying rotations adds angles. We'll prove this in Lesson 1.6 (Euler's formula).\n\n### For quantum computing\n\nQuantum gates multiply amplitudes. When you apply gate $U$ to state $|\\psi\\rangle$, you're multiplying complex numbers. And because multiplication = rotation, gates rotate the qubit on the Bloch sphere. That's why the $Z$ gate changes phase (rotates around the $z$-axis) and the $X$ gate flips (rotates $180^\\circ$ around the $x$-axis).",
   "deeper": "Multiplication in $\\mathbb{C}$: $(a+bi)(c+di) = (ac-bd) + (ad+bc)i$. Matrix representation:\n\n$$\\begin{pmatrix} a & -b \\\\ b & a \\end{pmatrix} \\begin{pmatrix} c & -d \\\\ d & c \\end{pmatrix} = \\begin{pmatrix} ac-bd & -(ad+bc) \\\\ ad+bc & ac-bd \\end{pmatrix}$$\n\nThis is a rotation-scaling matrix. The magnitude $|z| = \\sqrt{a^2+b^2}$ scales, and the angle $\\theta = \\arg(z) = \\arctan(b/a)$ rotates.\n\nIn polar form, $z_1 = r_1 e^{i\\theta_1}$ and $z_2 = r_2 e^{i\\theta_2}$, so:\n\n$$z_1 z_2 = r_1 r_2 e^{i(\\theta_1 + \\theta_2)}$$\n\nProof: $e^{i\\theta_1} e^{i\\theta_2} = (\\cos\\theta_1 + i\\sin\\theta_1)(\\cos\\theta_2 + i\\sin\\theta_2) = [\\cos\\theta_1\\cos\\theta_2 - \\sin\\theta_1\\sin\\theta_2] + i[\\sin\\theta_1\\cos\\theta_2 + \\cos\\theta_1\\sin\\theta_2] = \\cos(\\theta_1+\\theta_2) + i\\sin(\\theta_1+\\theta_2) = e^{i(\\theta_1+\\theta_2)}$ by angle-addition formulas.\n\nFor quantum gates, unitary $U$ satisfies $U^\\dagger U = I$, which means $U$ preserves inner products: $\\langle U\\psi | U\\phi \\rangle = \\langle \\psi | \\phi \\rangle$. In the single-qubit case, $U \\in SU(2)$ (up to global phase), and $U$ is a rotation of the Bloch sphere. Matrix multiplication of unitaries composes rotations.\n\nFor more, see Churchill & Brown's *Complex Variables and Applications* (classic text on $\\mathbb{C}$ algebra and geometry), and Nielsen & Chuang §4.2 (single-qubit operations).\n\n### Try it\n1. Compute $(1 + i)(1 - i)$. Notice it's real: $1 - i^2 = 1 - (-1) = 2$.\n2. Compute $(2e^{i\\pi/6})(3e^{i\\pi/3})$ in polar form. Answer: $6e^{i\\pi/2} = 6i$.",
   "quiz": [
     {
-      "question": "What is (3 + 2i) + (1 + 4i)?",
+      "question": "What is $(3 + 2i) + (1 + 4i)$?",
       "options": [
-        "4 + 6i",
-        "3 + 8i",
-        "4 + 2i"
+        "$4 + 6i$",
+        "$3 + 8i$",
+        "$4 + 2i$"
       ],
       "correct": 0,
-      "explanation": "Add real parts: 3+1=4. Add imaginary parts: 2+4=6. Result: 4 + 6i."
+      "explanation": "Add real parts: $3+1=4$. Add imaginary parts: $2+4=6$. Result: $4 + 6i$."
     },
     {
-      "question": "What is (1 + i)(1 - i)?",
+      "question": "What is $(1 + i)(1 - i)$?",
       "options": [
-        "0",
-        "2",
-        "1 - i²"
+        "$0$",
+        "$2$",
+        "$1 - i^2$"
       ],
       "correct": 1,
-      "explanation": "(1+i)(1-i) = 1 - i + i - i² = 1 - (-1) = 2."
+      "explanation": "$(1+i)(1-i) = 1 - i + i - i^2 = 1 - (-1) = 2$."
     },
     {
       "question": "When you multiply two complex numbers, what happens to their magnitudes?",
@@ -32,7 +32,7 @@
         "One replaces the other"
       ],
       "correct": 1,
-      "explanation": "|z₁z₂| = |z₁| · |z₂|. Magnitudes multiply."
+      "explanation": "$|z_1z_2| = |z_1| \\cdot |z_2|$. Magnitudes multiply."
     },
     {
       "question": "When you multiply two complex numbers, what happens to their angles (arguments)?",
@@ -42,17 +42,59 @@
         "They stay the same"
       ],
       "correct": 0,
-      "explanation": "arg(z₁z₂) = arg(z₁) + arg(z₂). Angles add. That's why multiplying rotates."
+      "explanation": "$\\arg(z_1z_2) = \\arg(z_1) + \\arg(z_2)$. Angles add. That's why multiplying rotates."
     },
     {
-      "question": "What is i × i?",
+      "question": "What is $i \\times i$?",
       "options": [
-        "1",
-        "−1",
-        "0"
+        "$1$",
+        "$-1$",
+        "$0$"
       ],
       "correct": 1,
-      "explanation": "i² = −1 by definition."
+      "explanation": "$i^2 = -1$ by definition."
+    }
+  ],
+  "beginnerQuiz": [
+    {
+      "question": "You add '3 right, 2 up' and '1 right, 4 up'. Where do you end up?",
+      "options": [
+        "3 right and 8 up",
+        "4 right and 6 up",
+        "4 right and 2 up"
+      ],
+      "correct": 1,
+      "explanation": "Adding is walking one path and then the other. The rights add to 4 and the ups add to 6."
+    },
+    {
+      "question": "What does multiplying by 2 do to a number's arrow?",
+      "options": [
+        "It makes the arrow twice as long, pointing the same way",
+        "It turns the arrow by a quarter turn",
+        "It moves the arrow two steps to the right"
+      ],
+      "correct": 0,
+      "explanation": "Multiplying by 2 only stretches. The arrow becomes twice as long and keeps its direction."
+    },
+    {
+      "question": "What does multiplying by i do to a number's arrow?",
+      "options": [
+        "It doubles the length",
+        "It turns the arrow half way round",
+        "It makes a quarter turn and keeps the length"
+      ],
+      "correct": 2,
+      "explanation": "Multiplying by i is a pure spin: a quarter turn anticlockwise with the length unchanged."
+    },
+    {
+      "question": "When you multiply two complex numbers, what happens to their lengths and turns?",
+      "options": [
+        "The lengths add and the turns multiply",
+        "The lengths multiply and the turns add up",
+        "Only the lengths change"
+      ],
+      "correct": 1,
+      "explanation": "Multiplying stretches and spins. The lengths multiply and the turns add up."
     }
   ],
   "prev": "p01-l03",

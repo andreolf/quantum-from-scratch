@@ -1,6 +1,6 @@
 {
   "title": "Why you can't just copy qubits",
-  "like5": "You can photocopy a letter (classical bit). But you **can't** photocopy a spinning coin (quantum state). If you try, the coin stops spinning and lands (the state collapses).\n\nQuantum error correction doesn't copy the state. Instead, it **spreads** the information across multiple qubits in a clever way (entanglement). That way, if one qubit breaks, the others still have the information.",
+  "like5": "You can photocopy a letter as often as you like. Ordinary bits are like that: read the bit, then write the same value somewhere else.\n\nA qubit is more like a coin spinning on a table. To copy it you would first have to find out exactly how it is spinning. But the only way to find out is to measure it, and measuring stops the spin: the coin lands heads or tails, and the original spinning state is gone. You end up with one plain answer, not the full state, so there is nothing complete to copy from.\n\nThis is not a gap in today's technology. It is a proven rule of quantum physics called the **no-cloning theorem**: no machine can make a perfect copy of an unknown quantum state. (If you already know what the state is, say a plain 0 or a plain 1, you can simply prepare another one. The rule is about states you don't know.)\n\nSo the classical trick of \"make three copies and take a vote\" is off the table. Quantum error correction does something else. It **spreads** the information from one qubit across several qubits by linking them together (entanglement). No single qubit holds a copy. The information lives in the group, so if one qubit is damaged, the others still carry enough to repair it.\n\nThe same rule has an upside: a spy cannot secretly copy quantum messages, which is the basis of quantum cryptography.\n\n*Where the analogy breaks:* a spinning coin could, with a good enough camera, be filmed and reproduced. For a qubit there is no such camera, even in principle.",
   "standard": "Classical error correction works by copying bits. Send $0 \\to 000$. If one bit flips, majority vote fixes it. Simple.\n\nFor quantum, you might think: \"Copy $|\\psi\\rangle$ three times, then do quantum majority vote.\" **This doesn't work.** The **no-cloning theorem** (Wootters & Zurek 1982, Dieks 1982) says you **cannot** copy an arbitrary unknown quantum state.\n\n### The no-cloning theorem\n\n**Statement:** There is no unitary operation $U$ such that for all $|\\psi\\rangle$:\n\n$$U|\\psi\\rangle|0\\rangle = |\\psi\\rangle|\\psi\\rangle$$\n\n(You can't take $|\\psi\\rangle$ and a blank qubit $|0\\rangle$, and produce two copies of $|\\psi\\rangle$.)\n\n**Proof (sketch):** Suppose such a $U$ exists. Then for $|\\psi\\rangle = |0\\rangle$ and $|\\phi\\rangle = |1\\rangle$:\n\n$$U|0\\rangle|0\\rangle = |0\\rangle|0\\rangle, \\quad U|1\\rangle|0\\rangle = |1\\rangle|1\\rangle$$\n\nNow try $|\\psi\\rangle = |+\\rangle = \\frac{1}{\\sqrt{2}}(|0\\rangle + |1\\rangle)$. By linearity of $U$:\n\n$$U|+\\rangle|0\\rangle = \\frac{1}{\\sqrt{2}}(U|0\\rangle|0\\rangle + U|1\\rangle|0\\rangle) = \\frac{1}{\\sqrt{2}}(|0\\rangle|0\\rangle + |1\\rangle|1\\rangle)$$\n\nBut if cloning works, we should get $|+\\rangle|+\\rangle = \\frac{1}{2}(|0\\rangle + |1\\rangle)(|0\\rangle + |1\\rangle) = \\frac{1}{2}(|00\\rangle + |01\\rangle + |10\\rangle + |11\\rangle)$. These are **not** equal. Contradiction. $\\square$\n\n**Consequence:** You can't make three copies of $|\\psi\\rangle$ and majority vote. Quantum error correction needs a different approach.\n\n### What you *can* do: Encode, don't copy\n\nInstead of copying $|\\psi\\rangle$ three times, **encode** it in an **entangled** state of three qubits.\n\n**Example (the 3-qubit bit-flip code):**\n\n$$|0_L\\rangle = |000\\rangle, \\quad |1_L\\rangle = |111\\rangle$$\n\n(The subscript $L$ means \"logical.\" These are the **codewords**.)\n\nIf $|\\psi\\rangle = \\alpha|0\\rangle + \\beta|1\\rangle$, the encoded state is:\n\n$$|\\psi_L\\rangle = \\alpha|000\\rangle + \\beta|111\\rangle$$\n\nThis is **not** three copies of $|\\psi\\rangle$. It's a superposition of two codewords. But it **does** protect against bit-flips (more in [Lesson 11.3](#/learn/p11-l03)).\n\n### Why no-cloning matters\n\n**Measurement destroys the state:** If you could copy $|\\psi\\rangle$, you could measure one copy, learn the state, and keep the other copies intact. This would allow superluminal communication (send information faster than light by entangling qubits and measuring). The no-cloning theorem prevents this.\n\n**Quantum money:** No-cloning is the basis for **quantum money** (Wiesner 1983). A bank note is encoded in quantum states that can't be copied. If you try to copy it, you destroy the original. See Aaronson's review ([arXiv:1110.5353](https://arxiv.org/abs/1110.5353)).\n\n**Quantum key distribution (QKD):** No-cloning ensures that an eavesdropper can't copy the quantum states sent over a fiber. If they try to measure and resend, the error rate increases, revealing their presence. See the BB84 protocol (Bennett & Brassard 1984) and Scarani et al. review ([Rev. Mod. Phys. 2009](https://doi.org/10.1103/RevModPhys.81.1301)).",
   "deeper": "**No-cloning theorem (formal):** Let $U$ be a unitary and $|A\\rangle$ be an ancilla (blank state). A universal cloning machine would satisfy:\n\n$$U|\\psi\\rangle|A\\rangle = |\\psi\\rangle|\\psi\\rangle$$\n\nfor all $|\\psi\\rangle$. Take two non-orthogonal states $|\\psi\\rangle$ and $|\\phi\\rangle$. Then:\n\n$$\\langle\\psi|\\phi\\rangle = \\langle\\psi A|U^\\dagger U|\\phi A\\rangle = \\langle\\psi\\psi|\\phi\\phi\\rangle = (\\langle\\psi|\\phi\\rangle)^2$$\n\nThis implies $\\langle\\psi|\\phi\\rangle = 0$ or $1$ (orthogonal or identical). So $U$ can only clone **known, orthogonal** states (like $|0\\rangle$ and $|1\\rangle$), not arbitrary superpositions. See Wootters & Zurek ([Nature 1982](https://doi.org/10.1038/299802a0)) and Dieks ([Phys. Lett. A 1982](https://doi.org/10.1016/0375-9601(82)90084-6)).\n\n**Approximate cloning:** You *can* make approximate copies with fidelity $F < 1$. The optimal $1 \\to 2$ cloner has $F = 5/6 \\approx 0.833$ (Bužek & Hillery 1996, [Phys. Rev. A](https://doi.org/10.1103/PhysRevA.54.1844)). This is useless for error correction (you need **perfect** copies to do majority vote).\n\n**Quantum error correction does not clone:** The 3-qubit code takes $|\\psi\\rangle = \\alpha|0\\rangle + \\beta|1\\rangle$ and produces $\\alpha|000\\rangle + \\beta|111\\rangle$. This is **not** three copies (which would be $|\\psi\\rangle|\\psi\\rangle|\\psi\\rangle = \\alpha^3|000\\rangle + \\alpha^2\\beta|001\\rangle + \\ldots$, with $2^3 = 8$ terms). The encoded state has only 2 terms (a superposition of codewords). The no-cloning theorem is not violated.\n\n**No-deleting theorem:** The dual of no-cloning. You can't take two copies $|\\psi\\rangle|\\psi\\rangle$ and erase one to produce $|\\psi\\rangle|0\\rangle$ for arbitrary $|\\psi\\rangle$. See Pati & Braunstein ([Nature 2000](https://doi.org/10.1038/35004532)).\n\n**Further reading:** Nielsen & Chuang §12.1 (no-cloning); Wootters & Zurek ([Nature 1982](https://doi.org/10.1038/299802a0)); Scarani's QKD review ([Rev. Mod. Phys. 2009](https://doi.org/10.1103/RevModPhys.81.1301)); Aaronson's quantum money survey ([arXiv:1110.5353](https://arxiv.org/abs/1110.5353)).\n\n### Try it\n\n1. Why can't you copy $|+\\rangle$ three times? (Answer: The no-cloning theorem forbids copying an arbitrary unknown state.)\n2. What is the encoded state of $|\\psi\\rangle = \\alpha|0\\rangle + \\beta|1\\rangle$ in the 3-qubit code? (Answer: $\\alpha|000\\rangle + \\beta|111\\rangle$.)\n3. Is the encoded state three copies of $|\\psi\\rangle$? (Answer: No. Three copies would be $|\\psi\\rangle^{\\otimes 3} = (\\alpha|0\\rangle + \\beta|1\\rangle)^{\\otimes 3}$, which has 8 terms. The encoded state has 2 terms.)",
   "quiz": [
@@ -12,37 +12,37 @@
         "You cannot entangle two qubits"
       ],
       "correct": 0,
-      "explanation": "The no-cloning theorem (Wootters & Zurek 1982) says you can't copy an unknown quantum state |ψ⟩. This prevents simple majority-vote error correction."
+      "explanation": "The no-cloning theorem (Wootters & Zurek 1982) says you can't copy an unknown quantum state $|\\psi\\rangle$. This prevents simple majority-vote error correction."
     },
     {
       "question": "Why does no-cloning matter for quantum error correction?",
       "options": [
-        "You can't make three copies of |ψ⟩ and majority vote. You need entanglement instead.",
+        "You can't make three copies of $|\\psi\\rangle$ and majority vote. You need entanglement instead.",
         "It makes quantum computers slower",
         "It prevents measurement"
       ],
       "correct": 0,
-      "explanation": "Classical error correction copies bits. Quantum error correction can't copy states, so it uses entangled codewords (e.g., α|000⟩ + β|111⟩) instead."
+      "explanation": "Classical error correction copies bits. Quantum error correction can't copy states, so it uses entangled codewords (e.g., $\\alpha|000\\rangle + \\beta|111\\rangle$) instead."
     },
     {
-      "question": "Can you copy the states |0⟩ and |1⟩?",
+      "question": "Can you copy the states $|0\\rangle$ and $|1\\rangle$?",
       "options": [
         "Yes (they're orthogonal and known)",
         "No",
-        "Only |0⟩"
+        "Only $|0\\rangle$"
       ],
       "correct": 0,
-      "explanation": "Yes. You can clone **known, orthogonal** states (like |0⟩ and |1⟩). The no-cloning theorem only forbids copying **arbitrary, unknown** states."
+      "explanation": "Yes. You can clone **known, orthogonal** states (like $|0\\rangle$ and $|1\\rangle$). The no-cloning theorem only forbids copying **arbitrary, unknown** states."
     },
     {
-      "question": "What is the encoded state of α|0⟩ + β|1⟩ in the 3-qubit code?",
+      "question": "What is the encoded state of $\\alpha|0\\rangle + \\beta|1\\rangle$ in the 3-qubit code?",
       "options": [
-        "α|000⟩ + β|111⟩",
-        "(α|0⟩ + β|1⟩)⊗3",
-        "α³|000⟩ + β³|111⟩"
+        "$\\alpha|000\\rangle + \\beta|111\\rangle$",
+        "$(\\alpha|0\\rangle + \\beta|1\\rangle)^{\\otimes 3}$",
+        "$\\alpha^3|000\\rangle + \\beta^3|111\\rangle$"
       ],
       "correct": 0,
-      "explanation": "The 3-qubit code encodes α|0⟩ + β|1⟩ as α|000⟩ + β|111⟩. This is NOT three copies (which would have 8 terms)."
+      "explanation": "The 3-qubit code encodes $\\alpha|0\\rangle + \\beta|1\\rangle$ as $\\alpha|000\\rangle + \\beta|111\\rangle$. This is NOT three copies (which would have 8 terms)."
     },
     {
       "question": "True or false: The no-cloning theorem prevents superluminal communication.",
@@ -52,6 +52,48 @@
       ],
       "correct": 0,
       "explanation": "True. If you could copy quantum states, you could measure one copy and send information faster than light via entanglement. No-cloning prevents this."
+    }
+  ],
+  "beginnerQuiz": [
+    {
+      "question": "What does the no-cloning theorem say?",
+      "options": [
+        "Qubits cannot be measured",
+        "No machine can make a perfect copy of an unknown quantum state",
+        "Only very expensive machines can copy a qubit"
+      ],
+      "correct": 1,
+      "explanation": "It is a proven rule of quantum physics: an unknown quantum state cannot be perfectly copied."
+    },
+    {
+      "question": "Why can't you just measure the qubit and then copy what you found?",
+      "options": [
+        "Measuring gives one plain answer and destroys the original state",
+        "Measuring takes too long",
+        "The result of a measurement cannot be written down"
+      ],
+      "correct": 0,
+      "explanation": "Measuring stops the spin: you get heads or tails, not the full state, so there is nothing complete to copy from."
+    },
+    {
+      "question": "How does quantum error correction protect information without copying it?",
+      "options": [
+        "It makes three exact copies and takes a vote",
+        "It measures the qubit often and rewrites it",
+        "It spreads the information across several linked qubits"
+      ],
+      "correct": 2,
+      "explanation": "The information lives in a group of entangled qubits, so if one is damaged the others carry enough to repair it."
+    },
+    {
+      "question": "Is no-cloning just a limit of today's technology?",
+      "options": [
+        "Yes, better machines will get around it",
+        "No, it is a proven rule of quantum physics",
+        "Yes, and it applies only to some kinds of qubit"
+      ],
+      "correct": 1,
+      "explanation": "No-cloning is not an engineering gap. It follows from the rules of quantum physics themselves."
     }
   ],
   "prev": "p11-l01",

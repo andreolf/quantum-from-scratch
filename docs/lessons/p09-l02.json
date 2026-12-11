@@ -17,32 +17,32 @@
     {
       "question": "What is the formula for the DFT?",
       "options": [
-        "Xₖ = Σⱼ xⱼ · e^(2πijk/N)",
-        "Xₖ = Σⱼ xⱼ · e^(-2πijk/N)",
-        "Xₖ = Σⱼ xⱼ / N"
+        "$X_k = \\sum_j x_j \\cdot e^{2\\pi ijk/N}$",
+        "$X_k = \\sum_j x_j \\cdot e^{-2\\pi ijk/N}$",
+        "$X_k = \\sum_j x_j / N$"
       ],
       "correct": 1,
-      "explanation": "The DFT is Xₖ = Σⱼ xⱼ · e^(-2πijk/N). Note the minus sign in the exponent."
+      "explanation": "The DFT is $X_k = \\sum_j x_j \\cdot e^{-2\\pi ijk/N}$. Note the minus sign in the exponent."
     },
     {
       "question": "What is the classical cost of the naive DFT?",
       "options": [
-        "O(N)",
-        "O(N log N)",
-        "O(N²)"
+        "$O(N)$",
+        "$O(N \\log N)$",
+        "$O(N^2)$"
       ],
       "correct": 2,
-      "explanation": "The naive DFT costs O(N²): N outputs, each requiring N multiplications. The FFT reduces this to O(N log N)."
+      "explanation": "The naive DFT costs $O(N^2)$: $N$ outputs, each requiring $N$ multiplications. The FFT reduces this to $O(N \\log N)$."
     },
     {
       "question": "What are the roots of unity?",
       "options": [
-        "The solutions to zᴺ = 1",
+        "The solutions to $z^N = 1$",
         "The eigenvalues of the DFT matrix",
         "The probabilities after measurement"
       ],
       "correct": 0,
-      "explanation": "The N-th roots of unity are the complex numbers ωₙ = e^(2πi/N) that satisfy ωₙᴺ = 1. They're evenly spaced on the unit circle."
+      "explanation": "The $N$-th roots of unity are the complex numbers $\\omega_N = e^{2\\pi i/N}$ that satisfy $\\omega_N^N = 1$. They're evenly spaced on the unit circle."
     },
     {
       "question": "True or false: the DFT can detect periodicity in a signal.",
@@ -51,7 +51,49 @@
         "False"
       ],
       "correct": 0,
-      "explanation": "True. If a signal has period r, the DFT will have peaks at k = N/r, 2N/r, etc. This is the key to Shor's algorithm."
+      "explanation": "True. If a signal has period $r$, the DFT will have peaks at $k = N/r, 2N/r$, etc. This is the key to Shor's algorithm."
+    }
+  ],
+  "beginnerQuiz": [
+    {
+      "question": "What does the Fourier transform make from a recording of a song?",
+      "options": [
+        "A shorter version of the same song",
+        "A list of the notes (frequencies) that are playing and how loud each one is",
+        "A list of the instruments used"
+      ],
+      "correct": 1,
+      "explanation": "The Fourier transform \"listens\" to the song and lists which notes are playing and how loud each one is."
+    },
+    {
+      "question": "Before the transform, what is the song a list of?",
+      "options": [
+        "Sound samples: how loud the sound is at each moment",
+        "The names of the notes in order",
+        "The words of the song"
+      ],
+      "correct": 0,
+      "explanation": "The original song is a list of sound samples, one for each moment. The transform turns that into a list of frequencies."
+    },
+    {
+      "question": "A song has a drumbeat that repeats every 4 beats. What does the Fourier transform show?",
+      "options": [
+        "Nothing, because drums have no notes",
+        "Four separate peaks, one for each beat",
+        "A peak at the frequency \"one cycle every 4 beats\""
+      ],
+      "correct": 2,
+      "explanation": "A repeating pattern shows up as a peak at the matching frequency, here one cycle every 4 beats."
+    },
+    {
+      "question": "How does the discrete Fourier transform differ from listening to a real song?",
+      "options": [
+        "It only works on songs without drums",
+        "It works on a fixed number of separate data points, not a continuous sound",
+        "It can only find one note at a time"
+      ],
+      "correct": 1,
+      "explanation": "Real songs are continuous, but the discrete Fourier transform works on discrete samples, a fixed number of data points."
     }
   ],
   "prev": "p09-l01",

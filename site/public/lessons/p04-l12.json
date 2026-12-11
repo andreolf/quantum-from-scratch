@@ -1,57 +1,99 @@
 {
   "title": "Practice set: Single-qubit gates",
-  "like5": "This is homework time! No new lessons, just practice using everything you learned about gates, rotations, and the Bloch sphere.\n\nIf you get stuck, go back to the earlier lessons in Phase 4. The answers are at the bottom (try first!).",
+  "like5": "This is homework time! No new lessons, just practice using everything you learned about gates, rotations, and the Bloch sphere.\n\nIf you get stuck, go back to the earlier lessons in Phase 4. The answers are at the bottom (try first!).\n\nHere's a quick recap of Phase 4 in plain words, so you know what you're practising:\n\n- Every gate can be undone and keeps the total chance at 100%.\n- X flips a qubit. Applied to a plain 1, it gives a plain 0. On the Bloch sphere it's a half turn around the x direction.\n- Z turns the plus state (the even mix of 0 and 1) into the minus state. It's the same as a half-turn rotation around the z direction.\n- Two S gates in a row make a Z.\n- Rotating a plain 0 a quarter turn around the y direction gives the plus state.\n- Hadamard and then Z, applied to a plain 0, gives the minus state.\n- Hadamard, Z, Hadamard in a row is the same as a single X.",
   "standard": "You've completed Phase 4! Here's a practice set covering gates, rotations, identities, and the Bloch sphere.\n\n<figure class=\"qfs-figure\" data-fig=\"p04-l12\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 220\" role=\"img\" aria-label=\"Single-qubit gates cheat sheet: X, Y and Z are half turns about their axes, H swaps x and z, S is a quarter turn about z and T an eighth turn.\" font-family=\"Archivo, 'Archivo', system-ui, sans-serif\"><rect width=\"480\" height=\"220\" fill=\"#000\"/><rect x=\"22.0\" y=\"32.0\" width=\"36\" height=\"36\" rx=\"4\" fill=\"#000000\" stroke=\"#FFFFFF\" stroke-width=\"2\"/><text x=\"40\" y=\"56\" fill=\"#FFFFFF\" font-size=\"17\" font-weight=\"700\" text-anchor=\"middle\">X</text><text x=\"70\" y=\"56\" fill=\"#FFFFFF\" font-size=\"14\" font-weight=\"400\" text-anchor=\"start\">180° about x</text><rect x=\"167.0\" y=\"32.0\" width=\"36\" height=\"36\" rx=\"4\" fill=\"#000000\" stroke=\"#FFFFFF\" stroke-width=\"2\"/><text x=\"185\" y=\"56\" fill=\"#FFFFFF\" font-size=\"17\" font-weight=\"700\" text-anchor=\"middle\">Y</text><text x=\"215\" y=\"56\" fill=\"#FFFFFF\" font-size=\"14\" font-weight=\"400\" text-anchor=\"start\">180° about y</text><rect x=\"312.0\" y=\"32.0\" width=\"36\" height=\"36\" rx=\"4\" fill=\"#000000\" stroke=\"#FFFFFF\" stroke-width=\"2\"/><text x=\"330\" y=\"56\" fill=\"#FFFFFF\" font-size=\"17\" font-weight=\"700\" text-anchor=\"middle\">Z</text><text x=\"360\" y=\"56\" fill=\"#FFFFFF\" font-size=\"14\" font-weight=\"400\" text-anchor=\"start\">180° about z</text><rect x=\"22.0\" y=\"112.0\" width=\"36\" height=\"36\" rx=\"4\" fill=\"#000000\" stroke=\"#EEFF41\" stroke-width=\"2\"/><text x=\"40\" y=\"136\" fill=\"#EEFF41\" font-size=\"17\" font-weight=\"700\" text-anchor=\"middle\">H</text><text x=\"70\" y=\"136\" fill=\"#FFFFFF\" font-size=\"14\" font-weight=\"400\" text-anchor=\"start\">swaps x and z</text><rect x=\"167.0\" y=\"112.0\" width=\"36\" height=\"36\" rx=\"4\" fill=\"#000000\" stroke=\"#FFFFFF\" stroke-width=\"2\"/><text x=\"185\" y=\"136\" fill=\"#FFFFFF\" font-size=\"17\" font-weight=\"700\" text-anchor=\"middle\">S</text><text x=\"215\" y=\"136\" fill=\"#FFFFFF\" font-size=\"14\" font-weight=\"400\" text-anchor=\"start\">90° about z</text><rect x=\"312.0\" y=\"112.0\" width=\"36\" height=\"36\" rx=\"4\" fill=\"#000000\" stroke=\"#FFFFFF\" stroke-width=\"2\"/><text x=\"330\" y=\"136\" fill=\"#FFFFFF\" font-size=\"17\" font-weight=\"700\" text-anchor=\"middle\">T</text><text x=\"360\" y=\"136\" fill=\"#FFFFFF\" font-size=\"14\" font-weight=\"400\" text-anchor=\"start\">45° about z</text><text x=\"240\" y=\"205\" fill=\"#9a9a9a\" font-size=\"14\" font-weight=\"400\" text-anchor=\"middle\">Every one is a rotation of the Bloch arrow.</text></svg><figcaption>Phase 4 on one card.</figcaption></figure>\n\n### Practice problems\n\n**1.** Verify that $H^\\dagger H = I$ (Hadamard is unitary).\n\n**2.** Compute $X|1\\rangle$ by hand. Check it equals $|0\\rangle$.\n\n**3.** Compute $Z|+\\rangle$ and verify it equals $|-\\rangle$.\n\n**4.** Verify $S^2 = Z$ by computing $S \\cdot S$.\n\n**5.** Compute $R_y(\\pi/2)|0\\rangle$ and check it equals $|+\\rangle$ (up to normalization).\n\n**6.** Find the Bloch vector for $|+\\rangle$. (Answer: $(1,0,0)$ (equator, $x$-axis).)\n\n**7.** What rotation does $X$ perform on the Bloch sphere? (Answer: $\\pi$ rotation around $x$-axis.)\n\n**8.** Compute $ZH|0\\rangle$ and verify it equals $|-\\rangle$.\n\n**9.** Verify the identity $HZH = X$ by matrix multiplication.\n\n**10.** Write $Z$ as a rotation gate: $Z = R_z(\\pi)$ (up to global phase).",
-  "deeper": "These exercises test:\n- Unitarity (1)\n- Pauli gates (2, 3)\n- Phase gates (4)\n- Rotation gates (5, 10)\n- Bloch sphere (6, 7)\n- Composing gates (8)\n- Gate identities (9)\n\n**Verification for problem 9:**\n\n$$HZH = \\frac{1}{2}\\begin{pmatrix} 1 & 1 \\\\ 1 & -1 \\end{pmatrix} \\begin{pmatrix} 1 & 0 \\\\ 0 & -1 \\end{pmatrix} \\begin{pmatrix} 1 & 1 \\\\ 1 & -1 \\end{pmatrix}$$\n\nFirst: $ZH = \\begin{pmatrix} 1 & 0 \\\\ 0 & -1 \\end{pmatrix} \\frac{1}{\\sqrt{2}}\\begin{pmatrix} 1 & 1 \\\\ 1 & -1 \\end{pmatrix} = \\frac{1}{\\sqrt{2}}\\begin{pmatrix} 1 & 1 \\\\ -1 & 1 \\end{pmatrix}$\n\nThen: $H(ZH) = \\frac{1}{\\sqrt{2}}\\begin{pmatrix} 1 & 1 \\\\ 1 & -1 \\end{pmatrix} \\frac{1}{\\sqrt{2}}\\begin{pmatrix} 1 & 1 \\\\ -1 & 1 \\end{pmatrix} = \\frac{1}{2}\\begin{pmatrix} 0 & 2 \\\\ 2 & 0 \\end{pmatrix} = \\begin{pmatrix} 0 & 1 \\\\ 1 & 0 \\end{pmatrix} = X$\n\n✓\n\n### Answers (try first!)\n\n1. $H^\\dagger H = H \\cdot H = H^2 = I$ ✓ (since $H$ is Hermitian and self-inverse)\n2. $X|1\\rangle = \\begin{pmatrix} 0 & 1 \\\\ 1 & 0 \\end{pmatrix} \\begin{pmatrix} 0 \\\\ 1 \\end{pmatrix} = \\begin{pmatrix} 1 \\\\ 0 \\end{pmatrix} = |0\\rangle$ ✓\n3. $Z|+\\rangle = Z \\cdot \\frac{1}{\\sqrt{2}}(|0\\rangle+|1\\rangle) = \\frac{1}{\\sqrt{2}}(|0\\rangle-|1\\rangle) = |-\\rangle$ ✓\n4. $S^2 = \\begin{pmatrix} 1 & 0 \\\\ 0 & i \\end{pmatrix} \\begin{pmatrix} 1 & 0 \\\\ 0 & i \\end{pmatrix} = \\begin{pmatrix} 1 & 0 \\\\ 0 & i^2 \\end{pmatrix} = \\begin{pmatrix} 1 & 0 \\\\ 0 & -1 \\end{pmatrix} = Z$ ✓\n5. $R_y(\\pi/2)|0\\rangle = \\cos(\\pi/4)|0\\rangle + \\sin(\\pi/4)|1\\rangle = \\frac{1}{\\sqrt{2}}(|0\\rangle+|1\\rangle) = |+\\rangle$ ✓\n6. Bloch vector for $|+\\rangle$: $(1,0,0)$ (equator, positive $x$-axis)\n7. $X$ is a $\\pi$ rotation around the $x$-axis (flips north↔south pole)\n8. $H|0\\rangle = |+\\rangle$, then $Z|+\\rangle = |-\\rangle$. So $ZH|0\\rangle = |-\\rangle$ ✓\n9. $HZH = X$ ✓ (see detailed verification above)\n10. $Z = R_z(\\pi)$ up to global phase $e^{-i\\pi/2} = -i$\n\n### Free resources\n\n[PennyLane Codebook: Single-Qubit Gates](https://pennylane.ai/codebook) <small>↗</small>, and [Quirk](https://algassert.com/quirk) <small>↗</small> for interactive gate visualization.",
+  "deeper": "These exercises test:\n- Unitarity (1)\n- Pauli gates (2, 3)\n- Phase gates (4)\n- Rotation gates (5, 10)\n- Bloch sphere (6, 7)\n- Composing gates (8)\n- Gate identities (9)\n\n**Verification for problem 9:**\n\n$$HZH = \\frac{1}{2}\\begin{pmatrix} 1 & 1 \\\\ 1 & -1 \\end{pmatrix} \\begin{pmatrix} 1 & 0 \\\\ 0 & -1 \\end{pmatrix} \\begin{pmatrix} 1 & 1 \\\\ 1 & -1 \\end{pmatrix}$$\n\nFirst: $ZH = \\begin{pmatrix} 1 & 0 \\\\ 0 & -1 \\end{pmatrix} \\frac{1}{\\sqrt{2}}\\begin{pmatrix} 1 & 1 \\\\ 1 & -1 \\end{pmatrix} = \\frac{1}{\\sqrt{2}}\\begin{pmatrix} 1 & 1 \\\\ -1 & 1 \\end{pmatrix}$\n\nThen: $H(ZH) = \\frac{1}{\\sqrt{2}}\\begin{pmatrix} 1 & 1 \\\\ 1 & -1 \\end{pmatrix} \\frac{1}{\\sqrt{2}}\\begin{pmatrix} 1 & 1 \\\\ -1 & 1 \\end{pmatrix} = \\frac{1}{2}\\begin{pmatrix} 0 & 2 \\\\ 2 & 0 \\end{pmatrix} = \\begin{pmatrix} 0 & 1 \\\\ 1 & 0 \\end{pmatrix} = X$\n\n✓\n\n### Answers (try first!)\n\n1. $H^\\dagger H = H \\cdot H = H^2 = I$ ✓ (since $H$ is Hermitian and self-inverse)\n2. $X|1\\rangle = \\begin{pmatrix} 0 & 1 \\\\ 1 & 0 \\end{pmatrix} \\begin{pmatrix} 0 \\\\ 1 \\end{pmatrix} = \\begin{pmatrix} 1 \\\\ 0 \\end{pmatrix} = |0\\rangle$ ✓\n3. $Z|+\\rangle = Z \\cdot \\frac{1}{\\sqrt{2}}(|0\\rangle+|1\\rangle) = \\frac{1}{\\sqrt{2}}(|0\\rangle-|1\\rangle) = |-\\rangle$ ✓\n4. $S^2 = \\begin{pmatrix} 1 & 0 \\\\ 0 & i \\end{pmatrix} \\begin{pmatrix} 1 & 0 \\\\ 0 & i \\end{pmatrix} = \\begin{pmatrix} 1 & 0 \\\\ 0 & i^2 \\end{pmatrix} = \\begin{pmatrix} 1 & 0 \\\\ 0 & -1 \\end{pmatrix} = Z$ ✓\n5. $R_y(\\pi/2)|0\\rangle = \\cos(\\pi/4)|0\\rangle + \\sin(\\pi/4)|1\\rangle = \\frac{1}{\\sqrt{2}}(|0\\rangle+|1\\rangle) = |+\\rangle$ ✓\n6. Bloch vector for $|+\\rangle$: $(1,0,0)$ (equator, positive $x$-axis)\n7. $X$ is a $\\pi$ rotation around the $x$-axis (flips north↔south pole)\n8. $H|0\\rangle = |+\\rangle$, then $Z|+\\rangle = |-\\rangle$. So $ZH|0\\rangle = |-\\rangle$ ✓\n9. $HZH = X$ ✓ (see detailed verification above)\n10. $R_z(\\pi) = e^{-i\\pi/2}Z = -iZ$, so $Z = iR_z(\\pi)$: equal up to a global phase\n\n### Free resources\n\n[PennyLane Codebook: Single-Qubit Gates](https://pennylane.ai/codebook) <small>↗</small>, and [Quirk](https://algassert.com/quirk) <small>↗</small> for interactive gate visualization.",
   "quiz": [
     {
-      "question": "What is X|1⟩?",
+      "question": "What is $X|1\\rangle$?",
       "options": [
-        "|0⟩",
-        "|1⟩",
-        "|+⟩"
+        "$|0\\rangle$",
+        "$|1\\rangle$",
+        "$|+\\rangle$"
       ],
       "correct": 0,
-      "explanation": "X|1⟩ = |0⟩. X flips |0⟩↔|1⟩."
+      "explanation": "$X|1\\rangle = |0\\rangle$. $X$ flips $|0\\rangle \\leftrightarrow |1\\rangle$."
     },
     {
-      "question": "What is S²?",
+      "question": "What is $S^2$?",
       "options": [
-        "S",
-        "Z",
-        "T"
+        "$S$",
+        "$Z$",
+        "$T$"
       ],
       "correct": 1,
-      "explanation": "S² = Z. Two S gates (quarter-twists) equal one Z (half-twist)."
+      "explanation": "$S^2 = Z$. Two $S$ gates (quarter-twists) equal one $Z$ (half-twist)."
     },
     {
-      "question": "What is HZH?",
+      "question": "What is $HZH$?",
       "options": [
-        "H",
-        "X",
-        "Z"
+        "$H$",
+        "$X$",
+        "$Z$"
       ],
       "correct": 1,
-      "explanation": "HZH = X. H conjugates Z into X."
+      "explanation": "$HZH = X$. $H$ conjugates $Z$ into $X$."
     },
     {
-      "question": "What is the Bloch vector for |+⟩?",
+      "question": "What is the Bloch vector for $|+\\rangle$?",
       "options": [
-        "(1,0,0) - x-axis",
-        "(0,0,1) - north pole",
-        "(0,1,0) - y-axis"
+        "$(1,0,0)$ - $x$-axis",
+        "$(0,0,1)$ - north pole",
+        "$(0,1,0)$ - $y$-axis"
       ],
       "correct": 0,
-      "explanation": "|+⟩ is on the equator at the positive x-axis: (1,0,0)."
+      "explanation": "$|+\\rangle$ is on the equator at the positive $x$-axis: $(1,0,0)$."
     },
     {
-      "question": "True or false: any single-qubit gate can be built from Rz(α)Ry(β)Rz(γ).",
+      "question": "True or false: any single-qubit gate can be built from $R_z(\\alpha)R_y(\\beta)R_z(\\gamma)$.",
       "options": [
         "True",
         "False"
       ],
       "correct": 0,
-      "explanation": "True. Euler angles: any U ∈ SU(2) can be decomposed as ZYZ rotations."
+      "explanation": "True. Euler angles: any $U \\in SU(2)$ can be decomposed as ZYZ rotations."
+    }
+  ],
+  "beginnerQuiz": [
+    {
+      "question": "You start with a plain 1 and apply the X gate, then ask '0 or 1?'. What do you get?",
+      "options": [
+        "1 every time",
+        "0 every time",
+        "0 or 1 with equal chance"
+      ],
+      "correct": 1,
+      "explanation": "X flips the qubit, so a plain 1 becomes a plain 0 and the measurement gives 0 every time."
+    },
+    {
+      "question": "A circuit contains Hadamard, Z, Hadamard in a row. What could you replace those three gates with?",
+      "options": [
+        "A single X gate",
+        "A single Z gate",
+        "Nothing, they cancel out"
+      ],
+      "correct": 0,
+      "explanation": "Hadamard, Z, Hadamard in a row does exactly the same job as a single X."
+    },
+    {
+      "question": "You rotate a plain 0 a quarter turn around the y direction and then ask '0 or 1?'. What do you get?",
+      "options": [
+        "0 every time",
+        "1 every time",
+        "0 or 1 with equal chance"
+      ],
+      "correct": 2,
+      "explanation": "That quarter turn gives the plus state, which is the even mix of 0 and 1, so the answer is a 50/50 toss-up."
+    },
+    {
+      "question": "You start with a plain 0, apply Hadamard, and then apply two S gates. What state do you have?",
+      "options": [
+        "The plus state",
+        "The minus state",
+        "A plain 0"
+      ],
+      "correct": 1,
+      "explanation": "Two S gates make a Z, so this is Hadamard and then Z on a plain 0, which gives the minus state."
     }
   ],
   "prev": "p04-l11",

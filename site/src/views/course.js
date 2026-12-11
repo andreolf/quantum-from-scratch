@@ -1,5 +1,5 @@
 import { store } from '../store.js';
-import { TOTAL_LESSONS } from '../course.js';
+import { TOTAL_LESSONS, STAGES } from '../course.js';
 
 function escapeHtml(text) {
   const div = document.createElement('div');
@@ -11,7 +11,8 @@ export async function renderCourse(container) {
   container.innerHTML = `
     <div class="wrap page-wrap">
       <h1>Course</h1>
-      <p class="lede course-intro">All 16 phases and ${TOTAL_LESSONS} lessons. Tap a phase to expand its lesson list.</p>
+      <p class="lede course-intro">All 16 phases and ${TOTAL_LESSONS} lessons, in seven stages. Tap a phase to expand its lesson list. New words are explained in the <a href="#/glossary">glossary</a>.</p>
+      <nav class="stage-path" id="stage-path" aria-label="Stages of the course"></nav>
       <div id="course-list"><p class="course-loading" aria-live="polite" aria-atomic="true">Loading course data...</p></div>
     </div>
   `;
@@ -29,7 +30,7 @@ export async function renderCourse(container) {
     
     const skippedPhases = store.get('skippedPhases') || {};
     
-    const html = courseIndex.phases.map(phase => {
+    const phaseHtml = (phase) => {
       const completedCount = phase.lessons.filter(l => completedLessons[l.id]).length;
       const phaseId = String(phase.id).padStart(2, '0');
       const isSkipped = skippedPhases[phase.id];
@@ -46,8 +47,9 @@ export async function renderCourse(container) {
       
       return `
         <div class="course-phase">
-          <h2 class="course-phase-heading">
+          <h3 class="course-phase-heading">
             <button class="course-phase-header" aria-expanded="false" aria-controls="phase-${phase.id}-lessons" data-phase="${phase.id}">
+              ${phase.elective ? '<span class="elective-kicker">Optional</span>' : ''}
               <span class="course-phase-title">Phase ${phase.id}: ${escapeHtml(phase.title)}</span>
               <p class="course-phase-desc">${escapeHtml(phase.desc)}</p>
               <div class="course-phase-meta">
@@ -61,19 +63,62 @@ export async function renderCourse(container) {
                 </svg>
               </span>
             </button>
-          </h2>
+          </h3>
           <div class="course-phase-lessons" id="phase-${phase.id}-lessons" hidden>
             ${phase.testOut ? `<p class="test-out-entry"><a class="test-out-link" href="${phase.testOut.href}">Already know this? Test out</a></p>` : ''}
             <ul class="course-lesson-list">
               ${lessonListHtml}
             </ul>
-            <a href="#/test/p${phaseId}" class="btn btn-small" style="margin-top: 1rem;">Take phase ${phase.id} test</a>
+            ${phase.elective ? '' : `<a href="#/test/p${phaseId}" class="btn btn-small" style="margin-top: 1rem;">Take phase ${phase.id} test</a>`}
           </div>
         </div>
       `;
-    }).join('');
+    };
+
+    // Group the phases into stages and show the path through them
+    const byId = new Map(courseIndex.phases.map(p => [p.id, p]));
+    const stages = STAGES.map(stage => {
+      const phases = stage.phases.map(id => byId.get(id)).filter(Boolean);
+      const total = phases.reduce((sum, p) => sum + p.lessonCount, 0);
+      const done = phases.reduce((sum, p) => sum + p.lessons.filter(l => completedLessons[l.id]).length, 0);
+      return { ...stage, phases, total, done };
+    }).filter(s => s.phases.length);
+
+    const label = (s) => s.optional ? 'Optional' : `Stage ${s.id}`;
+    container.querySelector('#stage-path').innerHTML = `<ol class="stage-path-list">${stages.map(s => `
+      <li class="stage-step${s.total && s.done === s.total ? ' done' : ''}${s.optional ? ' optional' : ''}">
+        <a href="#/course" data-stage="${s.id}">
+          <span class="stage-step-num">${label(s)}</span>
+          <span class="stage-step-title">${escapeHtml(s.title)}</span>
+          <span class="stage-step-meta">${s.done} of ${s.total} lessons</span>
+          <span class="stage-step-bar" aria-hidden="true"><span style="width:${s.total ? Math.round((s.done / s.total) * 100) : 0}%"></span></span>
+        </a>
+      </li>`).join('')}</ol>`;
+
+    const html = stages.map(s => `
+      <section class="course-stage" id="course-stage-${s.id}" aria-labelledby="course-stage-${s.id}-title">
+        <div class="stage-head">
+          <span class="stage-kicker">${label(s)}</span>
+          <h2 class="stage-title" id="course-stage-${s.id}-title" tabindex="-1">${escapeHtml(s.title)}</h2>
+          <p class="stage-promise">${escapeHtml(s.promise)}</p>
+        </div>
+        ${s.phases.map(phaseHtml).join('')}
+      </section>
+    `).join('');
     
     courseList.innerHTML = html;
+
+    // The path links scroll to a stage without changing the route
+    container.querySelectorAll('#stage-path a[data-stage]').forEach(a => {
+      a.addEventListener('click', (e) => {
+        e.preventDefault();
+        const title = container.querySelector(`#course-stage-${a.dataset.stage}-title`);
+        if (!title) return;
+        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        title.closest('.course-stage').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+        title.focus({ preventScroll: true });
+      });
+    });
     
     // Restore expanded phases from sessionStorage BEFORE scroll restoration
     const expandedPhases = JSON.parse(sessionStorage.getItem('course-expanded-phases') || '[]');

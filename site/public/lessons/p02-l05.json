@@ -1,6 +1,6 @@
 {
   "title": "Orthogonality and bases",
-  "like5": "Orthogonal means \"perpendicular.\" If two arrows point at right angles (like east and north), they're orthogonal.\n\nA basis is a set of directions that lets you describe any arrow. In 2D, you need two directions (like east and north). In 3D, you need three (east, north, up).\n\nFor quantum computing, the basis is $\\{|0\\rangle, |1\\rangle\\}$ for one qubit, and every state is a mix of those two.\n\n*Where the analogy breaks:* real arrows in 3D are easy to visualize. Quantum state vectors live in complex spaces ($\\mathbb{C}^{2^n}$), which you can't draw.",
+  "like5": "Orthogonal is the mathematician's word for \"at right angles\". East and north are orthogonal: going east takes you no distance north at all.\n\nA basis is a small set of directions from which you can build every other arrow. On a flat map two are enough, east and north. Any trip can be described as so much east plus so much north. A trip to the southwest is a negative amount of each. In a room you need a third direction, up.\n\nThe most convenient bases are made of directions that are all at right angles to each other, with each basis arrow exactly one unit long. Such a basis is called orthonormal. It keeps the bookkeeping clean, because the east part and the north part of a trip never get mixed up.\n\nA basis is a choice, not a law of nature. You could describe the same trips using northeast and northwest instead. Same map, same trips, different description.\n\nFor one qubit, the usual basis has two arrows, named zero and one. Every state of the qubit is some amount of zero plus some amount of one. A blend like that is called a superposition.\n\n*Where the analogy breaks:* map directions use ordinary numbers and can be drawn. Qubit states use complex numbers, and with several qubits the space has far more directions than anyone can picture.",
   "standard": "Two vectors $u$ and $v$ are **orthogonal** if their inner product is zero:\n\n<figure class=\"qfs-figure\" data-fig=\"p02-l05\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 240\" role=\"img\" aria-label=\"Two bases for the same plane: the standard basis 0 and 1 at right angles, and the plus and minus basis rotated by 45 degrees, also at right angles.\" font-family=\"Archivo, 'Archivo', system-ui, sans-serif\"><rect width=\"480\" height=\"240\" fill=\"#000\"/><path d=\"M130.0 150.0 L210.0 150.0\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M210.0 150.0 L201.0 145.7\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M210.0 150.0 L201.0 154.3\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"3\" stroke-linecap=\"round\"/><text x=\"218.0\" y=\"144.0\" fill=\"#FFFFFF\" font-size=\"16\" font-weight=\"700\" text-anchor=\"start\">|0⟩</text><path d=\"M130.0 150.0 L130.0 70.0\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M130.0 70.0 L125.7 79.0\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M130.0 70.0 L134.3 79.0\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"3\" stroke-linecap=\"round\"/><text x=\"138.0\" y=\"64.0\" fill=\"#FFFFFF\" font-size=\"16\" font-weight=\"700\" text-anchor=\"start\">|1⟩</text><rect x=\"132\" y=\"136\" width=\"12\" height=\"12\" rx=\"0\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1.2\"/><text x=\"130\" y=\"225\" fill=\"#9a9a9a\" font-size=\"14\" font-weight=\"400\" text-anchor=\"middle\">standard basis</text><path d=\"M350.0 150.0 L406.6 93.4\" fill=\"none\" stroke=\"#EEFF41\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M406.6 93.4 L397.1 96.7\" fill=\"none\" stroke=\"#EEFF41\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M406.6 93.4 L403.3 102.9\" fill=\"none\" stroke=\"#EEFF41\" stroke-width=\"3\" stroke-linecap=\"round\"/><text x=\"414.5685424949238\" y=\"87.4314575050762\" fill=\"#EEFF41\" font-size=\"16\" font-weight=\"700\" text-anchor=\"start\">|+⟩</text><path d=\"M350.0 150.0 L406.6 206.6\" fill=\"none\" stroke=\"#EEFF41\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M406.6 206.6 L403.3 197.1\" fill=\"none\" stroke=\"#EEFF41\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M406.6 206.6 L397.1 203.3\" fill=\"none\" stroke=\"#EEFF41\" stroke-width=\"3\" stroke-linecap=\"round\"/><text x=\"414.5685424949238\" y=\"200.5685424949238\" fill=\"#EEFF41\" font-size=\"16\" font-weight=\"700\" text-anchor=\"start\">|−⟩</text><text x=\"350\" y=\"225\" fill=\"#9a9a9a\" font-size=\"14\" font-weight=\"400\" text-anchor=\"middle\">plus/minus basis</text></svg><figcaption>Orthogonal means at right angles. Any pair of orthogonal unit arrows is a basis.</figcaption></figure>\n\n$$\\langle u | v \\rangle = 0$$\n\nGeometrically, they're perpendicular. Algebraically, their components \"cancel out\" when you compute the inner product.\n\n**Example:** $(1, 0)$ and $(0, 1)$ are orthogonal: $\\langle (1,0) | (0,1) \\rangle = 1 \\cdot 0 + 0 \\cdot 1 = 0$.\n\n### Orthonormal basis\n\nAn **orthonormal basis** is a set of vectors that are:\n1. **Orthogonal** to each other (pairwise inner product = 0)\n2. **Normalized** (each has length 1)\n\n**Example in $\\mathbb{C}^2$:** $\\{|0\\rangle, |1\\rangle\\}$ where $|0\\rangle = (1,0)$ and $|1\\rangle = (0,1)$.\n\nCheck:\n- $\\langle 0 | 1 \\rangle = 0$ ✓ orthogonal\n- $\\|0\\| = \\|1\\| = 1$ ✓ normalized\n\nAny vector in $\\mathbb{C}^2$ can be written as $|\\psi\\rangle = \\alpha|0\\rangle + \\beta|1\\rangle$. The coefficients $\\alpha$ and $\\beta$ are found via inner products:\n\n$$\\alpha = \\langle 0 | \\psi \\rangle, \\quad \\beta = \\langle 1 | \\psi \\rangle$$\n\n### For quantum computing\n\nThe **computational basis** $\\{|0\\rangle, |1\\rangle, \\ldots, |2^n-1\\rangle\\}$ is orthonormal. Any quantum state is a superposition of these basis states. Measurement projects onto one basis state, and the probability is $|\\langle j | \\psi \\rangle|^2$.",
   "deeper": "A set $\\{e_1, \\ldots, e_n\\}$ is an orthonormal basis for $\\mathbb{C}^n$ if:\n- $\\langle e_i | e_j \\rangle = \\delta_{ij}$ (Kronecker delta: 1 if $i=j$, 0 otherwise)\n- The vectors span $\\mathbb{C}^n$\n\nAny $v \\in \\mathbb{C}^n$ can be written uniquely as $v = \\sum_{i=1}^n \\langle e_i | v \\rangle e_i$. The coefficients $\\langle e_i | v \\rangle$ are the components of $v$ in the basis $\\{e_i\\}$.\n\nFor quantum mechanics, the standard (computational) basis for $n$ qubits is $\\{|j\\rangle : j = 0, 1, \\ldots, 2^n-1\\}$, where $|j\\rangle$ is the $j$-th standard basis vector. Any state $|\\psi\\rangle = \\sum_j \\alpha_j |j\\rangle$ with $\\sum_j |\\alpha_j|^2 = 1$ (normalization).\n\nChange of basis: if $\\{f_i\\}$ is another orthonormal basis, then $|\\psi\\rangle = \\sum_i \\langle f_i | \\psi \\rangle f_i$. Measurement in basis $\\{f_i\\}$ gives outcome $f_i$ with probability $|\\langle f_i | \\psi \\rangle|^2$.\n\nFor more, see Axler §6 (orthonormal bases), and Nielsen & Chuang §2.1.6 (bases and measurements).\n\n### Try it\n1. Verify that $|+\\rangle = (1/\\sqrt{2}, 1/\\sqrt{2})$ and $|-\\rangle = (1/\\sqrt{2}, -1/\\sqrt{2})$ are orthonormal.\n2. Write $(3, 4)$ as a linear combination of $(1, 0)$ and $(0, 1)$.",
   "quiz": [
@@ -12,7 +12,7 @@
         "When they're parallel"
       ],
       "correct": 1,
-      "explanation": "⟨u|v⟩ = 0 means orthogonal (perpendicular)."
+      "explanation": "$\\langle u|v\\rangle = 0$ means orthogonal (perpendicular)."
     },
     {
       "question": "What does 'orthonormal' mean?",
@@ -22,27 +22,27 @@
         "Only normalized"
       ],
       "correct": 0,
-      "explanation": "Orthonormal = orthogonal + normalized. Inner products are δᵢⱼ."
+      "explanation": "Orthonormal = orthogonal + normalized. Inner products are $\\delta_{ij}$."
     },
     {
-      "question": "Are |0⟩=(1,0) and |1⟩=(0,1) orthonormal?",
+      "question": "Are $|0\\rangle=(1,0)$ and $|1\\rangle=(0,1)$ orthonormal?",
       "options": [
         "Yes",
         "No, they're not orthogonal",
         "No, they're not normalized"
       ],
       "correct": 0,
-      "explanation": "⟨0|1⟩=0 (orthogonal), ‖0‖=‖1‖=1 (normalized). So yes, orthonormal."
+      "explanation": "$\\langle 0|1\\rangle=0$ (orthogonal), $\\|0\\|=\\|1\\|=1$ (normalized). So yes, orthonormal."
     },
     {
-      "question": "How many basis vectors do you need for ℂⁿ?",
+      "question": "How many basis vectors do you need for $\\mathbb{C}^n$?",
       "options": [
-        "1",
-        "n",
-        "2ⁿ"
+        "$1$",
+        "$n$",
+        "$2^n$"
       ],
       "correct": 1,
-      "explanation": "ℂⁿ has dimension n, so you need n basis vectors."
+      "explanation": "$\\mathbb{C}^n$ has dimension $n$, so you need $n$ basis vectors."
     },
     {
       "question": "True or false: any quantum state can be written as a superposition of computational basis states.",
@@ -51,7 +51,49 @@
         "False"
       ],
       "correct": 0,
-      "explanation": "True. The computational basis {|0⟩,|1⟩,...} spans the state space, so any |ψ⟩ = Σ αⱼ|j⟩."
+      "explanation": "True. The computational basis $\\{|0\\rangle,|1\\rangle,\\dots\\}$ spans the state space, so any $|\\psi\\rangle = \\sum \\alpha_j|j\\rangle$."
+    }
+  ],
+  "beginnerQuiz": [
+    {
+      "question": "What does orthogonal mean?",
+      "options": [
+        "Pointing the same way",
+        "At right angles",
+        "Having length one"
+      ],
+      "correct": 1,
+      "explanation": "Orthogonal means at right angles, like east and north."
+    },
+    {
+      "question": "How many basis directions do you need to describe every trip on a flat map?",
+      "options": [
+        "Two",
+        "One",
+        "Four"
+      ],
+      "correct": 0,
+      "explanation": "East and north are enough. Any trip is so much east plus so much north, with negative amounts for west and south."
+    },
+    {
+      "question": "What makes a basis orthonormal?",
+      "options": [
+        "It contains as many arrows as possible",
+        "Its arrows all point the same way",
+        "Its arrows are at right angles to each other and each is one unit long"
+      ],
+      "correct": 2,
+      "explanation": "Orthonormal means two things at once: the directions are all at right angles, and each basis arrow has length exactly one."
+    },
+    {
+      "question": "How is any state of one qubit described in the usual basis?",
+      "options": [
+        "As some amount of zero plus some amount of one",
+        "As either zero or one, never a blend",
+        "As a trip to the northeast"
+      ],
+      "correct": 0,
+      "explanation": "The usual basis has two arrows, zero and one, and every state is a blend of the two. Such a blend is called a superposition."
     }
   ],
   "prev": "p02-l04",

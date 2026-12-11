@@ -405,8 +405,9 @@ test.describe('Course page (#/course)', () => {
     }
     
     // Check that phase test links exist
+    // The optional elective phase has no phase test
     const testLinks = page.locator('a[href^="#/test/p"]');
-    await expect(testLinks).toHaveCount(expectedPhases);
+    await expect(testLinks).toHaveCount(courseIndex.phases.filter(p => !p.elective).length);
     
     // Verify lesson titles match the JSON files
     // (courseIndex already loaded above)

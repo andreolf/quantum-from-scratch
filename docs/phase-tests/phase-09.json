@@ -13,11 +13,11 @@
       "correct": 0
     },
     {
-      "question": "What is the runtime of QFT on n qubits?",
+      "question": "What is the runtime of QFT on $n$ qubits?",
       "options": [
-        "O(n²) gates",
-        "O(2^n)",
-        "O(n)"
+        "$O(n^2)$ gates",
+        "$O(2^n)$",
+        "$O(n)$"
       ],
       "correct": 0
     },
@@ -35,7 +35,7 @@
       "options": [
         "Polynomial in the number of bits",
         "Exponential",
-        "O(N)"
+        "$O(N)$"
       ],
       "correct": 0
     },
@@ -60,7 +60,7 @@
     {
       "question": "What is period finding?",
       "options": [
-        "Finding r where f(x+r) = f(x) for all x",
+        "Finding $r$ where $f(x+r) = f(x)$ for all $x$",
         "Counting primes",
         "Measuring qubits"
       ],
@@ -85,10 +85,10 @@
       "correct": 0
     },
     {
-      "question": "What phase is encoded in QFT output for input state |j⟩?",
+      "question": "What phase is encoded in QFT output for input state $|j\\rangle$?",
       "options": [
-        "2πjk/N for each basis state |k⟩",
-        "πj",
+        "$2\\pi jk/N$ for each basis state $|k\\rangle$",
+        "$\\pi j$",
         "No phase"
       ],
       "correct": 0

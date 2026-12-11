@@ -1,8 +1,8 @@
 {
   "title": "No-cloning",
-  "like5": "You can copy a classical bit: if I write \"0\" on paper, you can copy it perfectly a million times.\n\nYou **can't** copy a qubit. If I hand you a qubit in an unknown state, there's no machine that makes an exact duplicate. The best you can do is measure it (which collapses it) or build an approximate copy (which isn't perfect).\n\nThis isn't a technology limit: it's a law of physics.\n\n*Where the analogy breaks:* paper can be copied because reading it doesn't change it. Measuring a qubit collapses it, so \"reading\" destroys the original superposition.",
+  "like5": "You can copy a classical bit: if I write \"0\" on paper, you can copy it perfectly a million times.\n\nYou **can't** copy a qubit. If I hand you a qubit in an unknown state, there's no machine that makes an exact duplicate. The best you can do is measure it (which collapses it) or build an approximate copy (which isn't perfect).\n\nThis isn't a technology limit: it's a law of physics.\n\nThere is one fair exception. If you already know what the qubit is, say someone tells you it's definitely a 0 or definitely a 1, you can make as many copies as you like. The rule only blocks copying a qubit whose state you don't know.\n\nWhy does this matter? It's what makes quantum secret keys possible. A spy can't quietly copy the qubits flying past, because trying to read them disturbs them, and the people at each end can notice. Later you'll meet teleportation, which moves a qubit's state from one place to another without ever making a second copy.\n\n*Where the analogy breaks:* paper can be copied because reading it doesn't change it. Measuring a qubit collapses it, so \"reading\" destroys the original superposition.",
   "standard": "The **no-cloning theorem** says you cannot create an identical copy of an arbitrary unknown quantum state.\n\n<figure class=\"qfs-figure\" data-fig=\"p06-l05\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 220\" role=\"img\" aria-label=\"No-cloning: there is no gate that turns an unknown state and a blank qubit into two copies of the state. CNOT copies 0 and 1 but entangles a superposition instead.\" font-family=\"Archivo, 'Archivo', system-ui, sans-serif\"><rect width=\"480\" height=\"220\" fill=\"#000\"/><text x=\"110\" y=\"60\" fill=\"#FFFFFF\" font-size=\"18\" font-weight=\"700\" text-anchor=\"middle\">|ψ⟩ ⊗ |0⟩</text><path d=\"M190.0 54.0 L250.0 54.0\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><path d=\"M250.0 54.0 L241.0 49.7\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><path d=\"M250.0 54.0 L241.0 58.3\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><text x=\"330\" y=\"60\" fill=\"#FF6B81\" font-size=\"18\" font-weight=\"700\" text-anchor=\"middle\">|ψ⟩ ⊗ |ψ⟩ ?</text><path d=\"M270.0 40.0 L395.0 70.0\" fill=\"none\" stroke=\"#FF6B81\" stroke-width=\"3\" stroke-linecap=\"round\"/><text x=\"240\" y=\"120\" fill=\"#FFFFFF\" font-size=\"15\" font-weight=\"400\" text-anchor=\"middle\">CNOT on |+⟩|0⟩ gives (|00⟩ + |11⟩)/√2,</text><text x=\"240\" y=\"145\" fill=\"#FFFFFF\" font-size=\"15\" font-weight=\"400\" text-anchor=\"middle\">not |+⟩|+⟩.</text><text x=\"240\" y=\"195\" fill=\"#9a9a9a\" font-size=\"13\" font-weight=\"400\" text-anchor=\"middle\">No machine copies an unknown quantum state (Wootters &amp; Zurek 1982).</text></svg><figcaption>You can’t photocopy a qubit.</figcaption></figure>\n\n**Statement:** There is no unitary $U$ such that for all $|\\psi\\rangle$:\n\n$$U(|\\psi\\rangle \\otimes |0\\rangle) = |\\psi\\rangle \\otimes |\\psi\\rangle$$\n\n**Proof:** Suppose such a $U$ exists. For two arbitrary states $|\\psi\\rangle$ and $|\\phi\\rangle$:\n\n$$U(|\\psi\\rangle|0\\rangle) = |\\psi\\rangle|\\psi\\rangle$$\n$$U(|\\phi\\rangle|0\\rangle) = |\\phi\\rangle|\\phi\\rangle$$\n\nTake the inner product:\n\n$$\\langle\\psi|\\phi\\rangle \\cdot \\langle 0|0\\rangle = \\langle\\psi|\\phi\\rangle$$\n\non the left (since $U$ is unitary, it preserves inner products), and\n\n$$\\langle\\psi|\\phi\\rangle \\cdot \\langle\\psi|\\phi\\rangle = \\langle\\psi|\\phi\\rangle^2$$\n\non the right. So $\\langle\\psi|\\phi\\rangle = \\langle\\psi|\\phi\\rangle^2$, which implies $\\langle\\psi|\\phi\\rangle = 0$ or $1$. This is only true if $|\\psi\\rangle$ and $|\\phi\\rangle$ are either orthogonal or identical. Since this must hold for **all** states, there is no universal cloning operation. ∎\n\n### What you **can** do\n\n- **Clone known states:** If you know $|\\psi\\rangle$ is $|0\\rangle$ or $|1\\rangle$, you can clone it with a CNOT: $\\text{CNOT}|0\\rangle|0\\rangle = |00\\rangle$ and $\\text{CNOT}|1\\rangle|0\\rangle = |11\\rangle$.\n- **Clone a known orthonormal basis:** If you know $|\\psi\\rangle$ is in the set $\\{|0\\rangle, |1\\rangle\\}$ (but don't know which), you can clone it. The no-cloning theorem only blocks **arbitrary unknown** states.\n- **Approximate cloning:** You can build a machine that makes imperfect copies with fidelity less than 1.\n\n### Why it matters\n\n1. **Security:** No-cloning is the foundation of quantum key distribution (QKD, [Lesson 6.12](#/learn/p06-l12)). An eavesdropper can't copy the qubits without disturbing them, so Alice and Bob can detect the eavesdropping.\n2. **No measurement without disturbance:** You can't \"read\" a qubit and leave it unchanged (unless you already know what basis it's in). Measurement collapses the state.\n3. **Quantum vs classical information:** Classical bits **can** be cloned (copying is trivial). Qubits can't. This is a fundamental difference between classical and quantum information.\n\nWe'll see the flip side in [Lesson 6.10](#/learn/p06-l10): **teleportation** can \"move\" a state without cloning it, using entanglement and classical communication.",
-  "deeper": "The no-cloning theorem was proven independently by Wootters & Zurek (1982) and Dieks (1982). The original papers:\n- Wootters & Zurek, [Nature 299, 802 (1982)](https://doi.org/10.1038/299802a0) <small>↗</small>\n- Dieks, [Physics Letters A 92, 271 (1982)](https://doi.org/10.1016/0375-9601(82)90084-6) <small>↗</small>\n\n**Probabilistic cloning:** You can build a device that clones with some probability $p < 1$ and fails otherwise. For example, a device that clones $|0\\rangle$ and $|1\\rangle$ perfectly but fails on superpositions.\n\n**Universal cloning machine (approximate):** Bužek & Hillery (1996) showed you can build a machine that takes $|\\psi\\rangle$ and produces two imperfect copies with fidelity $F \\approx 5/6 \\approx 0.833$ ([Phys. Rev. A 54, 1844](https://doi.org/10.1103/PhysRevA.54.1844) <small>↗</small>). This is the best you can do without knowing $|\\psi\\rangle$.\n\n**No-deleting theorem:** The dual of no-cloning. You can't take two copies of a state and \"delete\" one while leaving the other unchanged. Proven by Pati & Braunstein (2000), [Nature 404, 164](https://doi.org/10.1038/404130b0) <small>↗</small>.\n\n**Connection to linearity:** No-cloning follows from the linearity of quantum mechanics. If you could clone, you could distinguish non-orthogonal states perfectly (clone many times, measure each copy, and use majority vote), which would contradict the limits from measurement.\n\nFor more, see Nielsen & Chuang §12.1 (quantum cloning), and Preskill's notes Ch. 7 (http://theory.caltech.edu/~preskill/ph229/ <small>↗</small>).\n\n### Try it\n1. Can you clone $|0\\rangle$? (Yes, with CNOT: $|0\\rangle|0\\rangle \\to |00\\rangle$.)\n2. Can you clone $|+\\rangle = \\frac{1}{\\sqrt{2}}(|0\\rangle + |1\\rangle)$ if you don't know the state is $|+\\rangle$? (No. No-cloning blocks arbitrary unknown states.)\n3. Why can't you just measure the qubit and prepare a new one in the same state? (Measurement collapses it. If the state is a superposition, you lose the phase information.)",
+  "deeper": "The no-cloning theorem was proven independently by Wootters & Zurek (1982) and Dieks (1982). The original papers:\n- Wootters & Zurek, [Nature 299, 802 (1982)](https://doi.org/10.1038/299802a0) <small>↗</small>\n- Dieks, [Physics Letters A 92, 271 (1982)](https://doi.org/10.1016/0375-9601(82)90084-6) <small>↗</small>\n\n**Probabilistic cloning:** If the state is promised to come from a known set of linearly independent (but not necessarily orthogonal) states, you can build a device that makes a perfect copy with some probability $p < 1$ and announces failure otherwise (Duan & Guo, [Phys. Rev. Lett. 80, 4999 (1998)](https://doi.org/10.1103/PhysRevLett.80.4999) <small>↗</small>).\n\n**Universal cloning machine (approximate):** Bužek & Hillery (1996) showed you can build a machine that takes $|\\psi\\rangle$ and produces two imperfect copies with fidelity $F = 5/6 \\approx 0.833$ ([Phys. Rev. A 54, 1844](https://doi.org/10.1103/PhysRevA.54.1844) <small>↗</small>). This is the best you can do without knowing $|\\psi\\rangle$.\n\n**No-deleting theorem:** The dual of no-cloning. You can't take two copies of a state and \"delete\" one while leaving the other unchanged. Proven by Pati & Braunstein (2000), [Nature 404, 164](https://doi.org/10.1038/35004532) <small>↗</small>.\n\n**Connection to linearity:** No-cloning follows from the linearity of quantum mechanics. If you could clone, you could distinguish non-orthogonal states perfectly (clone many times, measure each copy, and use majority vote), which would contradict the limits from measurement.\n\nFor more, see Nielsen & Chuang Box 12.1 (the no-cloning theorem), and Preskill's notes Ch. 4 (http://theory.caltech.edu/~preskill/ph229/ <small>↗</small>).\n\n### Try it\n1. Can you clone $|0\\rangle$? (Yes, with CNOT: $|0\\rangle|0\\rangle \\to |00\\rangle$.)\n2. Can you clone $|+\\rangle = \\frac{1}{\\sqrt{2}}(|0\\rangle + |1\\rangle)$ if you don't know the state is $|+\\rangle$? (No. No-cloning blocks arbitrary unknown states.)\n3. Why can't you just measure the qubit and prepare a new one in the same state? (Measurement collapses it. If the state is a superposition, you lose the phase information.)",
   "quiz": [
     {
       "question": "Can you clone an arbitrary unknown quantum state?",
@@ -15,14 +15,14 @@
       "explanation": "No. The no-cloning theorem says there's no unitary that can copy an arbitrary unknown state."
     },
     {
-      "question": "Can you clone |0⟩?",
+      "question": "Can you clone $|0\\rangle$?",
       "options": [
         "Yes, with CNOT",
         "No, never",
         "Only approximately"
       ],
       "correct": 0,
-      "explanation": "Yes, if you know the state is |0⟩. CNOT clones it: |0⟩|0⟩ → |00⟩. No-cloning only blocks arbitrary unknown states."
+      "explanation": "Yes, if you know the state is $|0\\rangle$. CNOT clones it: $|0\\rangle|0\\rangle \\to |00\\rangle$. No-cloning only blocks arbitrary unknown states."
     },
     {
       "question": "Why is no-cloning important for quantum cryptography?",
@@ -45,13 +45,55 @@
       "explanation": "Yes. Classical bits can be copied perfectly. No-cloning is unique to quantum information."
     },
     {
-      "question": "True or false: you can build an approximate cloner with fidelity < 1.",
+      "question": "True or false: you can build an approximate cloner with fidelity $< 1$.",
       "options": [
         "True",
         "False"
       ],
       "correct": 0,
-      "explanation": "True. You can clone with fidelity ~5/6 (Bužek-Hillery 1996). Perfect cloning is impossible, but approximate is allowed."
+      "explanation": "True. You can clone with fidelity $5/6$ (Bužek-Hillery 1996). Perfect cloning is impossible, but approximate is allowed."
+    }
+  ],
+  "beginnerQuiz": [
+    {
+      "question": "A stranger hands you one qubit and tells you nothing about it. You want two identical ones. What are your options?",
+      "options": [
+        "Wait a few years for a better copying machine",
+        "Measure it first, then rebuild the exact state from the result",
+        "None that are perfect: you can only measure it or make a rough copy"
+      ],
+      "correct": 2,
+      "explanation": "No machine makes an exact duplicate of an unknown qubit. It's a law of physics, not a technology limit."
+    },
+    {
+      "question": "Someone tells you a qubit is definitely a 1. Can you make copies of it now?",
+      "options": [
+        "Yes, because the rule only blocks qubits whose state you don't know",
+        "No, because no qubit can ever be copied",
+        "Only one copy, and then the original is destroyed"
+      ],
+      "correct": 0,
+      "explanation": "If you already know what the qubit is, you can make as many copies as you like."
+    },
+    {
+      "question": "Why is the no-copying rule good news for keeping secrets?",
+      "options": [
+        "It makes qubits too small for a spy to find",
+        "A spy can't quietly copy passing qubits without disturbing them",
+        "It lets the sender keep a backup copy of every qubit"
+      ],
+      "correct": 1,
+      "explanation": "Trying to read the qubits disturbs them, so the people at each end can notice that someone is listening."
+    },
+    {
+      "question": "Why can a page of writing be copied perfectly when an unknown qubit can't?",
+      "options": [
+        "Paper holds far less information than a qubit",
+        "Reading the page doesn't change it, but measuring a qubit collapses it",
+        "Photocopiers are much older and better developed than quantum machines"
+      ],
+      "correct": 1,
+      "explanation": "Reading paper leaves it as it was. Reading a qubit means measuring it, and that destroys the original superposition."
     }
   ],
   "prev": "p06-l04",

@@ -1,8 +1,8 @@
 {
   "title": "Practice set: Error correction",
-  "like5": "This is the practice gym for Phase 11. Each problem tests one part of what you've learned:\n\n- Classical repetition codes\n- No-cloning theorem\n- The 3-qubit bit-flip code\n- Syndromes and stabilizers\n- Shor's 9-qubit code\n- Logical vs physical qubits\n- Surface code distance\n- Thresholds\n- Exponential suppression\n\nWork through them all, then check your answers in the quiz.",
-  "standard": "This is the practice set for Phase 11: Quantum error correction. Work through these problems to test your understanding.\n\n---\n\n### Problem 1: Classical repetition code\n\nYou send the bit 1 using the 3-bit repetition code (111). One bit flips to give 101. What does majority vote decode?\n\n---\n\n### Problem 2: No-cloning\n\nWhy can't you copy the state $|+\\rangle = \\frac{1}{\\sqrt{2}}(|0\\rangle + |1\\rangle)$ three times?\n\n---\n\n### Problem 3: 3-qubit bit-flip code\n\nEncode $|\\psi\\rangle = \\frac{1}{\\sqrt{2}}(|0\\rangle + |1\\rangle)$ using the 3-qubit bit-flip code. What is the encoded state?\n\n---\n\n### Problem 4: Syndromes\n\nFor the 3-qubit bit-flip code, if you measure $Z_1 Z_2 = -1$ and $Z_2 Z_3 = +1$, which error occurred?\n\n---\n\n### Problem 5: Shor's 9-qubit code\n\nHow many qubits does Shor's code use to encode 1 logical qubit? What is the code distance?\n\n---\n\n### Problem 6: Stabilizers\n\nFor the 3-qubit bit-flip code, the stabilizers are $S_1 = Z_1 Z_2$ and $S_2 = Z_2 Z_3$. Verify that $|000\\rangle$ is a +1 eigenstate of both.\n\n---\n\n### Problem 7: Logical qubits\n\nIf a distance-21 surface code uses 882 physical qubits per logical qubit, how many physical qubits are needed to encode 10 logical qubits?\n\n---\n\n### Problem 8: Surface code distance\n\nA distance-$d$ surface code corrects up to $t = \\lfloor (d-1)/2 \\rfloor$ errors. How many errors can a distance-7 code correct?\n\n---\n\n### Problem 9: Threshold\n\nIf the physical error rate is $p = 0.3\\%$ and the threshold is $p_{\\text{th}} = 1\\%$, are we above or below threshold?\n\n---\n\n### Problem 10: Exponential suppression\n\nFor Google Willow, the suppression factor per +2 distance step is $\\Lambda \\approx 2.14 \\pm 0.02$, with the distance-7 code achieving a logical error rate of $0.143\\% \\pm 0.003\\%$ per cycle. What does this suppression factor tell us about below-threshold performance? (Answer: Each increase of 2 in distance reduces the logical error rate by about 2.14×, demonstrating exponential suppression.)\n\n---",
-  "deeper": "**Additional problems:**\n\n1. **Prove that the 3-qubit bit-flip code has distance $d = 3$.** (Hint: Show that you need 3 bit-flips to map $|000\\rangle$ to $|111\\rangle$, and that any 2 bit-flips leave the state distinguishable from both codewords.)\n\n2. **Derive the logical $X$ operator for the 3-qubit bit-flip code.** (Hint: Find a Pauli operator that maps $|0_L\\rangle \\to |1_L\\rangle$ and commutes with all stabilizers. Answer: $X_L = X_1 X_2 X_3$.)\n\n3. **Compute the threshold numerically.** For the 3-qubit bit-flip code, simulate $10^6$ error trials with physical error rate $p = 0.1, 0.2, 0.3, \\ldots$. For each $p$, measure the logical error rate $p_L$. Plot $p_L$ vs $p$ and find the crossover where $p_L = p$ (this is the threshold).\n\n4. **Why does the surface code require only nearest-neighbor connectivity?** (Hint: Each ancilla couples to 4 neighboring data qubits. No long-range gates.)\n\n**Further practice:** Work through Nielsen & Chuang ch. 10 exercises, or the Qiskit textbook sections on \"Quantum Error Correction\" and \"Surface Codes\" ([learn.qiskit.org](https://learn.qiskit.org/)).",
+  "like5": "This is the practice gym for Phase 11. The problems in the Standard track use symbols. If you are following the Beginner track, use this page to check that the main ideas have stuck. Here they are in plain words.\n\n- **Repeat and vote.** Ordinary computers can protect a bit by sending it three times and going with the majority. That survives one flipped copy.\n- **No copying.** A quantum state you don't know cannot be copied, so qubits can't use that trick directly.\n- **Spread, don't copy.** Quantum codes spread one qubit's information across several linked qubits instead.\n- **Check without looking.** Errors are found by asking whether neighbouring qubits match, never what they are. The pattern of answers is called the syndrome, and it points to the faulty qubit.\n- **Two kinds of error.** Bit-flips and phase-flips need different checks. Shor's nine-qubit code was the first to handle both.\n- **Physical and logical.** Many flickering physical qubits team up to make one reliable logical qubit. The surface code does this on a flat grid, at a cost of around a thousand physical qubits each.\n- **The threshold.** If the physical qubits are good enough, bigger codes help. If they are not, bigger codes hurt.\n- **Where things stand.** In 2024 Google's Willow chip showed bigger codes helping on real hardware. Useful machines are still a long way off.\n\nThe quiz below checks these ideas. No calculator needed.",
+  "standard": "This is the practice set for Phase 11: Quantum error correction. Work through these problems to test your understanding.\n\n---\n\n### Problem 1: Classical repetition code\n\nYou send the bit 1 using the 3-bit repetition code (111). One bit flips to give 101. What does majority vote decode?\n\n---\n\n### Problem 2: No-cloning\n\nWhy can't you copy the state $|+\\rangle = \\frac{1}{\\sqrt{2}}(|0\\rangle + |1\\rangle)$ three times?\n\n---\n\n### Problem 3: 3-qubit bit-flip code\n\nEncode $|\\psi\\rangle = \\frac{1}{\\sqrt{2}}(|0\\rangle + |1\\rangle)$ using the 3-qubit bit-flip code. What is the encoded state?\n\n---\n\n### Problem 4: Syndromes\n\nFor the 3-qubit bit-flip code, if you measure $Z_1 Z_2 = -1$ and $Z_2 Z_3 = +1$, which error occurred?\n\n---\n\n### Problem 5: Shor's 9-qubit code\n\nHow many qubits does Shor's code use to encode 1 logical qubit? What is the code distance?\n\n---\n\n### Problem 6: Stabilizers\n\nFor the 3-qubit bit-flip code, the stabilizers are $S_1 = Z_1 Z_2$ and $S_2 = Z_2 Z_3$. Verify that $|000\\rangle$ is a +1 eigenstate of both.\n\n---\n\n### Problem 7: Logical qubits\n\nIf a distance-21 surface code uses 882 physical qubits per logical qubit, how many physical qubits are needed to encode 10 logical qubits?\n\n---\n\n### Problem 8: Surface code distance\n\nA distance-$d$ surface code corrects up to $t = \\lfloor (d-1)/2 \\rfloor$ errors. How many errors can a distance-7 code correct?\n\n---\n\n### Problem 9: Threshold\n\nIf the physical error rate is $p = 0.3\\%$ and the threshold is $p_{\\text{th}} = 1\\%$, are we above or below threshold?\n\n---\n\n### Problem 10: Exponential suppression\n\nFor Google Willow, the suppression factor per +2 distance step is $\\Lambda \\approx 2.14 \\pm 0.02$, with the distance-7 code achieving a logical error rate of $0.143\\% \\pm 0.003\\%$ per cycle. What does this suppression factor tell us about below-threshold performance? (Answer: Each increase of 2 in distance reduces the logical error rate by about $2.14\\times$, demonstrating exponential suppression.)\n\n---",
+  "deeper": "**Additional problems:**\n\n1. **Prove that the 3-qubit bit-flip code has distance $d = 3$.** (Hint: Show that you need 3 bit-flips to map $|000\\rangle$ to $|111\\rangle$, and that any 2 bit-flips leave the state distinguishable from both codewords.)\n\n2. **Derive the logical $X$ operator for the 3-qubit bit-flip code.** (Hint: Find a Pauli operator that maps $|0_L\\rangle \\to |1_L\\rangle$ and commutes with all stabilizers. Answer: $X_L = X_1 X_2 X_3$.)\n\n3. **Compute the threshold numerically.** For the 3-qubit bit-flip code, simulate $10^6$ error trials with physical error rate $p = 0.1, 0.2, 0.3, \\ldots$. For each $p$, measure the logical error rate $p_L$. Plot $p_L$ vs $p$ and find the crossover where $p_L = p$ (this is the threshold).\n\n4. **Why does the surface code require only nearest-neighbor connectivity?** (Hint: Each ancilla couples to 4 neighboring data qubits. No long-range gates.)\n\n**Further practice:** Work through Nielsen & Chuang ch. 10 exercises, or the Qiskit textbook sections on \"Quantum Error Correction\" and \"Surface Codes\" ([IBM Quantum Learning](https://quantum.cloud.ibm.com/learning)).",
   "quiz": [
     {
       "question": "Problem 1: What does majority vote give for 101?",
@@ -14,7 +14,7 @@
       "explanation": "101 has two 1s and one 0. Majority vote: 1."
     },
     {
-      "question": "Problem 2: Why can't you copy |+⟩ three times?",
+      "question": "Problem 2: Why can't you copy $|+\\rangle$ three times?",
       "options": [
         "The no-cloning theorem forbids copying an arbitrary unknown quantum state",
         "It's too expensive",
@@ -24,24 +24,24 @@
       "explanation": "The no-cloning theorem (Wootters & Zurek 1982) says you cannot copy an unknown quantum state. This prevents simple majority-vote error correction."
     },
     {
-      "question": "Problem 3: What is the encoded state of (|0⟩ + |1⟩)/√2?",
+      "question": "Problem 3: What is the encoded state of $\\frac{|0\\rangle + |1\\rangle}{\\sqrt{2}}$?",
       "options": [
-        "(|000⟩ + |111⟩)/√2",
-        "|+++⟩",
-        "(|0⟩ + |1⟩)⊗3"
+        "$\\frac{|000\\rangle + |111\\rangle}{\\sqrt{2}}$",
+        "$|+++\\rangle$",
+        "$(|0\\rangle + |1\\rangle)^{\\otimes 3}$"
       ],
       "correct": 0,
-      "explanation": "The 3-qubit bit-flip code encodes α|0⟩ + β|1⟩ as α|000⟩ + β|111⟩. For α = β = 1/√2, that's (|000⟩ + |111⟩)/√2."
+      "explanation": "The 3-qubit bit-flip code encodes $\\alpha|0\\rangle + \\beta|1\\rangle$ as $\\alpha|000\\rangle + \\beta|111\\rangle$. For $\\alpha = \\beta = \\frac{1}{\\sqrt{2}}$, that's $\\frac{|000\\rangle + |111\\rangle}{\\sqrt{2}}$."
     },
     {
-      "question": "Problem 4: If Z₁Z₂ = -1 and Z₂Z₃ = +1, which error occurred?",
+      "question": "Problem 4: If $Z_1Z_2 = -1$ and $Z_2Z_3 = +1$, which error occurred?",
       "options": [
-        "X₁",
-        "X₂",
-        "X₃"
+        "$X_1$",
+        "$X_2$",
+        "$X_3$"
       ],
       "correct": 0,
-      "explanation": "Syndrome (10) means X₁ occurred. The syndrome table: X₁ → (10), X₂ → (11), X₃ → (01)."
+      "explanation": "Syndrome (10) means $X_1$ occurred. The syndrome table: $X_1 \\to (10)$, $X_2 \\to (11)$, $X_3 \\to (01)$."
     },
     {
       "question": "Problem 5: How many qubits does Shor's code use, and what is its distance?",
@@ -51,16 +51,16 @@
         "27 qubits, distance 9"
       ],
       "correct": 0,
-      "explanation": "Shor's 9-qubit code uses 9 physical qubits to encode 1 logical qubit. Code distance d = 3 (corrects 1 error)."
+      "explanation": "Shor's 9-qubit code uses 9 physical qubits to encode 1 logical qubit. Code distance $d = 3$ (corrects 1 error)."
     },
     {
-      "question": "Problem 6: Is |000⟩ a +1 eigenstate of Z₁Z₂?",
+      "question": "Problem 6: Is $|000\\rangle$ a $+1$ eigenstate of $Z_1Z_2$?",
       "options": [
         "Yes",
         "No"
       ],
       "correct": 0,
-      "explanation": "Yes. Z|0⟩ = |0⟩, so Z₁Z₂|000⟩ = |000⟩ (eigenvalue +1)."
+      "explanation": "Yes. $Z|0\\rangle = |0\\rangle$, so $Z_1Z_2|000\\rangle = |000\\rangle$ (eigenvalue $+1$)."
     },
     {
       "question": "Problem 7: How many physical qubits for 10 logical qubits (distance-21)?",
@@ -70,7 +70,7 @@
         "10"
       ],
       "correct": 0,
-      "explanation": "10 logical qubits × 882 physical qubits per logical = 8820 physical qubits."
+      "explanation": "10 logical qubits $\\times$ 882 physical qubits per logical $=$ 8820 physical qubits."
     },
     {
       "question": "Problem 8: How many errors can a distance-7 code correct?",
@@ -80,26 +80,68 @@
         "7"
       ],
       "correct": 1,
-      "explanation": "⌊(d-1)/2⌋ = ⌊6/2⌋ = 3 errors."
+      "explanation": "$\\lfloor (d-1)/2 \\rfloor = \\lfloor 6/2 \\rfloor = 3$ errors."
     },
     {
-      "question": "Problem 9: If p = 0.3% and p_th = 1%, are we below threshold?",
+      "question": "Problem 9: If $p = 0.3\\%$ and $p_{\\text{th}} = 1\\%$, are we below threshold?",
       "options": [
         "Yes (below threshold)",
         "No (above threshold)"
       ],
       "correct": 0,
-      "explanation": "Yes. 0.3% < 1%, so we're below threshold. Error correction works."
+      "explanation": "Yes. $0.3\\% < 1\\%$, so we're below threshold. Error correction works."
     },
     {
       "question": "Problem 10: What is the suppression factor per +2 distance step for Willow?",
       "options": [
-        "~2.14×",
-        "~10×",
-        "~100×"
+        "~$2.14\\times$",
+        "~$10\\times$",
+        "~$100\\times$"
       ],
       "correct": 0,
-      "explanation": "Λ ≈ 2.14 ± 0.02. Each increase of 2 in distance reduces the logical error rate by about 2.14×. The distance-7 code achieved 0.143% error per cycle."
+      "explanation": "$\\Lambda \\approx 2.14 \\pm 0.02$. Each increase of 2 in distance reduces the logical error rate by about $2.14\\times$. The distance-7 code achieved 0.143% error per cycle."
+    }
+  ],
+  "beginnerQuiz": [
+    {
+      "question": "Why can't qubits use the \"send three copies and vote\" trick directly?",
+      "options": [
+        "A quantum state you don't know cannot be copied",
+        "Qubits never suffer errors",
+        "Voting needs at least nine qubits"
+      ],
+      "correct": 0,
+      "explanation": "The repeat-and-vote trick relies on copying, and an unknown quantum state cannot be copied."
+    },
+    {
+      "question": "How does a quantum code find an error?",
+      "options": [
+        "By reading every qubit and comparing the values",
+        "By waiting until the calculation gives a wrong answer",
+        "By asking whether neighbouring qubits match, never what they are"
+      ],
+      "correct": 2,
+      "explanation": "The checks only compare qubits. The pattern of answers, the syndrome, points to the faulty one."
+    },
+    {
+      "question": "What was special about Shor's nine-qubit code?",
+      "options": [
+        "It used fewer qubits than any other code",
+        "It was the first to handle both bit-flips and phase-flips",
+        "It was the first code to run on a real chip"
+      ],
+      "correct": 1,
+      "explanation": "Bit-flips and phase-flips need different checks, and Shor's code was the first to cover both."
+    },
+    {
+      "question": "The physical qubits are not good enough (above the threshold). What does a bigger code do?",
+      "options": [
+        "It helps, but slowly",
+        "It makes no difference",
+        "It hurts"
+      ],
+      "correct": 2,
+      "explanation": "Good enough qubits make bigger codes help. If they are not good enough, bigger codes hurt."
     }
   ],
   "prev": "p11-l11",

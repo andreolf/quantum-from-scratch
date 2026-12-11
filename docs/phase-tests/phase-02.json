@@ -13,11 +13,11 @@
       "correct": 0
     },
     {
-      "question": "What is the dot product of [1, 0] and [0, 1]?",
+      "question": "What is the dot product of $[1, 0]$ and $[0, 1]$?",
       "options": [
-        "1",
-        "0",
-        "[1, 1]"
+        "$1$",
+        "$0$",
+        "$[1, 1]$"
       ],
       "correct": 1
     },
@@ -33,7 +33,7 @@
     {
       "question": "What is a unitary matrix?",
       "options": [
-        "A matrix where U†U = I",
+        "A matrix where $U^\\dagger U = I$",
         "A matrix with all 1s",
         "A diagonal matrix"
       ],
@@ -49,11 +49,11 @@
       "correct": 1
     },
     {
-      "question": "What is the dimension of the state space for n qubits?",
+      "question": "What is the dimension of the state space for $n$ qubits?",
       "options": [
-        "n",
-        "2n",
-        "2^n"
+        "$n$",
+        "$2n$",
+        "$2^n$"
       ],
       "correct": 2
     },
@@ -69,7 +69,7 @@
     {
       "question": "What property must quantum gates have?",
       "options": [
-        "They must be invertible",
+        "They must be unitary: reversible, and they keep the length of the state at 1",
         "They must be diagonal",
         "They must have real entries"
       ],
@@ -79,15 +79,15 @@
       "question": "What is an eigenvalue?",
       "options": [
         "The result of matrix multiplication",
-        "A scalar λ where Av = λv for some vector v",
+        "A scalar $\\lambda$ where $Av = \\lambda v$ for some vector $v$",
         "The determinant of a matrix"
       ],
       "correct": 1
     },
     {
-      "question": "In Dirac notation, what is ⟨ψ|φ⟩?",
+      "question": "In Dirac notation, what is $\\langle \\psi|\\phi\\rangle$?",
       "options": [
-        "The inner product of |ψ⟩ and |φ⟩",
+        "The inner product of $|\\psi\\rangle$ and $|\\phi\\rangle$",
         "The tensor product",
         "The outer product"
       ],

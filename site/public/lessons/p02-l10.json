@@ -1,18 +1,18 @@
 {
   "title": "Hermitian matrices and observables",
-  "like5": "Hermitian means \"if you flip and conjugate the matrix, you get the same matrix back.\"\n\nThese matrices represent things you can measure: position, speed, energy. The measurement gives you a real number (not a complex one), which is why Hermitian matrices have real eigenvalues.\n\n*Where the analogy breaks:* there is no good everyday analogy for \"conjugate transpose.\" It's a mathematical operation that ensures measurement outcomes are real.",
+  "like5": "So far matrices have been machines that change a state: the gates. This lesson is about a second job that matrices do, which is describing a measurement.\n\nThink of a measuring instrument, such as a thermometer or a ruler. Every instrument has a scale, the set of readings it is able to show. And those readings are always ordinary real numbers. No thermometer has ever shown a reading with an imaginary part.\n\nIn quantum physics each thing you can measure, such as energy or position, gets its own matrix. Physicists call these measurable things observables. The matrix works as the instrument's description: built into it is the list of readings the measurement can give.\n\nNot any matrix will do. Because readings must be real numbers, the matrix has to be of a special kind that guarantees this. That kind is called Hermitian. A Hermitian matrix has a particular symmetry. Flip it across its diagonal, swapping rows with columns, and reverse the sign of every imaginary part, and you get the same matrix back. That symmetry is what forces the readings to be real.\n\nOne common qubit measurement, called Z, has just two possible readings: plus one and minus one.\n\n*Where the analogy breaks:* a thermometer reads a temperature that was already there. A quantum measurement is different: the result is in general random, and the act of measuring changes the state.",
   "standard": "A matrix $H$ is **Hermitian** (or self-adjoint) if:\n\n<figure class=\"qfs-figure\" data-fig=\"p02-l10\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 220\" role=\"img\" aria-label=\"A Hermitian matrix equals its own conjugate transpose. Z is Hermitian; its eigenvalues plus 1 and minus 1 are the possible measurement results.\" font-family=\"Archivo, 'Archivo', system-ui, sans-serif\"><rect width=\"480\" height=\"220\" fill=\"#000\"/><text x=\"60\" y=\"95\" fill=\"#EEFF41\" font-size=\"20\" font-weight=\"700\" text-anchor=\"middle\">Z =</text><path d=\"M90.0 60.0 L90.0 128.0\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M90.0 60.0 L98.0 60.0\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M90.0 128.0 L98.0 128.0\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M170.0 60.0 L170.0 128.0\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M170.0 60.0 L162.0 60.0\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M170.0 128.0 L162.0 128.0\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"110.0\" y=\"83.0\" fill=\"#FFFFFF\" font-size=\"16\" font-weight=\"400\" text-anchor=\"middle\">1</text><text x=\"150.0\" y=\"83.0\" fill=\"#FFFFFF\" font-size=\"16\" font-weight=\"400\" text-anchor=\"middle\">0</text><text x=\"110.0\" y=\"117.0\" fill=\"#FFFFFF\" font-size=\"16\" font-weight=\"400\" text-anchor=\"middle\">0</text><text x=\"150.0\" y=\"117.0\" fill=\"#FFFFFF\" font-size=\"16\" font-weight=\"400\" text-anchor=\"middle\">−1</text><text x=\"250\" y=\"70\" fill=\"#FFFFFF\" font-size=\"16\" font-weight=\"700\" text-anchor=\"start\">Z† = Z (Hermitian)</text><text x=\"250\" y=\"104\" fill=\"#EEFF41\" font-size=\"15\" font-weight=\"400\" text-anchor=\"start\">eigenvalue +1 → |0⟩</text><text x=\"250\" y=\"132\" fill=\"#EEFF41\" font-size=\"15\" font-weight=\"400\" text-anchor=\"start\">eigenvalue −1 → |1⟩</text><text x=\"240\" y=\"195\" fill=\"#9a9a9a\" font-size=\"14\" font-weight=\"400\" text-anchor=\"middle\">An observable is Hermitian. Its eigenvalues are the readouts you can get.</text></svg><figcaption>Hermitian matrices are the observables. Eigenvalues are real readouts.</figcaption></figure>\n\n$$H^\\dagger = H$$\n\nMeaning: $H$ equals its own conjugate transpose.\n\n**Example:** \n\n$$Z = \\begin{pmatrix} 1 & 0 \\\\ 0 & -1 \\end{pmatrix}$$\n\n$Z^\\dagger = Z$, so $Z$ is Hermitian.\n\n### Why Hermitian matters\n\n**Observables** (things you can measure) are Hermitian operators. The possible measurement outcomes are the eigenvalues of $H$, which are always **real** for Hermitian matrices.\n\nExamples:\n- Position $\\hat{X}$: Hermitian\n- Momentum $\\hat{P}$: Hermitian\n- Energy (Hamiltonian $\\hat{H}$): Hermitian\n- Spin along any axis (Pauli matrices $X, Y, Z$): Hermitian\n\n### Real eigenvalues\n\nFor Hermitian $H$, all eigenvalues $\\lambda$ are real. This matters: you can't measure a complex number in the lab. Measurements give real outcomes.\n\n**Proof sketch:** If $H|\\psi\\rangle = \\lambda|\\psi\\rangle$, then:\n\n$$\\langle \\psi | H | \\psi \\rangle = \\lambda \\langle \\psi | \\psi \\rangle = \\lambda$$\n\nBut $\\langle \\psi | H | \\psi \\rangle = \\overline{\\langle \\psi | H | \\psi \\rangle}$ (since $H = H^\\dagger$), so $\\lambda = \\overline{\\lambda}$, which means $\\lambda \\in \\mathbb{R}$.\n\n### For quantum computing\n\nPauli matrices $X, Y, Z$ are Hermitian observables. Measuring in the $Z$ basis gives $+1$ or $-1$ (the eigenvalues of $Z$). The Hamiltonian $H$ determines time evolution via $U(t) = e^{-iHt/\\hbar}$.",
   "deeper": "$H$ is Hermitian if $H^\\dagger = H$, i.e., $H_{ij} = \\overline{H_{ji}}$ for all $i, j$. The spectral theorem says every Hermitian matrix is diagonalizable with real eigenvalues and orthogonal eigenvectors:\n\n$$H = \\sum_i \\lambda_i |i\\rangle\\langle i|$$\n\nwhere $\\{|i\\rangle\\}$ is an orthonormal eigenbasis and $\\lambda_i \\in \\mathbb{R}$.\n\nIn quantum mechanics, observables $A$ satisfy $\\langle \\psi | A | \\psi \\rangle \\in \\mathbb{R}$ (expectation values are real), which requires $A = A^\\dagger$. The measurement postulate says measuring $A$ yields eigenvalue $\\lambda_i$ with probability $|\\langle i | \\psi \\rangle|^2$, and the state collapses to $|i\\rangle$.\n\nFor time evolution, the Hamiltonian $H$ is Hermitian, and $U(t) = e^{-iHt}$ is unitary (since $e^{-iHt}$ has eigenvalues $e^{-i\\lambda_i t}$ with $|\\exp(i\\theta)| = 1$).\n\nFor more, see Nielsen & Chuang §2.1.9 (Hermitian and unitary operators), and Sakurai's *Modern Quantum Mechanics* §1.4 (observables).\n\n### Try it\n1. Verify that $Y = \\begin{pmatrix} 0 & -i \\\\ i & 0 \\end{pmatrix}$ is Hermitian.\n2. Find the eigenvalues of $Z = \\begin{pmatrix} 1 & 0 \\\\ 0 & -1 \\end{pmatrix}$. Check they're real.",
   "quiz": [
     {
-      "question": "When is a matrix H Hermitian?",
+      "question": "When is a matrix $H$ Hermitian?",
       "options": [
-        "When H² = I",
-        "When H† = H",
-        "When H is diagonal"
+        "When $H^2 = I$",
+        "When $H^\\dagger = H$",
+        "When $H$ is diagonal"
       ],
       "correct": 1,
-      "explanation": "Hermitian means H† = H. The matrix equals its conjugate transpose."
+      "explanation": "Hermitian means $H^\\dagger = H$. The matrix equals its conjugate transpose."
     },
     {
       "question": "What can you say about eigenvalues of a Hermitian matrix?",
@@ -35,14 +35,14 @@
       "explanation": "Observables are Hermitian operators. Their eigenvalues are the possible measurement outcomes."
     },
     {
-      "question": "Is the Pauli Z matrix Hermitian?",
+      "question": "Is the Pauli $Z$ matrix Hermitian?",
       "options": [
         "Yes",
         "No",
         "Only if normalized"
       ],
       "correct": 0,
-      "explanation": "Yes. Z = [[1,0],[0,−1]] is diagonal and real, so Z† = Z. It's Hermitian."
+      "explanation": "Yes. $Z = \\begin{pmatrix} 1 & 0 \\\\ 0 & -1 \\end{pmatrix}$ is diagonal and real, so $Z^\\dagger = Z$. It's Hermitian."
     },
     {
       "question": "True or false: all unitary matrices are Hermitian.",
@@ -51,7 +51,49 @@
         "False"
       ],
       "correct": 1,
-      "explanation": "False. Unitary means U†U = I. Hermitian means H† = H. Different properties. (Some matrices, like I and Pauli matrices, are both.)"
+      "explanation": "False. Unitary means $U^\\dagger U = I$. Hermitian means $H^\\dagger = H$. Different properties. (Some matrices, like $I$ and Pauli matrices, are both.)"
+    }
+  ],
+  "beginnerQuiz": [
+    {
+      "question": "Besides acting as gates, what second job do matrices do?",
+      "options": [
+        "They store the results of old measurements",
+        "They describe measurements",
+        "They count how many qubits there are"
+      ],
+      "correct": 1,
+      "explanation": "Each thing you can measure, called an observable, gets its own matrix that describes the measurement."
+    },
+    {
+      "question": "What kind of numbers can a measurement reading be?",
+      "options": [
+        "Ordinary real numbers",
+        "Numbers with an imaginary part",
+        "Only whole numbers above zero"
+      ],
+      "correct": 0,
+      "explanation": "No instrument shows a reading with an imaginary part. Readings are always real numbers."
+    },
+    {
+      "question": "What is special about a Hermitian matrix?",
+      "options": [
+        "It never changes the length of an arrow",
+        "It contains only zeros and ones",
+        "Flipping it across its diagonal and reversing the sign of every imaginary part gives the same matrix back"
+      ],
+      "correct": 2,
+      "explanation": "That symmetry is the definition of Hermitian, and it is what guarantees that the readings are real."
+    },
+    {
+      "question": "How does a quantum measurement differ from reading a thermometer?",
+      "options": [
+        "It always gives the same reading",
+        "The result is in general random, and measuring changes the state",
+        "It gives readings with an imaginary part"
+      ],
+      "correct": 1,
+      "explanation": "A thermometer reads a value that was already there. A quantum result is in general random and the state is changed by measuring."
     }
   ],
   "prev": "p02-l09",

@@ -1,56 +1,98 @@
 {
   "title": "Z and phase flips",
-  "like5": "The Z gate leaves |0⟩ alone but flips the sign of |1⟩.\n\nIf you have $(|0\\rangle+|1\\rangle)/\\sqrt{2}$, Z gives $(|0\\rangle-|1\\rangle)/\\sqrt{2}$. The probabilities stay the same (50/50), but the phase changed.\n\n*Where the analogy breaks:* signs are mathematical, not physical. You can't \"see\" the phase: it only matters for interference.",
-  "standard": "The **Pauli Z gate** adds a phase flip to $|1\\rangle$:\n\n<figure class=\"qfs-figure\" data-fig=\"p04-l03\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 270\" role=\"img\" aria-label=\"The Z gate is a half turn about the z axis: it leaves 0 and 1 alone and flips plus to minus.\" font-family=\"Archivo, 'Archivo', system-ui, sans-serif\"><rect width=\"480\" height=\"270\" fill=\"#000\"/><circle cx=\"240.0\" cy=\"130\" r=\"90\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"1.6\"/><ellipse cx=\"240.0\" cy=\"130\" rx=\"90\" ry=\"28.8\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><path d=\"M240.0 40.0 L240.0 220.0\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1\" stroke-linecap=\"round\" stroke-dasharray=\"3 4\"/><text x=\"240.0\" y=\"30\" fill=\"#FFFFFF\" font-size=\"15\" font-weight=\"400\" text-anchor=\"middle\">|0⟩</text><text x=\"240.0\" y=\"242\" fill=\"#FFFFFF\" font-size=\"15\" font-weight=\"400\" text-anchor=\"middle\">|1⟩</text><path d=\"M240.0 130.0 L330.0 130.0\" fill=\"none\" stroke=\"#EEFF41\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M330.0 130.0 L320.1 125.2\" fill=\"none\" stroke=\"#EEFF41\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M330.0 130.0 L320.1 134.8\" fill=\"none\" stroke=\"#EEFF41\" stroke-width=\"3\" stroke-linecap=\"round\"/><circle cx=\"240.0\" cy=\"130\" r=\"3\" fill=\"#FFFFFF\"/><text x=\"344.0\" y=\"122.0\" fill=\"#EEFF41\" font-size=\"15\" font-weight=\"700\" text-anchor=\"start\">|+⟩</text><path d=\"M240.0 130.0 L150.0 130.0\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-dasharray=\"6 4\"/><path d=\"M150.0 130.0 L159.0 134.3\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><path d=\"M150.0 130.0 L159.0 125.7\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><text x=\"138.0\" y=\"148.0\" fill=\"#FFFFFF\" font-size=\"14\" font-weight=\"400\" text-anchor=\"end\">Z|+⟩ = |−⟩</text><text x=\"240.0\" y=\"258\" fill=\"#9a9a9a\" font-size=\"14\" font-weight=\"400\" text-anchor=\"middle\">Z: 180° about z.  |+⟩ ↔ |−⟩, poles unchanged</text></svg><figcaption>The Z gate is a half turn about the z axis: it leaves 0 and 1 alone and flips plus to minus.</figcaption></figure>\n\n$$Z = \\begin{pmatrix} 1 & 0 \\\\ 0 & -1 \\end{pmatrix}$$\n\n$$Z|0\\rangle = |0\\rangle, \\quad Z|1\\rangle = -|1\\rangle$$\n\n**On superpositions:**\n\n$$Z(\\alpha|0\\rangle + \\beta|1\\rangle) = \\alpha|0\\rangle - \\beta|1\\rangle$$\n\nThe sign of $\\beta$ flips. This is a **relative phase** change (global phase doesn't matter, but relative does).\n\n### On the Bloch sphere\n\n$Z$ is a $\\pi$ rotation around the $z$-axis. States on the equator rotate by $\\pi$ around the poles.\n\n**Example:**\n\n$$Z|+\\rangle = Z \\cdot \\frac{1}{\\sqrt{2}}(|0\\rangle+|1\\rangle) = \\frac{1}{\\sqrt{2}}(|0\\rangle-|1\\rangle) = |-\\rangle$$\n\n$|+\\rangle \\to |-\\rangle$ (opposite sides of the equator).\n\n### For quantum computing\n\n$Z$ is used for:\n- Phase kickback (oracles, phase estimation)\n- Conditional phases (controlled-Z, CZ gate)\n- Phase-flip errors (noise)\n\nZ and X are complementary: they don't commute ($ZX \\neq XZ$).",
-  "deeper": "$Z \\in SU(2)$ satisfies:\n- $Z^2 = I$\n- $Z^\\dagger = Z$ (Hermitian)\n- $\\text{Tr}(Z) = 0$, $\\det(Z) = -1$\n\nEigenvalues: $\\pm 1$. Eigenvectors: $|0\\rangle$ and $|1\\rangle$ (computational basis).\n\n**As a rotation:** $Z = e^{-i\\pi Z/2}$ is a $\\pi$ rotation around the $z$-axis.\n\n**Commutators:** $[Z, X] = 2iY$ (Pauli algebra). $Z$ and $X$ are **complementary observables**: measuring one makes the other maximally uncertain (Heisenberg).\n\n**HZH = X identity:** Applying $H$, then $Z$, then $H$ again flips the poles: $HZH = X$. We'll prove this in [Lesson 4.10](#/learn/p04-l10).\n\nFor more on X, Y, Z as bit-flip and phase-flip, see Nielsen & Chuang §4.2 and Preskill Ch. 3 (http://theory.caltech.edu/~preskill/ph229/).\n\n### Try it\n1. Compute $Z|+\\rangle$ by hand. Check it equals $|-\\rangle$.\n2. Verify $Z^2 = I$.",
+  "like5": "The Z gate leaves the 0 part of a qubit alone and flips the sign of the 1 part.\n\nTake an even mix of 0 and 1 with a plus sign between the two parts. This is called the plus state. Z turns it into the same mix with a minus sign, called the minus state. The chances stay the same, 50/50, if you ask \"0 or 1?\". What changed is the sign, known as the phase. That's why Z is called a phase flip. Plus and minus look identical to the \"0 or 1?\" question, but they are different states.\n\nOn a plain 0, Z does nothing, because there is no 1 part to flip. On a plain 1, the flipped sign lands on the whole state, and a sign on the whole state can't be detected. So Z only shows its effect on mixes, where the sign sits between the two parts.\n\nPicture the qubit as a point on a globe, with 0 at the North Pole and 1 at the South Pole. Z is a half turn around the line through the poles. The poles stay put and points on the equator swing round to the opposite side.\n\nNoise can apply a Z by accident, which is called a phase-flip error.\n\n*Where the analogy breaks:* you can't read the sign off a qubit. It only shows up through interference, when amplitudes, the numbers behind the chances, are later combined and cancel or add.",
+  "standard": "The **Pauli $Z$ gate** adds a phase flip to $|1\\rangle$:\n\n<figure class=\"qfs-figure\" data-fig=\"p04-l03\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 270\" role=\"img\" aria-label=\"The Z gate is a half turn about the z axis: it leaves 0 and 1 alone and flips plus to minus.\" font-family=\"Archivo, 'Archivo', system-ui, sans-serif\"><rect width=\"480\" height=\"270\" fill=\"#000\"/><circle cx=\"240.0\" cy=\"130\" r=\"90\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"1.6\"/><ellipse cx=\"240.0\" cy=\"130\" rx=\"90\" ry=\"28.8\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><path d=\"M240.0 40.0 L240.0 220.0\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1\" stroke-linecap=\"round\" stroke-dasharray=\"3 4\"/><text x=\"240.0\" y=\"30\" fill=\"#FFFFFF\" font-size=\"15\" font-weight=\"400\" text-anchor=\"middle\">|0⟩</text><text x=\"240.0\" y=\"242\" fill=\"#FFFFFF\" font-size=\"15\" font-weight=\"400\" text-anchor=\"middle\">|1⟩</text><path d=\"M240.0 130.0 L330.0 130.0\" fill=\"none\" stroke=\"#EEFF41\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M330.0 130.0 L320.1 125.2\" fill=\"none\" stroke=\"#EEFF41\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M330.0 130.0 L320.1 134.8\" fill=\"none\" stroke=\"#EEFF41\" stroke-width=\"3\" stroke-linecap=\"round\"/><circle cx=\"240.0\" cy=\"130\" r=\"3\" fill=\"#FFFFFF\"/><text x=\"344.0\" y=\"122.0\" fill=\"#EEFF41\" font-size=\"15\" font-weight=\"700\" text-anchor=\"start\">|+⟩</text><path d=\"M240.0 130.0 L150.0 130.0\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-dasharray=\"6 4\"/><path d=\"M150.0 130.0 L159.0 134.3\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><path d=\"M150.0 130.0 L159.0 125.7\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><text x=\"138.0\" y=\"148.0\" fill=\"#FFFFFF\" font-size=\"14\" font-weight=\"400\" text-anchor=\"end\">Z|+⟩ = |−⟩</text><text x=\"240.0\" y=\"258\" fill=\"#9a9a9a\" font-size=\"14\" font-weight=\"400\" text-anchor=\"middle\">Z: 180° about z.  |+⟩ ↔ |−⟩, poles unchanged</text></svg><figcaption>The Z gate is a half turn about the z axis: it leaves 0 and 1 alone and flips plus to minus.</figcaption></figure>\n\n$$Z = \\begin{pmatrix} 1 & 0 \\\\ 0 & -1 \\end{pmatrix}$$\n\n$$Z|0\\rangle = |0\\rangle, \\quad Z|1\\rangle = -|1\\rangle$$\n\n**On superpositions:**\n\n$$Z(\\alpha|0\\rangle + \\beta|1\\rangle) = \\alpha|0\\rangle - \\beta|1\\rangle$$\n\nThe sign of $\\beta$ flips. This is a **relative phase** change (global phase doesn't matter, but relative does).\n\n### On the Bloch sphere\n\n$Z$ is a $\\pi$ rotation around the $z$-axis. States on the equator rotate by $\\pi$ around the poles.\n\n**Example:**\n\n$$Z|+\\rangle = Z \\cdot \\frac{1}{\\sqrt{2}}(|0\\rangle+|1\\rangle) = \\frac{1}{\\sqrt{2}}(|0\\rangle-|1\\rangle) = |-\\rangle$$\n\n$|+\\rangle \\to |-\\rangle$ (opposite sides of the equator).\n\n### For quantum computing\n\n$Z$ is used for:\n- Phase kickback (oracles, phase estimation)\n- Conditional phases (controlled-Z, CZ gate)\n- Phase-flip errors (noise)\n\n$Z$ and $X$ are complementary: they don't commute ($ZX \\neq XZ$).",
+  "deeper": "$Z \\in U(2)$ (not $SU(2)$, since $\\det Z = -1$; $-iZ$ is) satisfies:\n- $Z^2 = I$\n- $Z^\\dagger = Z$ (Hermitian)\n- $\\text{Tr}(Z) = 0$, $\\det(Z) = -1$\n\nEigenvalues: $\\pm 1$. Eigenvectors: $|0\\rangle$ and $|1\\rangle$ (computational basis).\n\n**As a rotation:** $R_z(\\pi) = e^{-i\\pi Z/2} = -iZ$, so $Z = iR_z(\\pi)$: up to the global phase $i$, $Z$ is a $\\pi$ rotation around the $z$-axis.\n\n**Commutators:** $[Z, X] = 2iY$ (Pauli algebra). $Z$ and $X$ are **complementary observables**: measuring one makes the other maximally uncertain (Heisenberg).\n\n**$HZH = X$ identity:** Applying $H$, then $Z$, then $H$ again flips the poles: $HZH = X$. We'll prove this in [Lesson 4.10](#/learn/p04-l10).\n\nFor more on $X$, $Y$, $Z$ as bit-flip and phase-flip, see Nielsen & Chuang §4.2 and Preskill Ch. 3 (http://theory.caltech.edu/~preskill/ph229/).\n\n### Try it\n1. Compute $Z|+\\rangle$ by hand. Check it equals $|-\\rangle$.\n2. Verify $Z^2 = I$.",
   "quiz": [
     {
-      "question": "What does Z|1⟩ equal?",
+      "question": "What does $Z|1\\rangle$ equal?",
       "options": [
-        "|1⟩",
-        "−|1⟩",
-        "|0⟩"
+        "$|1\\rangle$",
+        "$-|1\\rangle$",
+        "$|0\\rangle$"
       ],
       "correct": 1,
-      "explanation": "Z|1⟩ = −|1⟩. Z adds a phase flip (minus sign) to |1⟩."
+      "explanation": "$Z|1\\rangle = -|1\\rangle$. $Z$ adds a phase flip (minus sign) to $|1\\rangle$."
     },
     {
-      "question": "What is Z(α|0⟩ + β|1⟩)?",
+      "question": "What is $Z(\\alpha|0\\rangle + \\beta|1\\rangle)$?",
       "options": [
-        "α|0⟩ + β|1⟩ (unchanged)",
-        "α|0⟩ − β|1⟩ (phase flip on |1⟩)",
-        "β|0⟩ + α|1⟩"
+        "$\\alpha|0\\rangle + \\beta|1\\rangle$ (unchanged)",
+        "$\\alpha|0\\rangle - \\beta|1\\rangle$ (phase flip on $|1\\rangle$)",
+        "$\\beta|0\\rangle + \\alpha|1\\rangle$"
       ],
       "correct": 1,
-      "explanation": "Z flips the sign of the |1⟩ component: Z(α|0⟩+β|1⟩) = α|0⟩−β|1⟩."
+      "explanation": "$Z$ flips the sign of the $|1\\rangle$ component: $Z(\\alpha|0\\rangle+\\beta|1\\rangle) = \\alpha|0\\rangle-\\beta|1\\rangle$."
     },
     {
-      "question": "Is Z Hermitian?",
+      "question": "Is $Z$ Hermitian?",
       "options": [
         "Yes",
         "No"
       ],
       "correct": 0,
-      "explanation": "Yes. Z† = Z. Z is both unitary and Hermitian."
+      "explanation": "Yes. $Z^\\dagger = Z$. $Z$ is both unitary and Hermitian."
     },
     {
-      "question": "What is Z|+⟩?",
+      "question": "What is $Z|+\\rangle$?",
       "options": [
-        "|+⟩",
-        "|−⟩",
-        "|0⟩"
+        "$|+\\rangle$",
+        "$|-\\rangle$",
+        "$|0\\rangle$"
       ],
       "correct": 1,
-      "explanation": "Z|+⟩ = Z(|0⟩+|1⟩)/√2 = (|0⟩−|1⟩)/√2 = |−⟩."
+      "explanation": "$Z|+\\rangle = Z\\frac{|0\\rangle+|1\\rangle}{\\sqrt{2}} = \\frac{|0\\rangle-|1\\rangle}{\\sqrt{2}} = |-\\rangle$."
     },
     {
-      "question": "True or false: Z rotates around the z-axis on the Bloch sphere.",
+      "question": "True or false: $Z$ rotates around the $z$-axis on the Bloch sphere.",
       "options": [
         "True",
         "False"
       ],
       "correct": 0,
-      "explanation": "True. Z is a π rotation around the z-axis."
+      "explanation": "True. $Z$ is a $\\pi$ rotation around the $z$-axis."
+    }
+  ],
+  "beginnerQuiz": [
+    {
+      "question": "You apply the Z gate to the plus state. What do you get?",
+      "options": [
+        "A plain 1",
+        "The minus state",
+        "The plus state again"
+      ],
+      "correct": 1,
+      "explanation": "Z flips the sign of the 1 part, which turns the plus state into the minus state on the opposite side of the equator."
+    },
+    {
+      "question": "A qubit is an even mix of 0 and 1. After the Z gate, what are the chances of measuring 0 and 1?",
+      "options": [
+        "Still 50/50",
+        "Always 1",
+        "Always 0"
+      ],
+      "correct": 0,
+      "explanation": "Z changes the phase, not the chances. The mix is still 50/50 when you ask '0 or 1?'."
+    },
+    {
+      "question": "What does the Z gate do to a qubit that is a plain 0?",
+      "options": [
+        "It flips it to a plain 1",
+        "It makes an even mix of 0 and 1",
+        "It leaves it exactly as it was"
+      ],
+      "correct": 2,
+      "explanation": "Z leaves the 0 part alone and only flips the sign of the 1 part. A plain 0 has no 1 part to flip."
+    },
+    {
+      "question": "If the Z gate does not change the chances of 0 and 1, when does its effect show up?",
+      "options": [
+        "When amplitudes later interfere",
+        "When you read the sign off the qubit",
+        "When the qubit is left to rest"
+      ],
+      "correct": 0,
+      "explanation": "You cannot see a phase directly. It only matters for interference, when amplitudes are combined and cancel or add."
     }
   ],
   "prev": "p04-l02",

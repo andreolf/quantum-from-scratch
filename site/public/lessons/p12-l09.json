@@ -1,8 +1,8 @@
 {
   "title": "Neutral atoms in optical tweezers",
-  "like5": "A neutral-atom qubit is an **atom held in place by a laser beam** (optical tweezer). You can have hundreds of atoms in a grid, and you can **move them around** (rearrange the grid) using computer-controlled lasers.\n\nTo make two atoms \"talk\" (entangling gate), you excite them to a **giant state** (Rydberg). The atoms are so big that they push each other, creating a gate.\n\nIt's like having a **LEGO board where you can rearrange the pieces** (atoms) whenever you want.",
-  "standard": "**Neutral-atom qubits** use laser-cooled atoms (rubidium, cesium) trapped in **optical tweezers** (focused laser beams). They combine some advantages of ions (high fidelity, all-to-all connectivity) with easier scaling (100+ atoms, reconfigurable arrays).\n\n**Leading companies:** QuEra Computing (USA, Harvard spin-off), Pasqal (France), Atom Computing (USA).\n\n### How they work\n\n**Atom choice:** $^{87}\\text{Rb}$ (rubidium-87) or $^{133}\\text{Cs}$ (cesium-133). These have convenient optical transitions (780 nm for Rb, 852 nm for Cs) and are laser-coolable to ~1 μK.\n\n**Qubit encoding:** Use two hyperfine levels (ground state): $|0\\rangle = |F=1, m_F=0\\rangle$ and $|1\\rangle = |F=2, m_F=0\\rangle$. The splitting is ~6.8 GHz for $^{87}\\text{Rb}$.\n\n**Optical tweezers:** Focus a **red-detuned laser** (1064 nm, Nd:YAG) to a spot ~1 μm wide. The laser creates an **optical dipole trap** (AC Stark shift). Atoms are attracted to the focus. Trap depth: ~1 mK. Each tweezer holds one atom.\n\n**Rydberg states:** Excite atoms to **Rydberg states** (highly excited levels, $n \\sim 50$–100). Rydberg atoms are huge (~1 μm diameter) and interact via **strong dipole-dipole forces** (van der Waals, ~10 MHz at 5 μm separation). This mediates entangling gates.\n\n### Single-qubit gates\n\nShine a **microwave** or **two-photon Raman** laser on the atom. Gate time: ~1 μs. Fidelity: 99.9%.\n\n### Two-qubit gates\n\nUse the **Rydberg blockade** mechanism:\n\n1. Excite atom 1 to a Rydberg state ($|r\\rangle$).\n2. Try to excite atom 2 to $|r\\rangle$. If atom 1 is already in $|r\\rangle$, the interaction **shifts** atom 2's transition out of resonance (blockade). Atom 2 stays in $|0\\rangle$ or $|1\\rangle$.\n3. This creates a conditional phase: $U = e^{i\\phi |rr\\rangle\\langle rr|}$ (CZ-like gate).\n\n**Gate time:** ~1 μs. **Fidelity:** 99.5% (limited by Rydberg state decay and laser noise).\n\n### Reconfigurable arrays\n\nAtoms are loaded from a **magneto-optical trap** (MOT) into a 2D array of optical tweezers (up to 256 tweezers, spaced ~5 μm apart). Then use **acousto-optic deflectors (AODs)** or **spatial light modulators (SLMs)** to **move the tweezers** (and atoms) to any desired configuration. Example: rearrange atoms from a square lattice to a custom graph for QAOA.\n\n**Rearrangement time:** ~100 ms (much longer than gates, but done **once** at the start of the circuit).\n\n**Atom loading:** Stochastic (50% probability per site). After loading, measure which sites are occupied, then move atoms to fill gaps. This achieves ~99% filling of a desired pattern.\n\n### Why neutral atoms are promising\n\n**Scaling:** QuEra's Aquila (2023) has 256 qubits (rubidium atoms in tweezers). Atom Computing (2023) demonstrated 1180 qubits (ytterbium atoms). Scaling to 10,000+ atoms is feasible (limited by laser power and AOD bandwidth, not physics).\n\n**Reconfigurability:** You can rearrange atoms mid-circuit (or between circuits). This is unique among platforms (superconducting and ion traps have fixed connectivity).\n\n**Trade-offs:** Gates are slower than superconducting (~1 μs vs 20 ns). Fidelity is lower than ions (99.5% vs 99.9%). And **atom loss** (spontaneous emission, collisions) is ~1% per circuit.",
-  "deeper": "**Optical dipole trap:** A red-detuned laser (frequency below the atomic transition) creates a **potential well** (the atom is attracted to high intensity). The trap depth is proportional to laser intensity: $U_{\\text{trap}} = -\\alpha I$, where $\\alpha$ is the polarizability and $I$ is the intensity. For 1 W focused to 1 μm², the trap depth is ~1 mK (~20 μeV).\n\n**Rydberg blockade:** When two atoms are both in Rydberg state $|r\\rangle$, the van der Waals interaction energy is $V_{\\text{vdW}} = C_6 / R^6$, where $C_6$ is the dispersion coefficient and $R$ is the atom separation. For $n=50$ Rydberg states and $R=5\\ \\mu\\text{m}$, $V_{\\text{vdW}} \\approx 10$ MHz. This is larger than the laser Rabi frequency (~1 MHz), so the two-photon transition $|00\\rangle \\to |rr\\rangle$ is **blockaded**. Only $|00\\rangle$, $|r0\\rangle$, and $|0r\\rangle$ are accessible. This implements a **CZ gate** (controlled phase). See Saffman et al. review ([Rev. Mod. Phys. 2010](https://doi.org/10.1103/RevModPhys.82.2313)).\n\n**Atom loss:** Rydberg states decay via **spontaneous emission** (lifetime ~100 μs). If an atom decays during the gate, it's lost. Loss rate: ~1% per two-qubit gate. For a 100-gate circuit, that's ~100% loss (all atoms are gone). **Solution:** Use error correction (surface code with neutral atoms) or run shorter circuits (NISQ).\n\n**Rearrangement:** Use AODs to steer the laser beams. Each tweezer can be moved independently at ~1 kHz (limited by AOD response time). After loading, move atoms to fill gaps (deterministic arrangement). Then run the quantum circuit. This is called **defect-free loading**. See Endres et al. ([Science 2016](https://doi.org/10.1126/science.aah3752)).\n\n**Further reading:** Saffman et al., \"Quantum information with Rydberg atoms\" ([Rev. Mod. Phys. 2010](https://doi.org/10.1103/RevModPhys.82.2313)); Endres et al., defect-free loading ([Science 2016](https://doi.org/10.1126/science.aah3752)); QuEra Aquila specs ([quera.com](https://www.quera.com/)); Atom Computing 1180-qubit demo ([atomcomputing.com, 2023](https://atom-computing.com/)).\n\n### Try it\n\n1. What is a neutral-atom qubit? (Answer: A laser-cooled atom (Rb or Cs) trapped in an optical tweezer (focused laser beam).)\n2. What is the Rydberg blockade? (Answer: Interaction between two Rydberg atoms that prevents both from being excited simultaneously, creating a conditional phase (CZ-like gate).)\n3. How many qubits does Atom Computing's 2023 system have? (Answer: 1180 ytterbium atoms.)",
+  "like5": "A neutral-atom qubit is an **atom held in place by a laser beam** (optical tweezer). You can have hundreds of atoms in a grid, and you can **move them around** (rearrange the grid) using computer-controlled lasers.\n\nTo make two atoms \"talk\" (entangling gate), you excite them to a **giant state** (Rydberg). The atoms are so big that they push each other, creating a gate.\n\nIt's like having a **LEGO board where you can rearrange the pieces** (atoms) whenever you want.\n\nThe \"giant state\" works like a switch. When one atom has swollen up, it stops its neighbour from swelling up too. So what the second atom does depends on what the first one is doing, and that \"it depends\" is exactly what a two-qubit gate needs.\n\nFilling the board takes some luck. Each laser spot catches an atom only about half the time. So the machine takes a picture to see which spots are full, then drags atoms across to fill the gaps. That shuffling is slow compared with a gate, but it is done once, before the program starts.\n\nThe big attraction is size: machines with hundreds of atoms exist already, and one has passed a thousand. The trade-offs are that gates are slower than on superconducting chips, a little less accurate than with ions, and now and then an atom simply escapes from its tweezer, roughly one in a hundred during a run.\n\n*Where the analogy breaks:* LEGO bricks click in exactly where you put them and stay there. Atoms land at random, need sorting, and occasionally fly off the board.",
+  "standard": "**Neutral-atom qubits** use laser-cooled atoms (rubidium, cesium) trapped in **optical tweezers** (focused laser beams). They combine some advantages of ions (identical qubits, long coherence, flexible connectivity) with easier scaling (hundreds to thousands of atoms, reconfigurable arrays).\n\n**Leading companies:** QuEra Computing (USA, Harvard spin-off), Pasqal (France), Atom Computing (USA).\n\n### How they work\n\n**Atom choice:** $^{87}\\text{Rb}$ (rubidium-87) or $^{133}\\text{Cs}$ (cesium-133). These have convenient optical transitions (780 nm for Rb, 852 nm for Cs) and are laser-coolable to ~$10\\ \\mu\\text{K}$.\n\n**Qubit encoding:** Use two hyperfine levels (ground state): $|0\\rangle = |F=1, m_F=0\\rangle$ and $|1\\rangle = |F=2, m_F=0\\rangle$. The splitting is ~6.8 GHz for $^{87}\\text{Rb}$.\n\n**Optical tweezers:** Focus a **red-detuned laser** (1064 nm, Nd:YAG) to a spot ~$1\\ \\mu\\text{m}$ wide. The laser creates an **optical dipole trap** (AC Stark shift). Atoms are attracted to the focus. Trap depth: ~1 mK. Each tweezer holds one atom.\n\n**Rydberg states:** Excite atoms to **Rydberg states** (highly excited levels, $n \\sim 50$–100). Rydberg atoms are huge (~$1\\ \\mu\\text{m}$ diameter) and interact via **strong dipole-dipole forces** (van der Waals, ~10 MHz at $5\\ \\mu\\text{m}$ separation). This mediates entangling gates.\n\n### Single-qubit gates\n\nShine a **microwave** or **two-photon Raman** laser on the atom. Gate time: ~$1\\ \\mu\\text{s}$. Fidelity: 99.9%.\n\n### Two-qubit gates\n\nUse the **Rydberg blockade** mechanism:\n\n1. Excite atom 1 to a Rydberg state ($|r\\rangle$).\n2. Try to excite atom 2 to $|r\\rangle$. If atom 1 is already in $|r\\rangle$, the interaction **shifts** atom 2's transition out of resonance (blockade). Atom 2 stays in $|0\\rangle$ or $|1\\rangle$.\n3. Bringing the atoms back down leaves a phase that depends on both qubits: $|11\\rangle$ ends up with a different phase from $|01\\rangle$ and $|10\\rangle$. Up to single-qubit phases, that is a CZ gate.\n\n**Gate time:** ~$1\\ \\mu\\text{s}$. **Fidelity:** 99.5% (limited by Rydberg state decay and laser noise).\n\n### Reconfigurable arrays\n\nAtoms are loaded from a **magneto-optical trap** (MOT) into a 2D array of optical tweezers (hundreds to thousands of tweezers, spaced a few micrometres apart). The static array usually comes from a **spatial light modulator (SLM)**; movable tweezers steered by **acousto-optic deflectors (AODs)** then **carry atoms** to any desired configuration. Example: rearrange atoms from a square lattice to a custom graph for QAOA.\n\n**Rearrangement time:** ~100 ms (much longer than gates, but done **once** at the start of the circuit).\n\n**Atom loading:** Stochastic (50% probability per site). After loading, measure which sites are occupied, then move atoms to fill gaps. This achieves ~99% filling of a desired pattern.\n\n### Why neutral atoms are promising\n\n**Scaling:** QuEra's Aquila (on the cloud since November 2022) has 256 rubidium atoms; it runs in analog mode, as a programmable simulator and not a gate-based computer. Atom Computing (2023) demonstrated 1180 qubits (ytterbium atoms). A Caltech array held 6,100 caesium atoms in 2025, with no two-qubit gates yet ([Nature 2025](https://doi.org/10.1038/s41586-025-09641-4)). Scaling to 10,000+ atoms is feasible (limited by laser power and AOD bandwidth, not physics).\n\n**Reconfigurability:** You can rearrange atoms mid-circuit (or between circuits). Superconducting chips have fixed wiring; among the other platforms only shuttling-based ion traps can also move their qubits.\n\n**Trade-offs:** Gates are slower than superconducting (~$1\\ \\mu\\text{s}$ vs $20\\ \\text{ns}$). Fidelity is lower than ions (99.5% vs 99.9%). And **atom loss** (spontaneous emission, collisions) is ~1% per circuit.",
+  "deeper": "**Optical dipole trap:** A red-detuned laser (frequency below the atomic transition) creates a **potential well** (the atom is attracted to high intensity). The trap depth is proportional to laser intensity: $U_{\\text{trap}} = -\\alpha I$, where $\\alpha$ is the polarizability and $I$ is the intensity. For ~10 mW of 1064 nm light focused to a ~$1\\ \\mu\\text{m}$ waist on rubidium, the trap depth is ~1 mK (about $0.09\\ \\mu\\text{eV}$, or 20 MHz in frequency units).\n\n**Rydberg blockade:** When two atoms are both in Rydberg state $|r\\rangle$, the van der Waals interaction energy is $V_{\\text{vdW}} = C_6 / R^6$, where $C_6$ is the dispersion coefficient and $R$ is the atom separation. For rubidium $n \\approx 60$ Rydberg states and $R=5\\ \\mu\\text{m}$, $V_{\\text{vdW}} \\approx 10$ MHz. This is larger than the laser Rabi frequency (~1 MHz), so the doubly excited state $|rr\\rangle$ is shifted out of reach (**blockaded**): two neighbouring atoms can share one Rydberg excitation, never two. The blockade radius, where $V_{\\text{vdW}}$ equals the Rabi frequency, is then about $7\\ \\mu\\text{m}$. This implements a **CZ gate** (controlled phase). See Saffman et al. review ([Rev. Mod. Phys. 2010](https://doi.org/10.1103/RevModPhys.82.2313)).\n\n**Atom loss:** Rydberg states decay via **spontaneous emission** (lifetime ~$100\\ \\mu\\text{s}$). If an atom decays during the gate, the gate fails and the atom is often lost. A gate keeps the atom in the Rydberg state for a fraction of a microsecond, so the chance is a fraction of a percent per two-qubit gate. Errors compound: at 0.5% per gate, an atom that takes part in 100 gates comes through cleanly only about 60% of the time ($0.995^{100} \\approx 0.61$). **Solution:** Use error correction (surface code with neutral atoms) or run shorter circuits (NISQ).\n\n**Rearrangement:** Use AODs to steer the laser beams. Each move takes a fraction of a millisecond (go faster and the atom is shaken out of its tweezer). After loading, move atoms to fill gaps (deterministic arrangement). Then run the quantum circuit. This is called **defect-free loading**. See Endres et al. ([Science 2016](https://doi.org/10.1126/science.aah3752)).\n\n**Further reading:** Saffman et al., \"Quantum information with Rydberg atoms\" ([Rev. Mod. Phys. 2010](https://doi.org/10.1103/RevModPhys.82.2313)); Endres et al., defect-free loading ([Science 2016](https://doi.org/10.1126/science.aah3752)); QuEra Aquila specs ([quera.com](https://www.quera.com/)); Atom Computing 1180-qubit demo ([atomcomputing.com, 2023](https://atom-computing.com/)).\n\n### Try it\n\n1. What is a neutral-atom qubit? (Answer: A laser-cooled atom (Rb or Cs) trapped in an optical tweezer (focused laser beam).)\n2. What is the Rydberg blockade? (Answer: Interaction between two Rydberg atoms that prevents both from being excited simultaneously, creating a conditional phase (CZ-like gate).)\n3. How many qubits does Atom Computing's 2023 system have? (Answer: 1180 ytterbium atoms.)",
   "quiz": [
     {
       "question": "What is a neutral-atom qubit?",
@@ -12,7 +12,7 @@
         "An ion"
       ],
       "correct": 0,
-      "explanation": "Neutral atoms (⁸⁷Rb, ¹³³Cs) are trapped in optical tweezers (1064 nm laser). The qubit is encoded in hyperfine levels."
+      "explanation": "Neutral atoms ($^{87}\\text{Rb}$, $^{133}\\text{Cs}$) are trapped in optical tweezers (1064 nm laser). The qubit is encoded in hyperfine levels."
     },
     {
       "question": "What is the Rydberg blockade?",
@@ -22,13 +22,13 @@
         "A measurement technique"
       ],
       "correct": 0,
-      "explanation": "Rydberg blockade: van der Waals interaction (V_vdW ~ 10 MHz) shifts the two-atom transition out of resonance if one atom is already in |r⟩. This implements a CZ gate."
+      "explanation": "Rydberg blockade: van der Waals interaction ($V_\\text{vdW} \\sim 10\\,\\text{MHz}$) shifts the two-atom transition out of resonance if one atom is already in $|r\\rangle$. This implements a CZ gate."
     },
     {
       "question": "What is the main advantage of neutral atoms?",
       "options": [
         "Reconfigurable arrays (move atoms to any pattern) and scalability (100–1000+ atoms)",
-        "Room temperature operation",
+        "No lasers needed",
         "Fastest gates"
       ],
       "correct": 0,
@@ -37,12 +37,12 @@
     {
       "question": "What is the gate time for neutral atoms?",
       "options": [
-        "~20 ns",
-        "~1 μs",
-        "~100 μs"
+        "~$20\\,\\text{ns}$",
+        "~$1\\,\\mu\\text{s}$",
+        "~$100\\,\\mu\\text{s}$"
       ],
       "correct": 1,
-      "explanation": "~1 μs (single-qubit and two-qubit). Slower than superconducting (~20 ns), faster than ions (~100 μs)."
+      "explanation": "~$1\\,\\mu\\text{s}$ (single-qubit and two-qubit). Slower than superconducting (~$20\\,\\text{ns}$), faster than ions (~$100\\,\\mu\\text{s}$)."
     },
     {
       "question": "True or false: Atom Computing demonstrated 1180 qubits in 2023.",
@@ -52,6 +52,48 @@
       ],
       "correct": 0,
       "explanation": "True. Atom Computing (2023) demonstrated 1180 ytterbium atoms in optical tweezers. Largest publicly announced qubit count in 2023."
+    }
+  ],
+  "beginnerQuiz": [
+    {
+      "question": "Why does the machine take a picture and move atoms around before a program starts?",
+      "options": [
+        "To warm the atoms up so they are easier to hold",
+        "Each spot only catches an atom about half the time, so gaps must be filled",
+        "To check that every atom is already in its giant state"
+      ],
+      "correct": 1,
+      "explanation": "Loading is a matter of luck, so the machine sees which spots are full and drags atoms over to fill the empty ones."
+    },
+    {
+      "question": "How does the \"giant state\" let two atoms do a gate together?",
+      "options": [
+        "A swollen atom stops its neighbour swelling, so one atom's behaviour depends on the other",
+        "A swollen atom glows, and the neighbour reads the light like a message",
+        "A swollen atom splits in two, and each half becomes a new qubit"
+      ],
+      "correct": 0,
+      "explanation": "When one atom is in the giant state it blocks its neighbour from joining it. That dependence is what a two-qubit gate needs."
+    },
+    {
+      "question": "Which of these is a real weakness of neutral-atom machines?",
+      "options": [
+        "They are limited to about ten atoms in total",
+        "Their atoms can never be moved once placed",
+        "Now and then an atom escapes from its tweezer"
+      ],
+      "correct": 2,
+      "explanation": "Atoms are occasionally lost, roughly one in a hundred during a run. Size and rearranging are strengths, not weaknesses."
+    },
+    {
+      "question": "Where does the LEGO board picture break down?",
+      "options": [
+        "LEGO boards can be rearranged, but atom grids are fixed forever",
+        "LEGO bricks are held by lasers, but atoms are held by hand",
+        "Bricks stay where you put them, but atoms land at random and can fly off"
+      ],
+      "correct": 2,
+      "explanation": "The note says atoms need sorting after a chancy loading step and are sometimes lost, unlike bricks that stay put."
     }
   ],
   "prev": "p12-l08",

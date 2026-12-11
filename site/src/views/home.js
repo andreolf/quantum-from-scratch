@@ -1,5 +1,5 @@
 import { store } from '../store.js';
-import { firstLessonOf, countsTowardCourse } from '../course.js';
+import { firstLessonOf, isTestOut, STAGES } from '../course.js';
 
 let heroBlochMounted = false;
 let heroBlochCleanup = null;
@@ -73,8 +73,9 @@ async function loadCourseIndex() {
 async function updateCourseButton(btn) {
   const index = await loadCourseIndex();
   if (index) {
-    const totalLessons = index.phases.reduce((sum, p) => sum + p.lessonCount, 0);
-    btn.textContent = `See all ${index.phases.length} phases (${totalLessons} lessons)`;
+    const core = index.phases.filter(p => !p.elective);
+    const totalLessons = core.reduce((sum, p) => sum + p.lessonCount, 0);
+    btn.textContent = `See all ${core.length} phases (${totalLessons} lessons)`;
   }
 }
 
@@ -90,12 +91,12 @@ async function renderPhaseList(container) {
     return;
   }
   
-  const html = index.phases.map(p => {
+  const phaseCard = (p) => {
     const lessonsCompleted = countCompletedInPhase(p.id);
     const pct = Math.round((lessonsCompleted / p.lessonCount) * 100);
     const phaseLink = `#/learn/${p.firstLesson || firstLessonOf(p.id)}`;
     // The last phase is the capstone: a full-width card that closes the grid
-    const isCapstone = p.id === index.phases.length - 1;
+    const isCapstone = p.id === 15;
     if (isCapstone) {
       return `
       <a href="${phaseLink}" class="phase-card phase-card-capstone" data-phase="${p.id}">
@@ -116,7 +117,8 @@ async function renderPhaseList(container) {
     `;
     }
     return `
-      <a href="${phaseLink}" class="phase-card" data-phase="${p.id}">
+      <a href="${phaseLink}" class="phase-card${p.elective ? ' phase-card-elective' : ''}" data-phase="${p.id}">
+        ${p.elective ? '<span class="elective-kicker">Optional</span>' : ''}
         <h3>Phase ${p.id}: ${p.title}</h3>
         <p class="phase-desc">${p.desc}</p>
         <div class="phase-meta">
@@ -127,6 +129,22 @@ async function renderPhaseList(container) {
         <span class="phase-cta">Start phase ${p.id}</span>
       </a>
     `;
+  };
+
+  // Phases are grouped into stages; each stage opens with its number, name
+  // and the one thing you can do when you finish it.
+  const byId = new Map(index.phases.map(p => [p.id, p]));
+  const html = STAGES.map(stage => {
+    const phases = stage.phases.map(id => byId.get(id)).filter(Boolean);
+    if (!phases.length) return '';
+    return `
+      <div class="stage-head" id="stage-${stage.id}">
+        <span class="stage-kicker">${stage.optional ? 'Optional' : `Stage ${stage.id}`}</span>
+        <h3 class="stage-title">${stage.title}</h3>
+        <p class="stage-promise">${stage.promise}</p>
+      </div>
+      ${phases.map(phaseCard).join('')}
+    `;
   }).join('');
   
   container.innerHTML = html;
@@ -135,7 +153,7 @@ async function renderPhaseList(container) {
 function countCompletedInPhase(phaseId) {
   const completed = store.get('completedLessons') || {};
   const prefix = `p${String(phaseId).padStart(2, '0')}-`;
-  return Object.keys(completed).filter(k => k.startsWith(prefix) && countsTowardCourse(k)).length;
+  return Object.keys(completed).filter(k => k.startsWith(prefix) && /^p\d\d-l\d\d$/.test(k) && !isTestOut(k)).length;
 }
 
 export function cleanupHome() {

@@ -1,0 +1,103 @@
+{
+  "title": "qLDPC codes and hardware roadmaps",
+  "like5": "Imagine you have to send a dozen fragile glasses through the post.\n\nThe usual way is to give each glass its own big box, stuffed with padding. It works, but one small glass ends up in a box the size of a suitcase, and a dozen glasses fill a whole van.\n\nA cleverer way is to pack all twelve glasses into one crate, with padding that is shared between them in a carefully worked-out pattern. The same protection now takes about a tenth of the space.\n\nThe shared crate has a price. The padding only works if straps run between glasses on opposite sides of the crate, not only between neighbours, and those long straps are hard to fit. It is also harder to take one glass out and use it while the others stay safely packed.\n\nQuantum computers have the same choice. The well-tested method protects each piece of information separately and needs a huge number of parts. Newer methods protect many pieces together with far fewer parts, but need long-distance connections inside the machine. Companies are betting on different methods, and their plans come with dates. A plan with a date is a promise, not a result.\n\n*Where the analogy breaks:* Padding just sits there, but a quantum computer has to check its protection thousands of times a second and fix problems as they appear, without ever looking directly at what is being protected.",
+  "standard": "Estimates for useful quantum computers run to hundreds of thousands or millions of physical qubits, and most of that is error-correction overhead. This lesson looks at the most active attempt to shrink it, quantum low-density parity-check (qLDPC) codes, at how the main platforms plan to get there, and at how to read a vendor roadmap.\n\n### The surface-code overhead\n\nA code is described by three numbers $[[n, k, d]]$: $n$ physical data qubits encode $k$ logical qubits with distance $d$, the minimum number of physical errors that can cause an undetectable logical error. A surface-code patch ([Lesson 11.8](#/learn/p11-l08)) is $[[d^2, 1, d]]$. Counting the extra qubits that measure the checks, one logical qubit needs\n\n$$2d^2 - 1$$\n\nphysical qubits. At $d = 25$ that is 1,249 physical qubits for a single logical one, before adding space for magic-state factories and routing.\n\nThis is not bad luck. Any code whose checks are local on a two-dimensional grid obeys $k\\,d^2 = O(n)$ ([Bravyi, Poulin & Terhal 2010](https://arxiv.org/abs/0909.5200)). If you want many logical qubits and a large distance from few physical qubits, you must connect qubits that are far apart.\n\n### What qLDPC means\n\n\"Low-density parity-check\" means each check involves only a few qubits and each qubit takes part in only a few checks. The surface code satisfies this too. In practice \"qLDPC\" refers to codes that give up strict two-dimensional locality and gain a much better ratio $k/n$.\n\nThe theory is strong. With suitable qLDPC codes the ratio of physical to logical qubits can stay constant as the computation grows ([Gottesman 2013](https://arxiv.org/abs/1310.2984)), and families exist in which both $k$ and $d$ grow in proportion to $n$ ([Panteleev & Kalachev 2021](https://arxiv.org/abs/2111.03654)). The practical question is whether small examples are good enough to build.\n\n### The gross code\n\nIn a paper published in 2024, an IBM team described a family called **bivariate bicycle codes** and picked out one member, the $[[144, 12, 12]]$ code ([Bravyi et al. 2024](https://arxiv.org/abs/2308.07915)). A gross is a dozen dozen, 144, hence the nickname **gross code**.\n\n- It stores 12 logical qubits in 144 data qubits plus 144 check qubits: 288 physical qubits in total.\n- Every check involves 6 qubits, and every qubit is connected to 6 others.\n- In simulation its error threshold is a little under 1%, comparable to the surface code.\n- The paper argues that protecting 12 logical qubits equally well with the surface code would take nearly 3,000 physical qubits, about ten times more.\n\nThe catch is connectivity. In the layout the paper describes, four of each qubit's six connections are short and the other two are long-range. The wiring fits in two layers with no crossings inside a layer.\n\nTwo cautions apply. The 2024 result is a simulated **memory**: it stores qubits and does not compute on them. Logical gates on such codes are harder than on surface-code patches, and proposals for a full architecture came later and also rest on simulation ([Yoder et al. 2025](https://arxiv.org/abs/2506.03094)).\n\n### Three platforms, three routes\n\n| Platform | Connectivity | Speed | Natural route |\n|---|---|---|---|\n| Superconducting ([Lesson 12.2](#/learn/p12-l02)) | Fixed wiring, mostly neighbours | Fast: about $1\\ \\mu\\text{s}$ per error-correction cycle | Surface code, or qLDPC with added long-range couplers |\n| Trapped ions ([Lesson 12.6](#/learn/p12-l06)) | Any pair, by moving ions | Slow | Flexible choice of code, limited by speed and scale |\n| Neutral atoms ([Lesson 12.9](#/learn/p12-l09)) | Any pair, by moving atoms in parallel | Slow | Transversal gates and qLDPC by rearrangement |\n\n**Superconducting.** Google's published route is the surface code: a distance-7 code on 101 qubits, with the logical error rate falling by a factor of 2.14 each time the distance increases by two ([Acharya et al. 2024](https://arxiv.org/abs/2408.13687); [Lesson 11.11](#/learn/p11-l11)). IBM has chosen qLDPC codes and is adding long-range couplers. Its [2025 roadmap](https://www.ibm.com/quantum/blog/large-scale-ftqc) leads to \"Starling\" in 2029, described as able to run 100 million gates on 200 logical qubits. That is a target.\n\n**Trapped ions.** Quantinuum's Helios has 98 qubits with any-to-any connectivity and an average two-qubit gate error of about $8 \\times 10^{-4}$ ([Ransford et al. 2025](https://arxiv.org/abs/2511.05465)). The company's [roadmap](https://www.quantinuum.com/company/roadmaps) plans a universal, fully fault-tolerant machine for 2029. That too is a target.\n\n**Neutral atoms.** A Harvard-led group built a processor with up to 280 physical atoms and ran circuits on up to 48 logical qubits encoded in small error-detecting codes ([Bluvstein et al. 2023](https://arxiv.org/abs/2312.03982)). Because atoms can be moved, long-range checks need no extra wiring, and there is a detailed proposal for running qLDPC codes this way ([Xu et al. 2024](https://arxiv.org/abs/2308.08648)). The cost is time: moving atoms is far slower than a superconducting gate.\n\nNo platform has yet shown a large fault-tolerant computation.\n\n### Reading a roadmap sceptically\n\n[Lesson 12.13](#/learn/p12-l13) covered hardware announcements in general. For fault-tolerance roadmaps, ask:\n\n1. **Target or result?** A future date is a plan. What has been measured and published?\n2. **Physical or logical qubits?** And at what logical error rate?\n3. **Memory or computation?** Storing logical qubits is easier than applying gates to them, above all $T$ gates (previous lesson).\n4. **Detection or correction?** Error detection discards runs. What fraction survived?\n5. **How fast?** One logical operation per microsecond and one per millisecond differ a thousandfold in runtime.\n6. **Enough for what?** Compare the promised size with a published resource estimate for the application ([Lesson 9.13](#/learn/p09-l13)).\n\n### Try it\n\n1. How many physical qubits does one distance-15 surface-code patch use? (Answer: $2 \\times 15^2 - 1 = 449$.)\n2. Twelve distance-11 surface-code patches use how many physical qubits, and how does that compare with the gross code? (Answer: $12 \\times (2 \\times 121 - 1) = 2{,}892$, about ten times the gross code's 288.)",
+  "deeper": "**The two-dimensional bound.** Bravyi, Poulin and Terhal prove $k d^2 = O(n)$ for codes defined by geometrically local commuting checks on a two-dimensional lattice. The surface code, with $k = 1$ and $n = d^2$, saturates it. The gross code has $k d^2 = 12 \\times 144 = 1{,}728$ against $n = 144$, which is possible only because some of its checks are not local.\n\n**How bivariate bicycle codes are built.** Take cyclic shift matrices of sizes $\\ell$ and $m$ and form $x = S_\\ell \\otimes I_m$ and $y = I_\\ell \\otimes S_m$, which commute. Choose two polynomials $A$ and $B$ in $x$ and $y$, each with three terms. The check matrices are $H_X = [A \\,|\\, B]$ and $H_Z = [B^T \\,|\\, A^T]$. They satisfy $H_X H_Z^T = AB + BA = 0$ modulo 2 because $A$ and $B$ commute, which is the condition for $X$ and $Z$ checks to be compatible. The code has $n = 2\\ell m$ data qubits and every check has weight 6. For the gross code, $\\ell = 12$, $m = 6$, $A = x^3 + y + y^2$ and $B = y^3 + x + x^2$. Building these matrices and computing their ranks over the binary field confirms $n = 144$ and $k = 12$; it is a good exercise.\n\n**Neutral-atom numbers.** Xu et al. find in simulation that their scheme starts to beat the surface code at a few hundred physical qubits, with a physical error rate of $10^{-3}$. A later experiment with up to 448 atoms combined, at small scale, repeated error correction below threshold, lattice surgery and transversal gates ([Bluvstein et al. 2025](https://arxiv.org/abs/2506.20661)).\n\n**Further reading:** Breuckmann & Eberhardt's overview of qLDPC codes ([2021](https://arxiv.org/abs/2103.06309)); Bravyi et al. (2024) for the gross code; Gottesman (2013) for the constant-overhead argument.",
+  "quiz": [
+    {
+      "question": "How many physical qubits does one surface-code patch of distance $d$ use, counting data and check qubits?",
+      "options": [
+        "$2d^2 - 1$",
+        "$d$",
+        "$2^d$"
+      ],
+      "correct": 0,
+      "explanation": "A patch has $d^2$ data qubits and $d^2 - 1$ check qubits. At $d = 25$ that is 1,249 physical qubits for one logical qubit."
+    },
+    {
+      "question": "What does the bound $k\\,d^2 = O(n)$ for two-dimensional local codes imply?",
+      "options": [
+        "Error correction is impossible in two dimensions",
+        "The surface code can be improved without changing the hardware",
+        "A much better ratio of logical to physical qubits requires connections between distant qubits"
+      ],
+      "correct": 2,
+      "explanation": "Codes with only local checks on a two-dimensional grid cannot have both many logical qubits and large distance. Beating the bound needs non-local connections."
+    },
+    {
+      "question": "What are the parameters of the gross code?",
+      "options": [
+        "$[[9, 1, 3]]$",
+        "$[[144, 12, 12]]$",
+        "$[[1000, 500, 100]]$"
+      ],
+      "correct": 1,
+      "explanation": "It encodes 12 logical qubits in 144 data qubits with distance 12, using 288 physical qubits including check qubits."
+    },
+    {
+      "question": "What did the 2024 gross-code paper demonstrate?",
+      "options": [
+        "A full fault-tolerant computer running Shor's algorithm",
+        "A simulated low-overhead quantum memory, with logical gates left to later work",
+        "That the surface code does not work"
+      ],
+      "correct": 1,
+      "explanation": "The result is a memory studied in simulation under an assumed noise model. Computing on the stored qubits is harder and was addressed in later proposals."
+    },
+    {
+      "question": "A roadmap says a machine in 2029 will run 100 million gates on 200 logical qubits. How should you read it?",
+      "options": [
+        "As a measured result",
+        "As proof that RSA will be broken in 2029",
+        "As a target, to be compared with published results and with resource estimates for real applications"
+      ],
+      "correct": 2,
+      "explanation": "A future date is a plan. Ask what has been measured so far, at what logical error rate and speed, and whether the promised size is enough for the application in question."
+    }
+  ],
+  "beginnerQuiz": [
+    {
+      "question": "What is the usual way of posting the fragile glasses?",
+      "options": [
+        "Each glass gets its own big box full of padding",
+        "No padding at all",
+        "All the glasses are glued together"
+      ],
+      "correct": 0,
+      "explanation": "The well-tested method protects each piece separately, which works but takes a huge amount of space."
+    },
+    {
+      "question": "What is good about the shared crate?",
+      "options": [
+        "It needs no padding",
+        "It gives the same protection in about a tenth of the space",
+        "It makes the glasses unbreakable"
+      ],
+      "correct": 1,
+      "explanation": "Sharing the padding between all twelve glasses in a clever pattern saves most of the space."
+    },
+    {
+      "question": "What is the price of the shared crate?",
+      "options": [
+        "It is heavier than the van",
+        "It only holds one glass",
+        "It needs long straps across the crate, and it is harder to take one glass out and use it"
+      ],
+      "correct": 2,
+      "explanation": "The newer methods need long-distance connections inside the machine, and working with one protected piece is harder."
+    },
+    {
+      "question": "A company says its machine will be ready by a certain year. What is that?",
+      "options": [
+        "A result that has already been checked",
+        "A promise, not a result",
+        "A law of nature"
+      ],
+      "correct": 1,
+      "explanation": "A plan with a date is a promise. Only what has been built and measured counts as a result."
+    }
+  ],
+  "prev": "p16-l06",
+  "next": "p16-l08",
+  "id": "p16-l07"
+}

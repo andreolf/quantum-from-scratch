@@ -1,8 +1,8 @@
 {
   "title": "Sampling and shots",
-  "like5": "Running a quantum circuit once is like flipping a coin once. You get heads or tails, but you don't learn the coin's true \"50/50\" probability from one flip.\n\nYou need to flip many times (shots) and count: \"60% heads, 40% tails\" → the coin is probably not fair.\n\nFor quantum circuits, \"shots\" means running the same circuit many times and counting the outcomes.\n\n*Where the analogy breaks:* coins are classical. Qubits use superposition, which lets them interfere (cancel or add), so the probabilities can be less than the sum of parts (destructive interference) or more (constructive interference).",
-  "standard": "A quantum circuit runs once and gives you **one measurement outcome**. To estimate probabilities, you need to run it **many times** (shots).\n\n<figure class=\"qfs-figure\" data-fig=\"p03-l12\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 230\" role=\"img\" aria-label=\"Shots: 10 shots of H on 0 might give 7 zeros and 3 ones; 1000 shots give about 503 and 497. The estimate improves with more shots.\" font-family=\"Archivo, 'Archivo', system-ui, sans-serif\"><rect width=\"480\" height=\"230\" fill=\"#000\"/><path d=\"M30.0 160.0 L210.0 160.0\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><rect x=\"48.0\" y=\"76.0\" width=\"54.0\" height=\"84.0\" rx=\"2\" fill=\"#EEFF41\" stroke=\"#EEFF41\" stroke-width=\"2\"/><text x=\"75.0\" y=\"180\" fill=\"#FFFFFF\" font-size=\"15\" font-weight=\"400\" text-anchor=\"middle\">0</text><text x=\"75.0\" y=\"68.0\" fill=\"#9a9a9a\" font-size=\"13\" font-weight=\"400\" text-anchor=\"middle\">70%</text><rect x=\"138.0\" y=\"124.0\" width=\"54.0\" height=\"36.0\" rx=\"2\" fill=\"#EEFF41\" stroke=\"#EEFF41\" stroke-width=\"2\"/><text x=\"165.0\" y=\"180\" fill=\"#FFFFFF\" font-size=\"15\" font-weight=\"400\" text-anchor=\"middle\">1</text><text x=\"165.0\" y=\"116.0\" fill=\"#9a9a9a\" font-size=\"13\" font-weight=\"400\" text-anchor=\"middle\">30%</text><text x=\"120.0\" y=\"28\" fill=\"#9a9a9a\" font-size=\"14\" font-weight=\"400\" text-anchor=\"middle\">10 shots</text><path d=\"M270.0 160.0 L450.0 160.0\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><rect x=\"288.0\" y=\"99.64\" width=\"54.0\" height=\"60.36\" rx=\"2\" fill=\"#EEFF41\" stroke=\"#EEFF41\" stroke-width=\"2\"/><text x=\"315.0\" y=\"180\" fill=\"#FFFFFF\" font-size=\"15\" font-weight=\"400\" text-anchor=\"middle\">0</text><text x=\"315.0\" y=\"91.64\" fill=\"#9a9a9a\" font-size=\"13\" font-weight=\"400\" text-anchor=\"middle\">50.3%</text><rect x=\"378.0\" y=\"100.36\" width=\"54.0\" height=\"59.64\" rx=\"2\" fill=\"#EEFF41\" stroke=\"#EEFF41\" stroke-width=\"2\"/><text x=\"405.0\" y=\"180\" fill=\"#FFFFFF\" font-size=\"15\" font-weight=\"400\" text-anchor=\"middle\">1</text><text x=\"405.0\" y=\"92.36\" fill=\"#9a9a9a\" font-size=\"13\" font-weight=\"400\" text-anchor=\"middle\">49.7%</text><text x=\"360.0\" y=\"28\" fill=\"#9a9a9a\" font-size=\"14\" font-weight=\"400\" text-anchor=\"middle\">1,000 shots</text><text x=\"240\" y=\"218\" fill=\"#9a9a9a\" font-size=\"13\" font-weight=\"400\" text-anchor=\"middle\">True odds are 50/50. More shots, smaller error bars (it shrinks like 1/√N).</text></svg><figcaption>Shots turn one random bit into an estimate of the odds.</figcaption></figure>\n\n### Example\n\nCircuit: $H|0\\rangle$, then measure.\n\n**Theory:** $P(0) = P(1) = 1/2$ (from the Born rule)\n\n**Practice:** Run 1000 shots → you might see 503 zeros and 497 ones (roughly 50/50, but not exactly).\n\nThe **empirical frequency** $f = \\text{count}(0)/1000 \\approx 0.503$ estimates the true probability $P(0) = 0.5$. With more shots, the estimate gets better (law of large numbers).\n\n### How many shots?\n\nFor accuracy $\\epsilon$ with confidence $1-\\delta$, you need:\n\n$$N \\approx \\frac{1}{4\\epsilon^2} \\ln\\frac{2}{\\delta}$$\n\n**Example:** Estimate $P(0)$ to within $\\pm 0.01$ with 95% confidence:\n\n$$N \\approx \\frac{1}{4 \\cdot (0.01)^2} \\ln\\frac{2}{0.05} \\approx 10,000$$\n\nThat's a lot of shots! The cost grows with $1/\\epsilon^2$: halving the error bar takes four times as many shots.\n\n### For quantum algorithms\n\nGrover's algorithm, Shor's algorithm, and VQE all output a **probability distribution**. You measure many times and pick the most frequent outcome (or use the distribution for optimization).\n\n**Example:** Shor's algorithm outputs a period $r$ with high probability. You run 100 shots, see $r=4$ appear 95 times, and conclude $r=4$ (then factor the number classically).",
-  "deeper": "**Statistical estimation:** For $N$ independent measurements of a Bernoulli random variable with $P(0) = p$, the empirical frequency $\\hat{p} = \\frac{\\text{count}(0)}{N}$ has expectation $\\mathbb{E}[\\hat{p}] = p$ and variance $\\text{Var}(\\hat{p}) = \\frac{p(1-p)}{N} \\leq \\frac{1}{4N}$ (maximum at $p=1/2$).\n\nBy the central limit theorem, $\\hat{p} \\sim \\mathcal{N}(p, p(1-p)/N)$ for large $N$. For $\\epsilon$-accuracy with confidence $1-\\delta$, use Hoeffding's inequality:\n\n$$P(|\\hat{p} - p| > \\epsilon) \\leq 2e^{-2N\\epsilon^2}$$\n\nSetting $2e^{-2N\\epsilon^2} = \\delta$ gives $N = \\frac{1}{2\\epsilon^2}\\ln\\frac{2}{\\delta}$. For $\\epsilon=0.01$ and $\\delta=0.05$, $N \\approx 18,445$.\n\n**Shot noise** is the fundamental limit: you can't estimate $P(0)$ to arbitrary precision with finite shots. This is why quantum algorithms that need high precision (phase estimation, VQE) require many circuit evaluations.\n\n**Amplitude estimation (Brassard et al. 2002):** A quantum algorithm that estimates $P(0)$ using $O(1/\\epsilon)$ shots instead of $O(1/\\epsilon^2)$, giving quadratic speedup over classical sampling. It uses the quantum Fourier transform and phase estimation. This is the basis for quantum Monte Carlo integration.\n\nFor more, see Nielsen & Chuang §6.3 (phase estimation and amplitude estimation), and Brassard et al. ([arXiv:quant-ph/0005055](https://arxiv.org/abs/quant-ph/0005055)).\n\n### Try it\n1. Run $H|0\\rangle$ on a simulator with 100 shots. Count how many 0s and 1s you get. Is it exactly 50/50?\n2. Estimate: how many shots to get $\\pm 0.001$ accuracy with 99% confidence? (Answer: $N \\approx 2.7 \\times 10^6$.)",
+  "like5": "Running a quantum circuit once is like flipping a coin once. You get heads or tails, but you don't learn the coin's true \"50/50\" probability from one flip.\n\nYou need to flip many times (shots) and count: \"60% heads, 40% tails\" → the coin is probably not fair.\n\nFor quantum circuits, \"shots\" means running the same circuit many times and counting the outcomes.\n\nA real example. Take a circuit that should give 0 half the time and 1 half the time. Run it for 1000 shots and you might count 503 zeros and 497 ones. That's close to 50/50 but not exact, and that's normal. It's luck, just as with real coin flips.\n\nMore shots give a better estimate, but accuracy is expensive. To make your estimate twice as precise you need four times as many shots. Pinning a probability down to within one percentage point takes roughly ten thousand shots.\n\nThis is how quantum programs hand over their answers. A good algorithm makes the right answer come up far more often than the others, so you run it many times and take the most common result.\n\n*Where the analogy breaks:* coins are classical. Qubits use superposition, which lets them interfere (cancel or add), so the probabilities can be less than the sum of parts (destructive interference) or more (constructive interference).",
+  "standard": "A quantum circuit runs once and gives you **one measurement outcome**. To estimate probabilities, you need to run it **many times** (shots).\n\n<figure class=\"qfs-figure\" data-fig=\"p03-l12\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 230\" role=\"img\" aria-label=\"Shots: 10 shots of H on 0 might give 7 zeros and 3 ones; 1000 shots give about 503 and 497. The estimate improves with more shots.\" font-family=\"Archivo, 'Archivo', system-ui, sans-serif\"><rect width=\"480\" height=\"230\" fill=\"#000\"/><path d=\"M30.0 160.0 L210.0 160.0\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><rect x=\"48.0\" y=\"76.0\" width=\"54.0\" height=\"84.0\" rx=\"2\" fill=\"#EEFF41\" stroke=\"#EEFF41\" stroke-width=\"2\"/><text x=\"75.0\" y=\"180\" fill=\"#FFFFFF\" font-size=\"15\" font-weight=\"400\" text-anchor=\"middle\">0</text><text x=\"75.0\" y=\"68.0\" fill=\"#9a9a9a\" font-size=\"13\" font-weight=\"400\" text-anchor=\"middle\">70%</text><rect x=\"138.0\" y=\"124.0\" width=\"54.0\" height=\"36.0\" rx=\"2\" fill=\"#EEFF41\" stroke=\"#EEFF41\" stroke-width=\"2\"/><text x=\"165.0\" y=\"180\" fill=\"#FFFFFF\" font-size=\"15\" font-weight=\"400\" text-anchor=\"middle\">1</text><text x=\"165.0\" y=\"116.0\" fill=\"#9a9a9a\" font-size=\"13\" font-weight=\"400\" text-anchor=\"middle\">30%</text><text x=\"120.0\" y=\"28\" fill=\"#9a9a9a\" font-size=\"14\" font-weight=\"400\" text-anchor=\"middle\">10 shots</text><path d=\"M270.0 160.0 L450.0 160.0\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><rect x=\"288.0\" y=\"99.64\" width=\"54.0\" height=\"60.36\" rx=\"2\" fill=\"#EEFF41\" stroke=\"#EEFF41\" stroke-width=\"2\"/><text x=\"315.0\" y=\"180\" fill=\"#FFFFFF\" font-size=\"15\" font-weight=\"400\" text-anchor=\"middle\">0</text><text x=\"315.0\" y=\"91.64\" fill=\"#9a9a9a\" font-size=\"13\" font-weight=\"400\" text-anchor=\"middle\">50.3%</text><rect x=\"378.0\" y=\"100.36\" width=\"54.0\" height=\"59.64\" rx=\"2\" fill=\"#EEFF41\" stroke=\"#EEFF41\" stroke-width=\"2\"/><text x=\"405.0\" y=\"180\" fill=\"#FFFFFF\" font-size=\"15\" font-weight=\"400\" text-anchor=\"middle\">1</text><text x=\"405.0\" y=\"92.36\" fill=\"#9a9a9a\" font-size=\"13\" font-weight=\"400\" text-anchor=\"middle\">49.7%</text><text x=\"360.0\" y=\"28\" fill=\"#9a9a9a\" font-size=\"14\" font-weight=\"400\" text-anchor=\"middle\">1,000 shots</text><text x=\"240\" y=\"218\" fill=\"#9a9a9a\" font-size=\"13\" font-weight=\"400\" text-anchor=\"middle\">True odds are 50/50. More shots, smaller error bars (it shrinks like 1/√N).</text></svg><figcaption>Shots turn one random bit into an estimate of the odds.</figcaption></figure>\n\n### Example\n\nCircuit: $H|0\\rangle$, then measure.\n\n**Theory:** $P(0) = P(1) = 1/2$ (from the Born rule)\n\n**Practice:** Run 1000 shots → you might see 503 zeros and 497 ones (roughly 50/50, but not exactly).\n\nThe **empirical frequency** $f = \\text{count}(0)/1000 \\approx 0.503$ estimates the true probability $P(0) = 0.5$. With more shots, the estimate gets better (law of large numbers).\n\n### How many shots?\n\nFor accuracy $\\epsilon$ at 95% confidence, the worst case ($P = 0.5$) needs about:\n\n$$N \\approx \\frac{z^2}{4\\epsilon^2}, \\qquad z \\approx 1.96 \\text{ for 95\\%}$$\n\n**Example:** Estimate $P(0)$ to within $\\pm 0.01$ with 95% confidence:\n\n$$N \\approx \\frac{1.96^2}{4 \\cdot (0.01)^2} \\approx 9{,}600 \\approx 10{,}000$$\n\nThat's a lot of shots! The cost grows with $1/\\epsilon^2$: halving the error bar takes four times as many shots.\n\n### For quantum algorithms\n\nGrover's algorithm, Shor's algorithm, and VQE all output a **probability distribution**. You measure many times and pick the most frequent outcome (or use the distribution for optimization).\n\n**Example:** Shor's algorithm outputs a period $r$ with high probability. You run 100 shots, see $r=4$ appear 95 times, and conclude $r=4$ (then factor the number classically).",
+  "deeper": "**Statistical estimation:** For $N$ independent measurements of a Bernoulli random variable with $P(0) = p$, the empirical frequency $\\hat{p} = \\frac{\\text{count}(0)}{N}$ has expectation $\\mathbb{E}[\\hat{p}] = p$ and variance $\\text{Var}(\\hat{p}) = \\frac{p(1-p)}{N} \\leq \\frac{1}{4N}$ (maximum at $p=1/2$).\n\nBy the central limit theorem, $\\hat{p} \\sim \\mathcal{N}(p, p(1-p)/N)$ for large $N$. For $\\epsilon$-accuracy with confidence $1-\\delta$, use Hoeffding's inequality:\n\n$$P(|\\hat{p} - p| > \\epsilon) \\leq 2e^{-2N\\epsilon^2}$$\n\nSetting $2e^{-2N\\epsilon^2} = \\delta$ gives $N = \\frac{1}{2\\epsilon^2}\\ln\\frac{2}{\\delta}$. For $\\epsilon=0.01$ and $\\delta=0.05$, $N \\approx 18{,}445$. That is about twice the normal-approximation estimate in the Standard text ($\\approx 9{,}600$): Hoeffding is a guarantee that holds for every $N$ and every $p$, so it is looser.\n\n**Shot noise** is the fundamental limit: you can't estimate $P(0)$ to arbitrary precision with finite shots. This is why quantum algorithms that need high precision (phase estimation, VQE) require many circuit evaluations.\n\n**Amplitude estimation (Brassard et al. 2002):** A quantum algorithm that estimates $P(0)$ using $O(1/\\epsilon)$ shots instead of $O(1/\\epsilon^2)$, giving quadratic speedup over classical sampling. It uses the quantum Fourier transform and phase estimation. This is the basis for quantum Monte Carlo integration.\n\nFor more, see Nielsen & Chuang §6.3 (phase estimation and amplitude estimation), and Brassard et al. ([arXiv:quant-ph/0005055](https://arxiv.org/abs/quant-ph/0005055)).\n\n### Try it\n1. Run $H|0\\rangle$ on a simulator with 100 shots. Count how many 0s and 1s you get. Is it exactly 50/50?\n2. Estimate: how many shots to get $\\pm 0.001$ accuracy with 99% confidence? (Answer: $N \\approx 2.7 \\times 10^6$.)",
   "quiz": [
     {
       "question": "What is a 'shot'?",
@@ -22,17 +22,17 @@
         "Because qubits are noisy"
       ],
       "correct": 0,
-      "explanation": "One shot gives one outcome (0 or 1). You need many shots to estimate P(0) and P(1)."
+      "explanation": "One shot gives one outcome (0 or 1). You need many shots to estimate $P(0)$ and $P(1)$."
     },
     {
-      "question": "How many shots for ±0.01 accuracy, 95% confidence?",
+      "question": "How many shots for $\\pm 0.01$ accuracy, 95% confidence?",
       "options": [
         "~100",
         "~1,000",
         "~10,000"
       ],
       "correct": 2,
-      "explanation": "N ≈ 1/(4ε²) ln(2/δ) ≈ 10,000 for ε=0.01, δ=0.05."
+      "explanation": "$N \\approx \\frac{z^2}{4\\epsilon^2}$ with $z \\approx 1.96$ and $\\epsilon=0.01$ gives about $9{,}600$, so roughly $10{,}000$ shots."
     },
     {
       "question": "What is shot noise?",
@@ -42,7 +42,7 @@
         "Measurement error"
       ],
       "correct": 0,
-      "explanation": "Shot noise: statistical uncertainty from finite samples. You need O(1/ε²) shots for ε-accuracy."
+      "explanation": "Shot noise: statistical uncertainty from finite samples. You need $O(1/\\epsilon^2)$ shots for $\\epsilon$-accuracy."
     },
     {
       "question": "True or false: amplitude estimation gives quadratic speedup over classical sampling.",
@@ -51,7 +51,49 @@
         "False"
       ],
       "correct": 0,
-      "explanation": "True. Amplitude estimation uses O(1/ε) shots instead of O(1/ε²), a quadratic speedup."
+      "explanation": "True. Amplitude estimation uses $O(1/\\epsilon)$ shots instead of $O(1/\\epsilon^2)$, a quadratic speedup."
+    }
+  ],
+  "beginnerQuiz": [
+    {
+      "question": "You run a circuit once and get 1. What have you learned about its probabilities?",
+      "options": [
+        "It gives 1 every time",
+        "Very little, because one shot is just one outcome",
+        "It gives 1 exactly half the time"
+      ],
+      "correct": 1,
+      "explanation": "One run is like one coin flip. You need many shots, and a count of the outcomes, before you can say anything about the probabilities."
+    },
+    {
+      "question": "A circuit that should be 50/50 gives 503 zeros and 497 ones in 1000 shots. What does that tell you?",
+      "options": [
+        "The machine must be broken",
+        "The circuit actually prefers 0",
+        "Nothing is wrong, small differences are just luck"
+      ],
+      "correct": 2,
+      "explanation": "Counts from shots are close to the true odds but rarely exact, just as real coin flips rarely split perfectly."
+    },
+    {
+      "question": "You want your estimate of a probability to be twice as precise. How many more shots do you need?",
+      "options": [
+        "About four times as many",
+        "About twice as many",
+        "Just one extra shot"
+      ],
+      "correct": 0,
+      "explanation": "Accuracy is expensive: halving the error takes four times as many shots."
+    },
+    {
+      "question": "Where does the coin-flipping picture stop matching a qubit?",
+      "options": [
+        "A coin can land on its edge, but a qubit cannot",
+        "A qubit's possibilities can cancel or add, which a coin's cannot",
+        "A coin can be flipped many times, but a qubit only once"
+      ],
+      "correct": 1,
+      "explanation": "Coins are classical. Qubits use superposition, so their possibilities can interfere, cancelling or reinforcing each other."
     }
   ],
   "prev": "p03-l11",

@@ -1,57 +1,99 @@
 {
   "title": "Practice set: Complex numbers",
-  "like5": "This is homework time! No new lessons. Just practice using everything you learned about complex numbers.\n\nIf you get stuck, go back and review the earlier lessons in Phase 1. The answers are at the bottom (try the problems first!).\n\n*Where the analogy breaks:* homework in school is graded. This practice set isn't graded. It's just for you to check your understanding.",
-  "standard": "You've made it through Phase 1! Here's a practice set to consolidate everything: complex numbers, polar form, Euler's formula, multiplication as rotation, and roots of unity.\n\n<figure class=\"qfs-figure\" data-fig=\"p01-l11\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 220\" role=\"img\" aria-label=\"Complex numbers cheat sheet: adding places arrows tip to tail, multiplying multiplies lengths and adds angles, conjugating mirrors across the real axis.\" font-family=\"Archivo, 'Archivo', system-ui, sans-serif\"><rect width=\"480\" height=\"220\" fill=\"#000\"/><rect x=\"20\" y=\"24\" width=\"140\" height=\"160\" rx=\"6\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2\"/><text x=\"90\" y=\"60\" fill=\"#FFFFFF\" font-size=\"17\" font-weight=\"700\" text-anchor=\"middle\">Add</text><text x=\"90\" y=\"100\" fill=\"#9a9a9a\" font-size=\"12.5\" font-weight=\"400\" text-anchor=\"middle\">tip to tail</text><text x=\"90\" y=\"140\" fill=\"#FFFFFF\" font-size=\"13\" font-weight=\"400\" text-anchor=\"middle\">z₁ + z₂</text><rect x=\"170\" y=\"24\" width=\"140\" height=\"160\" rx=\"6\" fill=\"none\" stroke=\"#EEFF41\" stroke-width=\"2\"/><text x=\"240\" y=\"60\" fill=\"#EEFF41\" font-size=\"17\" font-weight=\"700\" text-anchor=\"middle\">Multiply</text><text x=\"240\" y=\"100\" fill=\"#9a9a9a\" font-size=\"12.5\" font-weight=\"400\" text-anchor=\"middle\">lengths ×, angles +</text><text x=\"240\" y=\"140\" fill=\"#FFFFFF\" font-size=\"13\" font-weight=\"400\" text-anchor=\"middle\">r₁r₂ e^(i(θ₁+θ₂))</text><rect x=\"320\" y=\"24\" width=\"140\" height=\"160\" rx=\"6\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2\"/><text x=\"390\" y=\"60\" fill=\"#FFFFFF\" font-size=\"17\" font-weight=\"700\" text-anchor=\"middle\">Conjugate</text><text x=\"390\" y=\"100\" fill=\"#9a9a9a\" font-size=\"12.5\" font-weight=\"400\" text-anchor=\"middle\">mirror in the Re axis</text><text x=\"390\" y=\"140\" fill=\"#FFFFFF\" font-size=\"13\" font-weight=\"400\" text-anchor=\"middle\">a + bi → a − bi</text><text x=\"240\" y=\"210\" fill=\"#9a9a9a\" font-size=\"13\" font-weight=\"400\" text-anchor=\"middle\">|z|² = z · z̄, and a phase is any point with |z| = 1.</text></svg><figcaption>The whole phase on one card.</figcaption></figure>\n\nNo new concepts. Just exercises to test your understanding.\n\n### Practice problems\n\n**1.** Compute $(3 + 4i) + (2 - i)$ and $(3 + 4i)(2 - i)$ in Cartesian form.\n\n**2.** Convert $z = -1 + i\\sqrt{3}$ to polar form ($r e^{i\\theta}$).\n\n**3.** Convert $z = 4e^{i \\cdot 5\\pi/6}$ to Cartesian form ($a + bi$).\n\n**4.** Compute $e^{i\\pi/4} \\cdot e^{i\\pi/4}$ and simplify to Cartesian form.\n\n**5.** Find all fifth roots of unity (solutions to $z^5 = 1$) and plot them on the complex plane.\n\n**6.** Verify that $|3 + 4i|^2 = (3+4i)\\overline{(3+4i)}$.\n\n**7.** Use Euler's formula to show that $e^{i\\pi/2} + e^{-i\\pi/2} = 2\\cos(\\pi/2) = 0$.\n\n**8.** If $|\\psi\\rangle = \\cos(\\pi/8)|0\\rangle + e^{i\\pi/4}\\sin(\\pi/8)|1\\rangle$, what is $P(0)$ and $P(1)$? (Hint: use $|alpha|^2$.)",
+  "like5": "This is homework time. There are no new ideas in this lesson, so here is the whole phase gathered into one picture, the map, to check that the ideas have settled.\n\n- **A complex number is a point on a map.** It has so many steps right (the ordinary part) and so many steps up (the part that involves i).\n- **The number i** is the point one step straight up. Its rule is that i times i equals minus one.\n- **Adding is walking.** Walk one path and then the other. The rights add and the ups add.\n- **Multiplying is stretching and spinning.** The lengths multiply and the angles add. Multiplying by i is a quarter turn.\n- **Magnitude** is the straight-line distance from the middle. The **conjugate** is the mirror image in the left-right line.\n- **Polar form** names a point by its distance and its angle, instead of by steps right and steps up.\n- **The unit circle** is every point exactly one step from the middle. A point's angle is called its phase.\n- **Roots of unity** are evenly spaced points on that circle, with one of them at 1.\n\nIf one of these lines feels shaky, go back and review that lesson in Phase 1 before moving on. If you would like problems with numbers to work through, the Advanced version of this lesson has a set, with answers.\n\n*Where the analogy breaks:* homework in school is graded. This practice set is just for you to check your understanding. And the map is a picture of the rules, not the rules themselves. The Advanced lessons give the exact versions.",
+  "standard": "You've made it through Phase 1! Here's a practice set to consolidate everything: complex numbers, polar form, Euler's formula, multiplication as rotation, and roots of unity.\n\n<figure class=\"qfs-figure\" data-fig=\"p01-l11\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 220\" role=\"img\" aria-label=\"Complex numbers cheat sheet: adding places arrows tip to tail, multiplying multiplies lengths and adds angles, conjugating mirrors across the real axis.\" font-family=\"Archivo, 'Archivo', system-ui, sans-serif\"><rect width=\"480\" height=\"220\" fill=\"#000\"/><rect x=\"20\" y=\"24\" width=\"140\" height=\"160\" rx=\"6\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2\"/><text x=\"90\" y=\"60\" fill=\"#FFFFFF\" font-size=\"17\" font-weight=\"700\" text-anchor=\"middle\">Add</text><text x=\"90\" y=\"100\" fill=\"#9a9a9a\" font-size=\"12.5\" font-weight=\"400\" text-anchor=\"middle\">tip to tail</text><text x=\"90\" y=\"140\" fill=\"#FFFFFF\" font-size=\"13\" font-weight=\"400\" text-anchor=\"middle\">z₁ + z₂</text><rect x=\"170\" y=\"24\" width=\"140\" height=\"160\" rx=\"6\" fill=\"none\" stroke=\"#EEFF41\" stroke-width=\"2\"/><text x=\"240\" y=\"60\" fill=\"#EEFF41\" font-size=\"17\" font-weight=\"700\" text-anchor=\"middle\">Multiply</text><text x=\"240\" y=\"100\" fill=\"#9a9a9a\" font-size=\"12.5\" font-weight=\"400\" text-anchor=\"middle\">lengths ×, angles +</text><text x=\"240\" y=\"140\" fill=\"#FFFFFF\" font-size=\"13\" font-weight=\"400\" text-anchor=\"middle\">r₁r₂ e^(i(θ₁+θ₂))</text><rect x=\"320\" y=\"24\" width=\"140\" height=\"160\" rx=\"6\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2\"/><text x=\"390\" y=\"60\" fill=\"#FFFFFF\" font-size=\"17\" font-weight=\"700\" text-anchor=\"middle\">Conjugate</text><text x=\"390\" y=\"100\" fill=\"#9a9a9a\" font-size=\"12.5\" font-weight=\"400\" text-anchor=\"middle\">mirror in the Re axis</text><text x=\"390\" y=\"140\" fill=\"#FFFFFF\" font-size=\"13\" font-weight=\"400\" text-anchor=\"middle\">a + bi → a − bi</text><text x=\"240\" y=\"210\" fill=\"#9a9a9a\" font-size=\"13\" font-weight=\"400\" text-anchor=\"middle\">|z|² = z · z̄, and a phase is any point with |z| = 1.</text></svg><figcaption>The whole phase on one card.</figcaption></figure>\n\nNo new concepts. Just exercises to test your understanding.\n\n### Practice problems\n\n**1.** Compute $(3 + 4i) + (2 - i)$ and $(3 + 4i)(2 - i)$ in Cartesian form.\n\n**2.** Convert $z = -1 + i\\sqrt{3}$ to polar form ($r e^{i\\theta}$).\n\n**3.** Convert $z = 4e^{i \\cdot 5\\pi/6}$ to Cartesian form ($a + bi$).\n\n**4.** Compute $e^{i\\pi/4} \\cdot e^{i\\pi/4}$ and simplify to Cartesian form.\n\n**5.** Find all fifth roots of unity (solutions to $z^5 = 1$) and plot them on the complex plane.\n\n**6.** Verify that $|3 + 4i|^2 = (3+4i)\\overline{(3+4i)}$.\n\n**7.** Use Euler's formula to show that $e^{i\\pi/2} + e^{-i\\pi/2} = 2\\cos(\\pi/2) = 0$.\n\n**8.** If $|\\psi\\rangle = \\cos(\\pi/8)|0\\rangle + e^{i\\pi/4}\\sin(\\pi/8)|1\\rangle$, what is $P(0)$ and $P(1)$? (Hint: use $|\\alpha|^2$.)",
   "deeper": "These exercises cover:\n- Arithmetic in $\\mathbb{C}$ (problems 1, 4, 7)\n- Cartesian ↔ polar conversion (problems 2, 3)\n- Roots of unity and their geometric structure (problem 5)\n- Magnitude and conjugate (problem 6)\n- Quantum state normalization (problem 8)\n\nFor problem 2, the angle $\\theta = \\arg(-1 + i\\sqrt{3})$ is in the second quadrant: $\\theta = \\pi - \\arctan(\\sqrt{3}/1) = \\pi - \\pi/3 = 2\\pi/3$.\n\nFor problem 5, the fifth roots are $\\omega_5^k = e^{i \\cdot 2\\pi k / 5}$ for $k = 0, 1, 2, 3, 4$. They form a regular pentagon on the unit circle.\n\nFor problem 8, $P(0) = \\cos^2(\\pi/8)$ and $P(1) = \\sin^2(\\pi/8)$. The phase $e^{i\\pi/4}$ on the $|1\\rangle$ amplitude doesn't affect $P(1) = |\\sin(\\pi/8)|^2$, but it would matter for interference if you applied more gates.\n\n### Answers (try the problems first!)\n\n1. $(3+4i) + (2-i) = 5 + 3i$; $(3+4i)(2-i) = 6 - 3i + 8i - 4i^2 = 10 + 5i$\n2. $r = \\sqrt{1 + 3} = 2$, $\\theta = 2\\pi/3$, so $z = 2e^{i \\cdot 2\\pi/3}$\n3. $z = 4(\\cos(5\\pi/6) + i\\sin(5\\pi/6)) = 4(-\\sqrt{3}/2 + i/2) = -2\\sqrt{3} + 2i$\n4. $e^{i\\pi/4} \\cdot e^{i\\pi/4} = e^{i\\pi/2} = i$\n5. $1, e^{i \\cdot 2\\pi/5}, e^{i \\cdot 4\\pi/5}, e^{i \\cdot 6\\pi/5}, e^{i \\cdot 8\\pi/5}$ (pentagon on unit circle)\n6. $|3+4i|^2 = 25$; $(3+4i)(3-4i) = 9 + 16 = 25$. ✓\n7. $e^{i\\pi/2} = i$, $e^{-i\\pi/2} = -i$, so $i + (-i) = 0$. Also $2\\cos(\\pi/2) = 2 \\cdot 0 = 0$. ✓\n8. $P(0) = \\cos^2(\\pi/8) \\approx 0.854$, $P(1) = \\sin^2(\\pi/8) \\approx 0.146$\n\n### Free resources\n[Khan Academy's complex numbers course](https://www.khanacademy.org/math/precalculus/x9e81a4f98389efdf:complex) <small>↗</small>, and [3Blue1Brown's lockdown math series](https://www.youtube.com/c/3blue1brown) <small>↗</small>.",
   "quiz": [
     {
-      "question": "What is (1 + i)(1 − i)?",
+      "question": "What is $(1 + i)(1 - i)$?",
       "options": [
-        "0",
-        "2",
-        "1 + i"
+        "$0$",
+        "$2$",
+        "$1 + i$"
       ],
       "correct": 1,
-      "explanation": "(1+i)(1−i) = 1 − i² = 1 − (−1) = 2."
+      "explanation": "$(1+i)(1-i) = 1 - i^2 = 1 - (-1) = 2$."
     },
     {
-      "question": "What is |2 + 2i|?",
+      "question": "What is $|2 + 2i|$?",
       "options": [
-        "4",
-        "2√2",
-        "2"
+        "$4$",
+        "$2\\sqrt{2}$",
+        "$2$"
       ],
       "correct": 1,
-      "explanation": "|2+2i| = √(4+4) = √8 = 2√2 ≈ 2.83."
+      "explanation": "$|2+2i| = \\sqrt{4+4} = \\sqrt{8} = 2\\sqrt{2} \\approx 2.83$."
     },
     {
-      "question": "How many n-th roots of unity are there for any positive integer n?",
+      "question": "How many $n$-th roots of unity are there for any positive integer $n$?",
       "options": [
-        "n",
-        "n − 1",
+        "$n$",
+        "$n - 1$",
         "Infinitely many"
       ],
       "correct": 0,
-      "explanation": "There are exactly n solutions to z^n = 1, evenly spaced on the unit circle."
+      "explanation": "There are exactly $n$ solutions to $z^n = 1$, evenly spaced on the unit circle."
     },
     {
-      "question": "What is e^(i·0)?",
+      "question": "What is $e^{i \\cdot 0}$?",
       "options": [
-        "0",
-        "1",
-        "i"
+        "$0$",
+        "$1$",
+        "$i$"
       ],
       "correct": 1,
-      "explanation": "e^(i·0) = cos(0) + i·sin(0) = 1 + 0i = 1."
+      "explanation": "$e^{i \\cdot 0} = \\cos(0) + i \\cdot \\sin(0) = 1 + 0i = 1$."
     },
     {
-      "question": "True or false: for any complex number z, |z|² = z·conj(z).",
+      "question": "True or false: for any complex number $z$, $|z|^2 = z \\cdot \\overline{z}$.",
       "options": [
         "True",
         "False"
       ],
       "correct": 0,
-      "explanation": "True. |z|² = (a² + b²) = z·conj(z) for z = a + bi. This is how you compute probabilities in quantum computing."
+      "explanation": "True. $|z|^2 = (a^2 + b^2) = z \\cdot \\overline{z}$ for $z = a + bi$. This is how you compute probabilities in quantum computing."
+    }
+  ],
+  "beginnerQuiz": [
+    {
+      "question": "On the map, what does adding two complex numbers amount to?",
+      "options": [
+        "Walking one path and then the other",
+        "Spinning one number by the other's angle",
+        "Taking the mirror image of the first number"
+      ],
+      "correct": 0,
+      "explanation": "Adding is walking: the steps right add together and the steps up add together."
+    },
+    {
+      "question": "What happens when you multiply two complex numbers?",
+      "options": [
+        "The lengths add and the angles multiply",
+        "The lengths multiply and the angles stay the same",
+        "The lengths multiply and the angles add"
+      ],
+      "correct": 2,
+      "explanation": "Multiplying is stretching and spinning. The lengths multiply and the angles add."
+    },
+    {
+      "question": "What is the unit circle?",
+      "options": [
+        "Every point on the left-right line",
+        "Every point exactly one step from the middle",
+        "Every point more than one step from the middle"
+      ],
+      "correct": 1,
+      "explanation": "The unit circle is made of all the points that are exactly one step from the middle of the map."
+    },
+    {
+      "question": "What is the conjugate of a complex number?",
+      "options": [
+        "Its mirror image in the left-right line",
+        "The same point twice as far from the middle",
+        "The point a quarter turn further round"
+      ],
+      "correct": 0,
+      "explanation": "The conjugate is the mirror image in the left-right line: the same steps right, with up and down swapped."
     }
   ],
   "prev": "p01-l10",

@@ -6,7 +6,7 @@
     {
       "question": "What problem does Grover's algorithm solve?",
       "options": [
-        "Unstructured search in O(√N) time",
+        "Unstructured search in $O(\\sqrt{N})$ time",
         "Factoring integers",
         "Sorting numbers"
       ],
@@ -15,7 +15,7 @@
     {
       "question": "What is the speedup of Grover's algorithm?",
       "options": [
-        "Quadratic (√N vs N)",
+        "Quadratic ($\\sqrt{N}$ vs $N$)",
         "Exponential",
         "Linear"
       ],
@@ -49,11 +49,11 @@
       "correct": 0
     },
     {
-      "question": "How many Grover iterations are needed for N items?",
+      "question": "How many Grover iterations are needed for $N$ items?",
       "options": [
-        "About π√N/4",
-        "N",
-        "log N"
+        "About $\\pi\\sqrt{N}/4$",
+        "$N$",
+        "$\\log N$"
       ],
       "correct": 0
     },
@@ -65,37 +65,37 @@
         "Nothing changes after the optimum"
       ],
       "correct": 1,
-      "explanation": "Grover is a rotation. Past about (π/4)√N iterations the arrow overshoots and the chance of the right answer falls (Lesson 8.6)."
+      "explanation": "Grover is a rotation. Past about $(\\pi/4)\\sqrt{N}$ iterations the arrow overshoots and the chance of the right answer falls (Lesson 8.6)."
     },
     {
-      "question": "With M marked items out of N, roughly how many iterations does Grover need?",
+      "question": "With $M$ marked items out of $N$, roughly how many iterations does Grover need?",
       "options": [
-        "About (π/4)√(N/M)",
-        "About (π/4)√(N·M)",
-        "About N/M"
+        "About $(\\pi/4)\\sqrt{N/M}$",
+        "About $(\\pi/4)\\sqrt{N \\cdot M}$",
+        "About $N/M$"
       ],
       "correct": 0,
-      "explanation": "More solutions means a bigger starting overlap, so fewer iterations: about (π/4)√(N/M) (Lesson 8.8)."
+      "explanation": "More solutions means a bigger starting overlap, so fewer iterations: about $(\\pi/4)\\sqrt{N/M}$ (Lesson 8.8)."
     },
     {
       "question": "What does Grover do to the security of AES-256?",
       "options": [
         "Breaks it completely",
-        "Cuts it to about 2^128 steps, still far out of reach",
-        "Leaves it at 2^256"
+        "Cuts it to about $2^{128}$ steps, still far out of reach",
+        "Leaves it at $2^{256}$"
       ],
       "correct": 1,
-      "explanation": "Grover's square-root speedup turns 2^256 key guesses into about 2^128 steps. That's why 256-bit keys are considered safe (Lesson 8.10)."
+      "explanation": "Grover's square-root speedup turns $2^{256}$ key guesses into about $2^{128}$ steps. That's why 256-bit keys are considered safe (Lesson 8.10)."
     },
     {
       "question": "Is Grover's speedup optimal for unstructured search?",
       "options": [
-        "Yes: no quantum algorithm can do better than about √N queries",
+        "Yes: no quantum algorithm can do better than about $\\sqrt{N}$ queries",
         "No, an exponential speedup is possible",
         "Nobody knows"
       ],
       "correct": 0,
-      "explanation": "Bennett, Bernstein, Brassard and Vazirani (1997) proved you need on the order of √N queries, and Zalka (1999) showed Grover is exactly optimal (Lesson 8.9)."
+      "explanation": "Bennett, Bernstein, Brassard and Vazirani (1997) proved you need on the order of $\\sqrt{N}$ queries, and Zalka (1999) showed Grover is exactly optimal (Lesson 8.9)."
     }
   ]
 }

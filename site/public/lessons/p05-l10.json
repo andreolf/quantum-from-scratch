@@ -1,8 +1,8 @@
 {
   "title": "Why simulating n qubits needs 2ⁿ numbers",
-  "like5": "Every time you add one more qubit, the number of amplitudes you need to track doubles. With one qubit, you track two numbers. With two qubits, you track four. With ten qubits, you track over a thousand. With fifty qubits, you need more numbers than there are grains of sand on all the beaches on Earth. A classical computer has to write down every single one of those numbers and update them all whenever a gate runs. That's why classical simulation hits a wall around fifty qubits: you run out of memory and time. But a quantum computer doesn't write the numbers down. It holds the information directly in the physical state of the qubits, using superposition and entanglement. That's the quantum advantage.",
-  "standard": "A single qubit: 2 amplitudes.  \nTwo qubits: 4 amplitudes.  \nThree qubits: 8 amplitudes.\n\n<figure class=\"qfs-figure\" data-fig=\"p05-l10\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 230\" role=\"img\" aria-label=\"Simulating n qubits takes 2 to the n amplitudes: 10 qubits need about a thousand numbers, 30 about a billion, and 50 about a quadrillion.\" font-family=\"Archivo, 'Archivo', system-ui, sans-serif\"><rect width=\"480\" height=\"230\" fill=\"#000\"/><rect x=\"30\" y=\"154\" width=\"60\" height=\"26\" rx=\"3\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2\"/><text x=\"60\" y=\"200\" fill=\"#FFFFFF\" font-size=\"13\" font-weight=\"400\" text-anchor=\"middle\">10 qubits</text><text x=\"60\" y=\"146\" fill=\"#9a9a9a\" font-size=\"12.5\" font-weight=\"400\" text-anchor=\"middle\">1,024</text><rect x=\"118\" y=\"128\" width=\"60\" height=\"52\" rx=\"3\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2\"/><text x=\"148\" y=\"200\" fill=\"#FFFFFF\" font-size=\"13\" font-weight=\"400\" text-anchor=\"middle\">20 qubits</text><text x=\"148\" y=\"120\" fill=\"#9a9a9a\" font-size=\"12.5\" font-weight=\"400\" text-anchor=\"middle\">≈1 million</text><rect x=\"206\" y=\"102\" width=\"60\" height=\"78\" rx=\"3\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2\"/><text x=\"236\" y=\"200\" fill=\"#FFFFFF\" font-size=\"13\" font-weight=\"400\" text-anchor=\"middle\">30 qubits</text><text x=\"236\" y=\"94\" fill=\"#9a9a9a\" font-size=\"12.5\" font-weight=\"400\" text-anchor=\"middle\">≈1 billion</text><rect x=\"294\" y=\"76\" width=\"60\" height=\"104\" rx=\"3\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2\"/><text x=\"324\" y=\"200\" fill=\"#FFFFFF\" font-size=\"13\" font-weight=\"400\" text-anchor=\"middle\">40 qubits</text><text x=\"324\" y=\"68\" fill=\"#9a9a9a\" font-size=\"12.5\" font-weight=\"400\" text-anchor=\"middle\">≈1 trillion</text><rect x=\"382\" y=\"50\" width=\"60\" height=\"130\" rx=\"3\" fill=\"#EEFF41\" stroke=\"#EEFF41\" stroke-width=\"2\"/><text x=\"412\" y=\"200\" fill=\"#FFFFFF\" font-size=\"13\" font-weight=\"400\" text-anchor=\"middle\">50 qubits</text><text x=\"412\" y=\"42\" fill=\"#9a9a9a\" font-size=\"12.5\" font-weight=\"400\" text-anchor=\"middle\">≈10¹⁵</text><text x=\"240\" y=\"222\" fill=\"#9a9a9a\" font-size=\"14\" font-weight=\"400\" text-anchor=\"middle\">Every extra qubit doubles the memory (bars on a log scale).</text></svg><figcaption>Each extra qubit doubles what a classical simulator must keep in memory.</figcaption></figure>\n\n**$n$ qubits: $2^n$ amplitudes.**\n\n### The exponential wall\n\n- 50 qubits → $2^{50} \\approx 10^{15}$ amplitudes (petabytes of RAM)\n- 100 qubits → $2^{100} \\approx 10^{30}$ amplitudes (more than all atoms in the solar system)\n\nThis is why **classical simulation hits a wall** around 50 qubits (even on supercomputers).\n\n### Why $2^n$?\n\nEach qubit adds a factor of 2 to the state space: $\\mathbb{C}^2 \\otimes \\mathbb{C}^2 \\otimes \\cdots = \\mathbb{C}^{2^n}$.\n\nA gate on qubit $i$ requires a $2^n \\times 2^n$ matrix operation (expensive!).\n\n### This is the quantum advantage\n\nClassical computers **cannot efficiently represent** $n$-qubit states for large $n$.\n\nBut quantum computers **physically embody** the exponential state space (superposition + entanglement).",
-  "deeper": "This exponential growth is **not a bug**. It's **the reason quantum computers can outperform classical ones** for certain problems.\n\nBut it also means:\n- **Verification is hard.** You can't check a 100-qubit state classically.\n- **Debugging is hard.** No \"print statements\" for quantum states.\n\n**Tensor network methods** (like MPS) can simulate some circuits efficiently if entanglement is low. But fully entangled states require the full $2^n$ space.\n\n**Next:** Building your first circuit inline (with the circuit builder lab).\n\n### Free resources\n\nScott Aaronson, [Why are amplitudes complex?](https://scottaaronson.blog/?p=4021) <small>↗</small>  \nNielsen & Chuang, §4.1: \"Computational basis\"",
+  "like5": "Every time you add one more qubit, the number of amplitudes you need to track doubles. With one qubit, you track two numbers. With two qubits, you track four. With ten qubits, you track over a thousand. With fifty qubits, you need about a million billion numbers, enough to fill the memory of the largest supercomputers. A classical computer has to write down every single one of those numbers and update them all whenever a gate runs. That's why classical simulation hits a wall around fifty qubits: you run out of memory and time. But a quantum computer doesn't write the numbers down. It holds the information directly in the physical state of the qubits, using superposition and entanglement. That's the quantum advantage.\n\nGo up to a hundred qubits and it gets beyond hopeless: millions of times more numbers than there are stars in the observable universe. All the computer memory on Earth put together would not come close to holding that.",
+  "standard": "A single qubit: 2 amplitudes.  \nTwo qubits: 4 amplitudes.  \nThree qubits: 8 amplitudes.\n\n<figure class=\"qfs-figure\" data-fig=\"p05-l10\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 230\" role=\"img\" aria-label=\"Simulating n qubits takes 2 to the n amplitudes: 10 qubits need about a thousand numbers, 30 about a billion, and 50 about a quadrillion.\" font-family=\"Archivo, 'Archivo', system-ui, sans-serif\"><rect width=\"480\" height=\"230\" fill=\"#000\"/><rect x=\"30\" y=\"154\" width=\"60\" height=\"26\" rx=\"3\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2\"/><text x=\"60\" y=\"200\" fill=\"#FFFFFF\" font-size=\"13\" font-weight=\"400\" text-anchor=\"middle\">10 qubits</text><text x=\"60\" y=\"146\" fill=\"#9a9a9a\" font-size=\"12.5\" font-weight=\"400\" text-anchor=\"middle\">1,024</text><rect x=\"118\" y=\"128\" width=\"60\" height=\"52\" rx=\"3\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2\"/><text x=\"148\" y=\"200\" fill=\"#FFFFFF\" font-size=\"13\" font-weight=\"400\" text-anchor=\"middle\">20 qubits</text><text x=\"148\" y=\"120\" fill=\"#9a9a9a\" font-size=\"12.5\" font-weight=\"400\" text-anchor=\"middle\">≈1 million</text><rect x=\"206\" y=\"102\" width=\"60\" height=\"78\" rx=\"3\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2\"/><text x=\"236\" y=\"200\" fill=\"#FFFFFF\" font-size=\"13\" font-weight=\"400\" text-anchor=\"middle\">30 qubits</text><text x=\"236\" y=\"94\" fill=\"#9a9a9a\" font-size=\"12.5\" font-weight=\"400\" text-anchor=\"middle\">≈1 billion</text><rect x=\"294\" y=\"76\" width=\"60\" height=\"104\" rx=\"3\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2\"/><text x=\"324\" y=\"200\" fill=\"#FFFFFF\" font-size=\"13\" font-weight=\"400\" text-anchor=\"middle\">40 qubits</text><text x=\"324\" y=\"68\" fill=\"#9a9a9a\" font-size=\"12.5\" font-weight=\"400\" text-anchor=\"middle\">≈1 trillion</text><rect x=\"382\" y=\"50\" width=\"60\" height=\"130\" rx=\"3\" fill=\"#EEFF41\" stroke=\"#EEFF41\" stroke-width=\"2\"/><text x=\"412\" y=\"200\" fill=\"#FFFFFF\" font-size=\"13\" font-weight=\"400\" text-anchor=\"middle\">50 qubits</text><text x=\"412\" y=\"42\" fill=\"#9a9a9a\" font-size=\"12.5\" font-weight=\"400\" text-anchor=\"middle\">≈10¹⁵</text><text x=\"240\" y=\"222\" fill=\"#9a9a9a\" font-size=\"14\" font-weight=\"400\" text-anchor=\"middle\">Every extra qubit doubles the memory (bars on a log scale).</text></svg><figcaption>Each extra qubit doubles what a classical simulator must keep in memory.</figcaption></figure>\n\n**$n$ qubits: $2^n$ amplitudes.**\n\n### The exponential wall\n\n- 50 qubits → $2^{50} \\approx 10^{15}$ amplitudes (petabytes of RAM)\n- 100 qubits → $2^{100} \\approx 10^{30}$ amplitudes (millions of times more than the number of stars in the observable universe, and far beyond all the computer memory on Earth)\n\nThis is why **classical simulation hits a wall** around 50 qubits (even on supercomputers).\n\n### Why $2^n$?\n\nEach qubit adds a factor of 2 to the state space: $\\mathbb{C}^2 \\otimes \\mathbb{C}^2 \\otimes \\cdots = \\mathbb{C}^{2^n}$.\n\nA gate on qubit $i$ requires a $2^n \\times 2^n$ matrix operation (expensive!).\n\n### This is the quantum advantage\n\nClassical computers **cannot efficiently represent** $n$-qubit states for large $n$.\n\nBut quantum computers **physically embody** the exponential state space (superposition + entanglement).",
+  "deeper": "This exponential growth is **not a bug**. It's **the reason quantum computers can outperform classical ones** for certain problems.\n\nBut it also means:\n- **Verification is hard.** You can't check a 100-qubit state classically.\n- **Debugging is hard.** No \"print statements\" for quantum states.\n\n**Tensor network methods** (like MPS) can simulate some circuits efficiently if entanglement is low. But fully entangled states require the full $2^n$ space.\n\n**Next:** Building your first circuit inline (with the circuit builder lab).\n\n### Free resources\n\nScott Aaronson, [Why are amplitudes complex?](https://scottaaronson.blog/?p=4021) <small>↗</small>  \nNielsen & Chuang, §1.2.1: \"Multiple qubits\"",
   "quiz": [
     {
       "question": "How many amplitudes does a 10-qubit state have?",
@@ -12,17 +12,17 @@
         "1024"
       ],
       "correct": 2,
-      "explanation": "2^10 = 1024 amplitudes."
+      "explanation": "$2^{10} = 1024$ amplitudes."
     },
     {
       "question": "Why can't classical computers simulate 100 qubits?",
       "options": [
         "They're too slow",
-        "2^100 amplitudes would need more memory than exists",
+        "$2^{100}$ amplitudes would need more memory than exists",
         "Quantum computers are always faster"
       ],
       "correct": 1,
-      "explanation": "2^100 ≈ 10^30 amplitudes - more than all atoms in the solar system."
+      "explanation": "$2^{100} \\approx 10^{30}$ amplitudes - far more than all the computer memory on Earth could hold."
     },
     {
       "question": "How does each additional qubit affect the state space?",
@@ -32,7 +32,7 @@
         "Adds 1 amplitude"
       ],
       "correct": 1,
-      "explanation": "Each qubit doubles the state space: 2^n amplitudes."
+      "explanation": "Each qubit doubles the state space: $2^n$ amplitudes."
     },
     {
       "question": "True or false: this exponential growth is why quantum computers can be powerful.",
@@ -47,10 +47,52 @@
       "question": "Can you 'print' a 100-qubit state to debug it?",
       "options": [
         "Yes",
-        "No - you'd need 2^100 numbers"
+        "No - you'd need $2^{100}$ numbers"
       ],
       "correct": 1,
-      "explanation": "No. 2^100 amplitudes can't be stored or printed classically."
+      "explanation": "No. $2^{100}$ amplitudes can't be stored or printed classically."
+    }
+  ],
+  "beginnerQuiz": [
+    {
+      "question": "You add one more qubit to a simulation on an ordinary computer. What happens to the amount of numbers it must track?",
+      "options": [
+        "It goes up by one",
+        "It doubles",
+        "It stays the same"
+      ],
+      "correct": 1,
+      "explanation": "Every extra qubit doubles the number of amplitudes: two, four, eight and so on."
+    },
+    {
+      "question": "A friend says: 'A computer with twice the memory could simulate twice as many qubits.' What is wrong with that?",
+      "options": [
+        "Twice the memory buys only one extra qubit",
+        "Twice the memory buys four times as many qubits",
+        "Memory makes no difference to simulation"
+      ],
+      "correct": 0,
+      "explanation": "Each added qubit doubles the numbers to store, so doubling the memory makes room for just one more qubit."
+    },
+    {
+      "question": "Why does a quantum computer not hit the same wall as a simulator?",
+      "options": [
+        "It has a far bigger hard drive",
+        "It only works with a handful of qubits",
+        "It holds the information in the physical state of its qubits, without writing the numbers down"
+      ],
+      "correct": 2,
+      "explanation": "A quantum computer does not store the list of numbers. The information lives directly in the qubits, through superposition and entanglement."
+    },
+    {
+      "question": "What does an ordinary computer have to do each time a gate runs in a simulation?",
+      "options": [
+        "Update every one of the numbers it is tracking",
+        "Update only two numbers for the qubit involved",
+        "Start the whole simulation again"
+      ],
+      "correct": 0,
+      "explanation": "The simulator has to write down every amplitude and update them all whenever a gate runs, which is why it runs out of memory and time."
     }
   ],
   "prev": "p05-l09",

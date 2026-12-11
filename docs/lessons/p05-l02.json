@@ -1,8 +1,8 @@
 {
   "title": "Reading a circuit diagram",
-  "like5": "A circuit diagram works like reading a comic strip or following a recipe. Time flows from left to right. Each horizontal line represents one qubit, like a train track for quantum information. Gates are drawn as boxes or symbols on the tracks, telling you what happens to that qubit at that moment. When you see a vertical line connecting two qubits, those qubits interact, like two dancers synchronizing their steps. The dot-and-X symbol is a CNOT gate: the dot is the control switch, and the X is the target that flips when the control says so. Measurements appear at the end as little meter symbols, telling you what classical result you read out.",
-  "standard": "Quantum circuits are read **left to right**, like a timeline. Time flows →.\n\n<figure class=\"qfs-figure\" data-fig=\"p05-l02\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 176\" role=\"img\" aria-label=\"Reading a circuit: wires are qubits, time runs left to right, boxes are gates, a dot and a plus sign joined by a line are a CNOT, and the meter is a measurement.\" font-family=\"Archivo, 'Archivo', system-ui, sans-serif\"><rect width=\"480\" height=\"176\" fill=\"#000\"/><path d=\"M60.0 40.0 L288.0 40.0\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"54\" y=\"46\" fill=\"#FFFFFF\" font-size=\"16\" font-weight=\"400\" text-anchor=\"end\">q₀</text><path d=\"M60.0 96.0 L288.0 96.0\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"54\" y=\"102\" fill=\"#FFFFFF\" font-size=\"16\" font-weight=\"400\" text-anchor=\"end\">q₁</text><rect x=\"80.0\" y=\"22.0\" width=\"36\" height=\"36\" rx=\"4\" fill=\"#000000\" stroke=\"#FFFFFF\" stroke-width=\"2\"/><text x=\"98.0\" y=\"46\" fill=\"#FFFFFF\" font-size=\"17\" font-weight=\"700\" text-anchor=\"middle\">H</text><path d=\"M162.0 40.0 L162.0 96.0\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2\" stroke-linecap=\"round\"/><circle cx=\"162.0\" cy=\"40\" r=\"6\" fill=\"#FFFFFF\"/><circle cx=\"162.0\" cy=\"96\" r=\"13\" fill=\"#000000\" stroke=\"#FFFFFF\" stroke-width=\"2\"/><path d=\"M149.0 96.0 L175.0 96.0\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M162.0 83.0 L162.0 109.0\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2\" stroke-linecap=\"round\"/><rect x=\"208.0\" y=\"22.0\" width=\"36\" height=\"36\" rx=\"4\" fill=\"#000000\" stroke=\"#FFFFFF\" stroke-width=\"2\"/><path d=\"M215.0 47 A13 13 0 0 1 237.0 47\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2\"/><path d=\"M226.0 47.0 L234.0 32.0\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2\" stroke-linecap=\"round\"/><rect x=\"208.0\" y=\"78.0\" width=\"36\" height=\"36\" rx=\"4\" fill=\"#000000\" stroke=\"#FFFFFF\" stroke-width=\"2\"/><path d=\"M215.0 103 A13 13 0 0 1 237.0 103\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2\"/><path d=\"M226.0 103.0 L234.0 88.0\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"240.0\" y=\"160\" fill=\"#9a9a9a\" font-size=\"14\" font-weight=\"400\" text-anchor=\"middle\">time →   wires = qubits   boxes = gates   meter = measure</text></svg><figcaption>Reading a circuit: wires are qubits, time runs left to right, boxes are gates, a dot and a plus sign joined by a line are a CNOT, and the meter is a measurement.</figcaption></figure>\n\n### Circuit notation\n\n```\nq₀: ─H─────●─────M\n            │\nq₁: ───────X─────M\n```\n\n- **Horizontal lines** are qubits (wires)\n- **Boxes** are gates (H, X, Z, etc.)\n- **Vertical lines** connect multi-qubit gates\n- **●** is a control (for CNOT, CZ, etc.)\n- **⊕** or **X** in a circle is a target (for CNOT)\n- **M** is measurement\n\n### Order matters\n\nGates are applied left-to-right. $U$ then $V$ means the final state is $VU|\\psi\\rangle$ (matrix multiplication order: rightmost first).\n\n### Example circuit\n\n```\nq₀: ─H───────\n            \nq₁: ────H────\n```\n\nBoth qubits start in $|0\\rangle$. After both H gates: $|++\\rangle = |+\\rangle \\otimes |+\\rangle = \\frac{1}{2}(|00\\rangle + |01\\rangle + |10\\rangle + |11\\rangle)$.\n\n### CNOT notation\n\n```\nq₀: ───●─────\n       │\nq₁: ───X─────\n```\n\nControl on q₀, target on q₁. If q₀ is $|1\\rangle$, flip q₁.",
-  "deeper": "Circuit diagrams are a **graphical representation of unitary evolution**. Each gate is a unitary matrix. The circuit applies them in sequence (matrix multiplication).\n\n**Depth** = longest path from input to output (more in [#/learn/p05-l09]).\n\n**Width** = number of qubits.\n\nCircuits compile to sequences of physical gate operations. Real quantum computers use specific **native gate sets** (more in [#/learn/p05-l08]).\n\n### Free resources\n\n[Quirk](https://algassert.com/quirk) <small>↗</small>: interactive circuit simulator  \n[Qiskit: Circuit Library](https://qiskit.org/documentation/apidoc/circuit_library.html) <small>↗</small>",
+  "like5": "A circuit diagram works like reading a comic strip or following a recipe. Time flows from left to right. Each horizontal line represents one qubit, like a train track for quantum information. Gates are drawn as boxes or symbols on the tracks, telling you what happens to that qubit at that moment. When you see a vertical line connecting two qubits, those qubits interact, like two dancers synchronizing their steps. The dot-and-X symbol is a CNOT gate: the dot is the control switch, and the X is the target that flips when the control says so. Measurements appear at the end as little meter symbols, telling you what classical result you read out.\n\nTwo more things help. Each qubit starts at zero on the left. And when two gates sit on the same track, the one further left happens first, so the order you read is the order things happen.\n\nA small example: two tracks. On the top one there is a Hadamard box. Next comes a dot on the top track joined by a vertical line to an X on the bottom track. Last, a meter on each track. Read it aloud: \"Put the first qubit into superposition. Then flip the second qubit if the first is one. Then measure both.\"",
+  "standard": "Quantum circuits are read **left to right**, like a timeline. Time flows →.\n\n<figure class=\"qfs-figure\" data-fig=\"p05-l02\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 176\" role=\"img\" aria-label=\"Reading a circuit: wires are qubits, time runs left to right, boxes are gates, a dot and a plus sign joined by a line are a CNOT, and the meter is a measurement.\" font-family=\"Archivo, 'Archivo', system-ui, sans-serif\"><rect width=\"480\" height=\"176\" fill=\"#000\"/><path d=\"M60.0 40.0 L288.0 40.0\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"54\" y=\"46\" fill=\"#FFFFFF\" font-size=\"16\" font-weight=\"400\" text-anchor=\"end\">q₀</text><path d=\"M60.0 96.0 L288.0 96.0\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"54\" y=\"102\" fill=\"#FFFFFF\" font-size=\"16\" font-weight=\"400\" text-anchor=\"end\">q₁</text><rect x=\"80.0\" y=\"22.0\" width=\"36\" height=\"36\" rx=\"4\" fill=\"#000000\" stroke=\"#FFFFFF\" stroke-width=\"2\"/><text x=\"98.0\" y=\"46\" fill=\"#FFFFFF\" font-size=\"17\" font-weight=\"700\" text-anchor=\"middle\">H</text><path d=\"M162.0 40.0 L162.0 96.0\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2\" stroke-linecap=\"round\"/><circle cx=\"162.0\" cy=\"40\" r=\"6\" fill=\"#FFFFFF\"/><circle cx=\"162.0\" cy=\"96\" r=\"13\" fill=\"#000000\" stroke=\"#FFFFFF\" stroke-width=\"2\"/><path d=\"M149.0 96.0 L175.0 96.0\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M162.0 83.0 L162.0 109.0\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2\" stroke-linecap=\"round\"/><rect x=\"208.0\" y=\"22.0\" width=\"36\" height=\"36\" rx=\"4\" fill=\"#000000\" stroke=\"#FFFFFF\" stroke-width=\"2\"/><path d=\"M215.0 47 A13 13 0 0 1 237.0 47\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2\"/><path d=\"M226.0 47.0 L234.0 32.0\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2\" stroke-linecap=\"round\"/><rect x=\"208.0\" y=\"78.0\" width=\"36\" height=\"36\" rx=\"4\" fill=\"#000000\" stroke=\"#FFFFFF\" stroke-width=\"2\"/><path d=\"M215.0 103 A13 13 0 0 1 237.0 103\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2\"/><path d=\"M226.0 103.0 L234.0 88.0\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"240.0\" y=\"160\" fill=\"#9a9a9a\" font-size=\"14\" font-weight=\"400\" text-anchor=\"middle\">time →   wires = qubits   boxes = gates   meter = measure</text></svg><figcaption>Reading a circuit: wires are qubits, time runs left to right, boxes are gates, a dot and a plus sign joined by a line are a CNOT, and the meter is a measurement.</figcaption></figure>\n\n### Circuit notation\n\n```\nq₀: ─H─────●─────M\n            │\nq₁: ───────X─────M\n```\n\n- **Horizontal lines** are qubits (wires)\n- **Boxes** are gates (H, X, Z, etc.)\n- **Vertical lines** connect multi-qubit gates\n- **●** is a control (for CNOT, CZ, etc.)\n- **⊕** or **X** in a circle is a target (for CNOT)\n- **M** is measurement\n\n### Order matters\n\nGates are applied left-to-right. $U$ then $V$ means the final state is $VU|\\psi\\rangle$ (matrix multiplication order: rightmost first).\n\n### Example circuit\n\n```\nq₀: ─H───────\n            \nq₁: ────H────\n```\n\nBoth qubits start in $|0\\rangle$. After both H gates: $|++\\rangle = |+\\rangle \\otimes |+\\rangle = \\frac{1}{2}(|00\\rangle + |01\\rangle + |10\\rangle + |11\\rangle)$.\n\n### CNOT notation\n\n```\nq₀: ───●─────\n       │\nq₁: ───X─────\n```\n\nControl on $q_0$, target on $q_1$. If $q_0$ is $|1\\rangle$, flip $q_1$.",
+  "deeper": "Circuit diagrams are a **graphical representation of unitary evolution**. Each gate is a unitary matrix. The circuit applies them in sequence (matrix multiplication).\n\n**Depth** = longest path from input to output (more in [#/learn/p05-l09]).\n\n**Width** = number of qubits.\n\nCircuits compile to sequences of physical gate operations. Real quantum computers use specific **native gate sets** (more in [#/learn/p05-l08]).\n\n### Free resources\n\n[Quirk](https://algassert.com/quirk) <small>↗</small>: interactive circuit simulator  \n[Qiskit: Circuit Library](https://quantum.cloud.ibm.com/docs/en/api/qiskit/circuit_library) <small>↗</small>",
   "quiz": [
     {
       "question": "In a circuit diagram, time flows:",
@@ -25,24 +25,24 @@
       "explanation": "● marks the control qubit for a controlled gate (CNOT, CZ, etc.)."
     },
     {
-      "question": "If you apply H then X, the matrix order is:",
+      "question": "If you apply $H$ then $X$, the matrix order is:",
       "options": [
-        "HX",
-        "XH",
+        "$HX$",
+        "$XH$",
         "They commute, so order doesn't matter"
       ],
       "correct": 1,
-      "explanation": "Gates applied left-to-right become matrices right-to-left: XH|ψ⟩ (X acts second)."
+      "explanation": "Gates applied left-to-right become matrices right-to-left: $XH|\\psi\\rangle$ ($X$ acts second)."
     },
     {
-      "question": "What's the state after H|0⟩ on a single qubit?",
+      "question": "What's the state after $H|0\\rangle$ on a single qubit?",
       "options": [
-        "|0⟩",
-        "|1⟩",
-        "|+⟩"
+        "$|0\\rangle$",
+        "$|1\\rangle$",
+        "$|+\\rangle$"
       ],
       "correct": 2,
-      "explanation": "H|0⟩ = |+⟩ = (1/√2)(|0⟩ + |1⟩)."
+      "explanation": "$H|0\\rangle = |+\\rangle = \\frac{1}{\\sqrt{2}}(|0\\rangle + |1\\rangle)$."
     },
     {
       "question": "True or false: measurement is reversible.",
@@ -52,6 +52,48 @@
       ],
       "correct": 1,
       "explanation": "False. Measurement collapses the state and is irreversible."
+    }
+  ],
+  "beginnerQuiz": [
+    {
+      "question": "Two gates are drawn on the same horizontal line. Which one happens first?",
+      "options": [
+        "The one on the right",
+        "The one on the left",
+        "They happen at the same moment"
+      ],
+      "correct": 1,
+      "explanation": "Time flows from left to right, like a comic strip, so the gate further left happens first."
+    },
+    {
+      "question": "A dot on the top line is joined by a vertical line to an X on the bottom line. Which qubit can get flipped?",
+      "options": [
+        "The bottom one, with the X",
+        "The top one, with the dot",
+        "Both of them, every time"
+      ],
+      "correct": 0,
+      "explanation": "That is a CNOT. The dot is the control switch and the X marks the target, which flips when the control says so."
+    },
+    {
+      "question": "What does it mean when a vertical line connects two of the horizontal lines?",
+      "options": [
+        "The circuit ends at that point",
+        "The two qubits are measured",
+        "The two qubits interact in one gate"
+      ],
+      "correct": 2,
+      "explanation": "A vertical line joins the qubits that take part in the same gate, like two dancers synchronising their steps."
+    },
+    {
+      "question": "A diagram has a box on the top line, then a dot joined to an X on the bottom line, then meters. What happens last?",
+      "options": [
+        "The qubits are set back to zero",
+        "The qubits are measured and you read out a result",
+        "The second qubit is flipped"
+      ],
+      "correct": 1,
+      "explanation": "The meter symbols at the right-hand end are measurements, and the right-hand end is the last thing to happen."
     }
   ],
   "prev": "p05-l01",

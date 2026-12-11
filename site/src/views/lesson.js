@@ -1,6 +1,7 @@
 import { store } from '../store.js';
 import { marked } from 'marked';
 import katex from 'katex';
+import { withSketch } from '../sketches.js';
 import { renderQuiz } from '../quiz.js';
 import { scrollBehavior } from '../main.js';
 import { PHASE_LESSON_COUNTS, TEST_OUT_BY_PHASE, TEST_OUTS, countsTowardCourse, firstLessonOf, lessonPosition } from '../course.js';
@@ -42,8 +43,9 @@ function preprocessMath(markdown) {
     return id;
   });
   
-  // Replace inline math $...$
-  markdown = markdown.replace(/\$([^\$\n]+?)\$/g, (match, tex) => {
+  // Replace inline math $...$. A price is written \$ and is left for
+  // marked, which turns it back into a plain dollar sign.
+  markdown = markdown.replace(/(?<!\\)\$([^\$\n]+?)\$/g, (match, tex) => {
     const id = `\u0000QFSMATHINL${mathId++}\u0000`;
     mathStore.set(id, { tex, displayMode: false });
     return id;
@@ -116,8 +118,10 @@ function testOutHtml(lessonId) {
   return `<p class="test-out-entry"><a class="btn btn-quiet btn-small test-out-btn" href="#/test-out/${t.slug}">Already know ${t.subject}? Test out</a></p>`;
 }
 
-// Questions written in Advanced notation: bra-kets, tensor products, matrices, LaTeX
-const ADVANCED_NOTATION = /[⟨⟩⊗†ℂℝ∑∫√‖]|\$|\\[a-zA-Z]+|\[\[|\b(matrix|matrices|eigen\w*|unitar\w*|hermitian|tensor product|inner product|bra-?ket|Hilbert|density operator)\b/i;
+// Questions written in Advanced notation: bra-kets, tensor products, matrices,
+// sums, roots and norms. Quiz maths is LaTeX, so simple formulas ($2^n$) do
+// not count on their own.
+const ADVANCED_NOTATION = /[⟨⟩⊗†ℂℝ∑∫√‖]|\\(langle|rangle|otimes|dagger|mathbb|sum|int|sqrt|\||Vert|begin)(?![a-zA-Z])|\[\[|\b(matrix|matrices|eigen\w*|unitar\w*|hermitian|tensor product|inner product|bra-?ket|Hilbert|density operator)\b/i;
 export function usesAdvancedNotation(q) {
   return ADVANCED_NOTATION.test([q.question, ...(q.options || [])].join(' '));
 }
@@ -292,7 +296,7 @@ export async function renderLesson(lessonId, container) {
     
     const mode = store.getMode();
     const bodyHtml = mode === 'beginner'
-      ? renderMarkdown(lesson.beginner || lesson.like5 || lesson.standard)
+      ? withSketch(lessonId, renderMarkdown(lesson.beginner || lesson.like5 || lesson.standard))
       : buildAdvancedHtml(lesson, !!store.get('openDeeper'));
     
     // No lab extraction/injection needed here - labs are already in the JSON from build-lessons.mjs
@@ -385,6 +389,12 @@ export async function renderLesson(lessonId, container) {
       let quizContainer = container.querySelector('.lesson-quiz-container');
       // Beginner mode never opens with maths it hasn't taught: a quiz written
       // in the Advanced notation stays folded until the learner asks for it.
+      const beginnerQuiz = Array.isArray(lesson.beginnerQuiz) && lesson.beginnerQuiz.length ? lesson.beginnerQuiz : null;
+      if (mode === 'beginner' && beginnerQuiz) {
+        // Beginner mode has its own questions, answerable from the Beginner
+        // text. Passing either quiz completes the lesson.
+        renderQuiz(quizContainer, beginnerQuiz, lessonId, { quizKey: `quiz-${lessonId}-beginner` });
+      } else {
       if (mode === 'beginner' && !lesson.beginnerQuiz && lesson.quiz.some(usesAdvancedNotation)) {
         quizContainer.innerHTML = `
           <details class="beginner-quiz-gate">
@@ -400,6 +410,7 @@ export async function renderLesson(lessonId, container) {
         quizContainer = quizContainer.querySelector('.gated-quiz');
       }
       renderQuiz(quizContainer, lesson.quiz, lessonId);
+      }
     }
     
     // Add phase test button for last lesson of each phase

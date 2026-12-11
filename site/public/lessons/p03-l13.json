@@ -1,6 +1,6 @@
 {
   "title": "Classical randomness vs superposition",
-  "like5": "**Classical:** The coin is heads or tails, you just haven't looked. Opening your eyes doesn't change the coin. It was always heads (or tails).\n\n**Quantum:** The qubit is in a superposition until you look. That isn't a hidden 0 or 1, and it isn't simply \"both\" either. It's one definite state, one arrow pointing somewhere between 0 and 1. Looking (measuring) gives you a 0 or a 1, with odds set by where the arrow points.\n\n**Interference:** Imagine two waves meeting. If they're in sync, they add up (louder sound). If they're out of sync, they cancel (quiet). Quantum amplitudes can cancel like waves. Classical probabilities can't. They always add.\n\n*Where the analogy breaks:* waves are physical (sound, water). Quantum amplitudes are mathematical, and \"cancellation\" happens in the probability calculation, not in space.",
+  "like5": "**Classical:** The coin is heads or tails, you just haven't looked. Opening your eyes doesn't change the coin. It was always heads (or tails).\n\n**Quantum:** The qubit is in a superposition until you look. That isn't a hidden 0 or 1, and it isn't simply \"both\" either. It's one definite state, one arrow pointing somewhere between 0 and 1. Looking (measuring) gives you a 0 or a 1, with odds set by where the arrow points.\n\n**Interference:** Imagine two waves meeting. If they're in sync, they add up (louder sound). If they're out of sync, they cancel (quiet). Quantum amplitudes can cancel like waves. Classical probabilities can't. They always add.\n\nThis is why a quantum computer isn't just a fast random guesser. Its programs line the amplitudes up so that the wrong answers cancel and the right answer is reinforced. A machine built on coin flips could never do that, because chances never cancel.\n\n*Where the analogy breaks:* waves are physical (sound, water). Quantum amplitudes are mathematical, and \"cancellation\" happens in the probability calculation, not in space.",
   "standard": "Both involve **probabilities**, but they're fundamentally different.\n\n<figure class=\"qfs-figure\" data-fig=\"p03-l13\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 260\" role=\"img\" aria-label=\"Classical coin versus superposition: a fair random bit and the plus state give the same 50/50 odds. Apply H and the plus state becomes 0 every time, while the random bit stays 50/50.\" font-family=\"Archivo, 'Archivo', system-ui, sans-serif\"><rect width=\"480\" height=\"260\" fill=\"#000\"/><text x=\"120\" y=\"28\" fill=\"#FFFFFF\" font-size=\"15\" font-weight=\"700\" text-anchor=\"middle\">random bit (50/50)</text><text x=\"360\" y=\"28\" fill=\"#EEFF41\" font-size=\"15\" font-weight=\"700\" text-anchor=\"middle\">|+⟩</text><rect x=\"102.0\" y=\"52.0\" width=\"36\" height=\"36\" rx=\"4\" fill=\"#000000\" stroke=\"#FFFFFF\" stroke-width=\"2\"/><text x=\"120\" y=\"76\" fill=\"#FFFFFF\" font-size=\"17\" font-weight=\"700\" text-anchor=\"middle\">H</text><rect x=\"342.0\" y=\"52.0\" width=\"36\" height=\"36\" rx=\"4\" fill=\"#000000\" stroke=\"#EEFF41\" stroke-width=\"2\"/><text x=\"360\" y=\"76\" fill=\"#EEFF41\" font-size=\"17\" font-weight=\"700\" text-anchor=\"middle\">H</text><path d=\"M50.0 190.0 L190.0 190.0\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><rect x=\"64.0\" y=\"145.0\" width=\"42.0\" height=\"45.0\" rx=\"2\" fill=\"#FFFFFF\" stroke=\"#FFFFFF\" stroke-width=\"2\"/><text x=\"85.0\" y=\"210\" fill=\"#FFFFFF\" font-size=\"15\" font-weight=\"400\" text-anchor=\"middle\">0</text><text x=\"85.0\" y=\"137.0\" fill=\"#9a9a9a\" font-size=\"13\" font-weight=\"400\" text-anchor=\"middle\">50%</text><rect x=\"134.0\" y=\"145.0\" width=\"42.0\" height=\"45.0\" rx=\"2\" fill=\"#FFFFFF\" stroke=\"#FFFFFF\" stroke-width=\"2\"/><text x=\"155.0\" y=\"210\" fill=\"#FFFFFF\" font-size=\"15\" font-weight=\"400\" text-anchor=\"middle\">1</text><text x=\"155.0\" y=\"137.0\" fill=\"#9a9a9a\" font-size=\"13\" font-weight=\"400\" text-anchor=\"middle\">50%</text><path d=\"M290.0 190.0 L430.0 190.0\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><rect x=\"304.0\" y=\"100.0\" width=\"42.0\" height=\"90.0\" rx=\"2\" fill=\"#EEFF41\" stroke=\"#EEFF41\" stroke-width=\"2\"/><text x=\"325.0\" y=\"210\" fill=\"#FFFFFF\" font-size=\"15\" font-weight=\"400\" text-anchor=\"middle\">0</text><text x=\"325.0\" y=\"92.0\" fill=\"#9a9a9a\" font-size=\"13\" font-weight=\"400\" text-anchor=\"middle\">100%</text><text x=\"395.0\" y=\"210\" fill=\"#FFFFFF\" font-size=\"15\" font-weight=\"400\" text-anchor=\"middle\">1</text><text x=\"395.0\" y=\"182.0\" fill=\"#9a9a9a\" font-size=\"13\" font-weight=\"400\" text-anchor=\"middle\">0%</text><text x=\"240\" y=\"245\" fill=\"#9a9a9a\" font-size=\"14\" font-weight=\"400\" text-anchor=\"middle\">Same odds before. Interference tells them apart after.</text></svg><figcaption>Add one gate and a superposition stops looking like a coin.</figcaption></figure>\n\n### Classical randomness\n\nA classical bit is **either** 0 or 1, you just don't know which. The uncertainty is in **your knowledge**, not the bit itself.\n\n**Example:** Flip a fair coin, don't look. The coin is heads or tails (definite state), but you're 50/50 uncertain. This is **classical probability** (epistemic ignorance).\n\n### Quantum superposition\n\nA qubit in superposition is **neither** 0 nor 1 until measurement. The state $|\\psi\\rangle = \\alpha|0\\rangle + \\beta|1\\rangle$ is the **complete description**. There's no \"hidden\" 0 or 1 underneath.\n\n**Example:** $H|0\\rangle = |+\\rangle = \\frac{1}{\\sqrt{2}}(|0\\rangle + |1\\rangle)$. The qubit is genuinely in both states (superposition), not \"secretly 0 or 1.\" Measurement forces it to choose.\n\n### The key difference: interference\n\n**Classical:** If two paths lead to the same outcome, the probabilities add:\n\n$$P_{\\text{total}} = P_1 + P_2$$\n\n**Quantum:** Amplitudes add, then you square:\n\n$$\\mathcal{A}_{\\text{total}} = \\mathcal{A}_1 + \\mathcal{A}_2$$\n$$P_{\\text{total}} = |\\mathcal{A}_1 + \\mathcal{A}_2|^2$$\n\nThis can be **less** than $|\\mathcal{A}_1|^2 + |\\mathcal{A}_2|^2$ (destructive interference) or **more** (constructive interference). Classical probabilities can't do this.\n\n**Example:** Double-slit experiment. Photon goes through slit 1 OR slit 2 (classically) → bright bands where $P_1 + P_2$ is large. Photon goes through BOTH slits (quantum) → interference pattern where $|\\mathcal{A}_1 + \\mathcal{A}_2|^2$ has dark bands (destructive interference).\n\n### For quantum computing\n\nThis is why quantum algorithms aren't just \"fast random guessing.\" They use interference to amplify the right answer and suppress wrong ones. Grover's algorithm, Shor's algorithm, and quantum walks all rely on **amplitude interference**, which classical randomness can't do.",
   "deeper": "**Hidden-variable theories** (Einstein, Bohmian mechanics) try to make quantum mechanics look classical: the state $|\\psi\\rangle$ is statistical, and there's a \"real\" value underneath. But **Bell's theorem** (1964) proves that **local** hidden-variable theories can't reproduce quantum correlations for entangled states.\n\nExperiments (Aspect 1982, Clauser, Zeilinger, 2022 Nobel Prize) measure Bell inequality violations:\n\n$$|S| > 2 \\quad (\\text{quantum}), \\quad |S| \\leq 2 \\quad (\\text{local hidden variables})$$\n\nResult: quantum mechanics is correct. Superposition is **not** classical ignorance.\n\n**Interference formula:** For two paths with amplitudes $\\mathcal{A}_1$ and $\\mathcal{A}_2$:\n\n$$P = |\\mathcal{A}_1 + \\mathcal{A}_2|^2 = |\\mathcal{A}_1|^2 + |\\mathcal{A}_2|^2 + 2\\text{Re}(\\mathcal{A}_1^* \\mathcal{A}_2)$$\n\nThe term $2\\text{Re}(\\mathcal{A}_1^* \\mathcal{A}_2)$ is the **interference term**. It can be positive (constructive) or negative (destructive), depending on the relative phase. Classical probabilities have no such term: $P_{\\text{classical}} = P_1 + P_2$ (incoherent sum).\n\n**Decoherence:** When a quantum system interacts with the environment, the interference terms decay:\n\n$$\\rho(t) = |\\alpha|^2|0\\rangle\\langle 0| + |\\beta|^2|1\\rangle\\langle 1| + \\text{(off-diagonal terms)} \\cdot e^{-t/T_2}$$\n\nwhere $T_2$ is the decoherence time. As $t \\gg T_2$, the off-diagonal terms vanish, and $\\rho$ becomes a **classical mixture** (diagonal). This is why macroscopic objects don't stay in superposition. Decoherence is too fast.\n\nFor more, see Feynman's *QED* §1 (probability amplitudes), Nielsen & Chuang §8.3 (decoherence), and Preskill's notes Ch. 3 (http://theory.caltech.edu/~preskill/ph229/).\n\n### Try it\n1. Compute $P = |\\mathcal{A}_1 + \\mathcal{A}_2|^2$ where $\\mathcal{A}_1 = 1/\\sqrt{2}$ and $\\mathcal{A}_2 = -1/\\sqrt{2}$. (Answer: 0, total destructive interference!)\n2. Compare to classical: $P_{\\text{classical}} = |\\mathcal{A}_1|^2 + |\\mathcal{A}_2|^2 = 1/2 + 1/2 = 1$ (no cancellation).",
   "quiz": [
@@ -22,7 +22,7 @@
         "The qubit is broken"
       ],
       "correct": 1,
-      "explanation": "Superposition: the qubit is genuinely |ψ⟩ = α|0⟩ + β|1⟩ (not secretly one or the other)."
+      "explanation": "Superposition: the qubit is genuinely $|\\psi\\rangle = \\alpha|0\\rangle + \\beta|1\\rangle$ (not secretly one or the other)."
     },
     {
       "question": "What is the key difference between classical and quantum probabilities?",
@@ -35,14 +35,14 @@
       "explanation": "Quantum: amplitudes add first, then square (interference). Classical: probabilities add (no interference)."
     },
     {
-      "question": "What is |1/√2 − 1/√2|²?",
+      "question": "What is $\\left|\\frac{1}{\\sqrt{2}} - \\frac{1}{\\sqrt{2}}\\right|^2$?",
       "options": [
-        "0 (destructive interference)",
-        "1",
-        "1/2"
+        "$0$ (destructive interference)",
+        "$1$",
+        "$\\frac{1}{2}$"
       ],
       "correct": 0,
-      "explanation": "|1/√2 − 1/√2|² = |0|² = 0. Total destructive interference! Classical: 1/2 + 1/2 = 1."
+      "explanation": "$\\left|\\frac{1}{\\sqrt{2}} - \\frac{1}{\\sqrt{2}}\\right|^2 = |0|^2 = 0$. Total destructive interference! Classical: $\\frac{1}{2} + \\frac{1}{2} = 1$."
     },
     {
       "question": "True or false: Bell's theorem proves superposition is not classical ignorance.",
@@ -52,6 +52,48 @@
       ],
       "correct": 0,
       "explanation": "True. Bell's theorem and experiments (2022 Nobel Prize) ruled out local hidden variables. Superposition is real."
+    }
+  ],
+  "beginnerQuiz": [
+    {
+      "question": "You flip a coin and cover it with your hand. Which statement fits this kind of everyday randomness?",
+      "options": [
+        "The coin is neither heads nor tails until you look",
+        "The coin is already heads or tails, and you just do not know which",
+        "The coin becomes heads or tails only when you lift your hand"
+      ],
+      "correct": 1,
+      "explanation": "With a classical coin, the answer is already settled. Looking does not change the coin, it only updates what you know."
+    },
+    {
+      "question": "There are two routes to the same result. What can happen with quantum amplitudes that cannot happen with ordinary chances?",
+      "options": [
+        "The two routes can cancel, making the result less likely",
+        "The two routes can add up, making the result more likely",
+        "The two routes can each be followed half the time"
+      ],
+      "correct": 0,
+      "explanation": "Ordinary chances always add. Amplitudes behave like waves, so two routes can be out of sync and cancel each other."
+    },
+    {
+      "question": "Why is a quantum computer more than a very fast random guesser?",
+      "options": [
+        "It can flip many more coins every second",
+        "It reads the answer before the program has run",
+        "It makes wrong answers cancel and the right answer add up"
+      ],
+      "correct": 2,
+      "explanation": "Quantum programs use interference to reinforce the right answer. A coin-flipping machine cannot, because chances never cancel."
+    },
+    {
+      "question": "Where does the picture of sound or water waves stop matching quantum amplitudes?",
+      "options": [
+        "Real waves cannot cancel each other out",
+        "Real waves are physical, while amplitudes are part of the maths",
+        "Real waves only exist inside a computer"
+      ],
+      "correct": 1,
+      "explanation": "Sound and water waves cancel in real space. Quantum amplitudes are mathematical, and the cancelling happens in the calculation of the probabilities."
     }
   ],
   "prev": "p03-l12",

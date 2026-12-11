@@ -1,13 +1,13 @@
 {
   "title": "The classical repetition code",
-  "like5": "If you want to send the message \"1\", but the wire is noisy, send \"1 1 1\" (three copies). If one gets flipped to \"1 0 1\", the receiver sees two 1s and one 0, and guesses \"1\" (majority vote). Fixed!\n\nQuantum error correction is the same idea, but you **can't copy quantum states** (no-cloning theorem), so we need a different trick.",
+  "like5": "Suppose you want to send the message \"1\" down a noisy wire that sometimes flips a 1 into a 0. A simple fix: send it three times, \"1 1 1\". If one copy gets flipped and \"1 0 1\" arrives, the receiver sees two 1s and one 0 and goes with the majority. The answer is 1, and the mistake is fixed. This is called the **repetition code**, and the fixing step is a **majority vote**.\n\nIt has limits. If two of the three copies flip, the vote goes the wrong way and the receiver is fooled. Three copies can survive one flip, not two. Want more safety? Send more copies: five copies survive two flips.\n\nWhy not just two copies? If \"1 0\" arrives, you know something went wrong, but you can't tell which copy to believe. Two copies can detect a mistake. It takes three to correct it.\n\nTricks like this (usually cleverer and less wasteful ones) are everywhere in ordinary technology. Computer memory, hard drives, Wi-Fi and QR codes all use them.\n\nQuantum error correction borrows the same idea of spreading information out. But there is a catch: you **can't copy quantum states** (the no-cloning theorem, next lesson), so we need a different trick.",
   "standard": "Before tackling quantum error correction, let's see how classical error correction works. The simplest code is the **repetition code**: encode one bit in three bits.\n\n<figure class=\"qfs-figure\" data-fig=\"p11-l01\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 210\" role=\"img\" aria-label=\"The classical repetition code: send 0 as 000, a single bit flip turns it into 010, and a majority vote still gives 0.\" font-family=\"Archivo, 'Archivo', system-ui, sans-serif\"><rect width=\"480\" height=\"210\" fill=\"#000\"/><rect x=\"10\" y=\"60\" width=\"80\" height=\"50\" rx=\"6\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2\"/><text x=\"50\" y=\"93\" fill=\"#FFFFFF\" font-size=\"20\" font-weight=\"700\" text-anchor=\"middle\">0</text><path d=\"M92.0 85.0 L132.0 85.0\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M132.0 85.0 L125.7 82.0\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M132.0 85.0 L125.7 88.0\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2\" stroke-linecap=\"round\"/><rect x=\"135\" y=\"60\" width=\"80\" height=\"50\" rx=\"6\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2\"/><text x=\"175\" y=\"93\" fill=\"#FFFFFF\" font-size=\"20\" font-weight=\"700\" text-anchor=\"middle\">000</text><path d=\"M217.0 85.0 L257.0 85.0\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M257.0 85.0 L250.7 82.0\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M257.0 85.0 L250.7 88.0\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2\" stroke-linecap=\"round\"/><rect x=\"260\" y=\"60\" width=\"80\" height=\"50\" rx=\"6\" fill=\"none\" stroke=\"#FF6B81\" stroke-width=\"2\"/><text x=\"300\" y=\"93\" fill=\"#FF6B81\" font-size=\"20\" font-weight=\"700\" text-anchor=\"middle\">010</text><path d=\"M342.0 85.0 L382.0 85.0\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M382.0 85.0 L375.7 82.0\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M382.0 85.0 L375.7 88.0\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2\" stroke-linecap=\"round\"/><rect x=\"385\" y=\"60\" width=\"80\" height=\"50\" rx=\"6\" fill=\"none\" stroke=\"#EEFF41\" stroke-width=\"2\"/><text x=\"425\" y=\"93\" fill=\"#EEFF41\" font-size=\"20\" font-weight=\"700\" text-anchor=\"middle\">0</text><text x=\"50\" y=\"140\" fill=\"#9a9a9a\" font-size=\"14\" font-weight=\"400\" text-anchor=\"middle\">bit</text><text x=\"175\" y=\"140\" fill=\"#9a9a9a\" font-size=\"14\" font-weight=\"400\" text-anchor=\"middle\">encode</text><text x=\"300\" y=\"140\" fill=\"#9a9a9a\" font-size=\"14\" font-weight=\"400\" text-anchor=\"middle\">one flip</text><text x=\"425\" y=\"140\" fill=\"#9a9a9a\" font-size=\"14\" font-weight=\"400\" text-anchor=\"middle\">majority</text><text x=\"240\" y=\"190\" fill=\"#9a9a9a\" font-size=\"14\" font-weight=\"400\" text-anchor=\"middle\">Fails only if two of three bits flip.</text></svg><figcaption>Copy, then vote.</figcaption></figure>\n\n### Encoding\n\n**Logical 0:** $000$  \n**Logical 1:** $111$\n\nYou send three copies of the bit. If one flips (due to noise), the receiver can **majority vote** and recover the original bit.\n\n### Error correction\n\n**Received:** $010$ (one error: bit 2 flipped)  \n**Majority vote:** Two 0s, one 1 → decode as $0$  \n**Corrected!**\n\n**Received:** $101$ (one error: bit 1 flipped)  \n**Majority vote:** Two 1s, one 0 → decode as $1$  \n**Corrected!**\n\nThis works as long as **at most one bit flips**. If two bits flip ($000 \\to 110$), majority vote gives the wrong answer.\n\n### Why three bits?\n\nYou need **redundancy** to detect and correct errors. With two copies ($00$ or $11$), you can **detect** an error ($01$ or $10$), but you can't tell which bit flipped. With three copies, majority vote breaks the tie.\n\n### Generalizing\n\nThe **$(2t+1)$-repetition code** uses $2t+1$ bits to tolerate $t$ errors. For example, the 5-bit code ($00000$ or $11111$) corrects up to 2 errors.\n\n**Distance:** The **code distance** $d = 2t+1$ is the minimum number of bit-flips needed to change one codeword into another. For the 3-bit code, $d = 3$ (you need 3 flips to go from $000$ to $111$). The code corrects $\\lfloor (d-1)/2 \\rfloor = t$ errors.\n\n### Classical error correction is everywhere\n\n- **RAM:** ECC (Error-Correcting Code) memory uses Hamming codes to detect and correct single-bit errors.\n- **Hard drives:** Reed-Solomon codes correct burst errors (scratches on the disk).\n- **Wi-Fi / LTE:** Turbo codes and LDPC (Low-Density Parity-Check) codes correct transmission errors.\n- **QR codes:** Reed-Solomon codes correct up to 30% of damaged squares.\n\nClassical error correction is mature (1950s–1990s). Quantum error correction is new (1990s–2020s) and **much harder**.",
-  "deeper": "**Hamming codes:** The 3-bit repetition code is inefficient (3 bits to encode 1 bit). Hamming codes are more efficient: the [7,4,3] Hamming code encodes 4 bits in 7 bits and corrects 1 error (rate 4/7 ≈ 0.57 vs 1/3 ≈ 0.33 for the repetition code). See Hamming's 1950 paper ([Bell Syst. Tech. J. 1950](https://doi.org/10.1002/j.1538-7305.1950.tb00463.x)).\n\n**Syndrome measurement:** Instead of decoding by majority vote, you compute **syndromes** (parity checks). For the 3-bit code, the syndromes are:\n\n$$s_1 = b_1 \\oplus b_2, \\quad s_2 = b_2 \\oplus b_3$$\n\nIf $(s_1, s_2) = (00)$, no error. If $(s_1, s_2) = (10)$, bit 1 flipped. If $(s_1, s_2) = (11)$, bit 2 flipped. If $(s_1, s_2) = (01)$, bit 3 flipped. This is the **syndrome decoding** method, which generalizes to quantum codes.\n\n**Shannon's theorem:** For a channel with bit-flip probability $p$, there exist codes with rate $R$ (bits encoded per bit transmitted) up to the **channel capacity** $C = 1 - H(p)$, where $H(p) = -p\\log_2 p - (1-p)\\log_2(1-p)$ is the binary entropy. For $p = 0.01$ (1% error rate), $C \\approx 0.92$ (you can transmit at 92% efficiency). See Shannon's 1948 paper ([Bell Syst. Tech. J. 1948](https://doi.org/10.1002/j.1538-7305.1948.tb01338.x)).\n\n**Quantum codes can't reach Shannon capacity:** Quantum channels have different capacity (the **coherent information**). The best quantum codes (the surface code, the toric code) have rate $R \\approx 0$ (you encode 1 logical qubit in $O(d^2)$ physical qubits, where $d$ is the code distance). This is why fault-tolerant quantum computers need **millions** of physical qubits to encode a few hundred logical qubits.\n\n**Further reading:** MacKay & Hira's textbook *Information Theory, Inference, and Learning Algorithms* (Cambridge 2003) has a great intro to classical error correction. For quantum, see Nielsen & Chuang ch. 10 and Gottesman's stabilizer codes review ([arXiv:quant-ph/9705052](https://arxiv.org/abs/quant-ph/9705052)).\n\n### Try it\n\n1. Encode the bit 1 using the 3-bit repetition code. (Answer: $111$.)\n2. If you receive $110$, what does majority vote decode? (Answer: 1 (two 1s, one 0).)\n3. If you receive $000$ but two bits flipped to $110$, what does majority vote decode? (Answer: 1. This is **wrong** - the code can't correct 2 errors.)",
+  "deeper": "**Hamming codes:** The 3-bit repetition code is inefficient (3 bits to encode 1 bit). Hamming codes are more efficient: the $[7,4,3]$ Hamming code encodes 4 bits in 7 bits and corrects 1 error (rate $4/7 \\approx 0.57$ vs $1/3 \\approx 0.33$ for the repetition code). See Hamming's 1950 paper ([Bell Syst. Tech. J. 1950](https://doi.org/10.1002/j.1538-7305.1950.tb00463.x)).\n\n**Syndrome measurement:** Instead of decoding by majority vote, you compute **syndromes** (parity checks). For the 3-bit code, the syndromes are:\n\n$$s_1 = b_1 \\oplus b_2, \\quad s_2 = b_2 \\oplus b_3$$\n\nIf $(s_1, s_2) = (00)$, no error. If $(s_1, s_2) = (10)$, bit 1 flipped. If $(s_1, s_2) = (11)$, bit 2 flipped. If $(s_1, s_2) = (01)$, bit 3 flipped. This is the **syndrome decoding** method, which generalizes to quantum codes.\n\n**Shannon's theorem:** For a channel with bit-flip probability $p$, there exist codes with rate $R$ (bits encoded per bit transmitted) up to the **channel capacity** $C = 1 - H(p)$, where $H(p) = -p\\log_2 p - (1-p)\\log_2(1-p)$ is the binary entropy. For $p = 0.01$ (1% error rate), $C \\approx 0.92$ (you can transmit at 92% efficiency). See Shannon's 1948 paper ([Bell Syst. Tech. J. 1948](https://doi.org/10.1002/j.1538-7305.1948.tb01338.x)).\n\n**Quantum codes can't reach Shannon capacity:** Quantum channels have different capacity (the **coherent information**). The best quantum codes (the surface code, the toric code) have rate $R \\approx 0$ (you encode 1 logical qubit in $O(d^2)$ physical qubits, where $d$ is the code distance). This is why fault-tolerant quantum computers need **millions** of physical qubits to encode a few hundred logical qubits.\n\n**Further reading:** MacKay's textbook *Information Theory, Inference, and Learning Algorithms* (Cambridge 2003) has a great intro to classical error correction. For quantum, see Nielsen & Chuang ch. 10 and Gottesman's stabilizer codes review ([arXiv:quant-ph/9705052](https://arxiv.org/abs/quant-ph/9705052)).\n\n### Try it\n\n1. Encode the bit 1 using the 3-bit repetition code. (Answer: $111$.)\n2. If you receive $110$, what does majority vote decode? (Answer: 1 (two 1s, one 0).)\n3. If you receive $000$ but two bits flipped to $110$, what does majority vote decode? (Answer: 1. This is **wrong** - the code can't correct 2 errors.)",
   "quiz": [
     {
       "question": "What is the classical repetition code?",
       "options": [
-        "Encode one bit in three bits (0 → 000, 1 → 111) and use majority vote to correct errors",
+        "Encode one bit in three bits ($0 \\to 000$, $1 \\to 111$) and use majority vote to correct errors",
         "Send the same bit twice",
         "Use a hash function to detect errors"
       ],
@@ -32,7 +32,7 @@
         "2"
       ],
       "correct": 1,
-      "explanation": "Code distance d = 3 (you need 3 bit-flips to go from 000 to 111). The code corrects ⌊(d-1)/2⌋ = 1 error."
+      "explanation": "Code distance $d = 3$ (you need 3 bit-flips to go from 000 to 111). The code corrects $\\lfloor (d-1)/2 \\rfloor = 1$ error."
     },
     {
       "question": "True or false: Classical error correction is used in RAM, hard drives, and Wi-Fi.",
@@ -52,6 +52,48 @@
       ],
       "correct": 0,
       "explanation": "The no-cloning theorem (Wootters & Zurek 1982) says you can't copy an unknown quantum state. We'll cover this in Lesson 11.2."
+    }
+  ],
+  "beginnerQuiz": [
+    {
+      "question": "The message was sent as three copies and \"1 0 1\" arrives. What does the receiver decide?",
+      "options": [
+        "1, because two of the three copies say 1",
+        "0, because a flip was detected",
+        "Nothing: it cannot be decided"
+      ],
+      "correct": 0,
+      "explanation": "Majority vote: two 1s beat one 0, so the receiver decides the message was 1."
+    },
+    {
+      "question": "What happens if two of the three copies get flipped?",
+      "options": [
+        "The vote still gives the right answer",
+        "The receiver notices and asks for the message again",
+        "The vote goes the wrong way and the receiver is fooled"
+      ],
+      "correct": 2,
+      "explanation": "Three copies survive one flip, not two. With two flips the wrong value has the majority."
+    },
+    {
+      "question": "Why are two copies not enough?",
+      "options": [
+        "With two copies a single flip goes completely unnoticed",
+        "Two copies show that something went wrong, but not which copy to believe",
+        "A wire can only carry an odd number of copies"
+      ],
+      "correct": 1,
+      "explanation": "Two copies can detect a mistake, because they disagree, but it takes three to correct it."
+    },
+    {
+      "question": "Why can't quantum error correction simply make copies in the same way?",
+      "options": [
+        "Copies of qubits would take up too much memory",
+        "Qubits never suffer flips",
+        "Quantum states cannot be copied"
+      ],
+      "correct": 2,
+      "explanation": "The no-cloning theorem says you can't copy quantum states, so a different trick is needed."
     }
   ],
   "prev": "p10-l10",

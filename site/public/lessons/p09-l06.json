@@ -5,53 +5,95 @@
   "deeper": "**Euler's totient function:** $\\phi(N)$ is the count of integers $1 \\leq k < N$ such that $\\gcd(k, N) = 1$. For a prime $p$, $\\phi(p) = p-1$. For $N = pq$ (product of two primes), $\\phi(N) = (p-1)(q-1)$.\n\n**Order and groups:** The set of integers $a$ with $\\gcd(a, N) = 1$ forms a group under multiplication modulo $N$, denoted $(\\mathbb{Z}/N\\mathbb{Z})^*$. The order of $a$ is the order of $a$ as a group element (the smallest $r$ such that $a^r = 1$ in the group).\n\n**Computing the order classically:** The naive method is to compute $a^1, a^2, a^3, \\ldots \\mod N$ until you hit $1$. For large $N$, the order $r$ can be as large as $\\phi(N) \\approx N$, so this takes $O(N)$ exponentiations (exponential in $\\log N$).\n\n**Fast modular exponentiation:** To compute $a^x \\mod N$ for large $x$, use repeated squaring: write $x$ in binary, compute $a^{2^k} \\mod N$ for each bit, and multiply the results. This takes $O(\\log x)$ multiplications. Each multiplication costs $O((\\log N)^2)$ bit operations (using schoolbook multiplication), so total cost is $O((\\log x)(\\log N)^2)$.\n\n**Connection to RSA:** RSA encryption uses $N = pq$ (product of two large primes). The public key is $(N, e)$ and the private key is $d$ such that $ed \\equiv 1 \\pmod{\\phi(N)}$. If you know $\\phi(N) = (p-1)(q-1)$, you can compute $d$ and break RSA. And if you can factor $N$ into $p$ and $q$, you can compute $\\phi(N)$. So factoring breaks RSA.\n\n**Further reading:** Number theory texts (e.g., Ireland & Rosen, *A Classical Introduction to Modern Number Theory*); Nielsen & Chuang §5.3 (Shor's algorithm and the reduction to order finding); and Rivest, Shamir & Adleman's original RSA paper (Communications of the ACM 1978, [doi:10.1145/359340.359342](https://doi.org/10.1145/359340.359342)).\n\n### Try it\n1. Compute $7^3 \\mod 10$ by hand. (Answer: $343 \\mod 10 = 3$.)\n2. Find the order of 3 modulo 7 by computing $3^1, 3^2, 3^3, \\ldots \\mod 7$ until you get 1. (Answer: $r = 6$.)\n3. Verify that the order divides $\\phi(7) = 6$.",
   "quiz": [
     {
-      "question": "What is 23 mod 5?",
+      "question": "What is $23 \\bmod 5$?",
       "options": [
-        "2",
-        "3",
-        "4"
+        "$2$",
+        "$3$",
+        "$4$"
       ],
       "correct": 1,
-      "explanation": "23 = 4·5 + 3, so 23 mod 5 = 3."
+      "explanation": "$23 = 4 \\cdot 5 + 3$, so $23 \\bmod 5 = 3$."
     },
     {
-      "question": "What is the order of a modulo N?",
+      "question": "What is the order of $a$ modulo $N$?",
       "options": [
-        "The smallest r > 0 such that aʳ ≡ 1 (mod N)",
-        "The largest prime factor of N",
-        "The number of times you can multiply a by itself"
+        "The smallest $r > 0$ such that $a^r \\equiv 1 \\pmod{N}$",
+        "The largest prime factor of $N$",
+        "The number of times you can multiply $a$ by itself"
       ],
       "correct": 0,
-      "explanation": "The order r is the smallest positive integer such that aʳ ≡ 1 (mod N). It's the period of the function aˣ mod N."
+      "explanation": "The order $r$ is the smallest positive integer such that $a^r \\equiv 1 \\pmod{N}$. It's the period of the function $a^x \\bmod N$."
     },
     {
-      "question": "What is 2⁴ mod 15?",
+      "question": "What is $2^4 \\bmod 15$?",
       "options": [
-        "1",
-        "2",
-        "16"
+        "$1$",
+        "$2$",
+        "$16$"
       ],
       "correct": 0,
-      "explanation": "2⁴ = 16, and 16 mod 15 = 1. So the order of 2 modulo 15 is 4."
+      "explanation": "$2^4 = 16$, and $16 \\bmod 15 = 1$. So the order of 2 modulo 15 is 4."
     },
     {
       "question": "Why does factoring reduce to order finding?",
       "options": [
-        "Because if r is the order of a mod N, and r is even and aʳ/² ≢ -1 (mod N), then gcd(aʳ/² ± 1, N) are factors",
-        "Because the order is always a factor of N",
+        "Because if $r$ is the order of $a \\bmod N$, and $r$ is even and $a^{r/2} \\not\\equiv -1 \\pmod{N}$, then $\\gcd(a^{r/2} \\pm 1, N)$ are factors",
+        "Because the order is always a factor of $N$",
         "Because modular exponentiation is fast"
       ],
       "correct": 0,
-      "explanation": "If r is even and aʳ/² ≢ -1 (mod N), then aʳ - 1 = (aʳ/² - 1)(aʳ/² + 1) ≡ 0 (mod N), so gcd(aʳ/² ± 1, N) are nontrivial factors with high probability."
+      "explanation": "If $r$ is even and $a^{r/2} \\not\\equiv -1 \\pmod{N}$, then $a^r - 1 = (a^{r/2} - 1)(a^{r/2} + 1) \\equiv 0 \\pmod{N}$, so $\\gcd(a^{r/2} \\pm 1, N)$ are nontrivial factors with high probability."
     },
     {
-      "question": "True or false: Euler's totient φ(N) is the count of integers < N that are coprime to N.",
+      "question": "True or false: Euler's totient $\\phi(N)$ is the count of integers $< N$ that are coprime to $N$.",
       "options": [
         "True",
         "False"
       ],
       "correct": 0,
-      "explanation": "True. φ(N) = |{k : 1 ≤ k < N and gcd(k,N) = 1}|. For a prime p, φ(p) = p-1. For N = pq, φ(N) = (p-1)(q-1)."
+      "explanation": "True. $\\phi(N) = |\\{k : 1 \\le k < N \\text{ and } \\gcd(k,N) = 1\\}|$. For a prime $p$, $\\phi(p) = p-1$. For $N = pq$, $\\phi(N) = (p-1)(q-1)$."
+    }
+  ],
+  "beginnerQuiz": [
+    {
+      "question": "On a clock with 15 hours, you start at 1 and keep doubling: 1, 2, 4, 8. What comes next?",
+      "options": [
+        "16",
+        "0",
+        "1"
+      ],
+      "correct": 2,
+      "explanation": "Doubling 8 gives 16, but the clock only goes to 15, so it wraps round to 1. The pattern then starts again."
+    },
+    {
+      "question": "The pattern 1, 2, 4, 8 keeps repeating. What is its period?",
+      "options": [
+        "4",
+        "8",
+        "15"
+      ],
+      "correct": 0,
+      "explanation": "The pattern repeats every 4 steps, so the period (also called the order) is 4."
+    },
+    {
+      "question": "Once you know the period, what can you use it for?",
+      "options": [
+        "To make the clock run faster",
+        "To find the hidden factors of 15, which are 3 and 5",
+        "To work out what time it is"
+      ],
+      "correct": 1,
+      "explanation": "The period is the key that lets you find the hidden factors of the number. For 15 they are 3 and 5."
+    },
+    {
+      "question": "What is the part that Shor's algorithm speeds up?",
+      "options": [
+        "Doubling a number",
+        "Reading the clock",
+        "Finding the period"
+      ],
+      "correct": 2,
+      "explanation": "Finding the period takes a long time for big numbers on ordinary computers. Shor's algorithm finds it much faster, given enough qubits."
     }
   ],
   "prev": "p09-l05",

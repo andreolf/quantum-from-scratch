@@ -57,9 +57,9 @@ export function mountRSAECCLab(container) {
 
       <div id="ecc-tab" class="crypto-tab-content" style="display:none;">
         <div class="crypto-section">
-          <h3>Elliptic curve: y² = x³ + 2x + 3 (mod 97)</h3>
+          <h3>Elliptic curve: y² = x³ + x + 6 (mod 97)</h3>
           <p>Tap to add point P to itself (scalar multiplication):</p>
-          <div class="crypto-status" id="ecc-status">P = (17, 10)</div>
+          <div class="crypto-status" id="ecc-status">P = (3, 6)</div>
           <div class="crypto-buttons">
             <button class="crypto-btn" id="ecc-double">2P</button>
             <button class="crypto-btn" id="ecc-add3">3P</button>
@@ -94,7 +94,7 @@ export function mountRSAECCLab(container) {
   container.innerHTML = html;
   
   let rsaState = { p: null, q: null, N: null, e: 17, d: null, phi: null, ciphertext: null };
-  let eccState = { x: 17, y: 10, k: 1 };
+  let eccState = { x: 3, y: 6, k: 1 };
   
   // Tab switching
   container.querySelectorAll('.crypto-tab').forEach(tab => {
@@ -188,7 +188,7 @@ export function mountRSAECCLab(container) {
   });
   
   // ECC: Point addition
-  const a = 2, b = 3, p = 97;
+  const a = 1, b = 6, p = 97; // same toy curve as lessons 14.4 and 14.5
   
   function eccAdd(P, Q) {
     if (!P) return Q;
@@ -221,7 +221,7 @@ export function mountRSAECCLab(container) {
     return R;
   }
   
-  const basePoint = { x: 17, y: 10 }; // Generator point with order 50
+  const basePoint = { x: 3, y: 6 }; // Generator point with prime order 29
   
   container.querySelector('#ecc-double').addEventListener('click', () => {
     eccState.k = 2;
@@ -283,7 +283,7 @@ export function mountRSAECCLab(container) {
     eccState.k = 1;
     eccState.x = 17;
     eccState.y = 10;
-    container.querySelector('#ecc-status').textContent = `P = (17, 10)`;
+    container.querySelector('#ecc-status').textContent = `P = (3, 6)`;
     container.querySelector('#ecc-result').innerHTML = '';
   });
   

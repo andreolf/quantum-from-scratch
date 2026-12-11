@@ -1,7 +1,7 @@
 {
   "title": "The geometry of Grover (a rotation)",
-  "like5": "Imagine a clock hand pointing at 12 (that's $|s\\rangle$, the starting superposition).\n\nThe marked answer is at 3 (that's $|\\psi\\rangle$).\n\nEach Grover iteration ticks the hand a little bit clockwise, toward 3.\n\nAfter about $\\frac{\\pi}{4}\\sqrt{N}$ ticks (roughly three quarters of $\\sqrt{N}$), the hand points at 3. You measure, and you get the marked answer. Keep ticking after that and the hand goes past 3.\n\n*Where the analogy breaks:* clock hands are real, rotating in physical space. The \"rotation\" here is in a 2D quantum state space (Hilbert space). The angle is abstract, but the math is the same as a rotating vector.",
-  "standard": "Grover's algorithm is a **rotation** in a 2D subspace. That's the geometric insight that makes everything click.\n\n### The two-dimensional picture\n\nLet:\n- $|\\psi\\rangle$ = the marked state\n- $|s\\rangle = \\frac{1}{\\sqrt{N}}\\sum_{x=0}^{N-1}|x\\rangle$ = the uniform superposition\n- $|s'\\rangle$ = the component of $|s\\rangle$ orthogonal to $|\\psi\\rangle$\n\nSince $|s\\rangle$ contains $|\\psi\\rangle$ with amplitude $1/\\sqrt{N}$, we can write:\n\n$$|s\\rangle = \\cos(\\theta/2)|\\psi\\rangle + \\sin(\\theta/2)|s'\\rangle$$\n\nwhere $\\sin(\\theta/2) = 1/\\sqrt{N}$ (for large $N$, $\\theta \\approx 2/\\sqrt{N}$).\n\nThe state always stays in the 2D subspace spanned by $|\\psi\\rangle$ and $|s'\\rangle$. We can visualize it as a point on a circle.\n\n### One Grover iteration = one rotation\n\nOne Grover iteration is $G = D \\cdot U_f$:\n1. **Oracle $U_f$**: Reflect about the axis perpendicular to $|\\psi\\rangle$\n2. **Diffusion $D$**: Reflect about the axis perpendicular to $|s'\\rangle$ (the complement of the uniform superposition)\n\n**Two reflections = one rotation.** The combined effect is a rotation by angle $\\theta$ toward $|\\psi\\rangle$.\n\nAfter $k$ iterations, the state is rotated by $k\\theta$ from the starting position.\n\n### Finding the angle\n\nWe start at $|s\\rangle$, which is an angle $\\theta/2$ away from $|s'\\rangle$ (and $\\pi/2 - \\theta/2$ away from $|\\psi\\rangle$).\n\nFor large $N$, $\\sin(\\theta/2) = 1/\\sqrt{N}$, so $\\theta/2 \\approx 1/\\sqrt{N}$ (in radians). Thus $\\theta \\approx 2/\\sqrt{N}$.\n\nEach iteration rotates by $\\theta$, so after $k$ iterations, the angle from $|s'\\rangle$ is:\n\n$$\\phi_k = \\theta/2 + k\\theta = (k + 1/2)\\theta$$\n\nWe want $\\phi_k \\approx \\pi/2$ (pointing at $|\\psi\\rangle$). So:\n\n$$(k + 1/2)\\theta \\approx \\pi/2$$\n$$k \\approx \\frac{\\pi}{2\\theta} - \\frac{1}{2} \\approx \\frac{\\pi}{4}\\sqrt{N}$$\n\n**Conclusion:** You need about $\\frac{\\pi}{4}\\sqrt{N} \\approx 0.785\\sqrt{N}$ iterations.\n\nWe'll verify this numerically in the next lesson (8.5).\n\n### Why this is beautiful\n\nGrover's algorithm is just a rotation in a 2D plane. That's it. No magic, no \"checking every answer at once\": just geometry and interference.\n\nEach iteration rotates you a bit closer to $|\\psi\\rangle$. After about $\\sqrt{N}$ iterations, you're close enough that measuring gives $|\\psi\\rangle$ with high probability.\n\nThe 3Blue1Brown video on Grover visualizes this beautifully:\n\n<div class=\"video-embed\" style=\"position:relative;padding-bottom:56.25%;height:0;overflow:hidden;max-width:100%;margin:2rem 0;\">\n  <iframe \n    style=\"position:absolute;top:0;left:0;width:100%;height:100%;\" \n    src=\"https://www.youtube-nocookie.com/embed/RQWpF2Gb-gU\" \n    title=\"3Blue1Brown: Grover's algorithm visualized\"\n    frameborder=\"0\" \n    allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture\" \n    allowfullscreen\n    loading=\"lazy\">\n  </iframe>\n</div>",
+  "like5": "Here is a way to picture the whole of Grover's algorithm with one clock hand.\n\nAt the start the hand points at 12. That stands for the starting state, where every possible answer is equally likely. The right answer sits at 3. The closer the hand gets to 3, the more likely you are to get the right answer when you look.\n\nEach round of Grover's algorithm (one use of the oracle, then one flip around the average) ticks the hand a small, fixed step clockwise, towards 3. Nothing else happens. The whole algorithm is the same small turn, repeated.\n\nHow big is each step? That depends on how many items you are searching. The more items, the smaller the step, so the more rounds you need. For a million items you need roughly 800 rounds, which is far fewer than a million.\n\nWhen the hand reaches 3, you stop and measure, and you get the marked answer. Keep ticking after that and the hand goes past 3, and your chances get worse again.\n\nThe picture also shows why Grover is not \"checking every answer at once\". It is one hand, turning step by step.\n\n*Where the analogy breaks:* clock hands are real, rotating in physical space. The \"rotation\" here happens in an abstract space of quantum states, not anywhere you could point to. The angle is abstract, but the maths is the same as for a turning arrow.",
+  "standard": "Grover's algorithm is a **rotation** in a 2D subspace. That's the geometric insight that makes everything click.\n\n### The two-dimensional picture\n\nLet:\n- $|\\psi\\rangle$ = the marked state\n- $|s\\rangle = \\frac{1}{\\sqrt{N}}\\sum_{x=0}^{N-1}|x\\rangle$ = the uniform superposition\n- $|s'\\rangle$ = the component of $|s\\rangle$ orthogonal to $|\\psi\\rangle$\n\nSince $|s\\rangle$ contains $|\\psi\\rangle$ with amplitude $1/\\sqrt{N}$, we can write:\n\n$$|s\\rangle = \\sin(\\theta/2)|\\psi\\rangle + \\cos(\\theta/2)|s'\\rangle$$\n\nwhere $\\sin(\\theta/2) = 1/\\sqrt{N}$ (for large $N$, $\\theta \\approx 2/\\sqrt{N}$).\n\nThe state always stays in the 2D subspace spanned by $|\\psi\\rangle$ and $|s'\\rangle$. We can visualize it as a point on a circle.\n\n### One Grover iteration = one rotation\n\nOne Grover iteration is $G = D \\cdot U_f$:\n1. **Oracle $U_f$**: Reflect about the axis perpendicular to $|\\psi\\rangle$\n2. **Diffusion $D$**: Reflect about $|s\\rangle$ (the uniform superposition itself)\n\n**Two reflections = one rotation.** The combined effect is a rotation by angle $\\theta$ toward $|\\psi\\rangle$.\n\nAfter $k$ iterations, the state is rotated by $k\\theta$ from the starting position.\n\n### Finding the angle\n\nWe start at $|s\\rangle$, which is an angle $\\theta/2$ away from $|s'\\rangle$ (and $\\pi/2 - \\theta/2$ away from $|\\psi\\rangle$).\n\nFor large $N$, $\\sin(\\theta/2) = 1/\\sqrt{N}$, so $\\theta/2 \\approx 1/\\sqrt{N}$ (in radians). Thus $\\theta \\approx 2/\\sqrt{N}$.\n\nEach iteration rotates by $\\theta$, so after $k$ iterations, the angle from $|s'\\rangle$ is:\n\n$$\\phi_k = \\theta/2 + k\\theta = (k + 1/2)\\theta$$\n\nWe want $\\phi_k \\approx \\pi/2$ (pointing at $|\\psi\\rangle$). So:\n\n$$(k + 1/2)\\theta \\approx \\pi/2$$\n$$k \\approx \\frac{\\pi}{2\\theta} - \\frac{1}{2} \\approx \\frac{\\pi}{4}\\sqrt{N}$$\n\n**Conclusion:** You need about $\\frac{\\pi}{4}\\sqrt{N} \\approx 0.785\\sqrt{N}$ iterations.\n\nWe'll verify this numerically in the next lesson (8.5).\n\n### Why this is beautiful\n\nGrover's algorithm is just a rotation in a 2D plane. That's it. No magic, no \"checking every answer at once\": just geometry and interference.\n\nEach iteration rotates you a bit closer to $|\\psi\\rangle$. After about $\\sqrt{N}$ iterations, you're close enough that measuring gives $|\\psi\\rangle$ with high probability.\n\nThe 3Blue1Brown video on Grover visualizes this beautifully:\n\n<div class=\"video-embed\" style=\"position:relative;padding-bottom:56.25%;height:0;overflow:hidden;max-width:100%;margin:2rem 0;\">\n  <iframe \n    style=\"position:absolute;top:0;left:0;width:100%;height:100%;\" \n    src=\"https://www.youtube-nocookie.com/embed/RQWpF2Gb-gU\" \n    title=\"3Blue1Brown: Grover's algorithm visualized\"\n    frameborder=\"0\" \n    allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture\" \n    allowfullscreen\n    loading=\"lazy\">\n  </iframe>\n</div>",
   "deeper": "**Proof that $G$ is a rotation:**\n\nThe oracle $U_f$ is a reflection about the hyperplane orthogonal to $|\\psi\\rangle$:\n\n$$U_f = I - 2|\\psi\\rangle\\langle\\psi|$$\n\nThe diffusion operator $D$ is a reflection about $|s\\rangle$:\n\n$$D = 2|s\\rangle\\langle s| - I = -(I - 2|s\\rangle\\langle s|)$$\n\n(The minus sign is a global phase, which we can ignore.)\n\nIn the 2D subspace spanned by $\\{|\\psi\\rangle, |s'\\rangle\\}$, write:\n\n$$|s\\rangle = \\sin(\\theta/2)|\\psi\\rangle + \\cos(\\theta/2)|s'\\rangle$$\n\nwhere $\\theta = 2\\arcsin(1/\\sqrt{N})$.\n\nThe oracle $U_f$ reflects across the $|s'\\rangle$ axis (flips the $|\\psi\\rangle$ component):\n\n$$U_f(\\alpha|\\psi\\rangle + \\beta|s'\\rangle) = -\\alpha|\\psi\\rangle + \\beta|s'\\rangle$$\n\nThe diffusion operator $D$ reflects across the $|s\\rangle$ axis. Combining two reflections gives a rotation by $2 \\times \\text{(angle between the axes)} = \\theta$.\n\n**Matrix representation** (in the $\\{|\\psi\\rangle, |s'\\rangle\\}$ basis):\n\n$$G = \\begin{pmatrix} \\cos\\theta & -\\sin\\theta \\\\ \\sin\\theta & \\cos\\theta \\end{pmatrix}$$\n\nThis is a rotation matrix. After $k$ iterations:\n\n$$G^k = \\begin{pmatrix} \\cos(k\\theta) & -\\sin(k\\theta) \\\\ \\sin(k\\theta) & \\cos(k\\theta) \\end{pmatrix}$$\n\nStarting from $|s\\rangle = (\\sin(\\theta/2), \\cos(\\theta/2))^T$, after $k$ iterations the state is:\n\n$$(\\sin((k+1/2)\\theta), \\cos((k+1/2)\\theta))^T$$\n\nThe probability of measuring $|\\psi\\rangle$ is $\\sin^2((k+1/2)\\theta)$. This is maximized when $(k+1/2)\\theta = \\pi/2$, giving $k = \\frac{\\pi}{2\\theta} - \\frac{1}{2}$.\n\nFor large $N$, $\\theta \\approx 2/\\sqrt{N}$, so $k \\approx \\frac{\\pi}{4}\\sqrt{N}$.\n\n**Precision:** Grover's success probability is $\\sin^2((k+1/2)\\theta)$, which is 1 only if $(k+1/2)\\theta = \\pi/2$ exactly. For non-integer $k$, the best you can do is about 99.9% for large $N$.\n\nFor the full proof, see Nielsen & Chuang §6.1.4 (geometric visualization) and Boyer et al., \"Tight bounds on quantum searching\" ([arXiv:quant-ph/9605034](https://arxiv.org/abs/quant-ph/9605034)).\n\n### Try it\n1. For $N = 4$, compute $\\theta = 2\\arcsin(1/2)$. What is $\\theta$ in radians? In degrees?\n2. How many iterations $k$ do you need so that $(k+1/2)\\theta = \\pi/2$?",
   "quiz": [
     {
@@ -12,37 +12,37 @@
         "A translation"
       ],
       "correct": 0,
-      "explanation": "Grover is a rotation in the 2D subspace spanned by |ψ⟩ (marked state) and |s'⟩ (uniform superposition's orthogonal part)."
+      "explanation": "Grover is a rotation in the 2D subspace spanned by $|\\psi\\rangle$ (marked state) and $|s'\\rangle$ (uniform superposition's orthogonal part)."
     },
     {
       "question": "What is one Grover iteration?",
       "options": [
         "One oracle query",
         "One reflection",
-        "One rotation by angle θ"
+        "One rotation by angle $\\theta$"
       ],
       "correct": 2,
-      "explanation": "One iteration is G = D·U_f, which is two reflections = one rotation by θ."
+      "explanation": "One iteration is $G = D \\cdot U_f$, which is two reflections = one rotation by $\\theta$."
     },
     {
-      "question": "What is θ for large N?",
+      "question": "What is $\\theta$ for large $N$?",
       "options": [
-        "θ ≈ 2/√N",
-        "θ ≈ π/2",
-        "θ ≈ 1/N"
+        "$\\theta \\approx 2/\\sqrt{N}$",
+        "$\\theta \\approx \\pi/2$",
+        "$\\theta \\approx 1/N$"
       ],
       "correct": 0,
-      "explanation": "For large N, sin(θ/2) = 1/√N, so θ ≈ 2/√N radians."
+      "explanation": "For large $N$, $\\sin(\\theta/2) = 1/\\sqrt{N}$, so $\\theta \\approx 2/\\sqrt{N}$ radians."
     },
     {
-      "question": "How many iterations k do you need?",
+      "question": "How many iterations $k$ do you need?",
       "options": [
-        "k ≈ π√N/4",
-        "k ≈ √N",
-        "k ≈ N"
+        "$k \\approx \\pi\\sqrt{N}/4$",
+        "$k \\approx \\sqrt{N}$",
+        "$k \\approx N$"
       ],
       "correct": 0,
-      "explanation": "k ≈ π/(2θ) - 1/2 ≈ (π/4)√N. That's about 0.785√N."
+      "explanation": "$k \\approx \\pi/(2\\theta) - 1/2 \\approx (\\pi/4)\\sqrt{N}$. That's about $0.785\\sqrt{N}$."
     },
     {
       "question": "True or false: Grover checks every answer at once.",
@@ -52,6 +52,48 @@
       ],
       "correct": 1,
       "explanation": "False. Grover rotates the state vector toward the marked item. It's interference, not parallel checking (Lesson 8.7)."
+    }
+  ],
+  "beginnerQuiz": [
+    {
+      "question": "In the clock picture, what does one round of Grover's algorithm do?",
+      "options": [
+        "It jumps the hand straight from 12 to 3",
+        "It spins the hand to a random position",
+        "It ticks the hand a small, fixed step towards 3"
+      ],
+      "correct": 2,
+      "explanation": "Every round turns the hand by the same small step towards 3. The whole algorithm is that one small turn, repeated."
+    },
+    {
+      "question": "What does it mean when the hand points at 3?",
+      "options": [
+        "Measuring now gives the right answer",
+        "Every answer is equally likely",
+        "The algorithm has to start again from 12"
+      ],
+      "correct": 0,
+      "explanation": "The right answer sits at 3. When the hand points there, you stop, measure, and get the marked answer."
+    },
+    {
+      "question": "You search a longer list. What happens to the steps and the number of rounds?",
+      "options": [
+        "Each step gets bigger, so you need fewer rounds",
+        "Each step gets smaller, so you need more rounds",
+        "Nothing changes: the list length does not matter"
+      ],
+      "correct": 1,
+      "explanation": "The more items there are, the smaller each step, so more rounds are needed to get from 12 to 3."
+    },
+    {
+      "question": "What happens if you keep running rounds after the hand has reached 3?",
+      "options": [
+        "The hand stays at 3 and the answer stays certain",
+        "The hand snaps back to 12 at once",
+        "The hand moves past 3 and your chances get worse"
+      ],
+      "correct": 2,
+      "explanation": "The hand keeps turning. Once it is past 3 you are moving away from the right answer again."
     }
   ],
   "prev": "p08-l03",

@@ -17,13 +17,37 @@ export const TOTAL_LESSONS = PHASE_LESSON_COUNTS.reduce((a, b) => a + b, 0); // 
 export const LEGACY_MAX_LESSONS = 195;
 export const LEGACY_TEST_OUT_POINTS = 20;
 
+// Optional phases after the capstone. Their lessons give points but are not
+// needed for the certificate and have no phase test.
+export const ELECTIVE_PHASE_LESSON_COUNTS = { 16: 9 };
+export const isElectivePhase = (phase) => Object.prototype.hasOwnProperty.call(ELECTIVE_PHASE_LESSON_COUNTS, phase);
+export const isElective = (id) => {
+  const m = /^p(\d\d)-l\d\d$/.exec(id || '');
+  return !!m && isElectivePhase(parseInt(m[1], 10));
+};
+const lessonCountOf = (phase) => PHASE_LESSON_COUNTS[phase] ?? ELECTIVE_PHASE_LESSON_COUNTS[phase] ?? 0;
+
+// The 16 phases grouped into stages, so the path through the course is
+// visible at a glance. Each stage has one plain promise.
+export const STAGES = [
+  { id: 1, title: 'Orientation', phases: [0], promise: 'Know what a quantum computer is, what it is not, and how to read a headline about one.' },
+  { id: 2, title: 'The maths toolkit', phases: [1, 2], promise: 'Be comfortable with complex numbers, vectors and matrices. Skip it if you already are.' },
+  { id: 3, title: 'Qubits and circuits', phases: [3, 4, 5], promise: 'Describe a qubit, apply gates to it and read a circuit diagram.' },
+  { id: 4, title: 'Quantum effects and algorithms', phases: [6, 7, 8, 9], promise: 'Explain entanglement and interference, then follow Grover and Shor step by step.' },
+  { id: 5, title: 'Real machines', phases: [10, 11, 12], promise: 'Understand why hardware is noisy, how error correction fights back and what today\'s machines can do.' },
+  { id: 6, title: 'Software and security', phases: [13, 14], promise: 'Write and run circuits with real tools, and know what quantum means for cryptography.' },
+  { id: 7, title: 'Capstone', phases: [15], promise: 'Build and explain a circuit of your own, then collect your certificate.' },
+  { id: 8, title: 'Electives', phases: [16], optional: true, promise: 'Optional: what quantum computers are for, and where the field is heading. Not needed for the certificate.' }
+];
+export const stageOfPhase = (phase) => STAGES.find(s => s.phases.includes(phase)) || null;
+
 export const isTestOut = (id) => Object.prototype.hasOwnProperty.call(TEST_OUTS, id);
-export const countsTowardCourse = (id) => /^p\d\d-l\d\d$/.test(id) && !isTestOut(id);
+export const countsTowardCourse = (id) => /^p\d\d-l\d\d$/.test(id) && !isTestOut(id) && !isElective(id);
 
 const pad = (n) => String(n).padStart(2, '0');
 export function phaseLessonIds(phase) {
   const offset = TEST_OUT_BY_PHASE[phase] ? 1 : 0;
-  return Array.from({ length: PHASE_LESSON_COUNTS[phase] }, (_, i) => `p${pad(phase)}-l${pad(i + 1 + offset)}`);
+  return Array.from({ length: lessonCountOf(phase) }, (_, i) => `p${pad(phase)}-l${pad(i + 1 + offset)}`);
 }
 export const firstLessonOf = (phase) => phaseLessonIds(phase)[0];
 export const allLessonIds = () => PHASE_LESSON_COUNTS.flatMap((_, p) => phaseLessonIds(p));
@@ -34,5 +58,5 @@ export function lessonPosition(id) {
   if (!m) return { phase: 0, num: 1, total: PHASE_LESSON_COUNTS[0] };
   const phase = parseInt(m[1], 10);
   const idx = phaseLessonIds(phase).indexOf(id);
-  return { phase, num: idx >= 0 ? idx + 1 : parseInt(m[2], 10), total: PHASE_LESSON_COUNTS[phase] || 10 };
+  return { phase, num: idx >= 0 ? idx + 1 : parseInt(m[2], 10), total: lessonCountOf(phase) || 10 };
 }

@@ -1,18 +1,18 @@
 {
   "title": "Inside a dilution refrigerator (take-apart lab)",
-  "like5": "A dilution fridge is like a **Russian nesting doll made of cold boxes**. Each box is colder than the one outside it. The innermost box (mixing chamber) is the coldest: 20 mK, colder than anything in nature.\n\nYou put the qubit chip in the coldest box. Then you send microwave signals down cables from the warm box (room temperature) to the cold box. The cables have \"speed bumps\" (attenuators) so they don't bring too much heat down.\n\nExplore how a dilution refrigerator works:\n\n<div class=\"lab-embed\" id=\"dilution-fridge-lab\"></div>",
-  "standard": "A **dilution refrigerator** (or \"dilution fridge\") cools superconducting qubits to ~10–20 mK (millikelvins), about 135–270× colder than outer space (2.7 K cosmic microwave background). It's a vertical cylinder, 2–3 meters tall, with nested thermal stages and careful shielding.\n\n**Why so cold?** At 20 mK, thermal energy $k_B T \\approx 417$ MHz (in frequency units, $k_B T / h$). The qubit frequency is ~5 GHz. So $k_B T \\ll \\hbar \\omega_q$, meaning thermal excitations are suppressed by $\\exp(-\\hbar\\omega_q / k_B T) \\approx \\exp(-12) \\approx 10^{-5}$. The qubit stays in $|0\\rangle$ unless you deliberately excite it.\n\n### Stages (top to bottom)\n\n**1. Room temperature (300 K):** Electronics, cables, connectors. This is where you plug in the control signals.\n\n**2. 50 K stage:** Cooled by a **pulse tube** (closed-cycle helium compressor). Removes most of the heat load from the room-temperature cables.\n\n**3. 4 K stage:** Cooled by the **second stage of the pulse tube** (a \"dry\" fridge has no liquid-helium bath; 4 K is just below helium's 4.2 K boiling point). Cooling power: ~1.5 W (Bluefors LD400).\n\n**4. Still (600–900 mK):** The **still** is where ³He is evaporated to cool the mixture. Heat load: ~1 mW.\n\n**5. Cold plate (100 mK):** Intermediate stage before the mixing chamber.\n\n**6. Mixing chamber (10–20 mK):** The coldest stage. ³He and ⁴He mix here, absorbing heat. The qubit chip sits here (or just above, at ~20 mK).\n\n**Heat load at 10 mK:** ~100 nW (nanowatts). Any extra heat (from cables, radiation, vibrations) warms the system.\n\n### Wiring and attenuation\n\n**Problem:** Microwave cables carry signals from room temperature (300 K) to the qubit (20 mK). Each cable is a thermal link that conducts heat downward. Too much heat overwhelms the fridge's cooling power.\n\n**Solution:** Use **attenuators** at each stage. An attenuator absorbs signal power (and heat) at that stage, so less heat reaches the next stage. Example: -20 dB attenuator at 4 K absorbs 99% of the signal power.\n\n**Signal chain (input):**\n- Room temperature: microwave generator → coax cable\n- 50 K: -10 dB attenuator (absorbs 90% of power)\n- 4 K: -20 dB attenuator\n- Mixing chamber: qubit chip\n\n**Signal chain (output):**\n- Mixing chamber: qubit chip → readout resonator\n- 4 K: **HEMT amplifier** (high-electron-mobility transistor, adds ~3 K noise)\n- Room temperature: more amplifiers, digitizer\n\nThe HEMT is at 4 K (not 20 mK) because it generates heat. Any amplifier at 20 mK would overwhelm the typical >14 μW cooling power at the mixing chamber (Bluefors LD400 specification).\n\n### Magnetic shielding\n\nQubits are sensitive to magnetic fields (flux noise). The fridge has multiple layers of **mu-metal shields** (high-permeability alloy) to block external fields. Shielding: ~60–80 dB (factor of $10^3$ to $10^4$ suppression).\n\n### Lab L12: Take-apart dilution refrigerator\n\n<div class=\"lab-embed\" id=\"dilution-fridge-lab\">\n  <p><strong>Lab L12: Dilution refrigerator</strong></p>\n  <p>Explore the layers of a dilution fridge: mixing chamber at 10 mK, still at 700 mK, 4K and 50K stages. Tap layers to see temperatures, power dissipation, and cooling mechanisms.</p>\n</div>",
-  "deeper": "**How dilution works:** A mixture of ³He and ⁴He cools by exploiting the **osmotic pressure** difference between the two isotopes at low temperature. ³He atoms cross from the concentrated phase to the dilute phase, absorbing energy (heat) in the process. This is analogous to evaporative cooling, but it works continuously at mK temperatures. The ³He is pumped back to the concentrated phase via the still, where it's evaporated (vapor pressure of ³He is higher than ⁴He at ~700 mK).\n\n**Cooling power:** The Bluefors LD400 is guaranteed >14 μW at 20 mK and >400 μW at 100 mK at the mixing chamber (Bluefors renamed it LD450 in 2026 and raised the 100 mK figure to >450 μW, [Bluefors](https://bluefors.com/news/increased-cooling-power-specifications-for-bluefors-dilution-refrigerators/)). The pulse tube adds ~1.5 W at 4 K and ~40 W at 50 K. This is tiny compared to a human body (~100 W). One loose cable or bad solder joint can double the heat load and warm the system.\n\n<div class=\"lab-embed\" id=\"dilution-fridge-lab\"></div>\n\n**Thermometry:** Temperature is measured with **resistive thermometers** (ruthenium oxide or carbon) calibrated at known temperatures. At 10 mK, the resistance is ~10 kΩ and extremely sensitive (dR/dT ~ 1 kΩ/mK).\n\n**Vibrations:** The pulse tube (compressor) vibrates at ~1 Hz. These vibrations couple mechanically to the qubit chip, adding noise. Modern fridges use **active vibration isolation** (piezo actuators sense and cancel the vibration).\n\n**Commercial vendors:** Bluefors (Finland), Oxford Instruments (UK), and Leiden Cryogenics (Netherlands) make most dilution fridges for quantum computing. A complete system costs $500k–$1M USD (2024 prices).\n\n**Further reading:** Pobell's book *Matter and Methods at Low Temperatures* (Springer 2007); Blais et al. review ([Rev. Mod. Phys. 2021](https://doi.org/10.1103/RevModPhys.93.025005)); Krantz et al. guide ([Appl. Phys. Rev. 2019](https://doi.org/10.1063/1.5089550)); Bluefors technical documentation ([bluefors.com](https://bluefors.com/)).\n\n### Try it\n\n1. What is the temperature of the mixing chamber? (Answer: ~10–20 mK.)\n2. Why do you need attenuators on the cables? (Answer: To absorb heat at each stage so less heat reaches the coldest stage (mixing chamber).)\n3. Where is the qubit chip located? (Answer: At or near the mixing chamber (~20 mK).)",
+  "like5": "A dilution fridge is like a **Russian nesting doll made of cold boxes**. Each box is colder than the one outside it. The innermost box (mixing chamber) is the coldest: 20 mK, colder than anything in nature.\n\nYou put the qubit chip in the coldest box. Then you send microwave signals down cables from the warm box (room temperature) to the cold box. The cables have \"speed bumps\" (attenuators) so they don't bring too much heat down.\n\nThe whole thing is a tall cylinder, two to three metres high, hanging with the warm end at the top and the coldest box at the bottom. The cold is there for one reason: warmth would bump the qubit into flipping by itself.\n\nThe coldest box is also the weakest. It can only carry away a tiny trickle of heat, so everything is designed to keep heat out of it. That is why the speed bumps are spread over several boxes: each one soaks up part of the signal's power (and the heat that comes with it) where the fridge is still strong enough to remove it.\n\nThe answer coming back up from the qubit is a very faint signal, so it needs an amplifier, a device that makes it louder. Amplifiers get warm, so the first one sits in a warmer box a few layers out, not next to the chip. Metal shields around the inside also block stray magnetic fields, which qubits dislike.\n\n*Where the analogy breaks:* nesting dolls are sealed from each other. The boxes in a fridge are joined by cables, and every cable is a path for heat to sneak down.\n\nExplore how a dilution refrigerator works:\n\n<div class=\"lab-embed\" id=\"dilution-fridge-lab\"></div>",
+  "standard": "A **dilution refrigerator** (or \"dilution fridge\") cools superconducting qubits to ~10–20 mK (millikelvins), about $135\\text{–}270\\times$ colder than outer space (2.7 K cosmic microwave background). It's a vertical cylinder, 2–3 meters tall, with nested thermal stages and careful shielding.\n\n**Why so cold?** At 20 mK, thermal energy $k_B T \\approx 417$ MHz (in frequency units, $k_B T / h$). The qubit frequency is ~5 GHz. So $k_B T \\ll \\hbar \\omega_q$, meaning thermal excitations are suppressed by $\\exp(-\\hbar\\omega_q / k_B T) \\approx \\exp(-12) \\approx 10^{-5}$. The qubit stays in $|0\\rangle$ unless you deliberately excite it.\n\n### Stages (top to bottom)\n\n**1. Room temperature (300 K):** Electronics, cables, connectors. This is where you plug in the control signals.\n\n**2. 50 K stage:** Cooled by a **pulse tube** (closed-cycle helium compressor). Removes most of the heat load from the room-temperature cables.\n\n**3. 4 K stage:** Cooled by the **second stage of the pulse tube** (a \"dry\" fridge has no liquid-helium bath; 4 K is just below helium's 4.2 K boiling point). Cooling power: ~1.5 W (Bluefors LD400).\n\n**4. Still (600–900 mK):** The **still** is where $^3\\text{He}$ is evaporated to cool the mixture. Cooling power: tens of milliwatts.\n\n**5. Cold plate (100 mK):** Intermediate stage before the mixing chamber.\n\n**6. Mixing chamber (10–20 mK):** The coldest stage. $^3\\text{He}$ and $^4\\text{He}$ mix here, absorbing heat. The qubit chip sits here (or just above, at ~20 mK).\n\n**Heat budget:** The mixing chamber's cooling power falls roughly as $T^2$: more than $14\\ \\mu\\text{W}$ at 20 mK (Bluefors LD400), and only a few microwatts near 10 mK. Any extra heat (from cables, radiation, vibrations) warms the system.\n\n### Wiring and attenuation\n\n**Problem:** Microwave cables carry signals from room temperature (300 K) to the qubit (20 mK). Each cable is a thermal link that conducts heat downward. Too much heat overwhelms the fridge's cooling power. The cable also carries the thermal noise of the 300 K electronics, which at 5 GHz is more than a thousand photons' worth and would scramble the qubit.\n\n**Solution:** Use **attenuators** at each stage. An attenuator absorbs signal power, and the hot noise riding on it, at that stage, and passes on only the fainter noise of its own colder temperature. The cable is also clamped to every stage, so the heat it conducts is dumped there and not further down. Example: -20 dB attenuator at 4 K absorbs 99% of the signal power.\n\n**Signal chain (input):**\n- Room temperature: microwave generator → coax cable\n- 50 K: -10 dB attenuator (absorbs 90% of power)\n- 4 K: -20 dB attenuator\n- Cold plate and mixing chamber: a further 20–40 dB (about 60 dB in total is typical)\n- Mixing chamber: qubit chip\n\n**Signal chain (output):**\n- Mixing chamber: qubit chip → readout resonator\n- 4 K: **HEMT amplifier** (high-electron-mobility transistor, adds ~3 K noise)\n- Room temperature: more amplifiers, digitizer\n\nThe HEMT is at 4 K (not 20 mK) because it generates heat (several milliwatts). A transistor amplifier at 20 mK would overwhelm the $>14\\ \\mu\\text{W}$ cooling power at the mixing chamber (Bluefors LD400 specification). Many setups do put a parametric amplifier at the mixing chamber as a first stage; it adds almost no noise and dissipates almost nothing there.\n\n### Magnetic shielding\n\nQubits are sensitive to magnetic fields (flux noise). The fridge has multiple layers of **mu-metal shields** (high-permeability alloy) to block external fields. Shielding: ~60–80 dB (factor of $10^3$ to $10^4$ suppression).\n\n### Lab L12: Take-apart dilution refrigerator\n\n<div class=\"lab-embed\" id=\"dilution-fridge-lab\">\n  <p><strong>Lab L12: Dilution refrigerator</strong></p>\n  <p>Explore the layers of a dilution fridge: mixing chamber at 10 mK, still at 700 mK, 4K and 50K stages. Tap layers to see temperatures, power dissipation, and cooling mechanisms.</p>\n</div>",
+  "deeper": "**How dilution works:** A mixture of $^3\\text{He}$ and $^4\\text{He}$ cools by exploiting the **osmotic pressure** difference between the two isotopes at low temperature. $^3\\text{He}$ atoms cross from the concentrated phase to the dilute phase, absorbing energy (heat) in the process. This is analogous to evaporative cooling, but it works continuously at mK temperatures. The $^3\\text{He}$ is pumped back to the concentrated phase via the still, where it's evaporated (vapor pressure of $^3\\text{He}$ is higher than $^4\\text{He}$ at ~700 mK).\n\n**Cooling power:** The Bluefors LD400 is guaranteed $>14\\ \\mu\\text{W}$ at 20 mK and $>400\\ \\mu\\text{W}$ at 100 mK at the mixing chamber (Bluefors renamed it LD450 in 2026 and raised the 100 mK figure to $>450\\ \\mu\\text{W}$, [Bluefors](https://bluefors.com/news/increased-cooling-power-specifications-for-bluefors-dilution-refrigerators/)). The pulse tube adds ~$1.5\\ \\text{W}$ at 4 K and ~$40\\ \\text{W}$ at 50 K. This is tiny compared to a human body (~$100\\ \\text{W}$). One loose cable or bad solder joint can double the heat load and warm the system.\n\n<div class=\"lab-embed\" id=\"dilution-fridge-lab\"></div>\n\n**Thermometry:** Temperature is measured with **resistive thermometers** (ruthenium oxide or carbon) calibrated at known temperatures. At 10 mK the resistance is tens of $\\text{k}\\Omega$ and climbs steeply as the sensor cools, which is what makes it usable as a thermometer.\n\n**Vibrations:** The pulse tube pulses at ~1.4 Hz. These vibrations couple mechanically to the qubit chip, adding noise. Fridges limit this with **mechanical decoupling** (flexible copper braids and bellows between the pulse tube and the cold plates, and a valve motor mounted away from the cryostat).\n\n**Commercial vendors:** Bluefors (Finland), Oxford Instruments (UK), and Leiden Cryogenics (Netherlands) make most dilution fridges for quantum computing. A complete system costs \\$500k–\\$1M USD (2024 prices).\n\n**Further reading:** Pobell's book *Matter and Methods at Low Temperatures* (Springer 2007); Blais et al. review ([Rev. Mod. Phys. 2021](https://doi.org/10.1103/RevModPhys.93.025005)); Krantz et al. guide ([Appl. Phys. Rev. 2019](https://doi.org/10.1063/1.5089550)); Bluefors technical documentation ([bluefors.com](https://bluefors.com/)).\n\n### Try it\n\n1. What is the temperature of the mixing chamber? (Answer: ~10–20 mK.)\n2. Why do you need attenuators on the cables? (Answer: To absorb signal power and room-temperature noise at each stage, so neither reaches the coldest stage (mixing chamber).)\n3. Where is the qubit chip located? (Answer: At or near the mixing chamber (~20 mK).)",
   "quiz": [
     {
       "question": "What is a dilution refrigerator?",
       "options": [
-        "A system that cools qubits to ~10–20 mK using a ³He/⁴He mixture",
+        "A system that cools qubits to ~10–20 mK using a $^3\\text{He}/^4\\text{He}$ mixture",
         "A regular refrigerator",
         "A liquid nitrogen tank"
       ],
       "correct": 0,
-      "explanation": "A dilution fridge cools to ~10–20 mK by mixing ³He and ⁴He. This is 135–270× colder than outer space (CMB radiation at 2.7 K)."
+      "explanation": "A dilution fridge cools to ~10–20 mK by mixing $^3\\text{He}$ and $^4\\text{He}$. This is $135\\text{–}270\\times$ colder than outer space (CMB radiation at 2.7 K)."
     },
     {
       "question": "What is the temperature of the mixing chamber?",
@@ -27,22 +27,22 @@
     {
       "question": "Why do you need attenuators on the microwave cables?",
       "options": [
-        "To absorb heat at each stage (prevent too much heat from reaching the coldest stage)",
+        "To absorb signal power and room-temperature noise stage by stage, before they reach the coldest stage",
         "To amplify the signal",
         "To measure the temperature"
       ],
       "correct": 0,
-      "explanation": "Attenuators absorb signal power (and heat) at each thermal stage. Without them, cables conduct too much heat to the mixing chamber."
+      "explanation": "Attenuators absorb signal power and the thermal noise coming down from warmer stages, each at a stage that can still remove the heat. Without them, room-temperature noise would reach the qubit."
     },
     {
       "question": "What is the cooling power at the mixing chamber (20 mK)?",
       "options": [
-        ">14 μW (Bluefors LD400)",
-        "~1 W",
-        "~100 W"
+        "$>14\\,\\mu\\text{W}$ (Bluefors LD400)",
+        "~$1\\,\\text{W}$",
+        "~$100\\,\\text{W}$"
       ],
       "correct": 0,
-      "explanation": ">14 μW (microwatts) for the Bluefors LD400 at 20 mK. This is tiny. One bad cable can double the heat load and warm the system."
+      "explanation": "$>14\\,\\mu\\text{W}$ (microwatts) for the Bluefors LD400 at 20 mK. This is tiny. One bad cable can double the heat load and warm the system."
     },
     {
       "question": "True or false: The readout amplifier (HEMT) is at 20 mK with the qubit.",
@@ -51,7 +51,49 @@
         "False"
       ],
       "correct": 1,
-      "explanation": "False. The HEMT is at 4 K, not 20 mK. It generates heat (~1 mW), which would overwhelm the mixing chamber's cooling power (>14 μW for Bluefors LD400)."
+      "explanation": "False. The HEMT is at 4 K, not 20 mK. It generates heat (several milliwatts), which would overwhelm the mixing chamber's cooling power ($>14\\,\\mu\\text{W}$ for Bluefors LD400)."
+    }
+  ],
+  "beginnerQuiz": [
+    {
+      "question": "Why are there \"speed bumps\" (attenuators) on the cables going down to the chip?",
+      "options": [
+        "To make the microwave signal stronger before it reaches the qubit",
+        "To soak up signal power and heat before it reaches the coldest box",
+        "To slow the signal down so the qubit has time to react to it"
+      ],
+      "correct": 1,
+      "explanation": "The cables come from the warm room, so each speed bump absorbs power and heat in a box that can still cope with it, protecting the coldest one."
+    },
+    {
+      "question": "The amplifier that boosts the qubit's faint answer is not placed next to the chip. Why?",
+      "options": [
+        "It would be too far from the room-temperature electronics to work",
+        "It only works when it is warmer than outer space",
+        "It gives off heat, and the coldest box can only remove a tiny trickle of heat"
+      ],
+      "correct": 2,
+      "explanation": "Amplifiers get warm. The coldest box is the weakest at removing heat, so the amplifier sits a few layers further out."
+    },
+    {
+      "question": "In the nesting-doll picture, where does the qubit chip go?",
+      "options": [
+        "In the innermost, coldest box",
+        "In the outermost, room-temperature box",
+        "In a middle box, halfway between warm and cold"
+      ],
+      "correct": 0,
+      "explanation": "The chip sits in the innermost box, the mixing chamber, which is the coldest place in the fridge."
+    },
+    {
+      "question": "Where does the nesting-doll picture break down?",
+      "options": [
+        "Real fridges have only one box, not several inside each other",
+        "The boxes are joined by cables, and each cable lets heat sneak inward",
+        "The innermost box is actually the warmest, not the coldest"
+      ],
+      "correct": 1,
+      "explanation": "Dolls are sealed off from each other, but the fridge's boxes are linked by cables, and every cable is a path for heat."
     }
   ],
   "prev": "p12-l02",

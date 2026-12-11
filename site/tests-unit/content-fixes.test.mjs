@@ -13,8 +13,8 @@ const allText = (l) => [l.like5, l.standard, l.deeper].join('\n');
 
 test('p04-l02 Q1 has exactly one correct option', () => {
   const q = lesson('p04-l02').quiz[1];
-  assert.equal(keyed(q), 'α|1⟩ + β|0⟩ (amplitudes swap)');
-  assert.ok(!q.options.some((o, i) => i !== q.correct && /β\|0⟩ \+ α\|1⟩/.test(o)));
+  assert.equal(keyed(q), '$\\alpha|1\\rangle + \\beta|0\\rangle$ (amplitudes swap)');
+  assert.ok(!q.options.some((o, i) => i !== q.correct && /\\beta\|0\\rangle \+ \\alpha\|1\\rangle/.test(o)));
 });
 
 test('p10-l01 Q2: T2 can exceed T1 (T2 <= 2 T1)', () => assert.equal(keyed(lesson('p10-l01').quiz[2]), 'True'));
@@ -51,7 +51,7 @@ test('phase tests 3, 4 and 8 only test their own phase', () => {
   assert.ok(!JSON.stringify(phase('08').questions).includes('Deutsch'));
 });
 test('phase 0 calls Phase 15 the final phase', () => assert.match(phase('00').questions[8].question, /Phase 15/));
-test('phase 6 Tsirelson bound is 2√2', () => assert.match(keyed(phase('06').questions[3]), /2√2/));
+test('phase 6 Tsirelson bound is 2√2', () => assert.match(keyed(phase('06').questions[3]), /2\\sqrt\{2\}/));
 test('phase 11 RSA estimate drops "distance ~1000"', () => assert.ok(!JSON.stringify(phase('11')).includes('distance ~1000')));
 
 test('like5 no longer teaches the audited myths', () => {
@@ -66,5 +66,6 @@ test('like5 no longer teaches the audited myths', () => {
   };
   for (const [id, rx] of Object.entries(bad)) assert.ok(!rx.test(lesson(id).like5), id);
   assert.ok(/785 spins/.test(lesson('p08-l05').like5));
-  assert.ok(/\\frac\{\\pi\}\{4\}\\sqrt\{N\}/.test(lesson('p08-l04').like5));
+  // Beginner text is formula-free now: the count is stated in words
+  assert.ok(/roughly 800 rounds/.test(lesson('p08-l04').like5));
 });

@@ -923,6 +923,52 @@
           "title": "Certificate"
         }
       ]
+    },
+    {
+      "id": 16,
+      "title": "Applications and frontiers",
+      "desc": "What quantum computers are for, complexity, annealing, fault tolerance beyond the surface code, networks and sensing",
+      "elective": true,
+      "lessonCount": 9,
+      "firstLesson": "p16-l01",
+      "lessons": [
+        {
+          "id": "p16-l01",
+          "title": "What quantum computers will actually be used for"
+        },
+        {
+          "id": "p16-l02",
+          "title": "Simulating nature: chemistry and materials"
+        },
+        {
+          "id": "p16-l03",
+          "title": "Optimisation and machine learning: the honest state"
+        },
+        {
+          "id": "p16-l04",
+          "title": "Complexity: where quantum computers sit"
+        },
+        {
+          "id": "p16-l05",
+          "title": "Quantum annealing and adiabatic computing"
+        },
+        {
+          "id": "p16-l06",
+          "title": "Magic states and lattice surgery"
+        },
+        {
+          "id": "p16-l07",
+          "title": "qLDPC codes and hardware roadmaps"
+        },
+        {
+          "id": "p16-l08",
+          "title": "Quantum networks and repeaters"
+        },
+        {
+          "id": "p16-l09",
+          "title": "Quantum sensing and metrology"
+        }
+      ]
     }
   ]
 }

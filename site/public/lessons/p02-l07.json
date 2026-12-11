@@ -1,57 +1,99 @@
 {
   "title": "Matrix × vector",
-  "like5": "Matrix times vector: take each row of the matrix, multiply it with the vector (component by component), add up those products. That gives you one number. Do it for every row, and you get a new vector.\n\nExample: row [1, 2] times vector [5, 6] = 1×5 + 2×6 = 17.",
+  "like5": "The last lesson said a matrix is a machine that turns one vector into another. This lesson shows how the machine works inside. A shopping trip is a good picture.\n\nSay you want five apples and six pears. That shopping list is your vector: five, six.\n\nA matrix is a stack of rows, and each row is the price list of one shop. In the first shop an apple costs one coin and a pear costs two. Your bill there is five coins for the apples plus twelve for the pears: seventeen. In the second shop an apple costs three coins and a pear costs four. The bill there is fifteen plus twenty-four: thirty-nine.\n\nThe answer is the list of bills: seventeen, thirty-nine. That is the new vector.\n\nSo the rule is this. Take one row. Multiply each number in it by the matching number in the vector, and add the results. That gives one number of the answer. Repeat for every row. A matrix with two rows gives an answer with two numbers.\n\nIn a quantum computer this is exactly what applying a gate means: the gate's matrix is multiplied by the qubit's state vector, and the result is the new state.\n\n*Where the analogy breaks:* prices and amounts are ordinary positive numbers. In quantum computing the entries can be negative or complex, so some contributions cancel instead of adding up.",
   "standard": "**Matrix-vector multiplication** is how gates transform states. Given an $m \\times n$ matrix $A$ and an $n$-dimensional vector $v$, the product $Av$ is an $m$-dimensional vector:\n\n<figure class=\"qfs-figure\" data-fig=\"p02-l07\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 200\" role=\"img\" aria-label=\"Matrix times vector: each output entry is a row of the matrix dotted with the vector. Hadamard times the vector 1, 0 gives one over root two times 1, 1.\" font-family=\"Archivo, 'Archivo', system-ui, sans-serif\"><rect width=\"480\" height=\"200\" fill=\"#000\"/><text x=\"40\" y=\"105\" fill=\"#EEFF41\" font-size=\"22\" font-weight=\"700\" text-anchor=\"middle\">H</text><text x=\"70\" y=\"105\" fill=\"#FFFFFF\" font-size=\"20\" font-weight=\"400\" text-anchor=\"middle\">=</text><text x=\"110\" y=\"105\" fill=\"#FFFFFF\" font-size=\"15\" font-weight=\"400\" text-anchor=\"middle\">1/√2</text><path d=\"M140.0 70.0 L140.0 130.0\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M140.0 70.0 L148.0 70.0\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M140.0 130.0 L148.0 130.0\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M212.0 70.0 L212.0 130.0\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M212.0 70.0 L204.0 70.0\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M212.0 130.0 L204.0 130.0\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"158.0\" y=\"91.0\" fill=\"#FFFFFF\" font-size=\"16\" font-weight=\"400\" text-anchor=\"middle\">1</text><text x=\"194.0\" y=\"91.0\" fill=\"#FFFFFF\" font-size=\"16\" font-weight=\"400\" text-anchor=\"middle\">1</text><text x=\"158.0\" y=\"121.0\" fill=\"#FFFFFF\" font-size=\"16\" font-weight=\"400\" text-anchor=\"middle\">1</text><text x=\"194.0\" y=\"121.0\" fill=\"#FFFFFF\" font-size=\"16\" font-weight=\"400\" text-anchor=\"middle\">−1</text><path d=\"M230.0 70.0 L230.0 130.0\" fill=\"none\" stroke=\"#EEFF41\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M230.0 70.0 L238.0 70.0\" fill=\"none\" stroke=\"#EEFF41\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M230.0 130.0 L238.0 130.0\" fill=\"none\" stroke=\"#EEFF41\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M266.0 70.0 L266.0 130.0\" fill=\"none\" stroke=\"#EEFF41\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M266.0 70.0 L258.0 70.0\" fill=\"none\" stroke=\"#EEFF41\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M266.0 130.0 L258.0 130.0\" fill=\"none\" stroke=\"#EEFF41\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"248.0\" y=\"91.0\" fill=\"#EEFF41\" font-size=\"16\" font-weight=\"400\" text-anchor=\"middle\">1</text><text x=\"248.0\" y=\"121.0\" fill=\"#EEFF41\" font-size=\"16\" font-weight=\"400\" text-anchor=\"middle\">0</text><text x=\"290\" y=\"105\" fill=\"#FFFFFF\" font-size=\"20\" font-weight=\"400\" text-anchor=\"middle\">=</text><text x=\"325\" y=\"105\" fill=\"#FFFFFF\" font-size=\"15\" font-weight=\"400\" text-anchor=\"middle\">1/√2</text><path d=\"M355.0 70.0 L355.0 130.0\" fill=\"none\" stroke=\"#EEFF41\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M355.0 70.0 L363.0 70.0\" fill=\"none\" stroke=\"#EEFF41\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M355.0 130.0 L363.0 130.0\" fill=\"none\" stroke=\"#EEFF41\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M391.0 70.0 L391.0 130.0\" fill=\"none\" stroke=\"#EEFF41\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M391.0 70.0 L383.0 70.0\" fill=\"none\" stroke=\"#EEFF41\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M391.0 130.0 L383.0 130.0\" fill=\"none\" stroke=\"#EEFF41\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"373.0\" y=\"91.0\" fill=\"#EEFF41\" font-size=\"16\" font-weight=\"400\" text-anchor=\"middle\">1</text><text x=\"373.0\" y=\"121.0\" fill=\"#EEFF41\" font-size=\"16\" font-weight=\"400\" text-anchor=\"middle\">1</text><text x=\"240\" y=\"165\" fill=\"#9a9a9a\" font-size=\"14\" font-weight=\"400\" text-anchor=\"middle\">row · vector: (1)(1) + (1)(0) = 1, and (1)(1) + (−1)(0) = 1</text></svg><figcaption>Each output entry is one row dotted with the input.</figcaption></figure>\n\n$$(Av)_i = \\sum_{j=1}^n A_{ij} v_j$$\n\nEach entry of the result is the dot product of a row of $A$ with $v$.\n\n### Example\n\n$$A = \\begin{pmatrix} 1 & 2 \\\\ 3 & 4 \\end{pmatrix}, \\quad v = \\begin{pmatrix} 5 \\\\ 6 \\end{pmatrix}$$\n\n$$(Av)_1 = 1 \\cdot 5 + 2 \\cdot 6 = 17$$\n$$(Av)_2 = 3 \\cdot 5 + 4 \\cdot 6 = 39$$\n\n$$Av = \\begin{pmatrix} 17 \\\\ 39 \\end{pmatrix}$$\n\n### Columns view\n\nAlternatively, $Av$ is a **linear combination of the columns of $A$**:\n\n$$Av = v_1 \\cdot (\\text{column 1}) + v_2 \\cdot (\\text{column 2}) + \\cdots$$\n\nFor the example above:\n\n$$Av = 5 \\begin{pmatrix} 1 \\\\ 3 \\end{pmatrix} + 6 \\begin{pmatrix} 2 \\\\ 4 \\end{pmatrix} = \\begin{pmatrix} 5+12 \\\\ 15+24 \\end{pmatrix} = \\begin{pmatrix} 17 \\\\ 39 \\end{pmatrix}$$\n\n### For quantum computing\n\nWhen you apply the Hadamard gate to $|0\\rangle$:\n\n$$H|0\\rangle = \\frac{1}{\\sqrt{2}}\\begin{pmatrix} 1 & 1 \\\\ 1 & -1 \\end{pmatrix} \\begin{pmatrix} 1 \\\\ 0 \\end{pmatrix} = \\frac{1}{\\sqrt{2}} \\begin{pmatrix} 1 \\\\ 1 \\end{pmatrix}$$\n\nThat's $|+\\rangle$, the equal superposition state.",
   "deeper": "Matrix-vector product $Av$ where $A \\in \\mathbb{C}^{m \\times n}$ and $v \\in \\mathbb{C}^n$:\n\n$$(Av)_i = \\sum_{j=1}^n A_{ij} v_j = \\langle A_i | v \\rangle$$\n\nwhere $A_i$ is the $i$-th row of $A$ (as a vector). Equivalently, using columns $A^{(j)}$:\n\n$$Av = \\sum_{j=1}^n v_j A^{(j)}$$\n\nFor quantum gates, $U|0\\rangle$ picks the first column of $U$, and $U|1\\rangle$ picks the second. So the columns of $U$ are where the basis states $|0\\rangle$ and $|1\\rangle$ go under $U$.\n\nFor more, see Axler §3.2 (matrix of a linear map), and Nielsen & Chuang §2.1.7 (quantum gates as matrices).\n\n### Try it\n1. Compute $\\begin{pmatrix} 1 & 2 \\\\ 3 & 4 \\\\ 5 & 6 \\end{pmatrix} \\begin{pmatrix} 1 \\\\ 0 \\end{pmatrix}$.\n2. Compute $H|1\\rangle$ using $H = \\frac{1}{\\sqrt{2}}\\begin{pmatrix} 1 & 1 \\\\ 1 & -1 \\end{pmatrix}$.",
   "quiz": [
     {
-      "question": "What is [[1,2],[3,4]]·[1,0]ᵀ?",
+      "question": "What is $\\begin{pmatrix} 1 & 2 \\\\ 3 & 4 \\end{pmatrix} \\cdot [1,0]^T$?",
       "options": [
-        "[1,2]ᵀ",
-        "[1,3]ᵀ",
-        "[3,4]ᵀ"
+        "$[1,2]^T$",
+        "$[1,3]^T$",
+        "$[3,4]^T$"
       ],
       "correct": 1,
-      "explanation": "Matrix·vector picks the first column: [1,3]ᵀ."
+      "explanation": "Matrix·vector picks the first column: $[1,3]^T$."
     },
     {
-      "question": "What is the dimension of Av if A is 3×2 and v is 2D?",
+      "question": "What is the dimension of $Av$ if $A$ is $3 \\times 2$ and $v$ is 2D?",
       "options": [
         "2D",
         "3D",
         "6D"
       ],
       "correct": 1,
-      "explanation": "3×2 matrix times 2D vector gives 3D vector. Rows of A determine output dimension."
+      "explanation": "$3 \\times 2$ matrix times 2D vector gives 3D vector. Rows of $A$ determine output dimension."
     },
     {
-      "question": "What is [[1,0],[0,1]]·[a,b]ᵀ?",
+      "question": "What is $\\begin{pmatrix} 1 & 0 \\\\ 0 & 1 \\end{pmatrix} \\cdot [a,b]^T$?",
       "options": [
-        "[0,0]ᵀ",
-        "[a,b]ᵀ",
-        "[b,a]ᵀ"
+        "$[0,0]^T$",
+        "$[a,b]^T$",
+        "$[b,a]^T$"
       ],
       "correct": 1,
-      "explanation": "Identity matrix: I·v = v. First row: 1·a+0·b=a. Second row: 0·a+1·b=b."
+      "explanation": "Identity matrix: $I \\cdot v = v$. First row: $1 \\cdot a+0 \\cdot b=a$. Second row: $0 \\cdot a+1 \\cdot b=b$."
     },
     {
-      "question": "When you apply gate U to |0⟩, which column of U do you get?",
+      "question": "When you apply gate $U$ to $|0\\rangle$, which column of $U$ do you get?",
       "options": [
         "The first column",
         "The second column",
         "The last column"
       ],
       "correct": 0,
-      "explanation": "U|0⟩ = U·[1,0]ᵀ picks the first column of U."
+      "explanation": "$U|0\\rangle = U \\cdot [1,0]^T$ picks the first column of $U$."
     },
     {
-      "question": "True or false: Av is a linear combination of A's columns.",
+      "question": "True or false: $Av$ is a linear combination of $A$'s columns.",
       "options": [
         "True",
         "False"
       ],
       "correct": 0,
-      "explanation": "True. Av = v₁·col₁ + v₂·col₂ + ⋯. Each component of v weights a column of A."
+      "explanation": "True. $Av = v_1 \\cdot \\mathrm{col}_1 + v_2 \\cdot \\mathrm{col}_2 + \\cdots$. Each component of $v$ weights a column of $A$."
+    }
+  ],
+  "beginnerQuiz": [
+    {
+      "question": "In the shopping picture, what is each row of the matrix?",
+      "options": [
+        "The price list of one shop",
+        "The shopping list",
+        "The total bill"
+      ],
+      "correct": 0,
+      "explanation": "Each row is one shop's prices. The vector is the shopping list, and each bill is one number of the answer."
+    },
+    {
+      "question": "You buy five apples and six pears. Apples cost one coin and pears cost two. What is the bill?",
+      "options": [
+        "Eleven coins",
+        "Thirty coins",
+        "Seventeen coins"
+      ],
+      "correct": 2,
+      "explanation": "Five coins for the apples plus twelve for the pears makes seventeen. Multiply matching numbers, then add."
+    },
+    {
+      "question": "A matrix has two rows. How many numbers are in the answer when it multiplies a vector?",
+      "options": [
+        "One",
+        "Two",
+        "Four"
+      ],
+      "correct": 1,
+      "explanation": "Each row produces one number of the answer, so two rows give two numbers."
+    },
+    {
+      "question": "What does applying a gate to a qubit mean in terms of this lesson?",
+      "options": [
+        "Adding the gate's matrix to the state vector",
+        "Replacing the state vector with the first row of the matrix",
+        "Multiplying the gate's matrix by the qubit's state vector"
+      ],
+      "correct": 2,
+      "explanation": "Applying a gate is matrix times vector: the result of the multiplication is the qubit's new state."
     }
   ],
   "prev": "p02-l06",

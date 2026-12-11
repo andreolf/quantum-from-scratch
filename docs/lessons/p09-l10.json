@@ -1,48 +1,48 @@
 {
   "title": "Continued fractions (just enough)",
-  "like5": "Imagine you measure a fuzzy number (like 2.38), and you know it's close to a simple fraction like $s/r$, but you don't know $s$ or $r$.\n\nContinued fractions give you a list of \"best guesses\" for the fraction: 2/1, then 5/2, then 7/3, and so on. Each guess gets closer to the true fraction, and the denominators get bigger.\n\nShor's algorithm tries each guess and checks if it's the period $r$ (by testing $a^r \\equiv 1 \\pmod{N}$). When you find one that works, you're done.\n\n*Where the analogy breaks:* \"Fuzzy number\" suggests noise; here it's a discrete measurement with high precision. And the \"guesses\" are mathematically optimal, not random.",
+  "like5": "Imagine you read a number off a slightly blurry dial: 2.38. You happen to know the true value is a simple fraction, one whole number divided by another, but you don't know which.\n\nContinued fractions are a tidy method for finding it. The method gives you a short list of \"best guesses\" for the fraction: 2/1, then 5/2, then 7/3, and so on. Each guess gets closer to the number you measured, and the bottom numbers get bigger as you go. Each guess is also the closest you can get without using a bigger bottom number.\n\nWhy does Shor's algorithm need this? The quantum part does not hand you the period directly. It gives a measured number that is very close to a fraction, and the bottom number of that fraction is (usually) the period you are after.\n\nSo a regular computer runs through the list of guesses and tests each bottom number: does it work as the period? That test is quick. When you find one that works, you're done.\n\nAll of this happens on a regular computer, after the quantum computer has finished. It is the fast part.\n\n*Where the analogy breaks:* \"Blurry dial\" suggests a sloppy reading; here the measurement is very precise, just not exact. And the \"guesses\" are mathematically the best ones available, not random.",
   "standard": "**Continued fractions** are the classical post-processing tool in Shor's algorithm. After phase estimation gives you a measurement $\\tilde{s}$, you use continued fractions to recover the period $r$ from the fraction $\\tilde{s} / 2^t \\approx s/r$.\n\nThis lesson covers just enough to understand Shor's algorithm. If you want the full theory, see the \"Go deeper\" section.\n\n### The problem\n\nPhase estimation measures $\\tilde{s}$ such that:\n\n$$\\frac{\\tilde{s}}{2^t} \\approx \\frac{s}{r}$$\n\nwhere $0 \\leq s < r$ and $r$ is the period (order) you're trying to find.\n\n**You know:** $\\tilde{s}$ and $2^t$.\n\n**You want:** $r$.\n\n**Challenge:** You don't know $s$, and $\\tilde{s}/2^t$ is only an approximation to $s/r$ (not exact).\n\n**Solution:** Find the fraction with the smallest denominator that's close to $\\tilde{s}/2^t$. That fraction is $s/r$ (with high probability).\n\n### Continued fraction expansion\n\nAny real number $x$ can be written as a continued fraction:\n\n$$x = a_0 + \\cfrac{1}{a_1 + \\cfrac{1}{a_2 + \\cfrac{1}{a_3 + \\cdots}}}$$\n\nShorthand: $x = [a_0; a_1, a_2, a_3, \\ldots]$.\n\nThe $a_i$ are integers (the **partial quotients**), computed as:\n\n$$a_0 = \\lfloor x \\rfloor, \\quad r_0 = x - a_0$$\n\n$$a_1 = \\lfloor 1/r_0 \\rfloor, \\quad r_1 = 1/r_0 - a_1$$\n\n$$a_2 = \\lfloor 1/r_1 \\rfloor, \\quad r_2 = 1/r_1 - a_2$$\n\n...and so on until $r_k = 0$ (for rational $x$) or you hit your desired precision (for irrational $x$).\n\n### Convergents\n\nThe **convergents** of $x = [a_0; a_1, a_2, \\ldots]$ are the fractions:\n\n$$p_0/q_0, \\; p_1/q_1, \\; p_2/q_2, \\ldots$$\n\ndefined by:\n\n$$p_{-1} = 1, \\; p_0 = a_0$$\n$$q_{-1} = 0, \\; q_0 = 1$$\n\n$$p_k = a_k p_{k-1} + p_{k-2}$$\n$$q_k = a_k q_{k-1} + q_{k-2}$$\n\n**Key property:** The convergents are the **best rational approximations** to $x$ with denominators up to $q_k$. If $|\\tilde{s}/2^t - s/r| < 1/(2r^2)$ and $r < 2^t$, then $s/r$ appears as a convergent of $\\tilde{s}/2^t$.\n\n### Example: x = 31/13\n\nCompute the continued fraction of $31/13 = 2.384615\\ldots$\n\n**Step 0:**\n$$a_0 = \\lfloor 31/13 \\rfloor = 2, \\quad r_0 = 31/13 - 2 = 5/13$$\n\n**Step 1:**\n$$a_1 = \\lfloor 13/5 \\rfloor = 2, \\quad r_1 = 13/5 - 2 = 3/5$$\n\n**Step 2:**\n$$a_2 = \\lfloor 5/3 \\rfloor = 1, \\quad r_2 = 5/3 - 1 = 2/3$$\n\n**Step 3:**\n$$a_3 = \\lfloor 3/2 \\rfloor = 1, \\quad r_3 = 3/2 - 1 = 1/2$$\n\n**Step 4:**\n$$a_4 = \\lfloor 2/1 \\rfloor = 2, \\quad r_4 = 0$$\n\nSo $31/13 = [2; 2, 1, 1, 2]$.\n\n**Convergents:**\n- $p_0/q_0 = 2/1$\n- $p_1/q_1 = (2 \\cdot 2 + 1) / (2 \\cdot 1 + 0) = 5/2$\n- $p_2/q_2 = (1 \\cdot 5 + 2) / (1 \\cdot 2 + 1) = 7/3$\n- $p_3/q_3 = (1 \\cdot 7 + 5) / (1 \\cdot 3 + 2) = 12/5$\n- $p_4/q_4 = (2 \\cdot 12 + 7) / (2 \\cdot 5 + 3) = 31/13$ ✓\n\n### How it's used in Shor's algorithm\n\nAfter phase estimation, you have $\\tilde{s}/2^t$. Compute its continued fraction and check each convergent $p_k/q_k$:\n1. If $q_k > N$, skip (the period $r$ is at most $N$).\n2. Test if $q_k$ is the period: compute $a^{q_k} \\mod N$. If it equals 1, then $r = q_k$. Done!\n3. If not, try the next convergent.\n\n**Why it works:** If the measurement error is small enough ($|\\tilde{s}/2^t - s/r| < 1/(2r^2)$), then $s/r$ is guaranteed to be a convergent. Phase estimation with $t = 2n + O(1)$ qubits achieves this error bound with high probability.",
-  "deeper": "**Theorem (best rational approximation):** If $p/q$ is a convergent of $x$ and $p'/q'$ is any other fraction with $q' \\leq q$ and $p'/q' \\neq p/q$, then:\n\n$$|x - p/q| < |x - p'/q'|$$\n\nSo the convergents are the **best approximations** (in the sense of minimizing the numerator for a given denominator).\n\n**Diophantine approximation:** The theory of approximating real numbers by rationals is a rich area of number theory. The continued fraction gives the optimal approximations. For more, see Hardy & Wright, *An Introduction to the Theory of Numbers*, ch. 10.\n\n**Error bound in Shor's algorithm:** Phase estimation with $t = 2n + O(1)$ qubits gives:\n\n$$\\left| \\frac{\\tilde{s}}{2^t} - \\frac{s}{r} \\right| < \\frac{1}{2^t}$$\n\nSince $r < 2^n$, we have $r^2 < 2^{2n} < 2^t$ (assuming $t \\geq 2n$). So:\n\n$$\\left| \\frac{\\tilde{s}}{2^t} - \\frac{s}{r} \\right| < \\frac{1}{2^t} < \\frac{1}{2r^2}$$\n\nBy a theorem in Diophantine approximation, any fraction $p/q$ with $|x - p/q| < 1/(2q^2)$ is a convergent of $x$. So $s/r$ is a convergent of $\\tilde{s}/2^t$.\n\n**Computational cost:** Computing the continued fraction and testing convergents costs $O(\\log N)$ operations (classical). This is negligible compared to the quantum part.\n\n**Alternative:** Instead of continued fractions, you can use **Farey sequences** or just brute-force search the denominators up to $N$. But continued fractions are faster and more elegant.\n\n**Further reading:** Nielsen & Chuang §5.3.2; Khinchin, *Continued Fractions*; and Hardy & Wright, *An Introduction to the Theory of Numbers*, ch. 10.\n\n### Try it\n1. Compute the continued fraction of $22/7$ (the famous $\\pi$ approximation). (Answer: $[3; 7]$, so convergents are $3/1$ and $22/7$.)\n2. For Shor's algorithm with $\\tilde{s} = 1536$ and $2^t = 4096$, compute $\\tilde{s}/2^t = 1536/4096 = 3/8$. The convergents are $0/1, 1/2, 1/3, 2/5, 3/8$. If the period is one of these denominators, which one would you test first? (Answer: 8, then 5, then 3, then 2.)",
+  "deeper": "**Theorem (best rational approximation):** If $p/q$ is a convergent of $x$ and $p'/q'$ is any other fraction with $q' \\leq q$ and $p'/q' \\neq p/q$, then:\n\n$$|x - p/q| < |x - p'/q'|$$\n\nSo the convergents are the **best approximations**: no fraction with the same or a smaller denominator gets closer to $x$. (The very first convergents, $a_0/1$ and sometimes $p_1/q_1$, can be trivial exceptions.)\n\n**Diophantine approximation:** The theory of approximating real numbers by rationals is a rich area of number theory. The continued fraction gives the optimal approximations. For more, see Hardy & Wright, *An Introduction to the Theory of Numbers*, ch. 10.\n\n**Error bound in Shor's algorithm:** Phase estimation with $t = 2n + O(1)$ qubits gives:\n\n$$\\left| \\frac{\\tilde{s}}{2^t} - \\frac{s}{r} \\right| < \\frac{1}{2^t}$$\n\nSince $r < 2^n$, we have $r^2 < 2^{2n} < 2^t$ (assuming $t \\geq 2n$). So:\n\n$$\\left| \\frac{\\tilde{s}}{2^t} - \\frac{s}{r} \\right| < \\frac{1}{2^t} < \\frac{1}{2r^2}$$\n\nBy a theorem in Diophantine approximation, any fraction $p/q$ with $|x - p/q| < 1/(2q^2)$ is a convergent of $x$. So $s/r$ is a convergent of $\\tilde{s}/2^t$.\n\n**Computational cost:** Computing the continued fraction and testing convergents costs $O(\\log N)$ operations (classical). This is negligible compared to the quantum part.\n\n**Alternative:** Instead of continued fractions, you can use **Farey sequences** or just brute-force search the denominators up to $N$. But continued fractions are faster and more elegant.\n\n**Further reading:** Nielsen & Chuang §5.3.2; Khinchin, *Continued Fractions*; and Hardy & Wright, *An Introduction to the Theory of Numbers*, ch. 10.\n\n### Try it\n1. Compute the continued fraction of $22/7$ (the famous $\\pi$ approximation). (Answer: $[3; 7]$, so convergents are $3/1$ and $22/7$.)\n2. For Shor's algorithm with $\\tilde{s} = 1536$ and $2^t = 4096$, compute $\\tilde{s}/2^t = 1536/4096 = 3/8$. Its continued fraction is $[0; 2, 1, 2]$, so the convergents are $0/1, 1/2, 1/3, 3/8$. If the period is one of these denominators, which one would you test first? (Answer: 8, then 3, then 2.)",
   "quiz": [
     {
       "question": "What are convergents?",
       "options": [
         "The best rational approximations to a real number with small denominators",
         "The eigenvalues of the QFT",
-        "The prime factors of N"
+        "The prime factors of $N$"
       ],
       "correct": 0,
-      "explanation": "Convergents are the fractions obtained from the continued fraction expansion. They are the best approximations to x with denominators up to qₖ."
+      "explanation": "Convergents are the fractions obtained from the continued fraction expansion. They are the best approximations to $x$ with denominators up to $q_k$."
     },
     {
       "question": "Why do we use continued fractions in Shor's algorithm?",
       "options": [
-        "To recover the period r from the measurement s̃/2ᵗ ≈ s/r",
-        "To factor N directly",
+        "To recover the period $r$ from the measurement $\\tilde{s}/2^t \\approx s/r$",
+        "To factor $N$ directly",
         "To compute the QFT"
       ],
       "correct": 0,
-      "explanation": "Phase estimation gives s̃/2ᵗ ≈ s/r. Continued fractions extract r (the denominator of the best approximation) from this measurement."
+      "explanation": "Phase estimation gives $\\tilde{s}/2^t \\approx s/r$. Continued fractions extract $r$ (the denominator of the best approximation) from this measurement."
     },
     {
-      "question": "What is the continued fraction of 7/3?",
+      "question": "What is the continued fraction of $7/3$?",
       "options": [
-        "[2; 3]",
-        "[2; 2, 2]",
-        "[3; 2]"
+        "$[2; 3]$",
+        "$[2; 2, 2]$",
+        "$[3; 2]$"
       ],
       "correct": 0,
-      "explanation": "7/3 = 2 + 1/3 = [2; 3]. Convergents: 2/1, 7/3."
+      "explanation": "$7/3 = 2 + 1/3 = [2; 3]$. Convergents: $2/1$, $7/3$."
     },
     {
-      "question": "What is the error bound needed for s/r to appear as a convergent?",
+      "question": "What is the error bound needed for $s/r$ to appear as a convergent?",
       "options": [
-        "|x - s/r| < 1/(2r)",
-        "|x - s/r| < 1/(2r²)",
-        "|x - s/r| < 1/r"
+        "$|x - s/r| < 1/(2r)$",
+        "$|x - s/r| < 1/(2r^2)$",
+        "$|x - s/r| < 1/r$"
       ],
       "correct": 1,
-      "explanation": "If |x - s/r| < 1/(2r²), then s/r is guaranteed to be a convergent of x. Phase estimation achieves this with t ≥ 2n qubits."
+      "explanation": "If $|x - s/r| < 1/(2r^2)$, then $s/r$ is guaranteed to be a convergent of $x$. Phase estimation achieves this with $t \\ge 2n$ qubits."
     },
     {
       "question": "True or false: continued fractions are computed on the quantum computer.",
@@ -51,7 +51,49 @@
         "False"
       ],
       "correct": 1,
-      "explanation": "False. Continued fractions are classical post-processing. The quantum computer runs phase estimation; the classical computer extracts r from the measurement."
+      "explanation": "False. Continued fractions are classical post-processing. The quantum computer runs phase estimation; the classical computer extracts $r$ from the measurement."
+    }
+  ],
+  "beginnerQuiz": [
+    {
+      "question": "What does the method of continued fractions give you?",
+      "options": [
+        "A short list of best-guess fractions, each closer to the measured number",
+        "A single random fraction",
+        "The factors of the big number, directly"
+      ],
+      "correct": 0,
+      "explanation": "The method produces a short list of best guesses. Each one is closer to the measured number than the one before."
+    },
+    {
+      "question": "Which part of the fraction matters to Shor's algorithm?",
+      "options": [
+        "The top number, which is one of the factors",
+        "Neither: only the decimal value is used",
+        "The bottom number, which is (usually) the period"
+      ],
+      "correct": 2,
+      "explanation": "The quantum part gives a number close to a fraction, and the bottom number of that fraction is usually the period."
+    },
+    {
+      "question": "How are the best guesses used?",
+      "options": [
+        "They are all added together",
+        "Each bottom number is tested to see whether it works as the period",
+        "Only the last guess is kept and the rest are thrown away"
+      ],
+      "correct": 1,
+      "explanation": "A regular computer goes through the list and tests each bottom number. The test is quick, and the first one that works is the period."
+    },
+    {
+      "question": "Where does this step run?",
+      "options": [
+        "On the quantum computer, before the measurement",
+        "On a regular computer, after the quantum computer has finished",
+        "On both machines at the same time"
+      ],
+      "correct": 1,
+      "explanation": "Continued fractions are ordinary arithmetic done on a regular computer once the quantum measurement is in hand."
     }
   ],
   "prev": "p09-l09",
