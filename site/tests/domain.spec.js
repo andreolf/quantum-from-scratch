@@ -18,9 +18,9 @@ test('canonical, Open Graph and Twitter URLs point at quantumfromscratch.com', a
   expect(html).not.toContain('andreolf.github.io/quantum-from-scratch');
 });
 
-test('footer says no cookies, just anonymous page counts', async ({ page }) => {
+test('footer says no cookies, just anonymous counts', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('.foot-bottom')).toContainText('No account, no cookies, just anonymous page counts.');
+  await expect(page.locator('.foot-bottom')).toContainText('No account, no cookies, just anonymous counts of page views and quiz results.');
   await expect(page.locator('footer')).not.toContainText('no tracking');
 });
 

@@ -573,7 +573,7 @@ This is a solo project by Francesco Andreoli. If you spot an error or have a sug
 - Three.js for 3D labs
 - Mobile-first CSS
 - Archivo font, #EEFF41 accent, black background
-- No external tracking or analytics
+- No cookies, no accounts, no ad or cross-site tracking. The Vercel build sends anonymous page counts and a few anonymous events (quiz passed, phase test passed, mode chosen); see `site/src/events.js`
 
 ## License
 

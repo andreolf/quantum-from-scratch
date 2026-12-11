@@ -2,6 +2,7 @@ import { store } from '../store.js';
 import { marked } from 'marked';
 import katex from 'katex';
 import { withSketch } from '../sketches.js';
+import { logEvent } from '../events.js';
 import { renderQuiz } from '../quiz.js';
 import { scrollBehavior } from '../main.js';
 import { PHASE_LESSON_COUNTS, TEST_OUT_BY_PHASE, TEST_OUTS, countsTowardCourse, firstLessonOf, lessonPosition } from '../course.js';
@@ -458,6 +459,7 @@ export async function renderLesson(lessonId, container) {
         const newMode = btn.getAttribute('data-mode');
         if (newMode === store.getMode()) return;
         store.setMode(newMode);
+        logEvent('Mode chosen', { mode: newMode, where: 'lesson' });
         
         // Re-render will rebuild rail TOC
         renderLesson(lessonId, container);

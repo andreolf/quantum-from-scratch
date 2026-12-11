@@ -1,4 +1,5 @@
 import { store } from './store.js';
+import { logEvent } from './events.js';
 
 export function showOnboarding() {
   const hasSeenOnboarding = store.get('hasSeenOnboarding');
@@ -46,6 +47,7 @@ export function showOnboarding() {
     btn.addEventListener('click', () => {
       const level = btn.getAttribute('data-level');
       store.setMode(level);
+      logEvent('Mode chosen', { mode: level, where: 'welcome' });
       store.set('hasSeenOnboarding', true);
       closeDialog();
       
