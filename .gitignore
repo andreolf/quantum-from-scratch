@@ -10,3 +10,4 @@ test-results/
 .env.local
 test-results/
 screenshots-review/
+scripts/diagrams/preview/
