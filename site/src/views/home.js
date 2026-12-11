@@ -47,6 +47,11 @@ export function renderHome() {
   const myths = document.getElementById('myth-strip');
   if (myths && !myths.childElementCount) myths.innerHTML = mythStripHtml();
 
+  const cast = document.getElementById('cast-teaser');
+  if (cast && !cast.childElementCount) {
+    import('./cast.js').then(m => { cast.innerHTML = m.castTeaserHtml(); });
+  }
+
   // Mount hero Bloch sphere (once)
   const heroCanvas = document.getElementById('hero-canvas');
   if (heroCanvas && !heroBlochMounted) {

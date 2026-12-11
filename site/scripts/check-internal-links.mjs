@@ -59,6 +59,7 @@ function validateRoute(href, lessonIds) {
     'course': true,
     'roadmap': true,
     'glossary': true,
+    'cast': true,
     'progress': true,
     'verify': true,
     'certificate': true,
