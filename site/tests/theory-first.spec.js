@@ -68,7 +68,7 @@ for (const vp of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
     });
 
     test('Phase 2 opens on theory, with the test-out button at the top', async ({ page }) => {
-      await seed(page, { hasSeenOnboarding: true });
+      await seed(page, { hasSeenOnboarding: true, mode: 'advanced' });
       // Course page: Phase 2 lists Lesson 1 first and the test-out as a secondary link
       await page.goto('#/course');
       await page.click('.course-phase-header[data-phase="2"]');
@@ -97,7 +97,7 @@ for (const vp of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
     });
 
     test('old self-check links open the test-out; passing still skips ahead without points', async ({ page }) => {
-      await seed(page, { hasSeenOnboarding: true });
+      await seed(page, { hasSeenOnboarding: true, mode: 'advanced' });
       await page.goto('#/learn/p02-l01');
       await expect(page).toHaveURL(/#\/test-out\/2$/);
       const qs = lesson('p02-l01').quiz;

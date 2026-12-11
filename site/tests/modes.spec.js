@@ -46,7 +46,7 @@ for (const vp of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
     test.use({ viewport: vp });
 
     test('switch shows two modes, swaps text, keeps quiz, and Go deeper opens', async ({ page }) => {
-      await seed({ hasSeenOnboarding: true })({ page });
+      await seed({ hasSeenOnboarding: true, mode: 'advanced' })({ page });
       await page.goto('#/learn/p01-l06');
       await page.waitForSelector('.lesson-body', { state: 'visible' });
       const buttons = page.locator('.depth-switcher button');
@@ -95,7 +95,7 @@ for (const vp of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
 
     test('Go deeper TOC entry opens the box (desktop rail)', async ({ page }) => {
       test.skip(vp.width < 1200, 'rail is desktop only');
-      await seed({ hasSeenOnboarding: true })({ page });
+      await seed({ hasSeenOnboarding: true, mode: 'advanced' })({ page });
       await page.goto('#/learn/p01-l06');
       await page.waitForSelector('.lesson-rail .lesson-toc a');
       const link = page.locator('.lesson-toc a[data-toc-id="go-deeper"]');
@@ -119,11 +119,19 @@ for (const vp of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
   });
 }
 
-test('onboarding offers Beginner and Advanced, skip keeps Advanced', async ({ page }) => {
+test('onboarding offers Beginner and Advanced, skip keeps Beginner', async ({ page }) => {
   await page.goto('#/learn/p03-l01');
   await expect(page.locator('.onboarding-overlay')).toBeVisible();
   await expect(page.locator('.onboarding-opt')).toHaveCount(2);
   await page.locator('.onboarding-skip').click();
   await expect(page.locator('.onboarding-overlay')).toBeHidden();
-  await expect(page.locator('.depth-switcher button[data-mode="advanced"]')).toHaveClass(/active/);
+  await expect(page.locator('.depth-switcher button[data-mode="beginner"]')).toHaveClass(/active/);
+});
+
+test('a reader with no saved mode gets Beginner', async ({ page }) => {
+  await seed({ hasSeenOnboarding: true })({ page });
+  await page.goto('#/learn/p01-l06');
+  await page.waitForSelector('.lesson-body', { state: 'visible' });
+  await expect(page.locator('.depth-switcher button[data-mode="beginner"]')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('.lesson-body details.go-deeper')).toHaveCount(0);
 });

@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { DIAGRAMS } from '../src/diagrams.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '../..');
 const lessons = readdirSync(join(root, 'lessons')).filter((f) => /^p\d\d-l\d\d\.md$/.test(f));
@@ -30,5 +31,21 @@ test('lesson diagrams exist, have alt text and a caption', () => {
   for (const f of files) {
     const svg = readFileSync(join(root, 'site/public/diagrams', f), 'utf8');
     assert.ok(!/<script|\son[a-z]+=|<foreignObject/i.test(svg), `${f}: must be a plain drawing`);
+  }
+});
+
+test('the diagram list matches the lessons', () => {
+  const inLessons = new Map();
+  for (const file of lessons) {
+    const md = readFileSync(join(root, 'lessons', file), 'utf8');
+    for (const m of md.matchAll(/data-fig="([a-z0-9-]+)"><a href="diagrams\//g)) {
+      if (!inLessons.has(m[1])) inLessons.set(m[1], []);
+      inLessons.get(m[1]).push(file.replace('.md', ''));
+    }
+  }
+  assert.equal(DIAGRAMS.length, inLessons.size);
+  for (const d of DIAGRAMS) {
+    assert.deepEqual([...d.lessons].sort(), (inLessons.get(d.id) || []).sort(), d.id);
+    assert.ok(d.title && d.caption.length >= 20 && d.alt.length >= 40, d.id);
   }
 });

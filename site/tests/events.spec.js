@@ -40,3 +40,13 @@ test('PostHog stays off outside the real site: no requests, no cookies', async (
   expect(hits).toEqual([]);
   expect(await context.cookies()).toEqual([]);
 });
+
+test('?analytics=off stops this browser being counted, ?analytics=on undoes it', async ({ page }) => {
+  await page.goto('/?analytics=off#/');
+  await expect(page.locator('.analytics-notice')).toHaveText(/no longer counted/);
+  expect(await page.evaluate(() => localStorage.getItem('qfs-analytics-off'))).toBe('1');
+  expect(page.url()).not.toContain('analytics=');
+  await page.goto('/?analytics=on#/');
+  await expect(page.locator('.analytics-notice')).toHaveText(/counted again/);
+  expect(await page.evaluate(() => localStorage.getItem('qfs-analytics-off'))).toBeNull();
+});

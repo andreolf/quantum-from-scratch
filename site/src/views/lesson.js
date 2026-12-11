@@ -2,6 +2,7 @@ import { store } from '../store.js';
 import { marked } from 'marked';
 import katex from 'katex';
 import { withSketch } from '../sketches.js';
+import { beginnerDiagramsHtml } from '../diagrams.js';
 import { logEvent } from '../events.js';
 import { renderQuiz } from '../quiz.js';
 import { scrollBehavior } from '../main.js';
@@ -302,7 +303,7 @@ export async function renderLesson(lessonId, container) {
     
     const mode = store.getMode();
     const bodyHtml = mode === 'beginner'
-      ? await withSketch(lessonId, renderMarkdown(lesson.beginner || lesson.like5 || lesson.standard))
+      ? await withSketch(lessonId, renderMarkdown(lesson.beginner || lesson.like5 || lesson.standard)) + beginnerDiagramsHtml(lessonId)
       : buildAdvancedHtml(lesson, !!store.get('openDeeper'));
     if (stale()) return;
     

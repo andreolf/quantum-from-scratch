@@ -11,7 +11,7 @@ export async function renderCourse(container) {
   container.innerHTML = `
     <div class="wrap page-wrap">
       <h1>Course</h1>
-      <p class="lede course-intro">All 16 phases and ${TOTAL_LESSONS} lessons, in seven stages. Tap a phase to expand its lesson list. New words are explained in the <a href="#/glossary">glossary</a>.</p>
+      <p class="lede course-intro">All 16 phases and ${TOTAL_LESSONS} lessons, in seven stages, plus an optional set of electives. Tap a phase to expand its lesson list. New words are explained in the <a href="#/glossary">glossary</a>.</p>
       <nav class="stage-path" id="stage-path" aria-label="Stages of the course"></nav>
       <div id="course-list"><p class="course-loading" aria-live="polite" aria-atomic="true">Loading course data...</p></div>
     </div>
