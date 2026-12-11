@@ -399,7 +399,8 @@ export function mountBlochLab(container) {
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(45, canvas.clientWidth / canvas.clientHeight, 0.1, 1000);
   // Camera on -z side (looking down +z axis), so physics +y maps to three.js -z (toward camera)
-  camera.position.set(3, 3, -5);
+  // Same viewing direction as before, closer in, so the sphere fills more of a phone-sized canvas
+  camera.position.set(2.2, 2.2, -3.67);
   camera.lookAt(0, 0, 0);
 
   const renderer = new THREE.WebGLRenderer({ antialias: true });

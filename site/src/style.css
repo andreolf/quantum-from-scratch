@@ -4293,3 +4293,34 @@ main .glossary-letters a:not(.btn):not(.lesson-next-link):not(.phase-card):not(.
 .page-wrap .glossary-letters a {
   color: var(--highlight);
 }
+
+/* Phones: give the sketches the full column so their hand-written labels stay readable */
+@media (max-width: 600px) {
+  .sketch {
+    margin-left: -0.75rem;
+    margin-right: -0.75rem;
+    padding: 0.75rem 0.4rem 0.75rem;
+  }
+
+  .sketch figcaption {
+    font-size: 1rem;
+    padding: 0 0.5rem;
+  }
+
+  /* Wide tables scroll sideways: tighter cells, and a soft edge shadow that
+     shows there is more to the right (and fades once you reach the end). */
+  .lesson-body table {
+    font-size: 0.9rem;
+    line-height: 1.4;
+    background:
+      linear-gradient(to right, var(--black) 30%, rgba(0, 0, 0, 0)) left center / 2.5rem 100% no-repeat local,
+      linear-gradient(to left, var(--black) 30%, rgba(0, 0, 0, 0)) right center / 2.5rem 100% no-repeat local,
+      linear-gradient(to right, rgba(238, 255, 65, 0.28), rgba(238, 255, 65, 0)) left center / 0.9rem 100% no-repeat scroll,
+      linear-gradient(to left, rgba(238, 255, 65, 0.28), rgba(238, 255, 65, 0)) right center / 0.9rem 100% no-repeat scroll;
+  }
+
+  .lesson-body table th,
+  .lesson-body table td {
+    padding: 0.45rem 0.6rem;
+  }
+}
