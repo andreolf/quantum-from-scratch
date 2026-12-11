@@ -296,7 +296,7 @@ export async function renderLesson(lessonId, container) {
     
     const mode = store.getMode();
     const bodyHtml = mode === 'beginner'
-      ? withSketch(lessonId, renderMarkdown(lesson.beginner || lesson.like5 || lesson.standard))
+      ? await withSketch(lessonId, renderMarkdown(lesson.beginner || lesson.like5 || lesson.standard))
       : buildAdvancedHtml(lesson, !!store.get('openDeeper'));
     
     // No lab extraction/injection needed here - labs are already in the JSON from build-lessons.mjs

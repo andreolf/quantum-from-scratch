@@ -60,11 +60,13 @@ for (const vp of [{ width: 1440, height: 900 }, { width: 360, height: 740 }]) {
       expect(await noSidewaysScroll(page)).toBeLessThanOrEqual(0);
     });
 
-    test('Phase 0 Beginner lessons show a hand-drawn sketch with alt text; Advanced does not', async ({ page }) => {
+    test('Beginner lessons in every phase show a hand-drawn sketch with alt text; Advanced does not', async ({ page }) => {
       await seed(page, { hasSeenOnboarding: true, mode: 'beginner' });
-      for (let i = 1; i <= 7; i++) {
-        await page.goto(`#/learn/p00-l0${i}`);
-        await page.waitForSelector('.lesson-body .sketch svg');
+      const sample = ['p00-l01', 'p00-l07', 'p01-l02', 'p02-l05', 'p03-l09', 'p04-l03', 'p05-l06', 'p06-l08', 'p07-l04',
+        'p08-l05', 'p09-l10', 'p10-l03', 'p11-l07', 'p12-l11', 'p13-l08', 'p14-l14', 'p15-l06', 'p16-l09'];
+      for (const id of sample) {
+        await page.goto(`#/learn/${id}`);
+        await page.waitForSelector(`.lesson-body .sketch svg`);
         await expect(page.locator('.lesson-body .sketch')).toHaveCount(1);
         const label = await page.locator('.lesson-body .sketch').getAttribute('aria-label');
         expect((label || '').length).toBeGreaterThan(20);
@@ -73,6 +75,19 @@ for (const vp of [{ width: 1440, height: 900 }, { width: 360, height: 740 }]) {
       await page.locator('.depth-switcher [data-mode="advanced"]').click();
       await expect(page.locator('.depth-switcher [data-mode="advanced"]')).toHaveClass(/active/);
       await expect(page.locator('.lesson-body .sketch')).toHaveCount(0);
+    });
+
+    test('the home page has Qubie, the myth strip and mode faces', async ({ page }) => {
+      await seed(page, { hasSeenOnboarding: true });
+      await page.goto('#/');
+      const say = page.locator('.hero-qubie-say');
+      await expect(say).not.toBeEmpty();
+      const first = await say.textContent();
+      await page.locator('.hero-qubie-btn').click();
+      await expect(say).not.toHaveText(first);
+      await expect(page.locator('#myth-strip .myth-card svg')).toHaveCount(3);
+      await expect(page.locator('.depth-card .depth-face svg')).toHaveCount(2);
+      expect(await noSidewaysScroll(page)).toBeLessThanOrEqual(0);
     });
 
     test('an optional lesson opens, has both quizzes, and does not count toward the course', async ({ page }) => {

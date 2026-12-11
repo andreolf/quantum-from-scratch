@@ -1,5 +1,6 @@
 import { store } from '../store.js';
 import { firstLessonOf, isTestOut, STAGES } from '../course.js';
+import { mountHeroQubie, mythStripHtml, modeIcon } from '../fun.js';
 
 let heroBlochMounted = false;
 let heroBlochCleanup = null;
@@ -34,12 +35,18 @@ export function renderHome() {
     
     if (card.dataset.bound) return; // renderHome runs on every visit to #/
     card.dataset.bound = '1';
+    card.insertAdjacentHTML('afterbegin', `<span class="depth-face">${modeIcon(depth)}</span>`);
     card.addEventListener('click', () => {
       store.setMode(depth);
       window.location.hash = '#/learn/p00-l01';
     });
   });
   
+  // The fun bits: Qubie in the hero and the three drawn myths
+  mountHeroQubie(document.getElementById('hero-qubie'));
+  const myths = document.getElementById('myth-strip');
+  if (myths && !myths.childElementCount) myths.innerHTML = mythStripHtml();
+
   // Mount hero Bloch sphere (once)
   const heroCanvas = document.getElementById('hero-canvas');
   if (heroCanvas && !heroBlochMounted) {
