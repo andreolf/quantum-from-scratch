@@ -325,4 +325,7 @@ window.addEventListener('load', () => {
   
   route();
   showOnboarding();
+  // Skipped on the jobs and career pages (see onboarding.js), so ask again on
+  // each move until it has been shown.
+  window.addEventListener('hashchange', showOnboarding);
 });

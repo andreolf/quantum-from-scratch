@@ -47,3 +47,34 @@ test.describe('Quantum jobs board', () => {
     await expect(page.locator('.jobs-chip[data-path="hardware"]')).toHaveAttribute('aria-pressed', 'true');
   });
 });
+
+test.describe('Welcome popup', () => {
+  test('a first-time visitor can use the jobs board and career page without it', async ({ page }) => {
+    await page.goto('./#/jobs');
+    await expect(page.getByTestId('job-row').first()).toBeVisible();
+    await expect(page.locator('.onboarding-overlay')).toHaveCount(0);
+    await page.locator('.jobs-chip[data-path="software"]').click();
+    await expect(page).toHaveURL(/#\/jobs\/software$/);
+    await expect(page.locator('.onboarding-overlay')).toHaveCount(0);
+
+    await page.goto('./#/engineer');
+    await expect(page.getByTestId('eng-role').first()).toBeVisible();
+    await expect(page.locator('.onboarding-overlay')).toHaveCount(0);
+  });
+
+  test('it appears once they move on to the course, and only once', async ({ page }) => {
+    await page.goto('./#/engineer');
+    await expect(page.getByTestId('eng-role').first()).toBeVisible();
+    await page.locator('.eng-core a[href="#/course"]').click();
+    await expect(page.locator('.onboarding-overlay')).toHaveCount(1);
+    await expect(page.locator('.onboarding-overlay')).toBeVisible();
+  });
+
+  test('it still appears straight away on the home page and on a lesson', async ({ page }) => {
+    await page.goto('./');
+    await expect(page.locator('.onboarding-overlay')).toBeVisible();
+    const lesson = await page.context().newPage();
+    await lesson.goto('./#/learn/p00-l01');
+    await expect(lesson.locator('.onboarding-overlay')).toBeVisible();
+  });
+});

@@ -1,9 +1,15 @@
 import { store } from './store.js';
 import { logEvent } from './events.js';
 
+// The jobs board and the career guide are not lessons: someone arriving there
+// from a search or a shared link should not have to pick a reading mode first.
+// The welcome appears as soon as they move on to a course page.
+const noWelcomeHere = () => /^#\/(jobs|engineer)(\/|$)/.test(location.hash);
+
 export function showOnboarding() {
   const hasSeenOnboarding = store.get('hasSeenOnboarding');
   if (hasSeenOnboarding) return;
+  if (noWelcomeHere() || document.querySelector('.onboarding-overlay')) return;
   
   // Store previously focused element
   const previouslyFocused = document.activeElement;
