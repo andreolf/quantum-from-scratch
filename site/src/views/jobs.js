@@ -1,12 +1,8 @@
 // Quantum jobs board. The list comes from public/jobs.json, which
 // scripts/build-jobs.mjs refreshes from each company's own careers feed.
-export const JOB_PATHS = [
-  ['software', 'Software'],
-  ['hardware', 'Hardware'],
-  ['research', 'Research'],
-  ['security', 'Security'],
-  ['business', 'Everything else'],
-];
+import { JOB_PATHS, JOBS_ABOUT, JOBS_ABOUT_TITLE, fmtDate, jobsLede } from '../data/jobs.js';
+
+export { JOB_PATHS };
 const PATH_LABEL = Object.fromEntries(JOB_PATHS);
 const PAGE = 60;
 
@@ -20,11 +16,6 @@ export async function loadJobs() {
     cache = await r.json();
   }
   return cache;
-}
-
-function fmtDate(iso) {
-  const d = new Date(`${iso}T00:00:00Z`);
-  return Number.isNaN(d.getTime()) ? '' : d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
 }
 
 export async function renderJobs(container, initialPath) {
@@ -42,7 +33,7 @@ export async function renderJobs(container, initialPath) {
   container.innerHTML = `
     <div class="wrap page-wrap jobs-page">
       <h1>Quantum jobs</h1>
-      <p class="lede course-intro">${data.jobs.length} open roles at ${data.companies.length} quantum computing companies, taken from each company's own careers page. Last updated ${fmtDate(data.updated)}.</p>
+      <p class="lede course-intro">${jobsLede(data)}</p>
 
       <div class="jobs-filters">
         <div class="jobs-chips" role="group" aria-label="Kind of role">
@@ -66,12 +57,9 @@ export async function renderJobs(container, initialPath) {
       <button type="button" class="btn btn-small jobs-more" id="jobs-more" hidden>Show more</button>
 
       <section class="jobs-about" aria-labelledby="jobs-about-h">
-        <h2 id="jobs-about-h">About this list</h2>
+        <h2 id="jobs-about-h">${JOBS_ABOUT_TITLE}</h2>
         <ul>
-          <li>Every link goes to the company's own application page. We are not connected to these companies and take no part in hiring.</li>
-          <li>Roles are sorted into kinds by their title alone, so some will be in the wrong group.</li>
-          <li>It covers companies that publish their openings in a form we can read. Large employers such as IBM, Google and Quantinuum run their own careers sites and are not included, and most post-quantum security jobs are at banks, cloud providers and security firms, not at the companies here.</li>
-          <li>Not sure which kind fits you? <a href="#/engineer">Become a quantum engineer</a> explains each one and the lessons that prepare for it.</li>
+          ${JOBS_ABOUT.map((li) => `<li>${li}</li>`).join('\n          ')}
         </ul>
       </section>
     </div>

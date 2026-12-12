@@ -1,4 +1,59 @@
+# Quantum from Scratch is free and MIT licensed. Everyone may read it,
+# including search engines and AI assistants. Nothing is blocked.
+# A guide for AI assistants is at https://quantumfromscratch.com/llms.txt
+
 User-agent: *
+Allow: /
+
+# Search engines
+User-agent: Googlebot
+User-agent: bingbot
+User-agent: Applebot
+User-agent: DuckAssistBot
+Allow: /
+
+# OpenAI: search, user requests and training
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: GPTBot
+Allow: /
+
+# Anthropic: search, user requests and training
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: ClaudeBot
+Allow: /
+
+# Perplexity: search and user requests
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+Allow: /
+
+# Google and Apple: use of crawled pages for AI
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+Allow: /
+
+# Mistral: search, user requests and training
+User-agent: MistralAI-Index
+User-agent: MistralAI-User
+User-agent: MistralAI-Training
+Allow: /
+
+# Meta: AI search, user requests and training
+User-agent: meta-webindexer
+User-agent: meta-externalfetcher
+User-agent: meta-externalagent
+Allow: /
+
+# Amazon: search, user requests and training
+User-agent: Amzn-SearchBot
+User-agent: Amzn-User
+User-agent: Amazonbot
+Allow: /
+
+# Common Crawl
+User-agent: CCBot
 Allow: /
 
 Sitemap: https://quantumfromscratch.com/sitemap.xml
