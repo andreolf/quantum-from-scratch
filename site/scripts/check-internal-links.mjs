@@ -62,6 +62,7 @@ function validateRoute(href, lessonIds) {
     'cast': true,
     'diagrams': true,
     'engineer': true,
+    'jobs': (p) => p.length === 1 || ['software', 'hardware', 'research', 'security', 'business'].includes(p[1]),
     'progress': true,
     'verify': true,
     'certificate': true,

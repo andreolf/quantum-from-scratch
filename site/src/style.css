@@ -4631,6 +4631,7 @@ main .cast-teaser a.cast-teaser-link:not(.btn):not(.lesson-next-link):not(.phase
 .eng-roles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 1.5rem; margin: 1.5rem 0; }
 .eng-role { display: flex; flex-direction: column; }
 .eng-role .eng-meter { margin-top: auto; padding-top: 1rem; }
+.eng-role .eng-jobs { align-self: flex-start; margin-top: 1.25rem; }
 .eng-phases { margin: 0 0 0.75rem; padding-left: 1.25rem; line-height: 1.9; }
 .eng-optional { font-size: 0.75rem; opacity: 0.7; border: 1px solid var(--gray-2); border-radius: 999px; padding: 0.1rem 0.5rem; margin-left: 0.4rem; }
 .eng-lessons { font-size: 0.95rem; opacity: 0.9; }
@@ -4642,4 +4643,40 @@ main .cast-teaser a.cast-teaser-link:not(.btn):not(.lesson-next-link):not(.phase
 .engineer-page .eng-note { margin-top: 1.5rem; font-size: 0.95rem; opacity: 0.8; max-width: 70ch; }
 @media (max-width: 600px) {
   .eng-core, .eng-role, .eng-show { padding: 1.15rem; }
+}
+
+/* Quantum jobs board */
+.jobs-filters { margin-top: 2rem; display: grid; gap: 1.25rem; }
+.jobs-chips { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.jobs-chip { font: inherit; font-size: 0.9rem; font-weight: 600; padding: 0.5rem 0.9rem; border-radius: 999px; border: 1px solid var(--gray-2); background: var(--gray-1); color: inherit; cursor: pointer; }
+.jobs-chip span { opacity: 0.6; font-weight: 400; margin-left: 0.3rem; }
+.jobs-chip:hover { border-color: var(--highlight); }
+.jobs-chip.active { background: var(--highlight); border-color: var(--highlight); color: var(--black); }
+.jobs-chip.active span { opacity: 0.75; }
+.jobs-controls { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 1rem 1.5rem; }
+.jobs-field { display: grid; gap: 0.35rem; font-size: 0.85rem; flex: 1 1 220px; max-width: 340px; }
+.jobs-field span { opacity: 0.75; }
+.jobs-field input, .jobs-field select { font: inherit; font-size: 1rem; line-height: 1.2; margin: 0; padding: 0 0.75rem; height: 46px; border-radius: 0.4rem; border: 1px solid var(--gray-2); background: var(--gray-1); color: inherit; width: 100%; box-sizing: border-box; }
+.jobs-field input:focus-visible, .jobs-field select:focus-visible, .jobs-chip:focus-visible { outline: 2px solid var(--highlight); outline-offset: 2px; }
+.jobs-check { display: flex; align-items: center; gap: 0.5rem; min-height: 44px; font-size: 0.95rem; cursor: pointer; }
+.jobs-check input { width: 1.1rem; height: 1.1rem; accent-color: var(--highlight); }
+.jobs-count { margin: 1.75rem 0 0.75rem; font-size: 0.9rem; opacity: 0.75; }
+.jobs-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--gray-2); }
+.jobs-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.3rem 1.5rem; padding: 1rem 0; border-bottom: 1px solid var(--gray-2); }
+.jobs-title { font-weight: 600; font-size: 1.05rem; line-height: 1.35; overflow-wrap: anywhere; }
+.jobs-meta { grid-column: 1; font-size: 0.9rem; opacity: 0.85; line-height: 1.5; overflow-wrap: anywhere; }
+.jobs-side { grid-column: 2; grid-row: 1 / span 2; display: flex; flex-direction: column; align-items: flex-end; gap: 0.4rem; font-size: 0.8rem; white-space: nowrap; }
+.jobs-side time { opacity: 0.65; }
+.jobs-tag { border: 1px solid var(--gray-2); border-radius: 999px; padding: 0.15rem 0.6rem; }
+.jobs-empty { padding: 2rem 0; opacity: 0.8; }
+.jobs-more { margin-top: 1.5rem; }
+.jobs-about { margin-top: 3rem; background: var(--gray-1); border: 2px solid var(--gray-2); border-radius: 0.5rem; padding: 1.5rem; }
+.jobs-about h2 { font-size: 1.25rem; margin: 0 0 0.75rem; }
+.jobs-about ul { margin: 0; padding-left: 1.25rem; line-height: 1.6; }
+.jobs-about li + li { margin-top: 0.6rem; }
+@media (max-width: 600px) {
+  .jobs-row { grid-template-columns: minmax(0, 1fr); }
+  .jobs-side { grid-column: 1; grid-row: auto; flex-direction: row; align-items: center; gap: 0.75rem; margin-top: 0.25rem; }
+  .jobs-field { max-width: none; }
+  .jobs-about { padding: 1.15rem; }
 }
