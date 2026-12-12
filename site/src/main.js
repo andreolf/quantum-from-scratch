@@ -163,6 +163,11 @@ async function route() {
     pageView.hidden = false;
     const { renderEngineer } = await import('./views/engineer.js');
     renderEngineer(pageView);
+  } else if (path === '/jobs' || path.startsWith('/jobs/')) {
+    homeView.hidden = true;
+    pageView.hidden = false;
+    const { renderJobs } = await import('./views/jobs.js');
+    await renderJobs(pageView, path.split('/')[2]);
   } else if (path === '/roadmap') {
     homeView.hidden = true;
     pageView.hidden = false;

@@ -3,6 +3,7 @@
 // employers ask for follow lesson p15-l05 and are deliberately modest.
 import { store } from '../store.js';
 import { phaseLessonIds, firstLessonOf } from '../course.js';
+import { loadJobs } from './jobs.js';
 
 const PHASE_NAMES = [
   'Orientation', 'Complex numbers', 'Linear algebra', 'One qubit', 'Single-qubit gates', 'Many qubits and circuits',
@@ -97,6 +98,7 @@ export function renderEngineer(container) {
             <ul class="eng-phases">${r.phases.map(phaseLink).join('')}</ul>
             <p class="eng-lessons">Start with: ${r.lessons.map(([id, t]) => `<a href="#/learn/${id}">${t}</a>`).join(', ')}</p>
             ${meter(r.phases, 'Your progress on these phases')}
+            <a href="#/jobs/${r.id}" class="btn btn-small eng-jobs" data-jobs-path="${r.id}">See open roles</a>
           </section>`).join('')}
       </div>
 
@@ -112,4 +114,11 @@ export function renderEngineer(container) {
       <p class="eng-note">A caution: "what job postings ask for" comes from reading postings, not from a survey. Requirements differ by company and change quickly, so read current postings for the role you want. More in <a href="#/learn/p15-l05">Where to go next</a>.</p>
     </div>
   `;
+  // Fill in how many openings each path has right now; the links work without it.
+  loadJobs().then((data) => {
+    container.querySelectorAll('[data-jobs-path]').forEach((a) => {
+      const n = data.jobs.filter((j) => j.path === a.dataset.jobsPath).length;
+      a.textContent = n === 1 ? 'See 1 open role' : `See ${n} open roles`;
+    });
+  }).catch(() => {});
 }
