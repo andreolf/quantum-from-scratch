@@ -5,9 +5,22 @@
   "outputDirectory": "docs",
   "framework": null,
   "cleanUrls": false,
+  "trailingSlash": true,
   "redirects": [
-    { "source": "/engineer", "destination": "/#/engineer", "permanent": false },
-    { "source": "/careers", "destination": "/#/engineer", "permanent": false },
-    { "source": "/jobs", "destination": "/#/jobs", "permanent": false }
+    { "source": "/careers", "destination": "/engineer/", "permanent": false },
+    { "source": "/careers/", "destination": "/engineer/", "permanent": false }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)\\.md",
+      "headers": [
+        { "key": "Content-Type", "value": "text/markdown; charset=utf-8" },
+        { "key": "X-Robots-Tag", "value": "noindex" }
+      ]
+    },
+    {
+      "source": "/(llms\\.txt|llms-full\\.txt|llms-stage-[0-9]+\\.txt)",
+      "headers": [{ "key": "Content-Type", "value": "text/plain; charset=utf-8" }]
+    }
   ]
 }

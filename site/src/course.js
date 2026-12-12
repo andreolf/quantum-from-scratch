@@ -27,6 +27,15 @@ export const isElective = (id) => {
 };
 const lessonCountOf = (phase) => PHASE_LESSON_COUNTS[phase] ?? ELECTIVE_PHASE_LESSON_COUNTS[phase] ?? 0;
 
+// Phase names, indexed by phase number. The one list shared by the views and
+// by the build scripts that write the static pages.
+export const PHASE_NAMES = [
+  'Orientation', 'Complex numbers', 'Linear algebra', 'One qubit', 'Single-qubit gates', 'Many qubits and circuits',
+  'Entanglement', 'Interference and first algorithms', 'Grover\'s search', 'QFT, phase estimation and Shor',
+  'Noise and decoherence', 'Error correction', 'Hardware', 'The quantum software stack', 'Quantum and cryptography',
+  'Capstone', 'Applications and frontiers',
+];
+
 // The 16 phases grouped into stages, so the path through the course is
 // visible at a glance. Each stage has one plain promise.
 export const STAGES = [

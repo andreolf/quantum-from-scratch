@@ -4680,3 +4680,37 @@ main .cast-teaser a.cast-teaser-link:not(.btn):not(.lesson-next-link):not(.phase
   .jobs-field { max-width: none; }
   .jobs-about { padding: 1.15rem; }
 }
+
+/* Static pages written by scripts/seo/prerender.mjs. Their content sits in
+   #prerender, is what search engines and readers without JavaScript see, and
+   is removed as soon as the app has drawn the real view. It reuses the lesson
+   and page classes above; this block only covers what those do not. */
+.prerender-crumbs { grid-column: 1 / 2; font-size: 0.9rem; line-height: 1.5; margin-bottom: 1rem; color: #c8c8c8; overflow-wrap: anywhere; }
+.prerender-crumbs a { color: inherit; }
+.prerender-crumbs a:hover { color: var(--highlight); }
+.prerender-page .prerender-crumbs { margin-bottom: 1.5rem; }
+.prerender-note { font-size: 1rem; padding: 0.75rem 1rem; border: 1px solid var(--gray-3); border-radius: 0.5rem; }
+.prerender-quiz > li { margin-bottom: 1.75rem; }
+.prerender-answer { padding-left: 1rem; border-left: 2px solid var(--highlight); }
+.prerender-lesson .lesson-nav { gap: 1rem; flex-wrap: wrap; }
+.prerender-more { margin-top: 1.5rem; }
+.prerender-phase { margin: 2rem 0; scroll-margin-top: 5rem; }
+.prerender-phase h3 { font-size: 1.25rem; line-height: 1.3; }
+.prerender-meta { font-size: 0.9rem; opacity: 0.75; margin-top: 0.25rem; }
+.prerender-home { padding-block: 2rem; }
+.prerender-home h2 { font-size: 1.25rem; margin-bottom: 0.75rem; }
+.prerender-home ul { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; padding: 0; }
+.prerender-home a { color: inherit; }
+.prerender-home a:hover { color: var(--highlight); }
+
+/* Static (prerendered) pages: small additions so they read well before the app starts */
+.roadmap-phase h2 { margin-bottom: 0.5rem; font-size: 1.25rem; }
+a.jobs-chip { text-decoration: none; display: inline-block; }
+.jobs-companies { margin-top: 3rem; background: var(--gray-1); border: 2px solid var(--gray-2); border-radius: 0.5rem; padding: 1.5rem; }
+.jobs-companies h2 { font-size: 1.25rem; margin: 0 0 0.75rem; }
+.jobs-companies ul { margin: 0; padding-left: 1.25rem; line-height: 1.6; }
+.prerender-diagram h3 { font-size: 1.05rem; margin: 0 0 0.5rem; }
+.cast-alt { display: block; font-size: 0.8rem; opacity: 0.7; margin-top: 0.35rem; }
+#prerender .page-wrap h2 { margin: 2rem 0 0.75rem; }
+#prerender .page-wrap p { margin: 0 0 0.6rem; }
+#prerender .page-wrap ul { margin: 0.5rem 0 1rem; line-height: 1.7; }

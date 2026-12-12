@@ -1,11 +1,6 @@
 // Every hand-drawn diagram on one page, each linked to its lesson.
 import { DIAGRAMS, diagramFigure } from '../diagrams.js';
-
-const PHASE_NAMES = {
-  6: 'Entanglement', 7: 'Interference and first algorithms', 8: 'Grover\'s search', 9: 'QFT, phase estimation and Shor',
-  10: 'Noise and decoherence', 11: 'Error correction', 12: 'Hardware', 13: 'The quantum software stack',
-  14: 'Quantum and cryptography', 15: 'Capstone',
-};
+import { PHASE_NAMES } from '../course.js';
 
 export function renderDiagrams(container) {
   const byPhase = new Map();

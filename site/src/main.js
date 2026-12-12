@@ -17,6 +17,23 @@ import { renderTestOut } from './views/test-out.js';
 import { TEST_OUTS } from './course.js';
 import { POSTHOG_KEY, POSTHOG_SITES } from './posthog-config.js';
 import { analyticsOff } from './optout.js';
+import { routeFromPath } from './prerender-route.js';
+
+// Opened at a static page such as /learn/p03-l05/ (see scripts/seo/prerender.mjs):
+// show that route. The address becomes the usual hash address without a reload,
+// so everything below, and every relative URL, works as it does on the home page.
+const staticRoute = routeFromPath(location.pathname, import.meta.env.BASE_URL);
+if (staticRoute) {
+  const hash = location.hash.startsWith('#/') ? location.hash : '#' + staticRoute;
+  history.replaceState(history.state, '', import.meta.env.BASE_URL + location.search + hash);
+}
+// Static pages keep the home view's markup in a <template>, so its text is not
+// repeated on every page. Put it back where the home view expects it.
+const parkedHome = document.getElementById('view-home-tpl');
+if (parkedHome) {
+  document.getElementById('view-home').append(parkedHome.content);
+  parkedHome.remove();
+}
 
 // Utility: Get scroll behavior based on user preference
 export function scrollBehavior() {
@@ -144,10 +161,10 @@ async function route() {
     homeView.hidden = true;
     pageView.hidden = false;
     await renderCourse(pageView);
-  } else if (path === '/glossary') {
+  } else if (path === '/glossary' || path.startsWith('/glossary/')) {
     homeView.hidden = true;
     pageView.hidden = false;
-    renderGlossary(pageView);
+    renderGlossary(pageView, path.split('/')[2]);
   } else if (path === '/cast') {
     homeView.hidden = true;
     pageView.hidden = false;
@@ -204,6 +221,10 @@ async function route() {
     render404(pageView);
   }
   
+  // The static copy of the page (for search engines and for the moment before
+  // the app starts) has done its job once the real view is on screen.
+  document.getElementById('prerender')?.remove();
+
   // Wait for content to settle
   await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
   
