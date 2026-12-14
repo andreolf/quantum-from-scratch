@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 
-// The four top nav items must stay on one line and inside the window at every
+// The top nav items that are shown must stay on one line and inside the window at every
 // width, for a new learner and for one with the largest points total there is.
 test.describe('Top nav at narrow widths', () => {
   for (const points of [0, 2870]) {
@@ -10,13 +10,11 @@ test.describe('Top nav at narrow widths', () => {
       })), points);
       await page.goto('./#/course');
       await expect(page.locator('.site-nav a.active')).toBeVisible();
-      // Under about 335px a four-digit total wraps the pill onto a second row by design.
-      const from = points ? 340 : 320;
-      for (let width = from; width <= 900; width += 20) {
+      for (let width = 320; width <= 1300; width += 20) {
         await page.setViewportSize({ width, height: 700 });
         const m = await page.evaluate(() => {
           const vw = document.documentElement.clientWidth;
-          const links = [...document.querySelectorAll('.site-nav a')].map((a) => a.getBoundingClientRect());
+          const links = [...document.querySelectorAll('.site-nav a')].filter((a) => a.offsetWidth).map((a) => a.getBoundingClientRect());
           return {
             spill: document.documentElement.scrollWidth - vw,
             outside: links.some((r) => r.right > vw + 0.5 || r.left < -0.5),
@@ -29,6 +27,34 @@ test.describe('Top nav at narrow widths', () => {
       }
     });
   }
+
+  test('Jobs is in the top bar at every width; Careers joins it when there is room', async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem('quantum-from-scratch', JSON.stringify({ hasSeenOnboarding: true, mode: 'beginner' })));
+    await page.goto('./');
+    const jobs = page.locator('.site-nav a[data-nav="jobs"]');
+    const careers = page.locator('.site-nav a[data-nav="engineer"]');
+    for (const width of [320, 390, 500, 768]) {
+      await page.setViewportSize({ width, height: 700 });
+      await expect(jobs).toBeVisible();
+    }
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await expect(careers).toBeVisible();
+    await careers.click();
+    await expect(page.getByRole('heading', { level: 1, name: 'Become a quantum engineer' })).toBeVisible();
+    await expect(careers).toHaveClass(/active/);
+    await jobs.click();
+    await expect(page.getByTestId('job-row').first()).toBeVisible();
+    await expect(jobs).toHaveClass(/active/);
+  });
+
+  test('the footer has a careers column that reaches the career page and each jobs path', async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem('quantum-from-scratch', JSON.stringify({ hasSeenOnboarding: true, mode: 'beginner' })));
+    await page.goto('./');
+    const col = page.getByTestId('foot-careers');
+    await expect(col.locator('a')).toHaveCount(6);
+    await col.locator('a[href="#/jobs/software"]').click();
+    await expect(page.locator('.jobs-chip[data-path="software"]')).toHaveAttribute('aria-pressed', 'true');
+  });
 
   test('a four-digit total never pushes the page sideways on the smallest phones', async ({ page }) => {
     await page.addInitScript(() => localStorage.setItem('quantum-from-scratch', JSON.stringify({

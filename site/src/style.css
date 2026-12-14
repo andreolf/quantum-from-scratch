@@ -1194,16 +1194,43 @@ h1[tabindex="-1"]:focus {
   }
 }
 
-/* Below 900px the four nav items were wider than the room they had: one
-   wrapped onto two lines next to the logo, and between about 450px and 560px
-   they ran off the side. Tighten the spacing so they fit on one line. */
-@media (max-width: 900px) {
+/* Top nav, six items: Course, Roadmap, Glossary, Careers, Jobs, Progress.
+   Each step below is sized from measured widths so the items stay on one
+   line, including with the largest points total a learner can reach. */
+@media (max-width: 1150px) {
   .site-nav {
     gap: 0.25rem;
   }
 
   .site-nav a {
     padding: 0.5rem 0.7rem;
+  }
+}
+
+/* Not enough room beside the logo: stack the nav under it. */
+@media (max-width: 960px) {
+  .site-head {
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .site-nav {
+    width: 100%;
+    justify-content: space-around;
+    flex-wrap: wrap;
+  }
+}
+
+/* Narrower still, drop the items the footer and the Course page also reach. */
+@media (max-width: 690px) {
+  .site-nav .nav-careers {
+    display: none;
+  }
+}
+
+@media (max-width: 570px) {
+  .site-nav .nav-roadmap {
+    display: none;
   }
 }
 
