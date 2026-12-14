@@ -2,10 +2,11 @@ import { inject, pageview, track } from '@vercel/analytics';
 
 import { addSink, currentPath } from './events.js';
 
-// '/learn/p03-l02' is reported under the route '/learn/[id]'.
+// '/learn/p03-l02' is reported under the route '/learn/[id]', a job page under '/jobs/j/[id]'.
 function currentView() {
   const path = currentPath();
   const route = path.replace(/^\/(learn|test|resources)\/[^/]+$/, '/$1/[id]');
+  if (/^\/jobs\/j\/[^/]+$/.test(path)) return { path, route: '/jobs/j/[id]' };
   return { path, route };
 }
 

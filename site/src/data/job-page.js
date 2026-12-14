@@ -31,7 +31,7 @@ export function jobPageBody({ job, detail, builds, jobs = [], updated }) {
   const topics = TOPICS.filter((t) => (job.topics || []).includes(t.id));
   const phases = phasesFor(job);
   const { same, similar } = relatedJobs(job, jobs);
-  const apply = `<a class="btn btn-primary job-apply" href="${esc(job.url)}" target="_blank" rel="noopener" data-testid="job-apply">Apply on ${esc(job.company)}'s site <span aria-hidden="true">↗</span></a>`;
+  const apply = `<a class="btn btn-primary job-apply" href="${esc(job.url)}" target="_blank" rel="noopener" data-testid="job-apply" data-job="${esc(job.id)}" data-company="${esc(slugOf(job.company))}" data-path="${esc(job.path)}" data-level="${esc(job.level || '')}" data-quantum="${esc(job.quantum || '')}">Apply on ${esc(job.company)}'s site <span aria-hidden="true">↗</span></a>`;
   const posted = job.date && fmtDate(job.date) ? `Posted <time datetime="${esc(job.date)}">${fmtDate(job.date)}</time>` : '';
 
   return `<p class="job-where"><strong>${esc(job.company)}</strong> · ${esc(job.location)}${job.remote && !/remote/i.test(job.location || '') ? ' · Remote' : ''}</p>
@@ -73,4 +73,9 @@ ${similar.map((j) => jobRowHtml(j)).join('\n')}
 </ul>
 </section>` : ''}
 <p class="job-back"><a href="#/jobs/${esc(job.path)}">All ${esc(labelOf(JOB_PATHS, job.path).toLowerCase())} roles</a> · <a href="#/jobs">All quantum jobs</a></p>`;
+}
+
+// 'Alice & Bob' -> 'alice-bob': a short label for the anonymous "apply" event.
+export function slugOf(name) {
+  return String(name).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 }
