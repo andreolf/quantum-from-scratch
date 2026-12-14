@@ -275,7 +275,7 @@ export function fitTitle(text, measureAt, box = TITLE) {
 
 const SECTION_LABELS = {
   course: 'Course', learn: 'Lesson', glossary: 'Glossary', diagrams: 'Diagrams', engineer: 'Careers',
-  jobs: 'Jobs', roadmap: 'Roadmap', cast: 'Cast',
+  jobs: 'Jobs', hire: 'Jobs', roadmap: 'Roadmap', cast: 'Cast',
 };
 const TAGLINE = 'Free quantum computing course';
 

@@ -380,6 +380,7 @@ const KINDS = {
   diagrams: (page, e) => generic(page, e, 'CollectionPage', { about: { '@id': e.ids.course } }),
   engineer: (page, e) => generic(page, e, 'WebPage', { about: { '@type': 'Thing', name: 'Careers in quantum computing' }, author: authorNode(e) }),
   roadmap: (page, e) => generic(page, e, 'WebPage', { about: { '@id': e.ids.course } }),
+  hire: (page, e) => generic(page, e, 'ContactPage', { about: { '@type': 'Thing', name: 'Hiring in quantum computing' } }),
   cast: (page, e) => generic(page, e, 'WebPage', { about: { '@id': e.ids.course } }),
 };
 

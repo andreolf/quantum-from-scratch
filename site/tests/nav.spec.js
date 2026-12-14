@@ -51,7 +51,7 @@ test.describe('Top nav at narrow widths', () => {
     await page.addInitScript(() => localStorage.setItem('quantum-from-scratch', JSON.stringify({ hasSeenOnboarding: true, mode: 'beginner' })));
     await page.goto('./');
     const col = page.getByTestId('foot-careers');
-    await expect(col.locator('a')).toHaveCount(6);
+    await expect(col.locator('a')).toHaveCount(7);
     await col.locator('a[href="#/jobs/software"]').click();
     await expect(page.locator('.jobs-chip[data-path="software"]')).toHaveAttribute('aria-pressed', 'true');
   });

@@ -72,7 +72,7 @@ ${similar.length ? `<section class="job-more" aria-labelledby="job-similar-h">
 ${similar.map((j) => jobRowHtml(j)).join('\n')}
 </ul>
 </section>` : ''}
-<p class="job-back"><a href="#/jobs/${esc(job.path)}">All ${esc(labelOf(JOB_PATHS, job.path).toLowerCase())} roles</a> · <a href="#/jobs">All quantum jobs</a></p>`;
+<p class="job-back"><a href="#/jobs/${esc(job.path)}">All ${esc(labelOf(JOB_PATHS, job.path).toLowerCase())} roles</a> · <a href="#/jobs">All quantum jobs</a> · <a href="#/hire">Add a job</a></p>`;
 }
 
 // 'Alice & Bob' -> 'alice-bob': a short label for the anonymous "apply" event.
