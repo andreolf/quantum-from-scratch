@@ -1,7 +1,8 @@
 // Quantum jobs board. The list comes from public/jobs.json, which
 // scripts/build-jobs.mjs refreshes from each company's own careers feed.
 import { JOB_LEVELS, JOB_PATHS, JOB_QUANTUM, JOBS_ABOUT, JOBS_ABOUT_TITLE, jobsLede } from '../data/jobs.js';
-import { jobPageBody, jobRowHtml } from '../data/job-page.js';
+import { logEvent } from '../events.js';
+import { jobPageBody, jobRowHtml, slugOf } from '../data/job-page.js';
 
 export { JOB_PATHS };
 const PATH_LABEL = Object.fromEntries(JOB_PATHS);
@@ -140,17 +141,40 @@ export async function renderJobs(container, initialPath) {
 
   container.querySelectorAll('.jobs-chip').forEach((b) => b.addEventListener('click', () => {
     state.path = b.dataset.path; state.shown = PAGE; draw();
+    logEvent('Jobs filtered', { filter: 'kind', value: state.path });
     history.replaceState(history.state, '', state.path === 'all' ? '#/jobs' : `#/jobs/${state.path}`);
   }));
-  $('#jobs-q').addEventListener('input', (e) => { state.q = e.target.value; state.shown = PAGE; draw(); });
-  $('#jobs-company').addEventListener('change', (e) => { state.company = e.target.value; state.shown = PAGE; draw(); });
-  for (const key of ['country', 'level', 'quantum']) $(`#jobs-${key}`).addEventListener('change', (e) => { state[key] = e.target.value; state.shown = PAGE; draw(); });
+  // The search box is counted once per visit to the list, and never with what was typed.
+  let searched = false;
+  $('#jobs-q').addEventListener('input', (e) => {
+    state.q = e.target.value; state.shown = PAGE; draw();
+    if (!searched && state.q.trim()) { searched = true; logEvent('Jobs filtered', { filter: 'search' }); }
+  });
+  for (const key of ['company', 'country', 'level', 'quantum']) $(`#jobs-${key}`).addEventListener('change', (e) => {
+    state[key] = e.target.value; state.shown = PAGE; draw();
+    if (state[key]) logEvent('Jobs filtered', { filter: key, value: key === 'company' ? slugOf(state[key]) : state[key].toLowerCase() });
+  });
   $('#jobs-clear').addEventListener('click', () => {
     Object.assign(state, { company: '', country: '', level: '', quantum: '', q: '', remote: false, shown: PAGE });
     for (const id of ['q', 'company', 'country', 'level', 'quantum']) $(`#jobs-${id}`).value = '';
     $('#jobs-remote').checked = false; draw();
   });
-  $('#jobs-remote').addEventListener('change', (e) => { state.remote = e.target.checked; state.shown = PAGE; draw(); });
+  $('#jobs-remote').addEventListener('change', (e) => {
+    state.remote = e.target.checked; state.shown = PAGE; draw();
+    if (state.remote) logEvent('Jobs filtered', { filter: 'remote' });
+  });
   more.addEventListener('click', () => { state.shown += PAGE; draw(); });
   draw();
+}
+
+// A click on "Apply" is the one thing the board exists for. The link carries
+// short labels only (role id, company, kind, level), nothing about the reader.
+// One listener on the document covers the app's page and the static one.
+if (typeof document !== 'undefined') {
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest && e.target.closest('a.job-apply');
+    if (!a) return;
+    const d = a.dataset;
+    logEvent('Job apply clicked', { job: d.job, company: d.company, path: d.path, level: d.level, quantum: d.quantum });
+  });
 }
