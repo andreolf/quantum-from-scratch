@@ -330,6 +330,19 @@ window.addEventListener('load', () => {
     });
   });
   
+  // A link to the page already on screen changes nothing, so the reader stays
+  // wherever they were (often at the footer). Take them to the top instead.
+  document.addEventListener('click', (e) => {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const a = e.target.closest && e.target.closest('a[href]');
+    if (!a || a.target === '_blank' || a.hasAttribute('download')) return;
+    if (!a.hash.startsWith('#/') || a.href !== location.href) return;
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: scrollBehavior() });
+    const h1 = [...document.querySelectorAll('main h1')].find((h) => h.offsetParent);
+    if (h1) { if (!h1.hasAttribute('tabindex')) h1.setAttribute('tabindex', '-1'); h1.focus({ preventScroll: true }); }
+  });
+
   route();
   showOnboarding();
   // Skipped on the jobs and career pages (see onboarding.js), so ask again on
