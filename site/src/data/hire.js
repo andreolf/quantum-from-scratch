@@ -48,7 +48,7 @@ ${HIRE_KINDS.map(([id, , h, text]) => `<section class="hire-kind" id="hire-kind-
 <p>${esc(text)}</p>
 </section>`).join('\n')}
 </div>
-<form class="hire-form" id="hire-form" data-testid="hire-form" novalidate>
+<form class="hire-form" id="hire-form" data-testid="hire-form" novalidate onsubmit="return false">
 <h2 id="hire-form-h">Write to us</h2>
 <div class="hire-seg" role="group" aria-label="What is this about?">
 ${HIRE_KINDS.map(([id, label]) => `<button type="button" class="jobs-chip${id === kind ? ' active' : ''}" data-kind="${id}" aria-pressed="${id === kind}">${esc(label)}</button>`).join('\n')}
