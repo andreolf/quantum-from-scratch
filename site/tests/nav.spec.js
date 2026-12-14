@@ -66,3 +66,16 @@ test.describe('Top nav at narrow widths', () => {
     expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBe(0);
   });
 });
+
+test('a footer link to the page already open takes the reader back to the top', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('quantum-from-scratch', JSON.stringify({ hasSeenOnboarding: true })));
+  for (const route of ['#/diagrams', '#/course', '#/jobs']) {
+    await page.goto(route);
+    await page.waitForSelector('#view-page h1');
+    await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
+    await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(300);
+    await page.locator(`footer a[href="${route}"]`).first().click();
+    await expect.poll(() => page.evaluate(() => scrollY)).toBeLessThan(5);
+    expect(await page.evaluate(() => location.hash)).toBe(route);
+  }
+});
