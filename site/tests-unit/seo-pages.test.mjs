@@ -37,12 +37,14 @@ test('every static page has a route, a kind, its own title and a short descripti
   assert.equal(new Set(pages.map((p) => p.title)).size, pages.length);
   assert.equal(new Set(pages.map((p) => p.description)).size, pages.length);
   for (const p of pages) {
-    assert.match(p.route, /^\/[a-z0-9-]+(\/[a-z0-9-]+)?$/, p.route);
     assert.ok(p.kind, p.route);
     assert.ok(p.title.endsWith(' | Quantum from Scratch'), p.title);
     assert.ok(p.description.length >= 50 && p.description.length < 160, `${p.route}: ${p.description.length}`);
-    assert.doesNotMatch(p.title + p.description, /!|undefined|NaN/);
     assert.equal((p.html.match(/<h1\b/g) || []).length, 1, p.route);
+    // A job page carries the company's own wording, which is not ours to restyle.
+    if (p.kind === 'job') { assert.match(p.route, /^\/jobs\/j\/[a-z0-9-]+$/, p.route); assert.doesNotMatch(p.title + p.description, /undefined|NaN/); continue; }
+    assert.match(p.route, /^\/[a-z0-9-]+(\/[a-z0-9-]+)?$/, p.route);
+    assert.doesNotMatch(p.title + p.description, /!|undefined|NaN/);
     const text = p.html.replace(/<svg[\s\S]*?<\/svg>/g, ' ').replace(/<[^>]+>/g, ' ');
     assert.doesNotMatch(text, /undefined|\bNaN\b|\[object|\*\*|!/, p.route);
   }
@@ -115,7 +117,7 @@ test('engineer: the four roles, no progress meters', () => {
 });
 
 test('jobs: one page for all roles and one per kind, from jobs.json', () => {
-  assert.deepEqual(groups.jobs.map((p) => p.route), ['/jobs', ...JOB_PATHS.map(([id]) => `/jobs/${id}`)]);
+  assert.deepEqual(groups.jobs.filter((p) => p.kind !== 'job').map((p) => p.route), ['/jobs', ...JOB_PATHS.map(([id]) => `/jobs/${id}`)]);
   const all = byRoute.get('/jobs');
   assert.equal(all.kind, 'jobs');
   assert.equal(all.data.jobs.length, jobsJson.jobs.length);
@@ -158,4 +160,29 @@ test('roadmap and cast: one page each', () => {
 
 test('Phase 16 has the name the course view uses', () => {
   assert.equal(PHASE_NAMES[16], 'Applications and frontiers');
+});
+
+test('jobs: every role has its own page with the listing, an apply link and a JobPosting', () => {
+  const pages = groups.jobs.filter((p) => p.kind === 'job');
+  assert.equal(pages.length, jobsJson.jobs.length);
+  assert.equal(new Set(pages.map((p) => p.route)).size, pages.length);
+  let postings = 0;
+  for (const p of pages) {
+    const job = p.data.job;
+    assert.equal(p.route, `/jobs/j/${job.id}`);
+    assert.ok(p.title.startsWith(`${job.title} at ${job.company}`), p.title);
+    assert.ok(p.html.includes(`href="${lib.esc(job.url)}"`), `${p.route} links to the company`);
+    assert.ok(p.html.includes('Why this is a quantum job'), p.route);
+    assert.ok(!/<script|<style|<img|<iframe|\son[a-z]+=|style=/i.test(p.html), `${p.route} carries no markup from the feed`);
+    for (const ld of p.jsonLd) {
+      postings++;
+      assert.equal(ld['@type'], 'JobPosting');
+      assert.equal(ld.title, job.title);
+      assert.equal(ld.hiringOrganization.name, job.company);
+      assert.match(ld.datePosted, /^\d{4}-\d{2}-\d{2}$/);
+      assert.ok(ld.description.length > 200);
+      assert.ok(ld.jobLocation || ld.jobLocationType === 'TELECOMMUTE');
+    }
+  }
+  assert.ok(postings > pages.length * 0.8, `${postings} of ${pages.length} pages have a JobPosting`);
 });

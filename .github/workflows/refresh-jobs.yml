@@ -36,7 +36,8 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add site/public/jobs.json docs/jobs.json
+          # -A so listing files of roles that closed are removed too.
+          git add -A site/public/jobs.json site/public/jobs-detail docs/jobs.json
           if git diff --cached --quiet; then
             echo "no change"
           else

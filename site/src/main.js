@@ -183,8 +183,10 @@ async function route() {
   } else if (path === '/jobs' || path.startsWith('/jobs/')) {
     homeView.hidden = true;
     pageView.hidden = false;
-    const { renderJobs } = await import('./views/jobs.js');
-    await renderJobs(pageView, path.split('/')[2]);
+    const { renderJobs, renderJob } = await import('./views/jobs.js');
+    const seg = path.split('/');
+    if (seg[2] === 'j' && seg[3]) await renderJob(pageView, decodeURIComponent(seg[3]));
+    else await renderJobs(pageView, seg[2]);
   } else if (path === '/roadmap') {
     homeView.hidden = true;
     pageView.hidden = false;

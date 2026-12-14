@@ -1,6 +1,7 @@
 // Quantum jobs board. The list comes from public/jobs.json, which
 // scripts/build-jobs.mjs refreshes from each company's own careers feed.
-import { JOB_PATHS, JOBS_ABOUT, JOBS_ABOUT_TITLE, fmtDate, jobsLede } from '../data/jobs.js';
+import { JOB_LEVELS, JOB_PATHS, JOB_QUANTUM, JOBS_ABOUT, JOBS_ABOUT_TITLE, jobsLede } from '../data/jobs.js';
+import { jobPageBody, jobRowHtml } from '../data/job-page.js';
 
 export { JOB_PATHS };
 const PATH_LABEL = Object.fromEntries(JOB_PATHS);
@@ -18,6 +19,29 @@ export async function loadJobs() {
   return cache;
 }
 
+// The page of one job: #/jobs/j/<id>.
+export async function renderJob(container, id) {
+  container.innerHTML = '<div class="wrap page-wrap jobs-page job-page"><p class="lede course-intro">Loading the role…</p></div>';
+  let data;
+  try { data = await loadJobs(); } catch { data = null; }
+  const job = data && data.jobs.find((j) => j.id === id);
+  if (!job) {
+    container.innerHTML = `<div class="wrap page-wrap jobs-page job-page"><h1>This role is no longer listed</h1><p class="lede course-intro">${data ? 'The company has closed it or filled it.' : 'The list could not be loaded. Try again in a moment.'}</p><p><a class="btn btn-primary" href="#/jobs">See all open roles</a></p></div>`;
+    return;
+  }
+  let detail = null;
+  try {
+    const r = await fetch(`${import.meta.env.BASE_URL}jobs-detail/${encodeURIComponent(job.id)}.json`);
+    if (r.ok) detail = await r.json();
+  } catch { /* the facts and the apply link still show */ }
+  const builds = (data.companies.find((c) => c.name === job.company) || {}).builds;
+  container.innerHTML = `<div class="wrap page-wrap jobs-page job-page">
+    <nav class="job-crumbs" aria-label="Breadcrumb"><a href="#/jobs">Quantum jobs</a> <span aria-hidden="true">›</span> <a href="#/jobs/${esc(job.path)}">${esc(PATH_LABEL[job.path])}</a></nav>
+    <h1 tabindex="-1">${esc(job.title)}</h1>
+    ${jobPageBody({ job, detail, builds, jobs: data.jobs, updated: data.updated })}
+  </div>`;
+}
+
 export async function renderJobs(container, initialPath) {
   container.innerHTML = '<div class="wrap page-wrap jobs-page"><h1>Quantum jobs</h1><p class="lede course-intro">Loading the list…</p></div>';
   let data;
@@ -27,7 +51,10 @@ export async function renderJobs(container, initialPath) {
     container.innerHTML = '<div class="wrap page-wrap jobs-page"><h1>Quantum jobs</h1><p class="lede course-intro">The list could not be loaded. Try again in a moment.</p></div>';
     return;
   }
-  const state = { path: PATH_LABEL[initialPath] ? initialPath : 'all', company: '', q: '', remote: false, shown: PAGE };
+  const state = { path: PATH_LABEL[initialPath] ? initialPath : 'all', company: '', country: '', level: '', quantum: '', q: '', remote: false, shown: PAGE };
+  const tally = (values) => { const c = new Map(); for (const v of values) c.set(v, (c.get(v) || 0) + 1); return [...c].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])); };
+  const countries = tally(data.jobs.flatMap((j) => j.countries || []));
+  const has = (key, id) => data.jobs.filter((j) => j[key] === id).length;
   const countOf = (p) => data.jobs.filter((j) => j.path === p).length;
 
   container.innerHTML = `
@@ -41,14 +68,33 @@ export async function renderJobs(container, initialPath) {
           ${JOB_PATHS.map(([id, label]) => `<button type="button" class="jobs-chip" data-path="${id}">${label} <span>${countOf(id)}</span></button>`).join('')}
         </div>
         <div class="jobs-controls">
-          <label class="jobs-field"><span>Search</span><input type="search" id="jobs-q" placeholder="Title or place" autocomplete="off"></label>
+          <label class="jobs-field"><span>Search</span><input type="search" id="jobs-q" placeholder="Title, company or place" autocomplete="off"></label>
           <label class="jobs-field"><span>Company</span>
             <select id="jobs-company">
               <option value="">All companies</option>
               ${data.companies.map((c) => `<option value="${esc(c.name)}">${esc(c.name)} (${c.count})</option>`).join('')}
             </select>
           </label>
-          <label class="jobs-check"><input type="checkbox" id="jobs-remote"> Remote only</label>
+          <label class="jobs-field"><span>Country</span>
+            <select id="jobs-country">
+              <option value="">Anywhere</option>
+              ${countries.map(([name, n]) => `<option value="${esc(name)}">${esc(name)} (${n})</option>`).join('')}
+            </select>
+          </label>
+          <label class="jobs-field"><span>Level</span>
+            <select id="jobs-level">
+              <option value="">Any level</option>
+              ${JOB_LEVELS.filter(([id]) => has('level', id)).map(([id, label]) => `<option value="${id}">${label} (${has('level', id)})</option>`).join('')}
+            </select>
+          </label>
+          <label class="jobs-field"><span>Quantum knowledge</span>
+            <select id="jobs-quantum">
+              <option value="">Any</option>
+              ${JOB_QUANTUM.filter(([id]) => has('quantum', id)).map(([id, label]) => `<option value="${id}">${label} (${has('quantum', id)})</option>`).join('')}
+            </select>
+          </label>
+          <label class="jobs-check"><input type="checkbox" id="jobs-remote"><span>Remote only</span></label>
+          <button type="button" class="jobs-clear" id="jobs-clear" hidden>Clear filters</button>
         </div>
       </div>
 
@@ -72,6 +118,9 @@ export async function renderJobs(container, initialPath) {
     const q = state.q.trim().toLowerCase();
     return data.jobs.filter((j) => (state.path === 'all' || j.path === state.path)
       && (!state.company || j.company === state.company)
+      && (!state.country || (j.countries || []).includes(state.country))
+      && (!state.level || j.level === state.level)
+      && (!state.quantum || j.quantum === state.quantum)
       && (!state.remote || j.remote)
       && (!q || `${j.title} ${j.location} ${j.company}`.toLowerCase().includes(q)));
   };
@@ -83,12 +132,8 @@ export async function renderJobs(container, initialPath) {
       b.classList.toggle('active', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
     count.textContent = rows.length === 1 ? '1 role' : `${rows.length} roles`;
-    list.innerHTML = rows.length ? rows.slice(0, state.shown).map((j) => `
-      <li class="jobs-row" data-testid="job-row">
-        <a class="jobs-title" href="${esc(j.url)}" target="_blank" rel="noopener">${esc(j.title)}</a>
-        <span class="jobs-meta"><strong>${esc(j.company)}</strong> · ${esc(j.location)}${j.remote && !/remote/i.test(j.location) ? ' · Remote' : ''}</span>
-        <span class="jobs-side"><span class="jobs-tag">${PATH_LABEL[j.path]}</span>${j.date ? `<time datetime="${j.date}">${fmtDate(j.date)}</time>` : ''}</span>
-      </li>`).join('') : '<li class="jobs-empty">Nothing matches. Try a different search or kind of role.</li>';
+    list.innerHTML = rows.length ? rows.slice(0, state.shown).map((j) => jobRowHtml(j, { testid: true })).join('') : '<li class="jobs-empty">Nothing matches. Try fewer filters or a different search.</li>';
+    $('#jobs-clear').hidden = !(state.company || state.country || state.level || state.quantum || state.q || state.remote);
     more.hidden = rows.length <= state.shown;
     if (!more.hidden) more.textContent = `Show more (${rows.length - state.shown} left)`;
   };
@@ -99,6 +144,12 @@ export async function renderJobs(container, initialPath) {
   }));
   $('#jobs-q').addEventListener('input', (e) => { state.q = e.target.value; state.shown = PAGE; draw(); });
   $('#jobs-company').addEventListener('change', (e) => { state.company = e.target.value; state.shown = PAGE; draw(); });
+  for (const key of ['country', 'level', 'quantum']) $(`#jobs-${key}`).addEventListener('change', (e) => { state[key] = e.target.value; state.shown = PAGE; draw(); });
+  $('#jobs-clear').addEventListener('click', () => {
+    Object.assign(state, { company: '', country: '', level: '', quantum: '', q: '', remote: false, shown: PAGE });
+    for (const id of ['q', 'company', 'country', 'level', 'quantum']) $(`#jobs-${id}`).value = '';
+    $('#jobs-remote').checked = false; draw();
+  });
   $('#jobs-remote').addEventListener('change', (e) => { state.remote = e.target.checked; state.shown = PAGE; draw(); });
   more.addEventListener('click', () => { state.shown += PAGE; draw(); });
   draw();

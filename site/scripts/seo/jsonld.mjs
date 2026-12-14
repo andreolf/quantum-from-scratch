@@ -18,7 +18,7 @@
 //     Course, LearningResource, DefinedTerm and friends are still emitted as plain schema.org, for other readers.
 //   - Course list needs at least three courses. This site is one course, so no course carousel markup.
 //   - Education Q&A accepts only eduQuestionType "Flashcard". The quizzes are multiple choice, so no Quiz markup.
-//   - JobPosting requires a description and a page per job. The jobs board has neither, so it is a plain list.
+//   - JobPosting requires a description and a page per job: each job page carries one (see pages/jobs.mjs); the list pages are plain lists.
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -339,7 +339,7 @@ function glossaryTerm(page, e) {
   ];
 }
 
-// Title, company, place, link and date are all that is stored for a job, so this is a list of links, not JobPosting.
+// The list pages are a list of links to each job's own page; the JobPosting itself is on that page (pages/jobs.mjs).
 function jobs(page, e) {
   const d = page.data || {};
   const url = e.canonical(page.route);
@@ -358,7 +358,7 @@ function jobs(page, e) {
         '@type': 'ListItem',
         position: i + 1,
         name: text(j.company) ? `${text(j.title)}, ${text(j.company)}` : text(j.title),
-        url: j.url,
+        url: /^[a-z0-9-]+$/.test(j.id || '') ? e.canonical(`/jobs/j/${j.id}`) : j.url,
       })),
     });
   }
