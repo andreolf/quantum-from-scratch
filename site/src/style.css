@@ -100,6 +100,7 @@ h1[tabindex="-1"]:focus {
   min-height: 44px;
   display: flex;
   align-items: center;
+  white-space: nowrap;
 }
 
 .site-nav a:hover, .site-nav a.active {
@@ -123,6 +124,7 @@ h1[tabindex="-1"]:focus {
   border-radius: 1rem;
   font-size: 0.875rem;
   font-weight: 700;
+  white-space: nowrap;
 }
 
 .hero {
@@ -340,7 +342,7 @@ h1[tabindex="-1"]:focus {
 
 .levels {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
   gap: 2rem;
   margin-top: 3rem;
 }
@@ -1185,6 +1187,29 @@ h1[tabindex="-1"]:focus {
   .site-nav {
     width: 100%;
     justify-content: space-around;
+    gap: 0.5rem;
+    /* Last resort: a long points total wraps onto a second row instead of
+       pushing the page sideways. */
+    flex-wrap: wrap;
+  }
+}
+
+/* Below 900px the four nav items were wider than the room they had: one
+   wrapped onto two lines next to the logo, and between about 450px and 560px
+   they ran off the side. Tighten the spacing so they fit on one line. */
+@media (max-width: 900px) {
+  .site-nav {
+    gap: 0.25rem;
+  }
+
+  .site-nav a {
+    padding: 0.5rem 0.7rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .site-head {
+    padding: 1rem;
   }
 }
 
@@ -2852,24 +2877,6 @@ h1[tabindex="-1"]:focus {
     padding-right: 1rem;
   }
   
-  .site-nav {
-    gap: 0.5rem;
-    font-size: 0.875rem;
-  }
-  
-  .site-nav a {
-    padding: 0.4rem 0.6rem;
-  }
-  
-  .nav-label {
-    display: none;
-  }
-  
-  /* Show Progress link on mobile */
-  .nav-label {
-    display: inline;
-  }
-  
   .wrap {
     padding-left: 1rem;
     padding-right: 1rem;
@@ -4249,7 +4256,19 @@ figure.qfs-diagram figcaption { font-size: 0.9rem; opacity: 0.8; text-align: cen
   opacity: 0.8;
 }
 
-@media (max-width: 420px) {
+/* Top nav on phones. Each step is sized so the four items fit on one line
+   even with the largest points total a learner can reach (four digits). */
+@media (max-width: 500px) {
+  .site-nav {
+    font-size: 0.875rem;
+  }
+
+  .site-nav a {
+    padding: 0.4rem 0.6rem;
+  }
+}
+
+@media (max-width: 455px) {
   .site-nav {
     gap: 0.15rem;
   }
@@ -4257,11 +4276,15 @@ figure.qfs-diagram figcaption { font-size: 0.9rem; opacity: 0.8; text-align: cen
   .site-nav a {
     padding: 0.4rem 0.45rem;
   }
+
+  .site-nav .pts-pill {
+    padding: 0.25rem 0.6rem;
+  }
 }
 
-/* Four nav items do not fit under 400px: keep the points pill as the
-   Progress link and keep its label for screen readers only. */
-@media (max-width: 400px) {
+/* Four labelled items do not fit under about 425px: keep the points pill as
+   the Progress link and keep its label for screen readers only. */
+@media (max-width: 425px) {
   .site-nav .nav-label {
     position: absolute;
     width: 1px;
@@ -4278,7 +4301,20 @@ figure.qfs-diagram figcaption { font-size: 0.9rem; opacity: 0.8; text-align: cen
 
   .site-nav .pts-pill {
     padding: 0.25rem 0.55rem;
-    white-space: nowrap;
+  }
+}
+
+@media (max-width: 355px) {
+  .site-nav {
+    gap: 0.1rem;
+  }
+
+  .site-nav a {
+    padding: 0.4rem 0.3rem;
+  }
+
+  .site-nav .pts-pill {
+    padding: 0.25rem 0.5rem;
   }
 }
 
