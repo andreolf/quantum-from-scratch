@@ -2,11 +2,11 @@
 // that is forwarded by email (see ../data/hire.js). Also takes over the form
 // already on the static page.
 import { logEvent } from '../events.js';
-import { HIRE_ENDPOINT, HIRE_EMAIL, HIRE_KINDS, HIRE_TEXT as T, hireBody } from '../data/hire.js';
+import { HIRE_ENDPOINT, HIRE_EMAIL, HIRE_ISSUES, HIRE_ISSUE_TEMPLATE, HIRE_KINDS, HIRE_TEXT as T, hireBody } from '../data/hire.js';
 
 const FIELDS = ['email', 'company', 'link', 'message'];
 // Tests shorten the wait with window.__hireTimeoutMs.
-const SEND_TIMEOUT_MS = (typeof window !== 'undefined' && window.__hireTimeoutMs) || 15000;
+const SEND_TIMEOUT_MS = (typeof window !== 'undefined' && window.__hireTimeoutMs) || 8000;
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export function renderHire(container, initialKind) {
@@ -41,7 +41,30 @@ export function renderHire(container, initialKind) {
       const on = x === b; x.classList.toggle('active', on); x.setAttribute('aria-pressed', String(on));
     });
     $('#hire-message').placeholder = HIRE_KINDS.find(([id]) => id === kind)[4];
+    showActions();
   }));
+
+  // A job or a company can go to GitHub as a public issue; the rest is private, by email.
+  const issueBtn = $('#hire-issue');
+  function showActions() {
+    const pub = !!HIRE_ISSUE_TEMPLATE[kind];
+    issueBtn.hidden = !pub; $('#hire-issue-note').hidden = !pub;
+    send.classList.toggle('btn-primary', !pub); send.classList.toggle('btn-small', pub);
+    send.textContent = pub ? 'Send privately by email' : 'Send message';
+  }
+  issueBtn.addEventListener('click', () => {
+    ok.hidden = true; err.hidden = true;
+    const val = (id) => $(`#hire-${id}`).value.trim();
+    const company = val('company'); const link = val('link'); const message = val('message');
+    if (!company) { fail('Add the company name.'); $('#hire-company').focus(); return; }
+    if (!/^https?:\/\/\S+\.\S+/.test(link)) { fail('Add a link that starts with https://'); $('#hire-link').focus(); return; }
+    const label = HIRE_KINDS.find(([id]) => id === kind)[1];
+    const q = new URLSearchParams({ template: HIRE_ISSUE_TEMPLATE[kind], title: `[Jobs] ${label}: ${company}`, company, link, details: message });
+    window.open(`${HIRE_ISSUES}/new?${q}`, '_blank', 'noopener');
+    ok.textContent = 'GitHub opened in a new tab with your request filled in. Press "Create" there to post it.';
+    ok.hidden = false;
+    logEvent('Hire issue opened', { kind });
+  });
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -51,7 +74,7 @@ export function renderHire(container, initialKind) {
     if (!EMAIL_RE.test(email)) { fail('Add an email address we can reply to.'); $('#hire-email').focus(); return; }
     if (link && !/^https?:\/\/\S+\.\S+/.test(link)) { fail('The link should start with https://'); $('#hire-link').focus(); return; }
     if (message.length < 10) { fail('Add a line or two about what you need.'); $('#hire-message').focus(); return; }
-    if (val('honey')) { ok.hidden = false; form.reset(); return; }   // a bot filled the hidden box: pretend, send nothing
+    if (val('honey')) { ok.textContent = 'Message sent. We will reply to your email.'; ok.hidden = false; form.reset(); return; }   // a bot filled the hidden box: pretend, send nothing
 
     const label = HIRE_KINDS.find(([id]) => id === kind)[1];
     send.disabled = true; send.textContent = 'Sending…';
@@ -71,7 +94,8 @@ export function renderHire(container, initialKind) {
       });
       const j = await r.json();
       if (!r.ok || !(j.success === true || j.success === 'true')) throw new Error('not sent');
-      ok.hidden = false; $('#hire-note').hidden = true; form.reset();
+      ok.textContent = 'Message sent. We will reply to your email.';
+      ok.hidden = false; form.reset();
       // Which kind of message, never who sent it or what it said.
       logEvent('Hire form sent', { kind });
     } catch {
@@ -79,7 +103,7 @@ export function renderHire(container, initialKind) {
       logEvent('Hire form failed', { kind });
     } finally {
       clearTimeout(timer);
-      send.disabled = false; send.textContent = 'Send message';
+      send.disabled = false; showActions();
     }
   });
 }

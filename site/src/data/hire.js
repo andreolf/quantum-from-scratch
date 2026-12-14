@@ -6,6 +6,10 @@
 // Messages go through FormSubmit (formsubmit.co), which forwards them by
 // email. Nothing is stored on this site.
 export const HIRE_EMAIL = 'francesco@swissintech.com';
+// Free requests (a job, a company) can also be opened as a public GitHub issue,
+// through the forms in .github/ISSUE_TEMPLATE. The email address is never put in it.
+export const HIRE_ISSUES = 'https://github.com/andreolf/quantum-from-scratch/issues';
+export const HIRE_ISSUE_TEMPLATE = { job: 'add-job.yml', company: 'add-company.yml' };
 export const HIRE_ENDPOINT = `https://formsubmit.co/ajax/${HIRE_EMAIL}`;
 
 // [id, button label, heading, text, placeholder for the message box]
@@ -58,8 +62,12 @@ ${HIRE_KINDS.map(([id, label]) => `<button type="button" class="jobs-chip${id ==
 <label class="jobs-field"><span>Link <em>(the opening or your careers page)</em></span><input type="url" id="hire-link" name="link" maxlength="300" placeholder="https://"></label>
 <label class="jobs-field"><span>Message</span><textarea id="hire-message" name="message" rows="5" maxlength="4000" required placeholder="${esc(placeholder)}"></textarea></label>
 <label class="hire-trap" aria-hidden="true">Leave this empty <input type="text" id="hire-honey" name="_honey" tabindex="-1" autocomplete="off"></label>
-<button type="submit" class="btn btn-primary" id="hire-send" data-testid="hire-send">Send message</button>
-<p class="hire-note" id="hire-note">Sent by email to <a href="mailto:${HIRE_EMAIL}">${HIRE_EMAIL}</a> through FormSubmit, a form-to-email service. You can also write to that address directly.</p>
+<div class="hire-actions">
+<button type="button" class="btn btn-primary" id="hire-issue" data-testid="hire-issue"${HIRE_ISSUE_TEMPLATE[kind] ? '' : ' hidden'}>Open a GitHub issue</button>
+<button type="submit" class="btn ${HIRE_ISSUE_TEMPLATE[kind] ? 'btn-small' : 'btn-primary'}" id="hire-send" data-testid="hire-send">${HIRE_ISSUE_TEMPLATE[kind] ? 'Send privately by email' : 'Send message'}</button>
+</div>
+<p class="hire-note" id="hire-issue-note"${HIRE_ISSUE_TEMPLATE[kind] ? '' : ' hidden'}>A GitHub issue is public, so anyone can follow the request, and needs a GitHub account. Your email address is left out of it. <a href="${HIRE_ISSUES}?q=label%3Ajobs-board" target="_blank" rel="noopener">See requests so far</a>.</p>
+<p class="hire-note" id="hire-note">Email goes to <a href="mailto:${HIRE_EMAIL}">${HIRE_EMAIL}</a> through FormSubmit, a form-to-email service. You can also write to that address directly.</p>
 <p class="hire-ok" id="hire-ok" role="status" hidden>Message sent. We will reply to your email.</p>
 <p class="hire-err" id="hire-err" role="alert" hidden></p>
 </form>

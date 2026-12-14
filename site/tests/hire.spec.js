@@ -110,7 +110,7 @@ test('when the service never answers, the form gives up and offers a prefilled e
   await page.getByTestId('hire-send').click();
   await expect(page.getByTestId('hire-send')).toHaveText('Sending…');
   await expect(page.locator('#hire-mailto')).toBeVisible();
-  await expect(page.getByTestId('hire-send')).toHaveText('Send message');
+  await expect(page.getByTestId('hire-send')).toHaveText('Send privately by email');
   await expect(page.getByTestId('hire-send')).toBeEnabled();
   await expect(page.locator('#hire-message')).toHaveValue('Six roles open at our ion trap company.');
 });
@@ -129,4 +129,31 @@ test('text already typed into the static form survives the app taking the page o
   await page.waitForSelector('.hire-page h1[tabindex]');
   await expect(page.locator('.hire-form #hire-email')).toHaveValue('early@example.com');
   await expect(page.locator('.hire-form #hire-message')).toHaveValue('Typed before the app was ready.');
+});
+
+test('a job or company can be opened as a public GitHub issue, without the email address', async ({ page }) => {
+  await seen(page);
+  const sent = await mockSend(page);
+  await page.addInitScript(() => { window.__opened = []; window.open = (u) => { window.__opened.push(u); return null; }; });
+  await page.goto('#/hire/company');
+  await expect(page.getByTestId('hire-issue')).toBeVisible();
+  await page.getByTestId('hire-issue').click();
+  await expect(page.locator('#hire-err')).toHaveText(/company name/);
+  await page.fill('#hire-email', 'ada@example.com');
+  await page.fill('#hire-company', 'Acme Quantum');
+  await page.fill('#hire-link', 'https://example.com/careers');
+  await page.fill('#hire-message', 'We build ion traps.');
+  await page.getByTestId('hire-issue').click();
+  await expect(page.locator('#hire-ok')).toHaveText(/GitHub opened/);
+  const [url] = await page.evaluate(() => window.__opened);
+  const u = new URL(url);
+  expect(u.origin + u.pathname).toBe('https://github.com/andreolf/quantum-from-scratch/issues/new');
+  expect(Object.fromEntries(u.searchParams)).toEqual({ template: 'add-company.yml', title: '[Jobs] Add a company: Acme Quantum', company: 'Acme Quantum', link: 'https://example.com/careers', details: 'We build ion traps.' });
+  expect(url).not.toContain('ada');
+  expect(sent).toHaveLength(0);
+  expect(await page.evaluate(() => window.__qfsEvents)).toContainEqual(['Hire issue opened', { kind: 'company' }]);
+  // Sponsoring and other messages stay private: no issue button there.
+  await page.locator('.hire-seg [data-kind="sponsor"]').click();
+  await expect(page.getByTestId('hire-issue')).toBeHidden();
+  await expect(page.getByTestId('hire-send')).toHaveText('Send message');
 });

@@ -1,0 +1,25 @@
+name: Add a job to the quantum jobs board
+description: A quantum role that should be listed on quantumfromscratch.com/jobs. Free.
+title: "[Jobs] Add a job: "
+labels: ["jobs-board"]
+body:
+  - type: markdown
+    attributes:
+      value: This issue is public. Do not put an email address or anything private in it.
+  - type: input
+    id: company
+    attributes:
+      label: Company
+    validations:
+      required: true
+  - type: input
+    id: link
+    attributes:
+      label: Link to the opening
+      placeholder: https://
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Anything we should know
