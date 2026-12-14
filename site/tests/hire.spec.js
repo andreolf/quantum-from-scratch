@@ -67,6 +67,9 @@ test('when sending fails the reader is told to write directly and keeps their te
   await page.fill('#hire-message', 'Please pin our senior role for a month.');
   await page.getByTestId('hire-send').click();
   await expect(page.locator('#hire-err')).toHaveText(/did not go through/);
+  const href = await page.locator('#hire-mailto').getAttribute('href');
+  expect(decodeURIComponent(href)).toContain('subject=[Quantum jobs] Sponsor a role');
+  expect(decodeURIComponent(href)).toContain('Please pin our senior role for a month.');
   await expect(page.locator('#hire-message')).toHaveValue('Please pin our senior role for a month.');
   await expect(page.locator('#hire-ok')).toBeHidden();
 });
@@ -95,4 +98,35 @@ test('the static page has the text and the form, and the page fits a phone', asy
   await page.goto('#/hire');
   await page.waitForSelector('#hire-form');
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+});
+
+test('when the service never answers, the form gives up and offers a prefilled email', async ({ page }) => {
+  await seen(page);
+  await page.addInitScript(() => { window.__hireTimeoutMs = 800; });
+  await page.route('https://formsubmit.co/**', () => { /* never answered */ });
+  await page.goto('#/hire');
+  await page.fill('#hire-email', 'ada@example.com');
+  await page.fill('#hire-message', 'Six roles open at our ion trap company.');
+  await page.getByTestId('hire-send').click();
+  await expect(page.getByTestId('hire-send')).toHaveText('Sending…');
+  await expect(page.locator('#hire-mailto')).toBeVisible();
+  await expect(page.getByTestId('hire-send')).toHaveText('Send message');
+  await expect(page.getByTestId('hire-send')).toBeEnabled();
+  await expect(page.locator('#hire-message')).toHaveValue('Six roles open at our ion trap company.');
+});
+
+test('text already typed into the static form survives the app taking the page over', async ({ page }) => {
+  await seen(page);
+  await page.goto('#/jobs');
+  await page.waitForSelector('#jobs-q');
+  // Stand in for the static page's form, with text in it, then let the app draw its own.
+  await page.evaluate(() => {
+    const f = document.createElement('div');
+    f.innerHTML = '<input id="hire-email" value="early@example.com"><textarea id="hire-message">Typed before the app was ready.</textarea>';
+    document.querySelector('main').appendChild(f);
+    location.hash = '#/hire/company';
+  });
+  await page.waitForSelector('.hire-page h1[tabindex]');
+  await expect(page.locator('.hire-form #hire-email')).toHaveValue('early@example.com');
+  await expect(page.locator('.hire-form #hire-message')).toHaveValue('Typed before the app was ready.');
 });
