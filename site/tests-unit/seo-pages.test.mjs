@@ -12,6 +12,7 @@ import engineer from '../scripts/seo/pages/engineer.mjs';
 import jobs from '../scripts/seo/pages/jobs.mjs';
 import roadmap from '../scripts/seo/pages/roadmap.mjs';
 import cast from '../scripts/seo/pages/cast.mjs';
+import hire from '../scripts/seo/pages/hire.mjs';
 import { TERMS, termSlug } from '../src/data/glossary.js';
 import { JOB_PATHS } from '../src/data/jobs.js';
 import { ROADMAP_STEPS } from '../src/data/roadmap.js';
@@ -25,7 +26,7 @@ lib.setBase('/');
 const ctx = { ...lib, siteDir, base: '/', lessons: await lib.loadLessons(siteDir), pages: [], lastmod: () => undefined };
 const groups = {
   glossary: await glossary(ctx), diagrams: await diagrams(ctx), engineer: await engineer(ctx),
-  jobs: await jobs(ctx), roadmap: await roadmap(ctx), cast: await cast(ctx),
+  jobs: await jobs(ctx), roadmap: await roadmap(ctx), cast: await cast(ctx), hire: await hire(ctx),
 };
 const pages = Object.values(groups).flat();
 const byRoute = new Map(pages.map((p) => [p.route, p]));
@@ -55,7 +56,7 @@ test('links on the static pages go to pages that exist', () => {
     const html = lib.localiseLinks(p.html, known);
     for (const m of html.matchAll(/\bhref="([^"]*)"/g)) {
       const href = m[1];
-      if (/^https?:/.test(href) || href.startsWith('#')) continue;
+      if (/^(https?|mailto):/.test(href) || href.startsWith('#')) continue;
       if (href.startsWith('/#/')) { assert.match(href, /^\/#\/test-out\/[12]$/, `${p.route}: ${href}`); continue; }
       const target = href.split('#')[0];
       if (/\.(svg|png)$/.test(target)) { assert.ok(fs.existsSync(path.join(siteDir, 'public', target)), `${p.route}: ${href}`); continue; }

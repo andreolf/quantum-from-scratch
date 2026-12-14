@@ -180,6 +180,11 @@ async function route() {
     pageView.hidden = false;
     const { renderEngineer } = await import('./views/engineer.js');
     renderEngineer(pageView);
+  } else if (path === '/hire' || path.startsWith('/hire/')) {
+    homeView.hidden = true;
+    pageView.hidden = false;
+    const { renderHire } = await import('./views/hire.js');
+    renderHire(pageView, path.split('/')[2]);
   } else if (path === '/jobs' || path.startsWith('/jobs/')) {
     homeView.hidden = true;
     pageView.hidden = false;

@@ -4815,3 +4815,24 @@ a.jobs-chip { text-decoration: none; display: inline-block; }
 #prerender .page-wrap ul { margin: 0.5rem 0 1rem; line-height: 1.7; }
 /* Buttons inside page text keep their own colours, not the link colours. */
 main .job-page a.btn-primary, main .job-page a.btn-primary:visited { color: var(--black); text-decoration: none; }
+
+/* ---- Add a job, add a company or sponsor a role (/hire) ---- */
+.jobs-hire { margin: -0.5rem 0 1.5rem; font-size: 0.95rem; opacity: 0.9; }
+.hire-kinds { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 1rem; margin: 2rem 0; }
+.hire-kind { background: var(--gray-1); border: 2px solid var(--gray-2); border-radius: 0.5rem; padding: 1.25rem; }
+.hire-kind h2 { font-size: 1.1rem; margin: 0 0 0.5rem; }
+.hire-kind p { margin: 0; line-height: 1.55; font-size: 0.95rem; }
+.hire-form { display: grid; gap: 1rem; max-width: 640px; margin: 2.5rem 0; }
+.hire-form h2 { font-size: 1.35rem; margin: 0; }
+.hire-seg { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.hire-form .jobs-field em { font-style: normal; opacity: 0.7; }
+.hire-form textarea { font: inherit; font-size: 1rem; line-height: 1.5; padding: 0.7rem 0.75rem; border-radius: 0.4rem; border: 1px solid var(--gray-2); background: var(--gray-1); color: inherit; width: 100%; box-sizing: border-box; resize: vertical; min-height: 8rem; }
+.hire-form textarea:focus-visible { outline: 2px solid var(--highlight); outline-offset: 2px; }
+.hire-form .btn { justify-self: start; }
+.hire-trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.hire-note { font-size: 0.85rem; opacity: 0.8; margin: 0; line-height: 1.5; }
+.hire-ok, .hire-err { margin: 0; padding: 0.75rem 1rem; border-radius: 0.4rem; font-weight: 600; }
+.hire-ok { background: rgba(80, 200, 120, 0.15); border: 1px solid rgba(80, 200, 120, 0.6); }
+.hire-err { background: rgba(255, 90, 90, 0.12); border: 1px solid rgba(255, 90, 90, 0.6); }
+.hire-paid { margin: 1rem 0 0; line-height: 1.6; }
+main .hire-page a.btn-primary { color: var(--black); }

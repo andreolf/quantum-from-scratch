@@ -26,6 +26,7 @@ export const JOBS_ABOUT = [
   'Each role has its own page here with the listing text and a button to apply on the company\'s site. We are not connected to these companies, take no part in hiring and earn nothing from applications.',
   'The kind of role and the level are read from the title, and the country from the place, so some will be wrong. The "quantum knowledge" rating comes from the wording of the listing and is a guess.',
   'It covers companies that publish their openings in a form we can read. Large employers such as IBM, Google and Quantinuum run their own careers sites and are not included, and most post-quantum security jobs are at banks, cloud providers and security firms, not at the companies here.',
+  'Hiring? <a href="#/hire">Add a job or a company</a> for free, or <a href="#/hire">sponsor a role</a> to pin it to the top. Sponsored roles are always labelled.',
   'Not sure which kind fits you? <a href="#/engineer">Become a quantum engineer</a> explains each one and the lessons that prepare for it.',
 ];
 

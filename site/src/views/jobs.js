@@ -63,6 +63,8 @@ export async function renderJobs(container, initialPath) {
       <h1>Quantum jobs</h1>
       <p class="lede course-intro">${jobsLede(data)}</p>
 
+      <p class="jobs-hire" data-testid="jobs-hire">Hiring? <a href="#/hire">Add a job</a>, <a href="#/hire/company">add a company</a> or <a href="#/hire/sponsor">sponsor a role</a>.</p>
+
       <div class="jobs-filters">
         <div class="jobs-chips" role="group" aria-label="Kind of role">
           <button type="button" class="jobs-chip" data-path="all">All <span>${data.jobs.length}</span></button>
