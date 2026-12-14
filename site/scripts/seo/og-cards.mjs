@@ -533,6 +533,8 @@ export async function main(argv = process.argv.slice(2)) {
   let largest = { bytes: 0, slug: '' };
 
   for (const page of pages) {
+    // Hundreds of job pages come and go every day; they share the default image.
+    if (page.kind === 'job') continue;
     const card = cardFor(page);
     if (!/^[A-Za-z0-9._-]+$/.test(card.slug)) { console.warn(`⚠ og-cards: no card for ${page.route} (unexpected characters in the route)`); continue; }
     const { svg, notes } = cardSvg(card, fonts);

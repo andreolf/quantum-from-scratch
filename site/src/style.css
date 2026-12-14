@@ -4716,13 +4716,17 @@ main .cast-teaser a.cast-teaser-link:not(.btn):not(.lesson-next-link):not(.phase
 .jobs-chip:hover { border-color: var(--highlight); }
 .jobs-chip.active { background: var(--highlight); border-color: var(--highlight); color: var(--black); }
 .jobs-chip.active span { opacity: 0.75; }
-.jobs-controls { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 1rem 1.5rem; }
-.jobs-field { display: grid; gap: 0.35rem; font-size: 0.85rem; flex: 1 1 220px; max-width: 340px; }
+.jobs-controls { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); align-items: end; gap: 1rem 1.25rem; }
+.jobs-field { display: grid; gap: 0.35rem; font-size: 0.85rem; min-width: 0; }
 .jobs-field span { opacity: 0.75; }
 .jobs-field input, .jobs-field select { font: inherit; font-size: 1rem; line-height: 1.2; margin: 0; padding: 0 0.75rem; height: 46px; border-radius: 0.4rem; border: 1px solid var(--gray-2); background: var(--gray-1); color: inherit; width: 100%; box-sizing: border-box; }
 .jobs-field input:focus-visible, .jobs-field select:focus-visible, .jobs-chip:focus-visible { outline: 2px solid var(--highlight); outline-offset: 2px; }
-.jobs-check { display: flex; align-items: center; gap: 0.5rem; min-height: 44px; font-size: 0.95rem; cursor: pointer; }
-.jobs-check input { width: 1.1rem; height: 1.1rem; accent-color: var(--highlight); }
+/* The browser's own arrow sits flush against the border, so draw one with room to its right. */
+.jobs-field select { appearance: none; -webkit-appearance: none; padding-right: 2.5rem; text-overflow: ellipsis; cursor: pointer; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none' stroke='%23ffffff' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 0.95rem center; background-size: 12px 8px; }
+.jobs-check { display: flex; align-items: center; gap: 0.6rem; height: 46px; font-size: 0.95rem; line-height: 1; cursor: pointer; }
+.jobs-check input { width: 1.15rem; height: 1.15rem; margin: 0; flex: none; accent-color: var(--highlight); }
+.jobs-clear { font: inherit; font-size: 0.9rem; height: 46px; padding: 0 0.25rem; background: none; border: 0; color: var(--highlight); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; justify-self: start; }
+.jobs-clear:focus-visible { outline: 2px solid var(--highlight); outline-offset: 2px; }
 .jobs-count { margin: 1.75rem 0 0.75rem; font-size: 0.9rem; opacity: 0.75; }
 .jobs-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--gray-2); }
 .jobs-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.3rem 1.5rem; padding: 1rem 0; border-bottom: 1px solid var(--gray-2); }
@@ -4737,10 +4741,42 @@ main .cast-teaser a.cast-teaser-link:not(.btn):not(.lesson-next-link):not(.phase
 .jobs-about h2 { font-size: 1.25rem; margin: 0 0 0.75rem; }
 .jobs-about ul { margin: 0; padding-left: 1.25rem; line-height: 1.6; }
 .jobs-about li + li { margin-top: 0.6rem; }
+/* The page of one job */
+.job-crumbs { font-size: 0.9rem; opacity: 0.85; margin-bottom: 0.75rem; }
+.job-page h1 { overflow-wrap: anywhere; }
+.job-page .job-where { margin: 0.75rem 0 0; font-size: 1.1rem; line-height: 1.5; }
+.job-facts { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1rem 0 0; padding: 0; font-size: 0.85rem; }
+.job-facts li { border: 1px solid var(--gray-2); border-radius: 999px; padding: 0.3rem 0.75rem; line-height: 1.3; }
+.job-facts .job-posted { border-color: transparent; padding-left: 0.25rem; opacity: 0.7; }
+.job-page .job-actions { margin: 1.5rem 0 0; }
+.job-apply { display: inline-flex; align-items: center; gap: 0.5rem; }
+.job-why { margin-top: 2.25rem; background: var(--gray-1); border: 2px solid var(--gray-2); border-radius: 0.5rem; padding: 1.5rem; }
+.job-page .job-why h2 { font-size: 1.25rem; margin: 0 0 0.75rem; }
+.job-page .job-why p { margin: 0; line-height: 1.6; }
+.job-page .job-why .job-topics-line { margin-top: 1rem; font-size: 0.9rem; opacity: 0.8; }
+.job-topics, .job-phases { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.5rem 0 0; padding: 0; font-size: 0.9rem; }
+.job-topics li { background: var(--gray-2); border-radius: 0.3rem; padding: 0.25rem 0.6rem; }
+.job-phases li { border: 1px solid var(--gray-2); border-radius: 0.3rem; padding: 0.25rem 0.6rem; }
+.job-page .job-why .job-guess { margin-top: 1.1rem; font-size: 0.85rem; opacity: 0.75; }
+.job-listing, .job-more { margin-top: 2.75rem; }
+.job-page .job-listing > h2, .job-page .job-more > h2 { font-size: 1.4rem; margin: 0 0 1rem; }
+.job-text { max-width: 46rem; line-height: 1.65; overflow-wrap: anywhere; }
+.job-text h3 { font-size: 1.15rem; margin: 1.75rem 0 0.5rem; }
+.job-text h4 { font-size: 1rem; margin: 1.5rem 0 0.5rem; }
+.job-text p { margin: 0 0 1rem; }
+.job-text ul, .job-text ol { margin: 0 0 1rem; padding-left: 1.3rem; }
+.job-text li { margin: 0.35rem 0; }
+.job-text li > p { margin: 0; }
+.job-text > :first-child { margin-top: 0; }
+.job-page .job-source { max-width: 46rem; margin: 1.25rem 0 0; font-size: 0.85rem; line-height: 1.55; opacity: 0.75; }
+.job-page .job-back { margin: 2.5rem 0 0; }
+
 @media (max-width: 600px) {
+  .jobs-controls { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .jobs-controls .jobs-field:first-child { grid-column: 1 / -1; }
+  .job-why { padding: 1.15rem; }
   .jobs-row { grid-template-columns: minmax(0, 1fr); }
   .jobs-side { grid-column: 1; grid-row: auto; flex-direction: row; align-items: center; gap: 0.75rem; margin-top: 0.25rem; }
-  .jobs-field { max-width: none; }
   .jobs-about { padding: 1.15rem; }
 }
 
@@ -4777,3 +4813,5 @@ a.jobs-chip { text-decoration: none; display: inline-block; }
 #prerender .page-wrap h2 { margin: 2rem 0 0.75rem; }
 #prerender .page-wrap p { margin: 0 0 0.6rem; }
 #prerender .page-wrap ul { margin: 0.5rem 0 1rem; line-height: 1.7; }
+/* Buttons inside page text keep their own colours, not the link colours. */
+main .job-page a.btn-primary, main .job-page a.btn-primary:visited { color: var(--black); text-decoration: none; }

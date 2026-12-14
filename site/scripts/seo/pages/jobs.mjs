@@ -1,8 +1,11 @@
-// The quantum jobs board: /jobs (every open role) and one page per kind of
-// role at /jobs/<path>. The list is site/public/jobs.json, refreshed by
+// The quantum jobs board: /jobs (every open role), one page per kind of
+// role at /jobs/<path>, and one page per job at /jobs/j/<id> with the
+// listing text from public/jobs-detail/<id>.json. The list is site/public/jobs.json, refreshed by
 // scripts/build-jobs.mjs; the wording is the app's (site/src/data/jobs.js).
 import path from 'node:path';
-import { JOB_PATHS, JOBS_ABOUT, JOBS_ABOUT_TITLE, fmtDate, jobsLede } from '../../../src/data/jobs.js';
+import fs from 'node:fs';
+import { JOB_LEVELS, JOB_PATHS, JOBS_ABOUT, JOBS_ABOUT_TITLE, fmtDate, jobsLede, labelOf } from '../../../src/data/jobs.js';
+import { jobPageBody, jobRowHtml } from '../../../src/data/job-page.js';
 
 const PATH_LABEL = Object.fromEntries(JOB_PATHS);
 // How each kind reads in a title and a sentence.
@@ -22,11 +25,7 @@ export default async function pages(ctx) {
 ${JOB_PATHS.map(([id, label]) => `<a class="jobs-chip${current === id ? ' active' : ''}" href="${link(`/jobs/${id}`)}"${current === id ? ' aria-current="page"' : ''}>${esc(label)} <span>${countOf(id)}</span></a>`).join('\n')}
 </nav>`;
 
-  const row = (j) => `<li class="jobs-row">
-<a class="jobs-title" href="${esc(j.url)}" target="_blank" rel="noopener">${esc(j.title)}</a>
-<span class="jobs-meta"><strong>${esc(j.company)}</strong> · ${esc(j.location)}${j.remote && !/remote/i.test(j.location || '') ? ' · Remote' : ''}</span>
-<span class="jobs-side"><span class="jobs-tag">${esc(PATH_LABEL[j.path] || '')}</span>${j.date && fmtDate(j.date) ? `<time datetime="${esc(j.date)}">${fmtDate(j.date)}</time>` : ''}</span>
-</li>`;
+  const row = (j) => jobRowHtml(j);
 
   const companiesHtml = (jobs) => {
     const counts = new Map();
@@ -72,8 +71,8 @@ ${about}`;
       title: ctx.pageTitle(id ? `Quantum computing jobs: ${kindOf(id)}` : `Quantum computing jobs: open roles at ${data.companies.length} companies`),
       label: id ? undefined : 'Quantum computing jobs',
       description: id
-        ? `${n} ${what} at ${at}, each linking to the company's own application page.`
-        : `${n} open roles at ${at}, sorted by kind, each linking to the company's own application page.`,
+        ? `${n} ${what} at ${at}, each with the listing and a link to apply.`
+        : `${n} open roles at ${at}, by kind, country and level, each with the listing and a link to apply.`,
       html: `<div class="jobs-page">${ctx.staticPage({
         title: id ? `Quantum jobs: ${kindOf(id)}` : 'Quantum jobs',
         crumbs: id ? [{ label: 'Quantum jobs', route: '/jobs' }, { label: PATH_LABEL[id] }] : undefined,
@@ -86,5 +85,59 @@ ${about}`;
     };
   };
 
-  return [page(), ...JOB_PATHS.map(([id]) => page(id))];
+  // ---- One page per job ---------------------------------------------------
+  const detailOf = (id) => {
+    const file = path.join(ctx.siteDir, 'public', 'jobs-detail', `${id}.json`);
+    try { return fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : null; } catch { return null; }
+  };
+  const plain = (html) => String(html || '').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/\s+/g, ' ').trim();
+  const TYPE = { 'Full-time': 'FULL_TIME', 'Part-time': 'PART_TIME', Internship: 'INTERN', Contract: 'CONTRACTOR' };
+
+  // The same title can be open in two places; those pages name the place in their title.
+  const titleCount = new Map();
+  for (const j of data.jobs) { const k = `${j.title}|${j.company}`; titleCount.set(k, (titleCount.get(k) || 0) + 1); }
+  const short = (t, n) => (t.length > n ? `${t.slice(0, n - 1).trimEnd()}…` : t);
+
+  const jobPage = (job) => {
+    if (!/^[a-z0-9-]+$/.test(job.id || '')) return null;
+    const detail = detailOf(job.id);
+    const text = plain(detail && detail.html);
+    const where = `${job.location}${job.remote && !/remote/i.test(job.location || '') ? ', remote' : ''}`;
+    const level = labelOf(JOB_LEVELS, job.level);
+    const twin = titleCount.get(`${job.title}|${job.company}`) > 1;
+    const name = `${job.title} at ${job.company}${twin ? ` (${short(job.location, 40)})` : ''}`;
+    const tail = ` ${PATH_LABEL[job.path]} role${level ? `, ${level.toLowerCase()}` : ''}. Listing and link to apply.`;
+    const description = `${short(`${short(job.title, 60)} at ${job.company}, ${where}.`, 157 - tail.length)}${tail}`;
+    // Google only accepts a JobPosting that has the description and a place (or says it is fully remote).
+    const posting = text.length > 200 && job.date && ((job.countries || []).length || job.work === 'Remote') ? [{
+      '@context': 'https://schema.org',
+      '@type': 'JobPosting',
+      title: job.title,
+      description: detail.html,
+      datePosted: job.date,
+      hiringOrganization: { '@type': 'Organization', name: job.company },
+      ...((job.countries || []).length ? { jobLocation: job.countries.map((c) => ({ '@type': 'Place', address: { '@type': 'PostalAddress', addressLocality: job.location.split(/[;,]/)[0].trim(), addressCountry: c } })) } : {}),
+      ...(job.work === 'Remote' ? { jobLocationType: 'TELECOMMUTE', ...((job.countries || []).length ? { applicantLocationRequirements: job.countries.map((c) => ({ '@type': 'Country', name: c })) } : {}) } : {}),
+      ...(TYPE[job.type] ? { employmentType: TYPE[job.type] } : {}),
+      directApply: false,
+      url: ctx.canonical(`/jobs/j/${job.id}`),
+    }] : [];
+    return {
+      route: `/jobs/j/${job.id}`,
+      kind: 'job',
+      title: ctx.pageTitle(name),
+      description,
+      html: `<div class="jobs-page job-page">${ctx.staticPage({
+        title: job.title,
+        crumbs: [{ label: 'Quantum jobs', route: '/jobs' }, { label: PATH_LABEL[job.path], route: `/jobs/${job.path}` }, { label: job.title }],
+        body: jobPageBody({ job, detail, builds: builds.get(job.company), jobs: data.jobs, updated }),
+      })}</div>`,
+      data: { job },
+      jsonLd: posting,
+      lastmod: job.date && job.date > '2000' ? job.date : updated,
+      priority: 0.4,
+    };
+  };
+
+  return [page(), ...JOB_PATHS.map(([id]) => page(id)), ...data.jobs.map(jobPage).filter(Boolean)];
 }

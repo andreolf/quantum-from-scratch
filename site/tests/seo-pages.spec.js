@@ -86,12 +86,11 @@ test.describe('without JavaScript', () => {
     expect(total).toBeGreaterThan(60);
     await expect(content.locator('.jobs-count')).toHaveText(`${total} roles`);
     const firstJob = content.locator('.jobs-row .jobs-title').first();
-    await expect(firstJob).toHaveAttribute('href', /^https:\/\//);
-    await expect(firstJob).toHaveAttribute('rel', 'noopener');
+    await expect(firstJob).toHaveAttribute('href', /\/jobs\/j\/[a-z0-9-]+\/$/);
     await expect(content.locator('.jobs-row .jobs-meta strong').first()).not.toBeEmpty();
     await expect(content.getByRole('heading', { level: 2, name: 'Companies on this list' })).toBeVisible();
     await expect(content.getByRole('heading', { level: 2, name: 'About this list' })).toBeVisible();
-    await expect(content.locator('.jobs-about')).toContainText('We are not connected to these companies and take no part in hiring.');
+    await expect(content.locator('.jobs-about')).toContainText('We are not connected to these companies, take no part in hiring and earn nothing from applications.');
     await expect(content.locator(`.jobs-about a[href="${BASE}engineer/"]`)).toBeVisible();
 
     await content.locator(`.jobs-chip[href="${BASE}jobs/software/"]`).click();

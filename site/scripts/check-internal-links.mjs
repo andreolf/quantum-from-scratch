@@ -62,7 +62,7 @@ function validateRoute(href, lessonIds) {
     'cast': true,
     'diagrams': true,
     'engineer': true,
-    'jobs': (p) => p.length === 1 || ['software', 'hardware', 'research', 'security', 'business'].includes(p[1]),
+    'jobs': (p) => p.length === 1 || (p.length === 2 && ['software', 'hardware', 'research', 'security', 'business'].includes(p[1])) || (p.length === 3 && p[1] === 'j' && /^[a-z0-9-]+$/.test(p[2])),
     'progress': true,
     'verify': true,
     'certificate': true,
