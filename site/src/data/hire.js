@@ -62,6 +62,7 @@ ${HIRE_KINDS.map(([id, label]) => `<button type="button" class="jobs-chip${id ==
 <label class="jobs-field"><span>Link <em>(the opening or your careers page)</em></span><input type="url" id="hire-link" name="link" maxlength="300" placeholder="https://"></label>
 <label class="jobs-field"><span>Message</span><textarea id="hire-message" name="message" rows="5" maxlength="4000" required placeholder="${esc(placeholder)}"></textarea></label>
 <label class="hire-trap" aria-hidden="true">Leave this empty <input type="text" id="hire-honey" name="_honey" tabindex="-1" autocomplete="off"></label>
+<label class="hire-human" id="hire-human-row" hidden><input type="checkbox" id="hire-human"> <span>I am not a robot</span></label>
 <div class="hire-actions">
 <button type="button" class="btn btn-primary" id="hire-issue" data-testid="hire-issue"${HIRE_ISSUE_TEMPLATE[kind] ? '' : ' hidden'}>Open a GitHub issue</button>
 <button type="submit" class="btn ${HIRE_ISSUE_TEMPLATE[kind] ? 'btn-small' : 'btn-primary'}" id="hire-send" data-testid="hire-send">${HIRE_ISSUE_TEMPLATE[kind] ? 'Send privately by email' : 'Send message'}</button>

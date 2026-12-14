@@ -3,7 +3,7 @@ import { test, expect } from '@playwright/test';
 // The form posts to FormSubmit. Every test answers that request itself, so
 // nothing is ever sent for real.
 const KEY = 'quantum-from-scratch';
-const seen = (page) => page.addInitScript(([k]) => localStorage.setItem(k, JSON.stringify({ hasSeenOnboarding: true })), [KEY]);
+const seen = (page) => page.addInitScript(([k]) => { localStorage.setItem(k, JSON.stringify({ hasSeenOnboarding: true })); window.__hireMinFillMs = 0; }, [KEY]);
 
 async function mockSend(page, reply = { success: 'true' }, status = 200) {
   const sent = [];
@@ -32,6 +32,7 @@ test('a filled form is sent once, with the chosen kind, and logs only the kind',
   await page.fill('#hire-company', 'Acme Quantum');
   await page.fill('#hire-link', 'https://example.com/careers');
   await page.fill('#hire-message', 'We build ion traps and have six roles open.');
+  await page.check('#hire-human');
   await page.getByTestId('hire-send').click();
   await expect(page.locator('#hire-ok')).toBeVisible();
   expect(sent).toHaveLength(1);
@@ -47,13 +48,16 @@ test('a bad email, a bad link or an empty message sends nothing', async ({ page 
   await seen(page);
   const sent = await mockSend(page);
   await page.goto('#/hire');
+  await page.check('#hire-human');
   await page.getByTestId('hire-send').click();
   await expect(page.locator('#hire-err')).toHaveText(/email address/);
   await page.fill('#hire-email', 'ada@example.com');
   await page.fill('#hire-link', 'not a link');
+  await page.check('#hire-human');
   await page.getByTestId('hire-send').click();
   await expect(page.locator('#hire-err')).toHaveText(/https/);
   await page.fill('#hire-link', '');
+  await page.check('#hire-human');
   await page.getByTestId('hire-send').click();
   await expect(page.locator('#hire-err')).toHaveText(/line or two/);
   expect(sent).toHaveLength(0);
@@ -65,6 +69,7 @@ test('when sending fails the reader is told to write directly and keeps their te
   await page.goto('#/hire/sponsor');
   await page.fill('#hire-email', 'ada@example.com');
   await page.fill('#hire-message', 'Please pin our senior role for a month.');
+  await page.check('#hire-human');
   await page.getByTestId('hire-send').click();
   await expect(page.locator('#hire-err')).toHaveText(/did not go through/);
   const href = await page.locator('#hire-mailto').getAttribute('href');
@@ -81,6 +86,7 @@ test('a bot that fills the hidden box gets a thank-you and nothing is sent', asy
   await page.fill('#hire-email', 'bot@example.com');
   await page.fill('#hire-message', 'Buy cheap followers today.');
   await page.locator('#hire-honey').evaluate((el) => { el.value = 'x'; });
+  await page.check('#hire-human');
   await page.getByTestId('hire-send').click();
   await expect(page.locator('#hire-ok')).toBeVisible();
   expect(sent).toHaveLength(0);
@@ -107,6 +113,7 @@ test('when the service never answers, the form gives up and offers a prefilled e
   await page.goto('#/hire');
   await page.fill('#hire-email', 'ada@example.com');
   await page.fill('#hire-message', 'Six roles open at our ion trap company.');
+  await page.check('#hire-human');
   await page.getByTestId('hire-send').click();
   await expect(page.getByTestId('hire-send')).toHaveText('Sending…');
   await expect(page.locator('#hire-mailto')).toBeVisible();
@@ -156,4 +163,32 @@ test('a job or company can be opened as a public GitHub issue, without the email
   await page.locator('.hire-seg [data-kind="sponsor"]').click();
   await expect(page.getByTestId('hire-issue')).toBeHidden();
   await expect(page.getByTestId('hire-send')).toHaveText('Send message');
+});
+
+test('the email form needs the "I am not a robot" box, and refuses a send that comes too fast', async ({ page }) => {
+  await page.addInitScript(([k]) => { localStorage.setItem(k, JSON.stringify({ hasSeenOnboarding: true })); window.__hireMinFillMs = 1500; }, [KEY]);
+  const sent = await mockSend(page);
+  await page.goto('#/hire/other');
+  await expect(page.locator('#hire-human-row')).toBeVisible();
+  await page.fill('#hire-email', 'ada@example.com');
+  await page.fill('#hire-message', 'A question about using the course in a team.');
+  await page.locator('[data-testid="hire-send"]').click();
+  await expect(page.locator('#hire-err')).toHaveText(/not a robot/);
+  await page.check('#hire-human');
+  await page.locator('[data-testid="hire-send"]').click();
+  await expect(page.locator('#hire-err')).toHaveText(/That was quick/);
+  expect(sent).toHaveLength(0);
+  await page.waitForTimeout(1600);
+  await page.locator('[data-testid="hire-send"]').click();
+  await expect(page.locator('#hire-ok')).toBeVisible();
+  expect(sent).toHaveLength(1);
+  await expect(page.locator('#hire-human')).not.toBeChecked();
+});
+
+test('the static form has no box to tick until the app runs', async ({ browser }) => {
+  const ctx = await browser.newContext({ javaScriptEnabled: false });
+  const p = await ctx.newPage();
+  await p.goto(new URL('hire/', test.info().project.use.baseURL).href);
+  await expect(p.locator('#hire-human-row')).toBeHidden();
+  await ctx.close();
 });
