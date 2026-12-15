@@ -1,13 +1,13 @@
 import { test, expect } from '@playwright/test';
 
-// The form posts to FormSubmit. Every test answers that request itself, so
+// The form posts to Web3Forms. Every test answers that request itself, so
 // nothing is ever sent for real.
 const KEY = 'quantum-from-scratch';
 const seen = (page) => page.addInitScript(([k]) => { localStorage.setItem(k, JSON.stringify({ hasSeenOnboarding: true })); window.__hireMinFillMs = 0; }, [KEY]);
 
 async function mockSend(page, reply = { success: 'true' }, status = 200) {
   const sent = [];
-  await page.route('https://formsubmit.co/**', async (route) => {
+  await page.route('https://api.web3forms.com/**', async (route) => {
     sent.push(route.request().postDataJSON());
     await route.fulfill({ status, contentType: 'application/json', body: JSON.stringify(reply) });
   });
@@ -36,8 +36,8 @@ test('a filled form is sent once, with the chosen kind, and logs only the kind',
   await page.getByTestId('hire-send').click();
   await expect(page.locator('#hire-ok')).toBeVisible();
   expect(sent).toHaveLength(1);
-  expect(sent[0]).toMatchObject({ about: 'Add a company', email: 'ada@example.com', company: 'Acme Quantum', link: 'https://example.com/careers', _replyto: 'ada@example.com' });
-  expect(sent[0]._subject).toBe('[Quantum jobs] Add a company: Acme Quantum');
+  expect(sent[0]).toMatchObject({ about: 'Add a company', email: 'ada@example.com', company: 'Acme Quantum', link: 'https://example.com/careers', replyto: 'ada@example.com' });
+  expect(sent[0].subject).toBe('[Quantum jobs] Add a company: Acme Quantum');
   await expect(page.locator('#hire-email')).toHaveValue('');
   const events = await page.evaluate(() => window.__qfsEvents || []);
   expect(events).toContainEqual(['Hire form sent', { kind: 'company' }]);
@@ -108,7 +108,7 @@ test('the static page has the text and the form, and the page fits a phone', asy
 test('when the service never answers, the form gives up and keeps the text', async ({ page }) => {
   await seen(page);
   await page.addInitScript(() => { window.__hireTimeoutMs = 800; });
-  await page.route('https://formsubmit.co/**', () => { /* never answered */ });
+  await page.route('https://api.web3forms.com/**', () => { /* never answered */ });
   await page.goto('#/hire');
   await page.fill('#hire-email', 'ada@example.com');
   await page.fill('#hire-message', 'Six roles open at our ion trap company.');
