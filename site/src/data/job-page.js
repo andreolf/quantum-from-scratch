@@ -47,7 +47,7 @@ ${posted ? `<li class="job-posted">${posted}</li>` : ''}
 ${topics.length ? `<p class="job-topics-line">The listing mentions:</p>
 <ul class="job-topics">${topics.map((t) => `<li>${esc(t.label)}</li>`).join('')}</ul>` : ''}
 ${phases.length ? `<p class="job-topics-line">Lessons in this course that cover it:</p>
-<ul class="job-phases">${phases.map((p) => `<li><a href="#/learn/${firstLessonOf(p)}">Phase ${p}: ${esc(PHASE_NAMES[p])}</a></li>`).join('')}</ul>` : `<p class="job-topics-line">New to the field? <a href="#/learn/${firstLessonOf(0)}">Phase 0: ${esc(PHASE_NAMES[0])}</a> explains what these machines are in plain words.</p>`}
+<ul class="job-phases">${phases.map((p) => `<li><a class="jobs-course-link" data-to="lesson" data-from="job" href="#/learn/${firstLessonOf(p)}">Phase ${p}: ${esc(PHASE_NAMES[p])}</a></li>`).join('')}</ul>` : `<p class="job-topics-line">New to the field? <a class="jobs-course-link" data-to="lesson" data-from="job" href="#/learn/${firstLessonOf(0)}">Phase 0: ${esc(PHASE_NAMES[0])}</a> explains what these machines are in plain words.</p>`}
 <p class="job-guess">This rating is worked out from the wording of the listing, so treat it as a guess. <a href="#/engineer">What each kind of quantum job asks for</a>.</p>
 </section>
 

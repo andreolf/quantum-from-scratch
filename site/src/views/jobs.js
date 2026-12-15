@@ -1,6 +1,6 @@
 // Quantum jobs board. The list comes from public/jobs.json, which
 // scripts/build-jobs.mjs refreshes from each company's own careers feed.
-import { JOB_LEVELS, JOB_PATHS, JOB_QUANTUM, JOBS_ABOUT, JOBS_ABOUT_TITLE, jobsLede } from '../data/jobs.js';
+import { JOB_LEVELS, JOB_PATHS, JOB_QUANTUM, JOBS_ABOUT, JOBS_ABOUT_TITLE, jobsLede, jobsCourseHtml } from '../data/jobs.js';
 import { logEvent } from '../events.js';
 import { jobPageBody, jobRowHtml, slugOf } from '../data/job-page.js';
 
@@ -62,6 +62,8 @@ export async function renderJobs(container, initialPath) {
     <div class="wrap page-wrap jobs-page">
       <h1>Quantum jobs</h1>
       <p class="lede course-intro">${jobsLede(data)}</p>
+
+      ${jobsCourseHtml()}
 
       <p class="jobs-hire" data-testid="jobs-hire">Hiring? <a href="#/hire">Add a job</a>, <a href="#/hire/company">add a company</a> or <a href="#/hire/sponsor">sponsor a role</a>.</p>
 
@@ -174,6 +176,9 @@ export async function renderJobs(container, initialPath) {
 // One listener on the document covers the app's page and the static one.
 if (typeof document !== 'undefined') {
   document.addEventListener('click', (e) => {
+    // A click from the board into the course: which link, from which page.
+    const c = e.target.closest && e.target.closest('a.jobs-course-link');
+    if (c) { logEvent('Jobs course link clicked', { to: c.dataset.to, from: c.dataset.from }); return; }
     const a = e.target.closest && e.target.closest('a.job-apply');
     if (!a) return;
     const d = a.dataset;
