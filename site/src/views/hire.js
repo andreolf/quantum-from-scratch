@@ -2,7 +2,7 @@
 // that is forwarded by email (see ../data/hire.js). Also takes over the form
 // already on the static page.
 import { logEvent } from '../events.js';
-import { HIRE_ENDPOINT, HIRE_EMAIL, HIRE_ISSUES, HIRE_ISSUE_TEMPLATE, HIRE_KINDS, HIRE_TEXT as T, hireBody } from '../data/hire.js';
+import { HIRE_ENDPOINT, HIRE_ISSUES, HIRE_ISSUE_TEMPLATE, HIRE_KINDS, HIRE_TEXT as T, hireBody } from '../data/hire.js';
 
 const FIELDS = ['email', 'company', 'link', 'message'];
 // Tests shorten the wait with window.__hireTimeoutMs.
@@ -37,11 +37,10 @@ export function renderHire(container, initialKind) {
   const drawnAt = Date.now();
   let touched = false;
   for (const ev of ['keydown', 'pointerdown', 'pointermove', 'touchstart']) form.addEventListener(ev, (e) => { if (e.isTrusted) touched = true; }, { passive: true });
-  // When the service does not answer: the same message, ready in the reader's own email app.
-  const failWithMail = ({ label, company, link, message }) => {
-    const subject = `[Quantum jobs] ${label}${company ? `: ${company}` : ''}`;
-    const body = [message, link && `Link: ${link}`, company && `Company: ${company}`].filter(Boolean).join('\n\n');
-    err.innerHTML = `That did not go through. <a id="hire-mailto" href="mailto:${HIRE_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}">Send it from your email app</a>, with your message already filled in, or write to ${HIRE_EMAIL}.`;
+  // When the service does not answer: say so, keep the text, and point at the
+  // public route. No email address is shown.
+  const failWithMail = () => {
+    err.innerHTML = `That did not go through. Your text is still here, so try again in a minute, or <a id="hire-fallback" href="${HIRE_ISSUES}/new/choose" target="_blank" rel="noopener">open a GitHub issue</a> (public).`;
     err.hidden = false;
   };
 

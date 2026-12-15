@@ -5,12 +5,16 @@
 
 // Messages go through FormSubmit (formsubmit.co), which forwards them by
 // email. Nothing is stored on this site.
-export const HIRE_EMAIL = 'francesco@swissintech.com';
 // Free requests (a job, a company) can also be opened as a public GitHub issue,
 // through the forms in .github/ISSUE_TEMPLATE. The email address is never put in it.
 export const HIRE_ISSUES = 'https://github.com/andreolf/quantum-from-scratch/issues';
 export const HIRE_ISSUE_TEMPLATE = { job: 'add-job.yml', company: 'add-company.yml' };
-export const HIRE_ENDPOINT = `https://formsubmit.co/ajax/${HIRE_EMAIL}`;
+// The inbox is not shown anywhere on the site. FormSubmit needs it in the
+// address the form posts to, so it is stored encoded and decoded when the form runs: that
+// keeps it out of the page text and away from scrapers that read the files,
+// but anyone who watches the request can still see it. Swap this for
+// FormSubmit's random alias (sent once the inbox is confirmed) to hide it fully.
+export const HIRE_ENDPOINT = 'https://formsubmit.co/ajax/' + atob('ZnJhbmNlc2NvQHN3aXNzaW50ZWNoLmNvbQ==');
 
 // [id, button label, heading, text, placeholder for the message box]
 export const HIRE_KINDS = [
@@ -68,7 +72,7 @@ ${HIRE_KINDS.map(([id, label]) => `<button type="button" class="jobs-chip${id ==
 <button type="submit" class="btn ${HIRE_ISSUE_TEMPLATE[kind] ? 'btn-small' : 'btn-primary'}" id="hire-send" data-testid="hire-send">${HIRE_ISSUE_TEMPLATE[kind] ? 'Send privately by email' : 'Send message'}</button>
 </div>
 <p class="hire-note" id="hire-issue-note"${HIRE_ISSUE_TEMPLATE[kind] ? '' : ' hidden'}>A GitHub issue is public, so anyone can follow the request, and needs a GitHub account. Your email address is left out of it. <a href="${HIRE_ISSUES}?q=label%3Ajobs-board" target="_blank" rel="noopener">See requests so far</a>.</p>
-<p class="hire-note" id="hire-note">Email goes to <a href="mailto:${HIRE_EMAIL}">${HIRE_EMAIL}</a> through FormSubmit, a form-to-email service. You can also write to that address directly.</p>
+<p class="hire-note" id="hire-note">Email is sent privately through FormSubmit, a form-to-email service. Nothing is stored on this site.</p>
 <p class="hire-ok" id="hire-ok" role="status" hidden>Message sent. We will reply to your email.</p>
 <p class="hire-err" id="hire-err" role="alert" hidden></p>
 </form>

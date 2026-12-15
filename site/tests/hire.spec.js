@@ -63,7 +63,7 @@ test('a bad email, a bad link or an empty message sends nothing', async ({ page 
   expect(sent).toHaveLength(0);
 });
 
-test('when sending fails the reader is told to write directly and keeps their text', async ({ page }) => {
+test('when sending fails the reader keeps their text and is shown no email address', async ({ page }) => {
   await seen(page);
   await mockSend(page, { success: 'false', message: 'nope' }, 500);
   await page.goto('#/hire/sponsor');
@@ -72,9 +72,8 @@ test('when sending fails the reader is told to write directly and keeps their te
   await page.check('#hire-human');
   await page.getByTestId('hire-send').click();
   await expect(page.locator('#hire-err')).toHaveText(/did not go through/);
-  const href = await page.locator('#hire-mailto').getAttribute('href');
-  expect(decodeURIComponent(href)).toContain('subject=[Quantum jobs] Sponsor a role');
-  expect(decodeURIComponent(href)).toContain('Please pin our senior role for a month.');
+  await expect(page.locator('#hire-fallback')).toHaveAttribute('href', /github\.com\/andreolf\/quantum-from-scratch\/issues\/new/);
+  expect(await page.locator('main').innerHTML()).not.toMatch(/mailto:|swissintech/);
   await expect(page.locator('#hire-message')).toHaveValue('Please pin our senior role for a month.');
   await expect(page.locator('#hire-ok')).toBeHidden();
 });
@@ -106,7 +105,7 @@ test('the static page has the text and the form, and the page fits a phone', asy
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
 });
 
-test('when the service never answers, the form gives up and offers a prefilled email', async ({ page }) => {
+test('when the service never answers, the form gives up and keeps the text', async ({ page }) => {
   await seen(page);
   await page.addInitScript(() => { window.__hireTimeoutMs = 800; });
   await page.route('https://formsubmit.co/**', () => { /* never answered */ });
@@ -116,7 +115,7 @@ test('when the service never answers, the form gives up and offers a prefilled e
   await page.check('#hire-human');
   await page.getByTestId('hire-send').click();
   await expect(page.getByTestId('hire-send')).toHaveText('Sending…');
-  await expect(page.locator('#hire-mailto')).toBeVisible();
+  await expect(page.locator('#hire-fallback')).toBeVisible();
   await expect(page.getByTestId('hire-send')).toHaveText('Send privately by email');
   await expect(page.getByTestId('hire-send')).toBeEnabled();
   await expect(page.locator('#hire-message')).toHaveValue('Six roles open at our ion trap company.');
@@ -191,4 +190,19 @@ test('the static form has no box to tick until the app runs', async ({ browser }
   await p.goto(new URL('hire/', test.info().project.use.baseURL).href);
   await expect(p.locator('#hire-human-row')).toBeHidden();
   await ctx.close();
+});
+
+test('the inbox address is not written anywhere in the built site', async ({ page }) => {
+  const base = test.info().project.use.baseURL;
+  const html = await (await page.request.get(new URL('hire/', base).href)).text();
+  expect(html).not.toMatch(/swissintech|mailto:/);
+  const scripts = [...html.matchAll(/assets\/[\w.-]+\.js/g)].map((m) => m[0]);
+  await seen(page);
+  await page.goto('#/hire');
+  await expect(page.locator('#hire-human-row')).toBeVisible();
+  const loaded = await page.evaluate(() => performance.getEntriesByType('resource').map((r) => r.name).filter((n) => n.endsWith('.js')));
+  for (const u of new Set([...scripts.map((s) => new URL(s, base).href), ...loaded])) {
+    expect(await (await page.request.get(u)).text(), u).not.toContain('@swissintech');
+  }
+  expect(await page.locator('main').innerHTML()).not.toMatch(/mailto:|swissintech/);
 });
