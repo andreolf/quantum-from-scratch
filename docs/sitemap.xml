@@ -252,36 +252,76 @@
   </url>
   <url>
     <loc>https://quantumfromscratch.com/jobs/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://quantumfromscratch.com/jobs/software/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://quantumfromscratch.com/jobs/hardware/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://quantumfromscratch.com/jobs/research/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://quantumfromscratch.com/jobs/security/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://quantumfromscratch.com/jobs/business/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://quantumfromscratch.com/jobs/j/ionq-6290783004/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <priority>0.4</priority>
+  </url>
+  <url>
     <loc>https://quantumfromscratch.com/jobs/j/alice-bob-4e892e2d-7b39-4d9c-bd1f-c918370c0124/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://quantumfromscratch.com/jobs/j/atom-computing-65928eb5-02fc-4784-afd8-843b61c66b6c/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://quantumfromscratch.com/jobs/j/atom-computing-91b4ad46-4219-48d3-9b08-0989c63acb4f/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://quantumfromscratch.com/jobs/j/infleqtion-a15a084518/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://quantumfromscratch.com/jobs/j/infleqtion-9b8cb5630f/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://quantumfromscratch.com/jobs/j/infleqtion-faaa0ed2ee/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://quantumfromscratch.com/jobs/j/infleqtion-e9f96ca42b/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://quantumfromscratch.com/jobs/j/infleqtion-e5406a4bcb/</loc>
     <lastmod>2026-12-14</lastmod>
     <priority>0.4</priority>
   </url>
@@ -292,6 +332,11 @@
   </url>
   <url>
     <loc>https://quantumfromscratch.com/jobs/j/ionq-6288683004/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://quantumfromscratch.com/jobs/j/ionq-6280801004/</loc>
     <lastmod>2026-12-14</lastmod>
     <priority>0.4</priority>
   </url>
@@ -361,12 +406,12 @@
     <priority>0.4</priority>
   </url>
   <url>
-    <loc>https://quantumfromscratch.com/jobs/j/ionq-6288369004/</loc>
+    <loc>https://quantumfromscratch.com/jobs/j/ionq-6285309004/</loc>
     <lastmod>2026-12-10</lastmod>
     <priority>0.4</priority>
   </url>
   <url>
-    <loc>https://quantumfromscratch.com/jobs/j/ionq-6285309004/</loc>
+    <loc>https://quantumfromscratch.com/jobs/j/ionq-6288369004/</loc>
     <lastmod>2026-12-10</lastmod>
     <priority>0.4</priority>
   </url>
@@ -441,12 +486,12 @@
     <priority>0.4</priority>
   </url>
   <url>
-    <loc>https://quantumfromscratch.com/jobs/j/ionq-6284202004/</loc>
+    <loc>https://quantumfromscratch.com/jobs/j/ionq-6269292004/</loc>
     <lastmod>2026-12-09</lastmod>
     <priority>0.4</priority>
   </url>
   <url>
-    <loc>https://quantumfromscratch.com/jobs/j/ionq-6269292004/</loc>
+    <loc>https://quantumfromscratch.com/jobs/j/ionq-6284202004/</loc>
     <lastmod>2026-12-09</lastmod>
     <priority>0.4</priority>
   </url>
@@ -787,11 +832,6 @@
   </url>
   <url>
     <loc>https://quantumfromscratch.com/jobs/j/atom-computing-4301bdde-4717-41d6-b006-76bbcbd95ec9/</loc>
-    <lastmod>2026-11-24</lastmod>
-    <priority>0.4</priority>
-  </url>
-  <url>
-    <loc>https://quantumfromscratch.com/jobs/j/ionq-6233704004/</loc>
     <lastmod>2026-11-24</lastmod>
     <priority>0.4</priority>
   </url>
@@ -1386,11 +1426,6 @@
     <priority>0.4</priority>
   </url>
   <url>
-    <loc>https://quantumfromscratch.com/jobs/j/q-ctrl-c37ecfcd-a083-496e-bffa-d31f9473bec1/</loc>
-    <lastmod>2026-11-02</lastmod>
-    <priority>0.4</priority>
-  </url>
-  <url>
     <loc>https://quantumfromscratch.com/jobs/j/quera-5463190008/</loc>
     <lastmod>2026-11-01</lastmod>
     <priority>0.4</priority>
@@ -1502,11 +1537,6 @@
   </url>
   <url>
     <loc>https://quantumfromscratch.com/jobs/j/quantware-1e458e98-f46e-428d-aeca-427bfa328624/</loc>
-    <lastmod>2026-10-27</lastmod>
-    <priority>0.4</priority>
-  </url>
-  <url>
-    <loc>https://quantumfromscratch.com/jobs/j/silicon-quantum-computing-4008605201/</loc>
     <lastmod>2026-10-27</lastmod>
     <priority>0.4</priority>
   </url>
@@ -1927,11 +1957,6 @@
   </url>
   <url>
     <loc>https://quantumfromscratch.com/jobs/j/q-ctrl-de544892-516b-4570-b3d9-f4de8fb18bcc/</loc>
-    <lastmod>2026-10-08</lastmod>
-    <priority>0.4</priority>
-  </url>
-  <url>
-    <loc>https://quantumfromscratch.com/jobs/j/quantware-3adb11a2-5beb-4308-aa6c-aaed88619b3e/</loc>
     <lastmod>2026-10-08</lastmod>
     <priority>0.4</priority>
   </url>
@@ -2822,6 +2847,11 @@
   </url>
   <url>
     <loc>https://quantumfromscratch.com/jobs/j/ionq-6111676004/</loc>
+    <lastmod>2026-07-13</lastmod>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://quantumfromscratch.com/jobs/j/maybell-quantum-5345023008/</loc>
     <lastmod>2026-07-13</lastmod>
     <priority>0.4</priority>
   </url>

@@ -75,3 +75,22 @@ test('the jobs board logs filter use and apply clicks, never the search text', a
   expect(JSON.stringify(events)).not.toContain('engineer');
   for (const [, props] of events) for (const v of Object.values(props)) expect(String(v)).toMatch(/^[a-z0-9-]{0,80}$/);
 });
+
+test('the jobs board points to the course and a click on it is counted', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('quantum-from-scratch', JSON.stringify({ hasSeenOnboarding: true })));
+  await page.goto('?analytics=off#/jobs');
+  const box = page.getByTestId('jobs-course');
+  await expect(box).toBeVisible();
+  await box.getByRole('link', { name: 'Start lesson 1' }).click();
+  await expect(page).toHaveURL(/#\/learn\/p00-l01$/);
+  const ev = await page.evaluate(() => (window.__qfsEvents || []).filter((e) => e[0] === 'Jobs course link clicked'));
+  expect(ev).toEqual([['Jobs course link clicked', { to: 'lesson', from: 'list' }]]);
+});
+
+test('the static jobs page has the course box too', async ({ browser }) => {
+  const ctx = await browser.newContext({ javaScriptEnabled: false });
+  const p = await ctx.newPage();
+  await p.goto(new URL('jobs/', test.info().project.use.baseURL).href);
+  await expect(p.getByTestId('jobs-course').getByRole('link', { name: 'Start lesson 1' })).toBeVisible();
+  await ctx.close();
+});

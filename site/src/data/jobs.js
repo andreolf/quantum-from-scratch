@@ -3,6 +3,8 @@
 // (scripts/seo/pages/jobs.mjs). No browser APIs here.
 
 // [id, label] of each kind of role; the id is the `path` of a job in jobs.json and the address #/jobs/<id>.
+import { TOTAL_LESSONS, firstLessonOf } from '../course.js';
+
 export const JOB_PATHS = [
   ['software', 'Software'],
   ['hardware', 'Hardware'],
@@ -21,6 +23,13 @@ export function fmtDate(iso) {
 export const jobsLede = (data) => `${data.jobs.length} open roles at ${data.companies.length} quantum computing companies, taken daily from each company's own careers page. Last updated ${fmtDate(data.updated)}.`;
 
 // The notes under the list. Each item is HTML (links use the app's #/ addresses).
+// The way from the board into the course, for readers who arrive on the jobs
+// list and have never seen the lessons. Same text in the app and on the static page.
+export const jobsCourseHtml = () => `<aside class="jobs-course" data-testid="jobs-course" aria-label="Free course">
+<p><strong>New to quantum computing?</strong> This site is also a free course: ${TOTAL_LESSONS} short lessons that start from zero and reach the topics these roles ask for. No sign-up.</p>
+<p class="jobs-course-links"><a class="btn btn-primary btn-small jobs-course-link" data-to="lesson" data-from="list" href="#/learn/${firstLessonOf(0)}">Start lesson 1</a> <a class="jobs-course-link" data-to="course" data-from="list" href="#/course">See the whole course</a></p>
+</aside>`;
+
 export const JOBS_ABOUT_TITLE = 'About this list';
 export const JOBS_ABOUT = [
   'Each role has its own page here with the listing text and a button to apply on the company\'s site. We are not connected to these companies, take no part in hiring and earn nothing from applications.',

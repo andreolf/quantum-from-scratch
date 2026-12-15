@@ -4,7 +4,7 @@
 // scripts/build-jobs.mjs; the wording is the app's (site/src/data/jobs.js).
 import path from 'node:path';
 import fs from 'node:fs';
-import { JOB_LEVELS, JOB_PATHS, JOBS_ABOUT, JOBS_ABOUT_TITLE, fmtDate, jobsLede, labelOf } from '../../../src/data/jobs.js';
+import { JOB_LEVELS, JOB_PATHS, JOBS_ABOUT, JOBS_ABOUT_TITLE, fmtDate, jobsCourseHtml, jobsLede, labelOf } from '../../../src/data/jobs.js';
 import { jobPageBody, jobRowHtml } from '../../../src/data/job-page.js';
 
 const PATH_LABEL = Object.fromEntries(JOB_PATHS);
@@ -58,7 +58,8 @@ ${JOBS_ABOUT.map((li) => `<li>${li}</li>`).join('\n')}
     const lede = id
       ? `${n} ${what} at ${at}, taken from each company's own careers page.${when ? ` Last updated ${when}.` : ''}`
       : jobsLede(data);
-    const body = `<div class="jobs-filters">${chips(id)}</div>
+    const body = `${jobsCourseHtml()}
+<div class="jobs-filters">${chips(id)}</div>
 <p class="jobs-count">${roles(jobs.length)}</p>
 <ul class="jobs-list">
 ${jobs.map(row).join('\n')}
