@@ -2,7 +2,7 @@
 // that is forwarded by email (see ../data/hire.js). Also takes over the form
 // already on the static page.
 import { logEvent } from '../events.js';
-import { HIRE_ENDPOINT, HIRE_ISSUES, HIRE_ISSUE_TEMPLATE, HIRE_KINDS, HIRE_TEXT as T, hireBody } from '../data/hire.js';
+import { HIRE_ENDPOINT, HIRE_KEY, HIRE_ISSUES, HIRE_ISSUE_TEMPLATE, HIRE_KINDS, HIRE_TEXT as T, hireBody } from '../data/hire.js';
 
 const FIELDS = ['email', 'company', 'link', 'message'];
 // Tests shorten the wait with window.__hireTimeoutMs.
@@ -98,9 +98,11 @@ export function renderHire(container, initialKind) {
         signal: stop.signal,
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({
+          access_key: HIRE_KEY,
+          subject: `[Quantum jobs] ${label}${company ? `: ${company}` : ''}`,
+          from_name: 'Quantum jobs form',
           about: label, email, company, link, message,
-          _subject: `[Quantum jobs] ${label}${company ? `: ${company}` : ''}`,
-          _replyto: email, _captcha: 'false', _template: 'table',
+          replyto: email,
         }),
       });
       const j = await r.json();
