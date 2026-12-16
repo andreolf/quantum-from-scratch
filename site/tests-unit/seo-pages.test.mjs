@@ -111,7 +111,7 @@ test('engineer: the five roles, no progress meters', () => {
   assert.equal(p.data.roles.length, 5);
   for (const r of p.data.roles) {
     for (const key of ['title', 'does', 'asks', 'reach']) assert.ok(plain(p.html).includes(r[key]), `${r.id}.${key}`);
-    assert.ok(p.html.includes(`href="#/jobs/${r.id}"`), r.id);
+    for (const [list] of r.jobs || [[r.id]]) assert.ok(p.html.includes(`href="#/jobs/${list}"`), `${r.id} -> ${list}`);
   }
   assert.doesNotMatch(p.html, /eng-meter|Your progress/);
   assert.ok(p.html.includes('Phase 16: Applications and frontiers'));
