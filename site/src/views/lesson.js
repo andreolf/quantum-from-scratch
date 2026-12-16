@@ -370,6 +370,7 @@ export async function renderLesson(lessonId, container) {
       
       const labDiv = labDivs[0];
       if (labDiv) {
+        labDiv.classList.add('lab-island'); // keeps its dark panel in the light theme
         try {
           // Show loading state
           labDiv.innerHTML = '<div class="lab-loading">Loading lab...</div>';

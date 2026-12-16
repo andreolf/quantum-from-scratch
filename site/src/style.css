@@ -12,7 +12,50 @@
   --gray-3: #3a3a3a;
   --gray-4: #4a4a4a;
   --gray-5: #5a5a5a;
+  /* The yellow as a fill, and the ink that sits on it: the same in both themes. */
+  --hl-bg: #EEFF41;
+  --on-hl: #000;
+  --muted: #bdbdbd;
+  --muted-2: #8a8a8a;
+  color-scheme: dark;
 }
+
+/* Light theme. The names keep their dark-theme meaning: --black is the page,
+   --white is the ink. --highlight becomes a dark olive so it reads as text on
+   white; fills use --hl-bg, which stays yellow. */
+:root[data-theme="light"] {
+  --black: #ffffff;
+  --white: #161616;
+  --gray-1: #f3f3ee;
+  --gray-2: #dfdfd7;
+  --gray-3: #c9c9c0;
+  --gray-4: #a9a9a0;
+  --gray-5: #85857d;
+  --highlight: #586200;
+  --error: #c22740;
+  --muted: #4d4d4d;
+  --muted-2: #6a6a6a;
+  color-scheme: light;
+}
+
+/* Drawings and labs are made with light ink, so they keep a dark panel. */
+:root[data-theme="light"] :is(.sketch, .lab, .lab-container, .lab-shor15, .lab-island, .hero-canvas, .myth-card, .keep-dark) {
+  --black: #000;
+  --white: #fff;
+  --gray-1: #1a1a1a;
+  --gray-2: #2a2a2a;
+  --gray-3: #3a3a3a;
+  --gray-4: #4a4a4a;
+  --gray-5: #5a5a5a;
+  --highlight: #EEFF41;
+  --error: #FF6B81;
+  --muted: #bdbdbd;
+  --muted-2: #8a8a8a;
+  color: var(--white);
+  color-scheme: dark;
+}
+:root[data-theme="light"] .lab-island { background: #000; padding: 1rem; border-radius: 0.75rem; }
+
 
 * {
   box-sizing: border-box;
@@ -44,8 +87,8 @@ body {
   top: 0;
   left: 0;
   z-index: 9999;
-  background: var(--highlight);
-  color: var(--black);
+  background: var(--hl-bg);
+  color: var(--on-hl);
   padding: 1rem 2rem;
   min-height: 44px;
   display: flex;
@@ -118,8 +161,8 @@ h1[tabindex="-1"]:focus {
 }
 
 .pts-pill {
-  background: var(--highlight);
-  color: var(--black);
+  background: var(--hl-bg);
+  color: var(--on-hl);
   padding: 0.25rem 0.75rem;
   border-radius: 1rem;
   font-size: 0.875rem;
@@ -181,8 +224,8 @@ h1[tabindex="-1"]:focus {
 }
 
 .btn-primary {
-  background: var(--highlight);
-  color: var(--black);
+  background: var(--hl-bg);
+  color: var(--on-hl);
 }
 
 .btn-primary:hover {
@@ -208,8 +251,8 @@ h1[tabindex="-1"]:focus {
 }
 
 .btn-small:hover {
-  background: var(--highlight);
-  color: var(--black);
+  background: var(--hl-bg);
+  color: var(--on-hl);
 }
 
 .btn-small:visited {
@@ -297,8 +340,8 @@ h1[tabindex="-1"]:focus {
 }
 
 .hero-caption a:hover {
-  background: var(--highlight);
-  color: var(--black);
+  background: var(--hl-bg);
+  color: var(--on-hl);
 }
 
 .hero-state-readout {
@@ -407,8 +450,8 @@ h1[tabindex="-1"]:focus {
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--black);
-  background: var(--highlight);
+  color: var(--on-hl);
+  background: var(--hl-bg);
   padding: 0.15rem 0.5rem;
   border-radius: 3px;
 }
@@ -460,8 +503,8 @@ h1[tabindex="-1"]:focus {
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--black);
-  background: var(--highlight);
+  color: var(--on-hl);
+  background: var(--hl-bg);
   padding: 0.2rem 0.55rem;
   border-radius: 3px;
   margin-bottom: 0.75rem;
@@ -553,7 +596,7 @@ h1[tabindex="-1"]:focus {
 
 .phase-progress div {
   height: 100%;
-  background: var(--highlight);
+  background: var(--hl-bg);
   transition: width 0.3s;
 }
 
@@ -569,8 +612,8 @@ h1[tabindex="-1"]:focus {
 }
 
 .phase-card:hover .phase-cta {
-  background: var(--highlight);
-  color: var(--black);
+  background: var(--hl-bg);
+  color: var(--on-hl);
 }
 
 .lesson {
@@ -626,8 +669,8 @@ h1[tabindex="-1"]:focus {
 }
 
 .depth-switcher .wrap button.active {
-  background: var(--highlight);
-  color: var(--black);
+  background: var(--hl-bg);
+  color: var(--on-hl);
 }
 
 @media (pointer: coarse) {
@@ -833,7 +876,7 @@ h1[tabindex="-1"]:focus {
   align-items: center;
   gap: 0.75rem 2rem;
   font-size: 0.875rem;
-  color: #a8a8a8;
+  color: var(--muted);
   padding-top: 2rem;
   border-top: 1px solid var(--gray-2);
 }
@@ -855,7 +898,7 @@ h1[tabindex="-1"]:focus {
   width: 4px;
   height: 4px;
   border-radius: 50%;
-  background: var(--highlight);
+  background: var(--hl-bg);
   margin: 0 0.75rem;
   vertical-align: middle;
 }
@@ -1132,7 +1175,7 @@ h1[tabindex="-1"]:focus {
 
 .progress-bar div {
   height: 100%;
-  background: var(--highlight);
+  background: var(--hl-bg);
   transition: width 0.3s;
 }
 
@@ -1365,7 +1408,7 @@ h1[tabindex="-1"]:focus {
 .skip-gate-note {
   margin-top: 1rem;
   font-size: 0.875rem;
-  color: #999;
+  color: var(--muted-2);
   line-height: 1.5;
 }
 
@@ -1377,8 +1420,8 @@ h1[tabindex="-1"]:focus {
 .skip-badge {
   display: inline-block;
   padding: 0.25rem 0.75rem;
-  background: var(--highlight);
-  color: var(--black);
+  background: var(--hl-bg);
+  color: var(--on-hl);
   border-radius: 0.25rem;
   font-weight: 600;
   font-size: 0.875rem;
@@ -1431,7 +1474,7 @@ h1[tabindex="-1"]:focus {
 
 .phase-test-desc {
   margin: 0;
-  color: #bbb;
+  color: var(--muted);
 }
 
 .phase-test-body .test-question {
@@ -1726,8 +1769,8 @@ h1[tabindex="-1"]:focus {
 
 .roadmap-milestone {
   padding: 2rem;
-  background: var(--highlight);
-  color: var(--black);
+  background: var(--hl-bg);
+  color: var(--on-hl);
   border-radius: 0.5rem;
   text-align: center;
   margin: 3rem 0;
@@ -2019,9 +2062,9 @@ h1[tabindex="-1"]:focus {
 }
 
 .gate-btn.selected {
-  background: var(--highlight);
-  color: var(--black);
-  border-color: var(--highlight);
+  background: var(--hl-bg);
+  color: var(--on-hl);
+  border-color: var(--hl-bg);
 }
 
 .circuit-grid {
@@ -2091,7 +2134,7 @@ h1[tabindex="-1"]:focus {
 
 .amp-fill {
   height: 100%;
-  background: var(--highlight);
+  background: var(--hl-bg);
   transition: width 0.3s;
 }
 
@@ -2124,7 +2167,7 @@ h1[tabindex="-1"]:focus {
 
 .hist-fill {
   width: 100%;
-  background: var(--highlight);
+  background: var(--hl-bg);
   min-height: 2px;
   transition: height 0.3s;
 }
@@ -2249,7 +2292,7 @@ h1[tabindex="-1"]:focus {
 .entanglement-line {
   width: 60px;
   height: 2px;
-  background: var(--highlight);
+  background: var(--hl-bg);
   position: relative;
 }
 
@@ -2290,7 +2333,7 @@ h1[tabindex="-1"]:focus {
 }
 
 .step-dot.active {
-  background: var(--highlight);
+  background: var(--hl-bg);
   transform: scale(1.3);
 }
 
@@ -2328,13 +2371,13 @@ h1[tabindex="-1"]:focus {
 
 .grover-bar-fill {
   width: 100%;
-  background: var(--highlight);
+  background: var(--hl-bg);
   min-height: 2px;
   transition: height 0.3s;
 }
 
 .grover-bar.marked .grover-bar-fill {
-  background: var(--highlight);
+  background: var(--hl-bg);
 }
 
 .grover-bar-label, .grover-bar-value {
@@ -2386,9 +2429,9 @@ h1[tabindex="-1"]:focus {
 }
 
 .qubit-btn.active {
-  background: var(--highlight);
-  color: var(--black);
-  border-color: var(--highlight);
+  background: var(--hl-bg);
+  color: var(--on-hl);
+  border-color: var(--hl-bg);
 }
 
 .gate-palette {
@@ -2430,15 +2473,15 @@ h1[tabindex="-1"]:focus {
 }
 
 .gate-btn:hover, .gate-btn:active {
-  background: var(--highlight);
-  color: var(--black);
-  border-color: var(--highlight);
+  background: var(--hl-bg);
+  color: var(--on-hl);
+  border-color: var(--hl-bg);
 }
 
 .gate-btn.active {
-  background: var(--highlight);
-  color: var(--black);
-  border-color: var(--highlight);
+  background: var(--hl-bg);
+  color: var(--on-hl);
+  border-color: var(--hl-bg);
 }
 
 .circuit-canvas-wrapper {
@@ -2475,8 +2518,8 @@ h1[tabindex="-1"]:focus {
 
 .control-btn {
   padding: 0.75rem 1.5rem;
-  background: var(--highlight);
-  color: var(--black);
+  background: var(--hl-bg);
+  color: var(--on-hl);
   border: none;
   border-radius: 0.25rem;
   cursor: pointer;
@@ -2782,7 +2825,7 @@ h1[tabindex="-1"]:focus {
 }
 
 .grover-bar.marked .grover-bar-fill {
-  background: var(--highlight);
+  background: var(--hl-bg);
 }
 
 .grover-bar-label {
@@ -2982,7 +3025,7 @@ h1[tabindex="-1"]:focus {
 /* Links in page content: white with a thin yellow underline.
    Scoped to <main> so the header nav, the footer and card links keep their own styles. */
 main a:not(.btn):not(.lesson-next-link):not(.phase-card):not(.skip) {
-  color: #fff;
+  color: var(--white);
   text-decoration-line: underline;
   text-decoration-color: var(--highlight);
   text-decoration-thickness: 1px;
@@ -3018,7 +3061,7 @@ input[type="range"]::-moz-range-track {
 input[type="range"]::-moz-range-progress {
   height: 6px;
   border-radius: 999px;
-  background: var(--highlight);
+  background: var(--hl-bg);
 }
 
 input[type="range"]:focus {
@@ -3033,7 +3076,7 @@ input[type="range"]::-webkit-slider-thumb {
   height: 18px;
   margin-top: -6px;
   border-radius: 50%;
-  background: var(--highlight);
+  background: var(--hl-bg);
   cursor: pointer;
 }
 
@@ -3041,7 +3084,7 @@ input[type="range"]::-moz-range-thumb {
   width: 18px;
   height: 18px;
   border-radius: 50%;
-  background: var(--highlight);
+  background: var(--hl-bg);
   cursor: pointer;
   border: none;
 }
@@ -3200,8 +3243,8 @@ input[type="range"]::-moz-range-thumb {
   .lesson-next-link {
     display: block;
     padding: 0.75rem 1rem;
-    background: var(--highlight);
-    color: #000 !important;
+    background: var(--hl-bg);
+    color: var(--on-hl) !important;
     text-align: center;
     border-radius: 0.5rem;
     text-decoration: none;
@@ -3212,7 +3255,7 @@ input[type="range"]::-moz-range-thumb {
   .lesson-next-link:hover,
   .lesson-next-link:visited {
     background: var(--white);
-    color: #000 !important;
+    color: var(--black) !important;
   }
 }
 
@@ -3317,9 +3360,9 @@ input[type="range"]::-moz-range-thumb {
 }
 
 .crypto-btn.active {
-  background: var(--highlight);
-  color: var(--black);
-  border-color: var(--highlight);
+  background: var(--hl-bg);
+  color: var(--on-hl);
+  border-color: var(--hl-bg);
 }
 
 .crypto-btn:disabled {
@@ -3424,7 +3467,7 @@ input[type="range"]::-moz-range-thumb {
   flex-wrap: wrap;
   gap: 0.5rem 1.5rem;
   font-size: 0.85rem;
-  color: #bdbdbd;
+  color: var(--muted);
   margin-bottom: 1rem;
 }
 
@@ -3447,7 +3490,7 @@ input[type="range"]::-moz-range-thumb {
 }
 
 .lattice-legend .lg-sample {
-  background: var(--highlight);
+  background: var(--hl-bg);
 }
 
 .crypto-chart {
@@ -3476,7 +3519,7 @@ input[type="range"]::-moz-range-thumb {
 
 .crypto-chart-fill {
   height: 100%;
-  background: var(--highlight);
+  background: var(--hl-bg);
   transition: width 0.3s;
 }
 
@@ -3675,7 +3718,7 @@ input[type="range"].mz-slider {
 input[type="range"].mz-slider::-webkit-slider-runnable-track {
   height: 6px;
   border-radius: 999px;
-  background: linear-gradient(to right, var(--highlight) 0%, var(--highlight) var(--fill), var(--gray-3) var(--fill), var(--gray-3) 100%);
+  background: linear-gradient(to right, var(--hl-bg) 0%, var(--highlight) var(--fill), var(--gray-3) var(--fill), var(--gray-3) 100%);
 }
 
 input[type="range"].mz-slider::-moz-range-track {
@@ -3687,7 +3730,7 @@ input[type="range"].mz-slider::-moz-range-track {
 input[type="range"].mz-slider::-moz-range-progress {
   height: 6px;
   border-radius: 999px;
-  background: var(--highlight);
+  background: var(--hl-bg);
 }
 
 input[type="range"].mz-slider::-webkit-slider-thumb {
@@ -3696,7 +3739,7 @@ input[type="range"].mz-slider::-webkit-slider-thumb {
   height: 22px;
   margin-top: -8px;
   border-radius: 50%;
-  background: var(--highlight);
+  background: var(--hl-bg);
   border: 3px solid #0a0a0a;
   box-shadow: 0 0 0 1px var(--highlight), 0 0 14px rgba(238, 255, 65, 0.55);
 }
@@ -3705,7 +3748,7 @@ input[type="range"].mz-slider::-moz-range-thumb {
   width: 16px;
   height: 16px;
   border-radius: 50%;
-  background: var(--highlight);
+  background: var(--hl-bg);
   border: 3px solid #0a0a0a;
   box-shadow: 0 0 0 1px var(--highlight), 0 0 14px rgba(238, 255, 65, 0.55);
 }
@@ -3720,7 +3763,7 @@ input[type="range"].mz-slider:focus-visible {
   display: flex;
   justify-content: space-between;
   font-size: 0.75rem;
-  color: #8a8a8a;
+  color: var(--muted-2);
   font-family: ui-monospace, Menlo, Consolas, monospace;
   margin-top: -0.25rem;
 }
@@ -3764,7 +3807,7 @@ input[type="range"].mz-slider:focus-visible {
 .mz-meter-fill {
   height: 100%;
   width: 0;
-  background: var(--highlight);
+  background: var(--hl-bg);
   border-radius: 999px;
   box-shadow: 0 0 10px rgba(238, 255, 65, 0.5);
   transition: width 0.15s ease-out;
@@ -3801,7 +3844,7 @@ input[type="range"].mz-slider:focus-visible {
 
 .tv-step:disabled {
   cursor: default;
-  color: #8a8a8a;
+  color: var(--muted-2);
 }
 
 .tv-step.is-next {
@@ -3815,13 +3858,13 @@ input[type="range"].mz-slider:focus-visible {
 }
 
 .tv-step.is-done {
-  color: #bdbdbd;
+  color: var(--muted);
   background: var(--gray-1);
 }
 
 .tv-reset {
   background: transparent;
-  color: #bdbdbd;
+  color: var(--muted);
 }
 
 .tv-reset:hover {
@@ -4074,8 +4117,8 @@ figure.qfs-diagram figcaption { font-size: 0.9rem; opacity: 0.8; text-align: cen
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--black);
-  background: var(--highlight);
+  color: var(--on-hl);
+  background: var(--hl-bg);
   padding: 0.2rem 0.55rem;
   border-radius: 3px;
 }
@@ -4192,7 +4235,7 @@ figure.qfs-diagram figcaption { font-size: 0.9rem; opacity: 0.8; text-align: cen
 .stage-step-bar span {
   display: block;
   height: 100%;
-  background: var(--highlight);
+  background: var(--hl-bg);
 }
 
 .stage-step.optional a {
@@ -4671,7 +4714,7 @@ main .cast-teaser a.cast-teaser-link:not(.btn):not(.lesson-next-link):not(.phase
 .lab-shor15 .lab-buttons { display: flex; flex-wrap: wrap; gap: 0.75rem; }
 .lab-shor15 .lab-btn { min-width: 76px; min-height: 44px; padding: 0.6rem 1rem; background: var(--gray-2); border: 2px solid var(--gray-3); border-radius: 0.5rem; color: var(--white); font: 600 1rem Archivo, sans-serif; font-variant-numeric: tabular-nums; cursor: pointer; }
 .lab-shor15 .lab-btn:hover { background: var(--gray-3); }
-.lab-shor15 .lab-btn.active { background: var(--highlight); border-color: var(--highlight); color: #000; }
+.lab-shor15 .lab-btn.active { background: var(--hl-bg); border-color: var(--hl-bg); color: var(--on-hl); }
 .lab-shor15 .lab-info:not(:empty), .lab-shor15 .lab-result:not(:empty), .lab-shor15 .lab-calc:not(:empty) { margin-top: 1rem; line-height: 1.6; }
 .lab-shor15 .lab-success { color: var(--highlight); }
 .lab-shor15 .lab-error { color: #FF7A6B; }
@@ -4701,7 +4744,7 @@ main .cast-teaser a.cast-teaser-link:not(.btn):not(.lesson-next-link):not(.phase
 .eng-lessons { font-size: 0.95rem; opacity: 0.9; }
 .eng-meter-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.25rem 1rem; font-size: 0.9rem; margin-bottom: 0.5rem; }
 .eng-meter-track { height: 8px; border-radius: 999px; background: var(--gray-2); overflow: hidden; }
-.eng-meter-fill { height: 100%; background: var(--highlight); border-radius: 999px; }
+.eng-meter-fill { height: 100%; background: var(--hl-bg); border-radius: 999px; }
 .eng-show ul { margin: 0; padding-left: 1.25rem; line-height: 1.6; }
 .eng-show li + li { margin-top: 0.6rem; }
 .engineer-page .eng-note { margin-top: 1.5rem; font-size: 0.95rem; opacity: 0.8; max-width: 70ch; }
@@ -4715,7 +4758,7 @@ main .cast-teaser a.cast-teaser-link:not(.btn):not(.lesson-next-link):not(.phase
 .jobs-chip { font: inherit; font-size: 0.9rem; font-weight: 600; padding: 0.5rem 0.9rem; border-radius: 999px; border: 1px solid var(--gray-2); background: var(--gray-1); color: inherit; cursor: pointer; }
 .jobs-chip span { opacity: 0.6; font-weight: 400; margin-left: 0.3rem; }
 .jobs-chip:hover { border-color: var(--highlight); }
-.jobs-chip.active { background: var(--highlight); border-color: var(--highlight); color: var(--black); }
+.jobs-chip.active { background: var(--hl-bg); border-color: var(--hl-bg); color: var(--on-hl); }
 .jobs-chip.active span { opacity: 0.75; }
 .jobs-controls { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); align-items: end; gap: 1rem 1.25rem; }
 .jobs-field { display: grid; gap: 0.35rem; font-size: 0.85rem; min-width: 0; }
@@ -4785,7 +4828,7 @@ main .cast-teaser a.cast-teaser-link:not(.btn):not(.lesson-next-link):not(.phase
    #prerender, is what search engines and readers without JavaScript see, and
    is removed as soon as the app has drawn the real view. It reuses the lesson
    and page classes above; this block only covers what those do not. */
-.prerender-crumbs { grid-column: 1 / 2; font-size: 0.9rem; line-height: 1.5; margin-bottom: 1rem; color: #c8c8c8; overflow-wrap: anywhere; }
+.prerender-crumbs { grid-column: 1 / 2; font-size: 0.9rem; line-height: 1.5; margin-bottom: 1rem; color: var(--muted); overflow-wrap: anywhere; }
 .prerender-crumbs a { color: inherit; }
 .prerender-crumbs a:hover { color: var(--highlight); }
 .prerender-page .prerender-crumbs { margin-bottom: 1.5rem; }
@@ -4815,7 +4858,7 @@ a.jobs-chip { text-decoration: none; display: inline-block; }
 #prerender .page-wrap p { margin: 0 0 0.6rem; }
 #prerender .page-wrap ul { margin: 0.5rem 0 1rem; line-height: 1.7; }
 /* Buttons inside page text keep their own colours, not the link colours. */
-main .job-page a.btn-primary, main .job-page a.btn-primary:visited { color: var(--black); text-decoration: none; }
+main .job-page a.btn-primary, main .job-page a.btn-primary:visited { color: var(--on-hl); text-decoration: none; }
 
 /* ---- Add a job, add a company or sponsor a role (/hire) ---- */
 .jobs-hire { margin: -0.5rem 0 1.5rem; font-size: 0.95rem; opacity: 0.9; }
@@ -4836,7 +4879,7 @@ main .job-page a.btn-primary, main .job-page a.btn-primary:visited { color: var(
 .hire-ok { background: rgba(80, 200, 120, 0.15); border: 1px solid rgba(80, 200, 120, 0.6); }
 .hire-err { background: rgba(255, 90, 90, 0.12); border: 1px solid rgba(255, 90, 90, 0.6); }
 .hire-paid { margin: 1rem 0 0; line-height: 1.6; }
-main .hire-page a.btn-primary { color: var(--black); }
+main .hire-page a.btn-primary { color: var(--on-hl); }
 
 .hire-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
 .hire-actions .btn-small { padding-top: 0.7rem; padding-bottom: 0.7rem; }
@@ -4848,3 +4891,14 @@ main .hire-page a.btn-primary { color: var(--black); }
 .jobs-course { margin: 0 0 1.5rem; padding: 1.1rem 1.25rem; background: var(--gray-1); border: 2px solid var(--gray-2); border-left: 4px solid var(--highlight); border-radius: 0.5rem; }
 .jobs-course p { margin: 0; max-width: 46rem; }
 .jobs-course-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; margin-top: 0.9rem !important; }
+
+/* Theme switch in the top bar */
+.theme-toggle { display: inline-flex; align-items: center; justify-content: center; width: 2.5rem; height: 2.5rem; flex: none; padding: 0; background: none; border: 1px solid var(--gray-3); border-radius: 999px; color: var(--white); cursor: pointer; }
+.theme-toggle:hover { border-color: var(--highlight); color: var(--highlight); }
+.theme-toggle:focus-visible { outline: 2px solid var(--highlight); outline-offset: 3px; }
+.theme-toggle svg { width: 1.15rem; height: 1.15rem; }
+.theme-toggle .icon-moon { display: none; }
+:root[data-theme="light"] .theme-toggle .icon-moon { display: block; }
+:root[data-theme="light"] .theme-toggle .icon-sun { display: none; }
+/* The mascot is drawn in light ink: on the light page it sits on a dark disc. */
+:root[data-theme="light"] .qubie-icon { background: #111; border-radius: 50%; }

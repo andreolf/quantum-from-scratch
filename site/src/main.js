@@ -18,6 +18,8 @@ import { TEST_OUTS } from './course.js';
 import { POSTHOG_KEY, POSTHOG_SITES } from './posthog-config.js';
 import { analyticsOff } from './optout.js';
 import { routeFromPath } from './prerender-route.js';
+import { initTheme } from './theme.js';
+import { logEvent } from './events.js';
 
 // Opened at a static page such as /learn/p03-l05/ (see scripts/seo/prerender.mjs):
 // show that route. The address becomes the usual hash address without a reload,
@@ -343,6 +345,7 @@ window.addEventListener('load', () => {
     if (h1) { if (!h1.hasAttribute('tabindex')) h1.setAttribute('tabindex', '-1'); h1.focus({ preventScroll: true }); }
   });
 
+  initTheme((theme) => logEvent('Theme chosen', { theme }));
   route();
   showOnboarding();
   // Skipped on the jobs and career pages (see onboarding.js), so ask again on
