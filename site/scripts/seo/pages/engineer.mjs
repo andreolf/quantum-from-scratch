@@ -1,16 +1,15 @@
 // "Become a quantum engineer" at /engineer: the full text of the app's page
 // (site/src/data/engineer.js), without the reader's own progress meters.
 import path from 'node:path';
-import { CORE_PHASES, ROLES, ENGINEER_TEXT as T } from '../../../src/data/engineer.js';
+import { CORE_PHASES, ROLES, ENGINEER_TEXT as T, roleJobs, openRolesText } from '../../../src/data/engineer.js';
 import { firstLessonOf } from '../../../src/course.js';
 
 export default async function pages(ctx) {
   const { esc, link, PHASE_NAMES } = ctx;
   const jobs = ctx.readJson(path.join(ctx.siteDir, 'public', 'jobs.json'));
-  const openRoles = (id) => {
-    if (!jobs || !Array.isArray(jobs.jobs)) return 'See open roles';
-    const n = jobs.jobs.filter((j) => j.path === id).length;
-    return n === 1 ? 'See 1 open role' : `See ${n} open roles`;
+  const openRoles = (id, word) => {
+    if (!jobs || !Array.isArray(jobs.jobs)) return openRolesText(null, word);
+    return openRolesText(jobs.jobs.filter((j) => j.path === id).length, word);
   };
   const phaseLink = (p) => `<li><a href="${link(`/learn/${firstLessonOf(p)}`)}">Phase ${p}: ${esc(PHASE_NAMES[p])}</a>${p === 16 ? ' <span class="eng-optional">optional</span>' : ''}</li>`;
 
@@ -32,7 +31,7 @@ ${ROLES.map((r) => `<section class="eng-role" id="role-${r.id}" aria-labelledby=
 <h3>${esc(T.phases)}</h3>
 <ul class="eng-phases">${r.phases.map(phaseLink).join('')}</ul>
 <p class="eng-lessons">Start with: ${r.lessons.map(([id, t]) => `<a href="${link(`/learn/${id}`)}">${esc(t)}</a>`).join(', ')}</p>
-<a href="#/jobs/${r.id}" class="btn btn-small eng-jobs">${openRoles(r.id)}</a>
+<p class="eng-jobs-row">${roleJobs(r).map(([p, word]) => `<a href="#/jobs/${p}" class="btn btn-small eng-jobs">${openRoles(p, word)}</a>`).join(' ')}</p>
 </section>`).join('\n')}
 </div>
 <section class="eng-show" aria-labelledby="eng-show-h">
@@ -48,7 +47,7 @@ ${T.show.map((li) => `<li>${li}</li>`).join('\n')}
     kind: 'engineer',
     title: ctx.pageTitle('How to become a quantum engineer: roles and what they ask for'),
     label: 'Become a quantum engineer',
-    description: 'Four kinds of quantum computing job, what each one does, what employers usually ask for, and which parts of this free course prepare you for it.',
+    description: 'Five kinds of quantum computing job, what each one does, what employers usually ask for, and which parts of this free course prepare you for it.',
     html: `<div class="engineer-page">${ctx.staticPage({ title: T.title, lede: esc(T.lede), body })}</div>`,
     data: { roles: ROLES },
     lastmod: ctx.lastmod(['site/src/data/engineer.js', 'site/src/views/engineer.js']),

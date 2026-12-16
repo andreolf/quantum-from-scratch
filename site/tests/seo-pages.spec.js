@@ -60,12 +60,12 @@ test.describe('without JavaScript', () => {
     expect(res.ok()).toBeTruthy();
   });
 
-  test('the engineer page has the four roles and no progress meters', async ({ page }) => {
+  test('the engineer page has the five roles and no progress meters', async ({ page }) => {
     await page.goto(`${BASE}engineer/`);
     await head(page, '/engineer', 'How to become a quantum engineer: roles and what they ask for | Quantum from Scratch');
     const content = page.locator('#prerender');
     await expect(content.locator('h1')).toHaveText('Become a quantum engineer');
-    await expect(content.locator('.eng-role')).toHaveCount(4);
+    await expect(content.locator('.eng-role')).toHaveCount(5);
     for (const name of ['Quantum software engineer', 'Quantum hardware engineer', 'Algorithm or error-correction researcher', 'Post-quantum security engineer']) {
       await expect(content.getByRole('heading', { level: 2, name, exact: true })).toBeVisible();
     }
@@ -103,7 +103,7 @@ test.describe('without JavaScript', () => {
     await expect(page.locator('#prerender .jobs-chip.active')).toHaveAttribute('href', `${BASE}jobs/software/`);
     await expect(page.locator('#prerender .prerender-crumbs a')).toHaveAttribute('href', `${BASE}jobs/`);
 
-    for (const kind of ['hardware', 'research', 'security', 'business']) {
+    for (const kind of ['hardware', 'research', 'security', 'marketing', 'product', 'business']) {
       const res = await page.request.get(`${BASE}jobs/${kind}/`);
       expect(res.ok(), kind).toBeTruthy();
       expect(await res.text()).toContain(`<link rel="canonical" href="${SITE}/jobs/${kind}/"`);
@@ -177,7 +177,7 @@ test.describe('with JavaScript', () => {
     await handedOver(page, '/diagrams');
 
     await page.goto(`${BASE}engineer/`);
-    await expect(page.locator('#view-page [data-testid="eng-role"]')).toHaveCount(4);
+    await expect(page.locator('#view-page [data-testid="eng-role"]')).toHaveCount(5);
     await expect(page.locator('#view-page [data-testid="eng-meter"]').first()).toBeVisible();
     await handedOver(page, '/engineer');
 
@@ -206,7 +206,7 @@ test.describe('with JavaScript', () => {
 test('the sitemap lists these pages, and the jobs pages carry the date of the list', async ({ request }) => {
   const xml = await (await request.get(`${BASE}sitemap.xml`)).text();
   const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-  for (const route of ['glossary', 'glossary/qubit', 'glossary/shor-s-algorithm', 'diagrams', 'engineer', 'jobs', 'jobs/software', 'jobs/hardware', 'jobs/research', 'jobs/security', 'jobs/business', 'roadmap', 'cast']) {
+  for (const route of ['glossary', 'glossary/qubit', 'glossary/shor-s-algorithm', 'diagrams', 'engineer', 'jobs', 'jobs/software', 'jobs/hardware', 'jobs/research', 'jobs/security', 'jobs/marketing', 'jobs/product', 'jobs/business', 'roadmap', 'cast']) {
     expect(locs, route).toContain(`${SITE}/${route}/`);
   }
   expect(locs.filter((l) => l.startsWith(`${SITE}/glossary/`)).length).toBeGreaterThanOrEqual(43);

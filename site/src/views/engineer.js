@@ -4,7 +4,7 @@
 import { store } from '../store.js';
 import { phaseLessonIds, firstLessonOf, PHASE_NAMES } from '../course.js';
 import { loadJobs } from './jobs.js';
-import { CORE_PHASES, ROLES, ENGINEER_TEXT as T } from '../data/engineer.js';
+import { CORE_PHASES, ROLES, ENGINEER_TEXT as T, roleJobs, openRolesText } from '../data/engineer.js';
 
 function progressOf(phases) {
   const done = store.get('completedLessons') || {};
@@ -51,7 +51,7 @@ export function renderEngineer(container) {
             <ul class="eng-phases">${r.phases.map(phaseLink).join('')}</ul>
             <p class="eng-lessons">Start with: ${r.lessons.map(([id, t]) => `<a href="#/learn/${id}">${t}</a>`).join(', ')}</p>
             ${meter(r.phases, 'Your progress on these phases')}
-            <a href="#/jobs/${r.id}" class="btn btn-small eng-jobs" data-jobs-path="${r.id}">See open roles</a>
+            <p class="eng-jobs-row">${roleJobs(r).map(([p, word]) => `<a href="#/jobs/${p}" class="btn btn-small eng-jobs" data-jobs-path="${p}" data-jobs-word="${word}">${openRolesText(null, word)}</a>`).join(' ')}</p>
           </section>`).join('')}
       </div>
 
@@ -69,7 +69,7 @@ export function renderEngineer(container) {
   loadJobs().then((data) => {
     container.querySelectorAll('[data-jobs-path]').forEach((a) => {
       const n = data.jobs.filter((j) => j.path === a.dataset.jobsPath).length;
-      a.textContent = n === 1 ? 'See 1 open role' : `See ${n} open roles`;
+      a.textContent = openRolesText(n, a.dataset.jobsWord);
     });
   }).catch(() => {});
 }

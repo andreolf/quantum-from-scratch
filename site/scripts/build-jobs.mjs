@@ -51,20 +51,32 @@ const FEED = {
 };
 
 // Not real openings: open-ended applications, event sign-ups, test rows.
-const NOT_A_JOB = /general application|speculative|open application|career fair|talent (pool|community)|^test$|future opportunit/i;
+const NOT_A_JOB = /general application|speculative|spontaneous|open application|resume submission|internship inquir|future open position|career fair|talent (pool|community)|^test$|future opportunit/i;
 
-// Sort a title into one of the paths on the "Become a quantum engineer" page.
-// Titles are all we have, so this is a best guess; the page says so.
+// The roles outside engineering and research come in three groups: marketing
+// and sales, product and project management, and everything else (people,
+// finance, legal, facilities and whatever no rule matched).
+export const BUSINESS_PATHS = ['marketing', 'product', 'business'];
+export function businessKind(title) {
+  const t = ` ${title.toLowerCase()} `;
+  // Lawyers and the people team first: "commercial counsel" is not a sales job.
+  if (/counsel|attorney|legal|paralegal|contracts|people|human resources|\bhr\b|talent|recruit|investor/.test(t)) return 'business';
+  if (/marketing|communications?\b|\bbrand\b|social media|media relations|public relations|\bevents?\b|sales|account executive|account manager|business development|partnerships?|partner lead|alliances|channel|customer success|go-to-market|\bgtm\b|pre-?sales|proposal|field applications?/.test(t)) return 'marketing';
+  if (/facilit|construction|laboratory|\blab\b|safety/.test(t)) return 'business';
+  if (/product (manager|management|owner|lead|strategy)|director of product|head of product|of product\b|program manag|programme manag|project manag|projects manager|\btpm\b|chief of staff|strategy|ux designer|product design/.test(t)) return 'product';
+  return 'business';
+}
+
 export function classify(title) {
   const t = ` ${title.toLowerCase()} `;
   if (/cryptograph|post-quantum|\bpqc\b/.test(t)) return 'security';
-  if (/account executive|sales|business development|marketing|recruit|talent|people|\bhr\b|finance|accountant|accounting|legal|counsel|paralegal|payroll|procurement|buyer|supply chain|facilit|office manager|executive assistant|personal assistant|chief of staff|communications|program manager|project manager|product manager|partnerships|customer success|controller|compliance|government affairs|investor|brand|designer, graphic|construction|ehs|safety manager|logistics|shipping/.test(t)) return 'business';
+  if (/account executive|sales|business development|marketing|recruit|talent|people|\bhr\b|finance|accountant|accounting|legal|counsel|paralegal|payroll|procurement|buyer|supply chain|facilit|office manager|executive assistant|personal assistant|chief of staff|communications|program manager|project manager|product manager|partnerships|customer success|controller|compliance|government affairs|investor|brand|designer, graphic|construction|ehs|safety manager|logistics|shipping/.test(t)) return businessKind(title);
   if (/software|compiler|devops/.test(t)) return 'software';
   if (/research|scientist|scientific|theor|algorithm|error correction|\bqec\b|postdoc|phd|fellow|resource estimation|chemist|solution engineer|applications lead/.test(t)) return 'research';
   if (/firmware|fpga|embedded|\brf\b|microwave|cryo|electronic|electrical|optic|photonic|laser|fabricat|process engineer|device|chip|layout|mechanical|packaging|technician|experimental|physicist|\bamo\b|ion trap|vacuum|analog|asic|circuit design|design engineer|hardware|integration|yield|test engineer|manufactur|machinist|metrology|cleanroom|thermal|systems engineer|calibration|quantum engineer|materials|nanofab|assembly|quality engineer|control systems/.test(t)) return 'hardware';
   if (/software|compiler|devops|backend|back-end|frontend|front-end|full.?stack|\bsdk\b|cloud|data engineer|machine learning|\bml\b|\bai\b|site reliability|\bsre\b|developer|programmer|infrastructure|platform engineer|security engineer|\bit\b|automation|simulation/.test(t)) return 'software';
   if (/engineer/.test(t)) return 'hardware';
-  return 'business';
+  return businessKind(title);
 }
 
 const iso = (d) => { const x = new Date(d); return Number.isNaN(x.getTime()) ? null : x.toISOString().slice(0, 10); };
@@ -199,7 +211,7 @@ export function withoutBoilerplate(htmls) {
   return all.map((blocks) => blocks.filter((b) => seenIn.get(b) < limit).join('\n'));
 }
 export function quantumOf(path, title, topics) {
-  if (path === 'business') return 'none';
+  if (BUSINESS_PATHS.includes(path)) return 'none';
   const inTitle = TOPICS.some((t) => t.re.test(title)) || /quantum|qubit/i.test(title);
   if (inTitle || topics.length >= 3) return 'core';
   return topics.length ? 'helpful' : 'none';
@@ -226,7 +238,7 @@ function rowsOf(type, id, j) {
 // Returns [{ row, detail }]: the list row and the listing text of each job.
 async function fetchSource([company, type, id, builds]) {
   // At a cryptography company the engineering roles are the security path.
-  const pathOf = (title) => { const p = classify(title); return builds === 'Post-quantum cryptography' && p !== 'business' ? 'security' : p; };
+  const pathOf = (title) => { const p = classify(title); return builds === 'Post-quantum cryptography' && !BUSINESS_PATHS.includes(p) ? 'security' : p; };
   let r;
   for (let attempt = 0; attempt < 3; attempt++) {
     r = await fetch(FEED[type](id), { signal: AbortSignal.timeout(60000), headers: { accept: 'application/json', 'user-agent': 'quantum-jobs-board' } });

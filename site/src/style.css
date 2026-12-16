@@ -4694,7 +4694,8 @@ main .cast-teaser a.cast-teaser-link:not(.btn):not(.lesson-next-link):not(.phase
 .eng-roles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 1.5rem; margin: 1.5rem 0; }
 .eng-role { display: flex; flex-direction: column; }
 .eng-role .eng-meter { margin-top: auto; padding-top: 1rem; }
-.eng-role .eng-jobs { align-self: flex-start; margin-top: 1.25rem; }
+.eng-role .eng-jobs-row { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 1.25rem 0 0; }
+.eng-role .eng-jobs { align-self: flex-start; }
 .eng-phases { margin: 0 0 0.75rem; padding-left: 1.25rem; line-height: 1.9; }
 .eng-optional { font-size: 0.75rem; opacity: 0.7; border: 1px solid var(--gray-2); border-radius: 999px; padding: 0.1rem 0.5rem; margin-left: 0.4rem; }
 .eng-lessons { font-size: 0.95rem; opacity: 0.9; }
