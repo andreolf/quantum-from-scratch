@@ -9,7 +9,8 @@ import { jobPageBody, jobRowHtml } from '../../../src/data/job-page.js';
 
 const PATH_LABEL = Object.fromEntries(JOB_PATHS);
 // How each kind reads in a title and a sentence.
-const kindOf = (id) => (id === 'business' ? 'everything else' : `${PATH_LABEL[id].toLowerCase()} roles`);
+const KIND = { business: 'everything else', marketing: 'marketing and sales roles', product: 'product and project roles' };
+const kindOf = (id) => KIND[id] || `${PATH_LABEL[id].toLowerCase()} roles`;
 
 export default async function pages(ctx) {
   const { esc, link } = ctx;
@@ -52,8 +53,9 @@ ${JOBS_ABOUT.map((li) => `<li>${li}</li>`).join('\n')}
     const when = updated ? fmtDate(updated) : '';
     const n = jobs.length;
     const what = id === 'business'
-      ? `open role${n === 1 ? '' : 's'} outside software, hardware, research and security`
-      : `open ${PATH_LABEL[id || 'software'].toLowerCase()} role${n === 1 ? '' : 's'}`;
+      ? `open role${n === 1 ? '' : 's'} outside engineering, research, marketing, sales and product`
+      : id === 'product' ? `open product and project role${n === 1 ? '' : 's'}`
+        : `open ${PATH_LABEL[id || 'software'].toLowerCase()} role${n === 1 ? '' : 's'}`;
     const at = `${companies.length} quantum computing ${companies.length === 1 ? 'company' : 'companies'}`;
     const lede = id
       ? `${n} ${what} at ${at}, taken from each company's own careers page.${when ? ` Last updated ${when}.` : ''}`

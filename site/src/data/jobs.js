@@ -10,6 +10,8 @@ export const JOB_PATHS = [
   ['hardware', 'Hardware'],
   ['research', 'Research'],
   ['security', 'Security'],
+  ['marketing', 'Marketing and sales'],
+  ['product', 'Product and projects'],
   ['business', 'Everything else'],
 ];
 

@@ -41,14 +41,30 @@ export const ROLES = [
     lessons: [['p14-l12', 'Harvest now, decrypt later'], ['p14-l15', 'The NIST standards'], ['p14-l16', 'Migration for software teams']],
     reach: 'The work that exists today, with no quantum computer needed. The course explains what breaks, what replaces it and how a migration is planned. You bring the security engineering.',
   },
+  {
+    id: 'business',
+    title: 'Marketing, sales and product roles',
+    does: 'Explains the machines, sells them and decides what gets built next: marketing and communications, sales and partnerships, product and project management. A large share of the openings at quantum companies are of this kind.',
+    asks: 'Experience in the job itself comes first: marketing, enterprise sales or product management, often in deep tech or hardware. A physics degree is rarely asked for, but you are expected to describe the technology accurately to customers who know it well. Technical sales and product roles often want a science or engineering background.',
+    phases: [0, 10, 12],
+    lessons: [['p00-l01', 'What a quantum computer is (and isn\'t)'], ['p00-l04', 'The hype filter: reading a quantum headline'], ['p12-l11', 'Comparing platforms honestly']],
+    reach: 'Further than on any other path here. Beginner mode is written for this: it gives you the vocabulary, what today\'s machines can and cannot do, and how to tell a real result from a headline. That is enough to write, sell and plan without overclaiming. You bring the craft of the job.',
+    // Two lists on the jobs board belong to this card: [path, word used on the button].
+    jobs: [['marketing', 'marketing and sales'], ['product', 'product and project']],
+  },
 ];
+
+// One button per list of openings a card points to: [path on the jobs board, word for the button or ''].
+export const roleJobs = (r) => r.jobs || [[r.id, '']];
+// openRolesText(3, 'product and project') -> 'See 3 open product and project roles'
+export const openRolesText = (n, word) => (n === null ? `See open ${word ? `${word} ` : ''}roles` : `See ${n} open ${word ? `${word} ` : ''}role${n === 1 ? '' : 's'}`);
 
 // The rest of the page. `show` and `note` are HTML (links use the app's #/ addresses); everything else is plain text.
 export const ENGINEER_TEXT = {
   title: 'Become a quantum engineer',
-  lede: 'Four kinds of job exist around quantum computers today. Here is what each one does, what employers usually ask for, and which parts of this course prepare you for it.',
+  lede: 'Five kinds of job exist around quantum computers today. Here is what each one does, what employers usually ask for, and which parts of this course prepare you for it.',
   coreTitle: 'Everyone starts with the same core',
-  core: 'Phases 0 to 9 are the shared foundation: the maths, qubits, gates, circuits, entanglement and the main algorithms. Every role below assumes them.',
+  core: 'Phases 0 to 9 are the shared foundation: the maths, qubits, gates, circuits, entanglement and the main algorithms. Every engineering and research role below assumes them; for marketing, sales and product roles the first phase and Beginner mode go a long way.',
   does: 'What you do',
   asks: 'What job postings usually ask for',
   reach: 'How far this course takes you',

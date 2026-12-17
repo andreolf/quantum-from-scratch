@@ -104,14 +104,14 @@ test('diagrams: every drawing with its alt text, caption and lesson', () => {
   assert.doesNotMatch(p.html, /alt=""/);
 });
 
-test('engineer: the four roles, no progress meters', () => {
+test('engineer: the five roles, no progress meters', () => {
   const [p] = groups.engineer;
   assert.equal(p.route, '/engineer');
   assert.equal(p.kind, 'engineer');
-  assert.equal(p.data.roles.length, 4);
+  assert.equal(p.data.roles.length, 5);
   for (const r of p.data.roles) {
     for (const key of ['title', 'does', 'asks', 'reach']) assert.ok(plain(p.html).includes(r[key]), `${r.id}.${key}`);
-    assert.ok(p.html.includes(`href="#/jobs/${r.id}"`), r.id);
+    for (const [list] of r.jobs || [[r.id]]) assert.ok(p.html.includes(`href="#/jobs/${list}"`), `${r.id} -> ${list}`);
   }
   assert.doesNotMatch(p.html, /eng-meter|Your progress/);
   assert.ok(p.html.includes('Phase 16: Applications and frontiers'));

@@ -14,9 +14,14 @@ test('titles are sorted into the right path', () => {
     'Quantum Algorithms Researcher (Senior/Staff)': 'research',
     'Senior Research Scientist, Quantum Error Correction': 'research',
     'Senior Cryptography Engineer': 'security',
-    'Enterprise Account Executive': 'business',
-    'Technical Product Manager': 'business',
+    'Enterprise Account Executive': 'marketing',
+    'Senior Product Marketing Manager': 'marketing',
+    'Global Media Relations Director': 'marketing',
+    'Technical Product Manager': 'product',
+    'Staff Technical Program Manager': 'product',
     'People Operations Partner': 'business',
+    'Commercial Counsel': 'business',
+    'Project Manager - Facilities': 'business',
   };
   for (const [title, want] of Object.entries(cases)) assert.equal(classify(title), want, title);
 });
@@ -36,7 +41,7 @@ test('the committed list is well formed', () => {
     assert.ok(known.has(j.company), j.company);
     assert.match(j.url, /^https:\/\//);
     assert.ok(j.title && j.location);
-    assert.ok(['software', 'hardware', 'research', 'security', 'business'].includes(j.path));
+    assert.ok(['software', 'hardware', 'research', 'security', 'marketing', 'product', 'business'].includes(j.path));
     assert.equal(j.description, undefined);
   }
 });
@@ -109,6 +114,7 @@ test('quantum topics ignore the paragraphs a company repeats in every listing', 
   assert.deepEqual(topicsOf('Hardware Engineer', own[1]), ['noise', 'superconducting', 'control', 'basics']);
   assert.deepEqual(topicsOf('Software Engineer', own[3]), ['qec']);
   assert.equal(quantumOf('business', 'Accountant', []), 'none');
+  assert.equal(quantumOf('marketing', 'Quantum Sales Director', ['qubit']), 'none');
   assert.equal(quantumOf('hardware', 'Hardware Engineer', ['noise', 'superconducting', 'control', 'basics']), 'core');
   assert.equal(quantumOf('software', 'Software Engineer', ['qec']), 'helpful');
   assert.equal(quantumOf('software', 'Quantum Software Engineer', []), 'core');
