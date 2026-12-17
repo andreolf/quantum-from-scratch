@@ -40,7 +40,7 @@ export const SOURCES = [
   ['Equal1', 'ashby', 'equal1', 'Silicon qubits'],
   ['Oratomic', 'ashby', 'oratomic', 'Neutral-atom computers'],
   ['QuantWare', 'ashby', 'quantware', 'Superconducting processors'],
-  ['Infleqtion', 'workable', 'coldquanta', 'Neutral-atom computers and sensing'],
+  ['Infleqtion', 'workable', 'infleqtion', 'Neutral-atom computers and sensing'],
 ];
 
 const FEED = {
