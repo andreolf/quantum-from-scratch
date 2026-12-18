@@ -40,7 +40,7 @@ export const SOURCES = [
   ['Equal1', 'ashby', 'equal1', 'Silicon qubits'],
   ['Oratomic', 'ashby', 'oratomic', 'Neutral-atom computers'],
   ['QuantWare', 'ashby', 'quantware', 'Superconducting processors'],
-  ['Infleqtion', 'workable', 'coldquanta', 'Neutral-atom computers and sensing'],
+  ['Infleqtion', 'workable', 'infleqtion', 'Neutral-atom computers and sensing'],
 ];
 
 const FEED = {
@@ -245,7 +245,8 @@ async function fetchSource([company, type, id, builds]) {
     if (r.status !== 429 && r.status < 500) break;
     await new Promise((ok) => setTimeout(ok, 20000 * (attempt + 1)));
   }
-  // 404: the company closed this board, so its roles go. Anything else is a bad day and keeps yesterday's.
+  // 404: the board is gone, either closed or moved to a new address. main() keeps the roles for a few
+  // days and reports it, so a rename does not quietly empty the company. Anything else is a bad day and keeps yesterday's.
   if (r.status === 404) { const e = new Error('404'); e.gone = true; throw e; }
   if (!r.ok) throw new Error(`${r.status}`);
   const seen = new Set(); const ids = new Set();
@@ -280,9 +281,20 @@ async function fetchSource([company, type, id, builds]) {
     .filter(Boolean);
 }
 
+// A board that answers "not found" keeps its last known roles for this many
+// days, counted from the first day it was missing; after that they are dropped.
+export const MISSING_GRACE_DAYS = 7;
+export function daysMissing(since, today) {
+  const d = (Date.parse(`${today}T00:00:00Z`) - Date.parse(`${since}T00:00:00Z`)) / 86400000;
+  return Number.isFinite(d) ? Math.max(0, Math.round(d)) : 0;
+}
+export const stillKept = (since, today) => daysMissing(since, today) < MISSING_GRACE_DAYS;
+
 async function main() {
   const prev = fs.existsSync(OUT) ? JSON.parse(fs.readFileSync(OUT, 'utf8')) : { jobs: [] };
+  const today = new Date().toISOString().slice(0, 10);
   const jobs = []; const details = []; const failed = [];
+  const missing = {}; // company -> first day its board was not found
   for (const src of SOURCES) {
     try {
       const got = await fetchSource(src);
@@ -290,17 +302,27 @@ async function main() {
       console.log(`${src[0].padEnd(28)} ${got.length}`);
     } catch (e) {
       // A feed that is down today keeps yesterday's rows (and their listing files) instead of vanishing.
-      const kept = e.gone ? [] : prev.jobs.filter((j) => j.company === src[0] && j.id);
+      // A feed that is gone keeps them too, for MISSING_GRACE_DAYS, and is reported.
+      const since = e.gone ? ((prev.missing || {})[src[0]] || today) : null;
+      if (e.gone) missing[src[0]] = since;
+      const kept = e.gone && !stillKept(since, today) ? [] : prev.jobs.filter((j) => j.company === src[0] && j.id);
       jobs.push(...kept); if (!e.gone) failed.push(src[0]);
-      console.log(`${src[0].padEnd(28)} ${e.gone ? 'board not found (404), roles dropped' : `FAILED (${e.message}), kept ${kept.length} from last run`}`);
+      console.log(`${src[0].padEnd(28)} ${e.gone
+        ? `BOARD NOT FOUND (404) since ${since}, ${kept.length ? `kept ${kept.length} from last run` : 'roles dropped'}`
+        : `FAILED (${e.message}), kept ${kept.length} from last run`}`);
     }
+  }
+  // For the workflow: which boards are gone, so it can open an issue.
+  if (process.env.GITHUB_OUTPUT) {
+    const list = Object.entries(missing).map(([name, since]) => `${name} (since ${since})`).join('; ');
+    fs.appendFileSync(process.env.GITHUB_OUTPUT, `missing=${list}\n`);
   }
   if (failed.length > SOURCES.length / 2) { console.error('More than half the feeds failed; leaving jobs.json untouched.'); process.exit(1); }
   jobs.sort((a, b) => (b.date || '').localeCompare(a.date || '') || a.company.localeCompare(b.company) || a.title.localeCompare(b.title));
   const companies = SOURCES.map(([name, , , builds]) => ({ name, builds, count: jobs.filter((j) => j.company === name).length })).filter((c) => c.count);
   const same = JSON.stringify(prev.jobs) === JSON.stringify(jobs);
-  const updated = same && prev.updated ? prev.updated : new Date().toISOString().slice(0, 10);
-  fs.writeFileSync(OUT, `${JSON.stringify({ updated, companies, jobs })}\n`);
+  const updated = same && prev.updated ? prev.updated : today;
+  fs.writeFileSync(OUT, `${JSON.stringify({ updated, companies, ...(Object.keys(missing).length ? { missing } : {}), jobs })}\n`);
 
   // One listing file per job; files of jobs that have closed are removed.
   fs.mkdirSync(DETAIL_DIR, { recursive: true });
