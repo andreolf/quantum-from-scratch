@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { classify, cleanHtml, countriesOf, levelOf, quantumOf, salaryOf, SOURCES, textOf, topicsOf, typeOf, withoutBoilerplate } from '../scripts/build-jobs.mjs';
+import { daysMissing, stillKept, MISSING_GRACE_DAYS, classify, cleanHtml, countriesOf, levelOf, quantumOf, salaryOf, SOURCES, textOf, topicsOf, typeOf, withoutBoilerplate } from '../scripts/build-jobs.mjs';
 
 test('titles are sorted into the right path', () => {
   const cases = {
@@ -133,4 +133,14 @@ test('jobs.json rows carry what the list and the job pages need', () => {
   const files = fs.readdirSync(new URL('../public/jobs-detail/', import.meta.url)).filter((f) => f.endsWith('.json'));
   assert.equal(files.length, data.jobs.length);
   assert.ok(data.jobs.filter((j) => j.countries).length > data.jobs.length * 0.9);
+});
+
+test('a board that is not found keeps its roles for a week, then loses them', () => {
+  assert.equal(MISSING_GRACE_DAYS, 7);
+  assert.equal(daysMissing('2026-12-17', '2026-12-17'), 0);
+  assert.equal(daysMissing('2026-12-17', '2026-12-23'), 6);
+  assert.ok(stillKept('2026-12-17', '2026-12-17'));
+  assert.ok(stillKept('2026-12-17', '2026-12-23'));
+  assert.ok(!stillKept('2026-12-17', '2026-12-24'));
+  assert.equal(daysMissing('not a date', '2026-12-24'), 0);
 });

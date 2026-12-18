@@ -8,6 +8,7 @@ on:
 
 permissions:
   contents: write
+  issues: write
 
 concurrency:
   group: refresh-jobs
@@ -24,6 +25,7 @@ jobs:
           node-version: 22
 
       - name: pull open roles from company careers feeds
+        id: pull
         working-directory: site
         run: node scripts/build-jobs.mjs
 
@@ -44,4 +46,23 @@ jobs:
             git commit -m "Refresh jobs board ($(date -u +%F))"
             git pull --rebase origin main
             git push
+          fi
+
+      # A board that answers "not found" has closed or moved. Its roles stay
+      # for a week; one open issue says so until someone fixes the address.
+      - name: open an issue when a company's board is not found
+        if: steps.pull.outputs.missing != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MISSING: ${{ steps.pull.outputs.missing }}
+        run: |
+          title="Jobs board: a company's careers feed was not found"
+          if [ -n "$(gh issue list --state open --search "in:title \"$title\"" --json number --jq '.[0].number')" ]; then
+            echo "an issue is already open"
+          else
+            gh issue create --title "$title" --label jobs-board --body "The daily refresh could not find the careers feed of: $MISSING.
+
+          The company has closed its board or moved it to a new address. Its last known roles stay on the jobs board for 7 days from the first miss, then they are dropped.
+
+          To fix: find the new feed and update the company's line in \`SOURCES\` in \`site/scripts/build-jobs.mjs\`, or remove the line if the company no longer lists roles. Close this issue when done."
           fi
