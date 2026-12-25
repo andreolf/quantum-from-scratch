@@ -6,6 +6,7 @@ import path from 'node:path';
 import fs from 'node:fs';
 import { JOB_LEVELS, JOB_PATHS, JOBS_ABOUT, JOBS_ABOUT_TITLE, fmtDate, jobsCourseHtml, jobsLede, labelOf } from '../../../src/data/jobs.js';
 import { jobPageBody, jobRowHtml } from '../../../src/data/job-page.js';
+import { pinSponsored } from '../../../src/data/sponsored.js';
 
 const PATH_LABEL = Object.fromEntries(JOB_PATHS);
 // How each kind reads in a title and a sentence.
@@ -64,7 +65,7 @@ ${JOBS_ABOUT.map((li) => `<li>${li}</li>`).join('\n')}
 <div class="jobs-filters">${chips(id)}</div>
 <p class="jobs-count">${roles(jobs.length)}</p>
 <ul class="jobs-list">
-${jobs.map(row).join('\n')}
+${pinSponsored(jobs).map(row).join('\n')}
 </ul>
 ${companiesHtml(jobs)}
 ${about}`;
