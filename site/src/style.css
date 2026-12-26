@@ -4906,3 +4906,17 @@ main .hire-page a.btn-primary { color: var(--on-hl); }
 /* Sponsored roles: pinned first, always labelled */
 .jobs-row-sponsored { background: var(--gray-1); border-left: 4px solid var(--hl-bg); padding-left: 1rem; padding-right: 1rem; }
 .jobs-sponsored, .job-facts .job-sponsored { background: var(--hl-bg); color: var(--on-hl); border-color: var(--hl-bg); font-weight: 700; }
+
+/* ---- Optional feedback box (after a passed phase test, under the certificate) ---- */
+.feedback-box { display: grid; gap: 0.9rem; max-width: 640px; margin: 1.5rem 0 2.5rem; padding: 1.25rem 1.4rem; border: 1px solid var(--gray-2); border-left: 4px solid var(--hl-bg); border-radius: 0.5rem; background: var(--gray-1); text-align: left; }
+.feedback-box .feedback-title { font-size: 1.15rem; margin: 0; }
+.feedback-box .feedback-lede { margin: 0; font-size: 0.95rem; opacity: 0.85; line-height: 1.5; }
+.feedback-box .jobs-field em { font-style: normal; opacity: 0.7; }
+.feedback-box textarea, .feedback-box input[type="email"] { font: inherit; font-size: 1rem; line-height: 1.5; padding: 0.65rem 0.75rem; border-radius: 0.4rem; border: 1px solid var(--gray-2); background: var(--black); color: inherit; width: 100%; box-sizing: border-box; }
+.feedback-box textarea { resize: vertical; min-height: 5rem; }
+.feedback-box textarea:focus-visible, .feedback-box input:focus-visible { outline: 2px solid var(--highlight); outline-offset: 2px; }
+.feedback-box .btn { justify-self: start; }
+.feedback-box [hidden] { display: none !important; }
+.feedback-box.feedback-done > :not(.feedback-title):not(.feedback-ok) { display: none; }
+.certificate .feedback-box { margin: 2rem auto 0; width: min(640px, calc(100% - 2rem)); box-sizing: border-box; }
+@media print { .feedback-box { display: none !important; } }
