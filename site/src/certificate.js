@@ -1,3 +1,4 @@
+import { feedbackHtml, wireFeedback } from './feedback.js';
 import { store } from './store.js';
 import { TOTAL_LESSONS, allLessonIds } from './course.js';
 
@@ -190,8 +191,10 @@ export async function renderCertificate(container) {
         <button class="btn btn-quiet" id="share-cert" style="margin-left: 0.5rem;">Share Verification Link</button>
         <span id="copy-feedback" style="margin-left: 1rem; color: var(--highlight); display: none;"></span>
       </div>
+      ${feedbackHtml({ title: 'You finished the course. How was it?' })}
     </div>
   `;
+  wireFeedback(container, { where: 'certificate' });
   
   document.getElementById('print-cert')?.addEventListener('click', () => window.print());
   

@@ -1,3 +1,4 @@
+import { feedbackHtml, wireFeedback } from './feedback.js';
 import { store } from './store.js';
 import { quizReactionHtml } from './fun.js';
 import { logEvent } from './events.js';
@@ -353,6 +354,8 @@ export async function renderPhaseTest(container, phaseId, questions, title = nul
       <div class="${currentAttemptPassed ? 'test-pass' : 'test-fail'}">${statusMsg}</div>
       ${nextSteps}
     </div>`;
+    // Anyone who has passed this test has something to say about the phase.
+    if (everPassed) html += feedbackHtml({ title: `How was phase ${phaseId}?` });
   }
   
   questions.forEach((q, idx) => {
@@ -397,6 +400,7 @@ export async function renderPhaseTest(container, phaseId, questions, title = nul
   
   html += '</div></article>';
   container.innerHTML = html;
+  wireFeedback(container, { where: `phase ${phaseId} test` });
   
   const submitBtn = container.querySelector('.test-submit');
   if (submitBtn) {
