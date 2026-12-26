@@ -4902,3 +4902,7 @@ main .hire-page a.btn-primary { color: var(--on-hl); }
 :root[data-theme="light"] .theme-toggle .icon-sun { display: none; }
 /* The mascot is drawn in light ink: on the light page it sits on a dark disc. */
 :root[data-theme="light"] .qubie-icon { background: #111; border-radius: 50%; }
+
+/* Sponsored roles: pinned first, always labelled */
+.jobs-row-sponsored { background: var(--gray-1); border-left: 4px solid var(--hl-bg); padding-left: 1rem; padding-right: 1rem; }
+.jobs-sponsored, .job-facts .job-sponsored { background: var(--hl-bg); color: var(--on-hl); border-color: var(--hl-bg); font-weight: 700; }

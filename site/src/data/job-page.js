@@ -4,16 +4,18 @@
 // No browser APIs here.
 import { JOB_PATHS, TOPICS, fmtDate, jobFacts, jobRoute, labelOf, relatedJobs, whyQuantum } from './jobs.js';
 import { PHASE_NAMES, firstLessonOf } from '../course.js';
+import { isSponsored } from './sponsored.js';
 
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 // One line of a job list: the title links to the job's own page on this site.
 export function jobRowHtml(j, { testid = false } = {}) {
   const where = `${esc(j.location)}${j.remote && !/remote/i.test(j.location || '') ? ' · Remote' : ''}`;
-  return `<li class="jobs-row"${testid ? ' data-testid="job-row"' : ''}>
+  const paid = isSponsored(j);
+  return `<li class="jobs-row${paid ? ' jobs-row-sponsored' : ''}"${testid ? ' data-testid="job-row"' : ''}>
 <a class="jobs-title" href="#${jobRoute(j)}">${esc(j.title)}</a>
 <span class="jobs-meta"><strong>${esc(j.company)}</strong> · ${where}${j.salary ? ` · ${esc(j.salary)}` : ''}</span>
-<span class="jobs-side"><span class="jobs-tag">${esc(labelOf(JOB_PATHS, j.path))}</span>${j.date && fmtDate(j.date) ? `<time datetime="${esc(j.date)}">${fmtDate(j.date)}</time>` : ''}</span>
+<span class="jobs-side">${paid ? '<span class="jobs-tag jobs-sponsored">Sponsored</span>' : ''}<span class="jobs-tag">${esc(labelOf(JOB_PATHS, j.path))}</span>${j.date && fmtDate(j.date) ? `<time datetime="${esc(j.date)}">${fmtDate(j.date)}</time>` : ''}</span>
 </li>`;
 }
 
@@ -31,11 +33,13 @@ export function jobPageBody({ job, detail, builds, jobs = [], updated }) {
   const topics = TOPICS.filter((t) => (job.topics || []).includes(t.id));
   const phases = phasesFor(job);
   const { same, similar } = relatedJobs(job, jobs);
-  const apply = `<a class="btn btn-primary job-apply" href="${esc(job.url)}" target="_blank" rel="noopener" data-testid="job-apply" data-job="${esc(job.id)}" data-company="${esc(slugOf(job.company))}" data-path="${esc(job.path)}" data-level="${esc(job.level || '')}" data-quantum="${esc(job.quantum || '')}">Apply on ${esc(job.company)}'s site <span aria-hidden="true">↗</span></a>`;
+  const paid = isSponsored(job);
+  const apply = `<a class="btn btn-primary job-apply" href="${esc(job.url)}" target="_blank" rel="noopener" data-testid="job-apply" data-job="${esc(job.id)}" data-company="${esc(slugOf(job.company))}" data-path="${esc(job.path)}" data-level="${esc(job.level || '')}" data-quantum="${esc(job.quantum || '')}"${paid ? ' data-sponsored="yes"' : ''}>Apply on ${esc(job.company)}'s site <span aria-hidden="true">↗</span></a>`;
   const posted = job.date && fmtDate(job.date) ? `Posted <time datetime="${esc(job.date)}">${fmtDate(job.date)}</time>` : '';
 
   return `<p class="job-where"><strong>${esc(job.company)}</strong> · ${esc(job.location)}${job.remote && !/remote/i.test(job.location || '') ? ' · Remote' : ''}</p>
 <ul class="job-facts" aria-label="Key facts">
+${paid ? '<li class="job-sponsored" data-testid="job-sponsored">Sponsored</li>' : ''}
 ${jobFacts(job).map((f) => `<li>${esc(f)}</li>`).join('\n')}
 ${posted ? `<li class="job-posted">${posted}</li>` : ''}
 </ul>

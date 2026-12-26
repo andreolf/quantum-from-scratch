@@ -3,6 +3,7 @@
 import { JOB_LEVELS, JOB_PATHS, JOB_QUANTUM, JOBS_ABOUT, JOBS_ABOUT_TITLE, jobsLede, jobsCourseHtml } from '../data/jobs.js';
 import { logEvent } from '../events.js';
 import { jobPageBody, jobRowHtml, slugOf } from '../data/job-page.js';
+import { pinSponsored } from '../data/sponsored.js';
 
 export { JOB_PATHS };
 const PATH_LABEL = Object.fromEntries(JOB_PATHS);
@@ -131,7 +132,7 @@ export async function renderJobs(container, initialPath) {
   };
 
   const draw = () => {
-    const rows = matches();
+    const rows = pinSponsored(matches()); // paid roles first, among the roles that match
     container.querySelectorAll('.jobs-chip').forEach((b) => {
       const on = b.dataset.path === state.path;
       b.classList.toggle('active', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
@@ -182,6 +183,6 @@ if (typeof document !== 'undefined') {
     const a = e.target.closest && e.target.closest('a.job-apply');
     if (!a) return;
     const d = a.dataset;
-    logEvent('Job apply clicked', { job: d.job, company: d.company, path: d.path, level: d.level, quantum: d.quantum });
+    logEvent('Job apply clicked', { job: d.job, company: d.company, path: d.path, level: d.level, quantum: d.quantum, ...(d.sponsored ? { sponsored: true } : {}) });
   });
 }
