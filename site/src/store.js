@@ -65,6 +65,8 @@ class Store {
       streak: 0,
       lastVisit: null,
       certificates: [],
+      stageCertificates: {},
+      learnerName: '',
       skippedPhases: {}
     };
   }

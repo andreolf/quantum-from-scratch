@@ -9,7 +9,7 @@ import { renderGlossary } from './views/glossary.js';
 import { renderProgress } from './views/progress.js';
 import { renderVerify } from './views/verify.js';
 import { renderResources } from './views/resources.js';
-import { renderCertificate } from './certificate.js';
+import { renderCertificate, renderStageCertificate } from './certificate.js';
 import { showOnboarding } from './onboarding.js';
 import { renderPhaseTestView } from './views/phase-test.js';
 import { render404 } from './views/404.js';
@@ -210,6 +210,10 @@ async function route() {
     homeView.hidden = true;
     pageView.hidden = false;
     await renderTestOut(pageView, path.split('/')[2]);
+  } else if (path.startsWith('/certificate/stage/')) {
+    homeView.hidden = true;
+    pageView.hidden = false;
+    await renderStageCertificate(pageView, path.split('/')[3]);
   } else if (path === '/certificate') {
     homeView.hidden = true;
     pageView.hidden = false;

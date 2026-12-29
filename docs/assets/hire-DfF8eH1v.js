@@ -1,4 +1,4 @@
-import{a as e,c as t,h as n,i as r,l as i,o as a,s as o,u as s}from"./index-BZUp7yjr.js";var c=[`email`,`company`,`link`,`message`],l=typeof window<`u`&&window.__hireTimeoutMs||8e3,u=typeof window<`u`&&window.__hireMinFillMs!==void 0?window.__hireMinFillMs:3e3,d=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;function f(f,p){let m=t.some(([e])=>e===p)?p:`job`,h={};for(let e of c){let t=document.getElementById(`hire-${e}`);t&&`value`in t&&(h[e]=t.value)}f.innerHTML=`
+import{a as e,c as t,h as n,i as r,l as i,o as a,s as o,u as s}from"./index-CyYcmaFX.js";var c=[`email`,`company`,`link`,`message`],l=typeof window<`u`&&window.__hireTimeoutMs||8e3,u=typeof window<`u`&&window.__hireMinFillMs!==void 0?window.__hireMinFillMs:3e3,d=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;function f(f,p){let m=t.some(([e])=>e===p)?p:`job`,h={};for(let e of c){let t=document.getElementById(`hire-${e}`);t&&`value`in t&&(h[e]=t.value)}f.innerHTML=`
     <div class="wrap page-wrap jobs-page hire-page">
       <h1 tabindex="-1">${i.title}</h1>
       <p class="lede course-intro">${i.lede}</p>

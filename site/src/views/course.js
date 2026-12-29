@@ -1,5 +1,6 @@
 import { store } from '../store.js';
 import { TOTAL_LESSONS, STAGES } from '../course.js';
+import { stageStatus, leftLabel, timeLabel } from '../stages.js';
 
 function escapeHtml(text) {
   const div = document.createElement('div');
@@ -11,7 +12,7 @@ export async function renderCourse(container) {
   container.innerHTML = `
     <div class="wrap page-wrap">
       <h1>Course</h1>
-      <p class="lede course-intro">All 16 phases and ${TOTAL_LESSONS} lessons, in seven stages, plus an optional set of electives. Tap a phase to expand its lesson list. New words are explained in the <a href="#/glossary">glossary</a>.</p>
+      <p class="lede course-intro">All 16 phases and ${TOTAL_LESSONS} lessons, in seven stages, plus an optional set of electives. Each stage gives its own certificate, the first after about 45 minutes. Tap a phase to expand its lesson list. New words are explained in the <a href="#/glossary">glossary</a>.</p>
       <nav class="stage-path" id="stage-path" aria-label="Stages of the course"></nav>
       <div id="course-list"><p class="course-loading" aria-live="polite" aria-atomic="true">Loading course data...</p></div>
     </div>
@@ -85,6 +86,13 @@ export async function renderCourse(container) {
     }).filter(s => s.phases.length);
 
     const label = (s) => s.optional ? 'Optional' : `Stage ${s.id}`;
+    // What the stage's certificate costs, or the link to it once earned
+    const stageCertLine = (s) => {
+      if (s.optional) return '';
+      const st = stageStatus({ id: s.id, phases: s.phases.map(p => p.id) });
+      if (st.complete) return `<p class="stage-cert-line earned"><a class="btn btn-primary btn-small" href="#/certificate/stage/${s.id}">Get your stage ${s.id} certificate</a></p>`;
+      return `<p class="stage-cert-line" data-testid="stage-cert-line">Certificate: ${st.started ? `${leftLabel(st)} to go, ${timeLabel(st.minutesLeft)}` : `${timeLabel(st.minutes)}`}</p>`;
+    };
     container.querySelector('#stage-path').innerHTML = `<ol class="stage-path-list">${stages.map(s => `
       <li class="stage-step${s.total && s.done === s.total ? ' done' : ''}${s.optional ? ' optional' : ''}">
         <a href="#/course" data-stage="${s.id}">
@@ -101,6 +109,7 @@ export async function renderCourse(container) {
           <span class="stage-kicker">${label(s)}</span>
           <h2 class="stage-title" id="course-stage-${s.id}-title" tabindex="-1">${escapeHtml(s.title)}</h2>
           <p class="stage-promise">${escapeHtml(s.promise)}</p>
+          ${stageCertLine(s)}
         </div>
         ${s.phases.map(phaseHtml).join('')}
       </section>

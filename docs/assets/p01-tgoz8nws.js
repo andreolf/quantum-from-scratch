@@ -1,4 +1,4 @@
-import{A as e,C as t,E as n,O as r,S as i,_ as a,b as o,g as s,k as c,v as l,w as u,y as d}from"./index-BZUp7yjr.js";var f=(e,t,n=l,r=4)=>`<circle cx="${e}" cy="${t}" r="${r}" fill="${n}" stroke="none" />`,p={"p01-l01":{alt:`Qubie stands at a signpost. One sign points to skip ahead, the other to step by step. Both roads are fine.`,caption:`Take the quiz. Skip ahead or go step by step: both roads are fine.`,svg:()=>u(`
+import{A as e,C as t,E as n,O as r,S as i,_ as a,b as o,g as s,k as c,v as l,w as u,y as d}from"./index-CyYcmaFX.js";var f=(e,t,n=l,r=4)=>`<circle cx="${e}" cy="${t}" r="${r}" fill="${n}" stroke="none" />`,p={"p01-l01":{alt:`Qubie stands at a signpost. One sign points to skip ahead, the other to step by step. Both roads are fine.`,caption:`Take the quiz. Skip ahead or go step by step: both roads are fine.`,svg:()=>u(`
       <path d="M30 215 H450" />
       <path d="M270 215 V48" stroke-width="3.4" />
       <path d="M276 55 H400 L418 70 L400 85 H276 Z" stroke="${a}" />${r(342,75,`skip ahead`,{fill:a})}

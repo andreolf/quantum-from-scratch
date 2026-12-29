@@ -1,4 +1,4 @@
-import{E as e,O as t,_ as n,j as r,v as i,w as a,y as o}from"./index-BZUp7yjr.js";var s={"p00-l01":{alt:`Two sound waves that line up make a bigger wave. Two waves that are out of step cancel to a flat line. Qubie listens with headphones.`,caption:`Wrong answers cancel. The right answer gets loud.`,svg:()=>a(`
+import{E as e,O as t,_ as n,j as r,v as i,w as a,y as o}from"./index-CyYcmaFX.js";var s={"p00-l01":{alt:`Two sound waves that line up make a bigger wave. Two waves that are out of step cancel to a flat line. Qubie listens with headphones.`,caption:`Wrong answers cancel. The right answer gets loud.`,svg:()=>a(`
       <path d="${r(30,50,130,16,3)}" /><path d="${r(30,85,130,16,3)}" />
       <path d="M175 67 H205 M197 60 L205 67 L197 74" />
       <path d="${r(220,67,130,34,3)}" stroke="${n}" stroke-width="3" />
