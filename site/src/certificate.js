@@ -1,8 +1,20 @@
 import { feedbackHtml, wireFeedback } from './feedback.js';
 import { store } from './store.js';
 import { TOTAL_LESSONS, allLessonIds } from './course.js';
+import { CORE_STAGES, stageById, stageStatus, leftLabel, timeLabel } from './stages.js';
+import { logEvent } from './events.js';
 
-async function generateVerificationCode(name, completed, points) {
+const escapeText = (text) => {
+  const div = document.createElement('div');
+  div.textContent = text;
+  return div.innerHTML;
+};
+
+// A stage certificate's code depends only on the name and the stage, so a
+// shared link can be checked without any stored data.
+export const stageCode = (name, stageId) => generateVerificationCode(name, `stage-${stageId}`, 'qfs');
+
+export async function generateVerificationCode(name, completed, points) {
   const data = `${name}|${completed}|${points}`;
   const encoder = new TextEncoder();
   const dataBuffer = encoder.encode(data);
@@ -111,6 +123,9 @@ export async function renderCertificate(container) {
             ${nextLesson ? `<a href="#/learn/${nextLesson}" class="btn btn-quiet">Continue Learning</a>` : ''}
           </div>
         </div>
+        <h2 class="stage-certs-title">Stage certificates</h2>
+        <p>You do not have to wait for the end. Each of the seven stages gives its own certificate.</p>
+        ${stageCertListHtml()}
       </div>
     `;
     return;
@@ -229,5 +244,139 @@ export async function renderCertificate(container) {
       feedback.style.display = 'inline';
       feedback.style.color = 'var(--error)';
     }
+  });
+}
+
+// The seven stage certificates with what each still needs. Shown on the
+// progress page and on the locked course certificate page.
+export function stageCertListHtml() {
+  return `<ol class="stage-certs" data-testid="stage-certs">${CORE_STAGES.map(stage => {
+    const st = stageStatus(stage);
+    const state = st.complete
+      ? `<a class="btn btn-primary btn-small" href="#/certificate/stage/${stage.id}">Get certificate</a>`
+      : `<span class="stage-cert-left">${leftLabel(st)} to go, ${timeLabel(st.minutesLeft)}</span>`;
+    return `
+      <li class="stage-cert${st.complete ? ' earned' : ''}" data-stage="${stage.id}">
+        <span class="stage-cert-name"><span class="stage-kicker">Stage ${stage.id}</span> ${escapeText(stage.title)}</span>
+        ${state}
+      </li>`;
+  }).join('')}</ol>`;
+}
+
+export async function renderStageCertificate(container, stageId) {
+  const stage = stageById(stageId);
+  if (!stage) {
+    container.innerHTML = `
+      <div class="wrap page-wrap">
+        <h1>No such certificate</h1>
+        <p>The course has seven stages, each with its own certificate.</p>
+        <a href="#/progress" class="btn btn-primary">View your progress</a>
+      </div>`;
+    return;
+  }
+
+  const st = stageStatus(stage);
+  if (!st.complete) {
+    const next = st.nextLesson ? `#/learn/${st.nextLesson}` : `#/test/p${String(st.nextTest).padStart(2, '0')}`;
+    container.innerHTML = `
+      <div class="wrap page-wrap">
+        <h1>Stage ${stage.id} certificate: ${escapeText(stage.title)}</h1>
+        <div class="cert-locked" data-testid="stage-cert-locked">
+          <p>Not earned yet. You still need ${leftLabel(st)}, ${timeLabel(st.minutesLeft)}.</p>
+          <div style="margin-top: 1.5rem; display: flex; gap: 0.75rem; flex-wrap: wrap;">
+            <a href="${next}" class="btn btn-primary">${st.nextLesson ? 'Continue learning' : `Take the phase ${st.nextTest} test`}</a>
+            <a href="#/progress" class="btn btn-quiet">View your progress</a>
+          </div>
+        </div>
+      </div>`;
+    return;
+  }
+
+  const certs = store.get('stageCertificates') || {};
+  const cert = certs[stage.id];
+
+  if (!cert) {
+    const known = store.get('learnerName') || (store.get('certificates') || [])[0]?.learnerName || '';
+    container.innerHTML = `
+      <div class="wrap page-wrap">
+        <div class="cert-form">
+          <h1>Your stage ${stage.id} certificate</h1>
+          <p>You finished ${escapeText(stage.title)}. Enter your name to make the certificate.</p>
+          <form id="cert-name-form">
+            <label for="learner-name">Your name (as it should appear on the certificate):</label>
+            <input type="text" id="learner-name" class="cert-name-input" required minlength="2" maxlength="100" placeholder="Full Name" autocomplete="name" />
+            <button type="submit" class="btn btn-primary">Make certificate</button>
+          </form>
+          <p class="cert-storage-note" style="margin-top: 1rem;"><small>Your name stays in this browser. It is not sent anywhere.</small></p>
+        </div>
+      </div>`;
+    const input = container.querySelector('#learner-name');
+    input.value = known;
+    container.querySelector('#cert-name-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const name = input.value.trim();
+      if (name.length < 2) return;
+      const all = store.get('stageCertificates') || {};
+      all[stage.id] = { code: await stageCode(name, stage.id), learnerName: name, earnedAt: Date.now() };
+      store.set('stageCertificates', all);
+      store.set('learnerName', name);
+      logEvent('Stage certificate made', { stage: String(stage.id) });
+      await renderStageCertificate(container, stage.id);
+    });
+    return;
+  }
+
+  const date = new Date(cert.earnedAt).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+  const name = escapeText(cert.learnerName);
+  const phaseLabel = stage.phases.length === 1 ? `Phase ${stage.phases[0]}` : `Phases ${stage.phases[0]} to ${stage.phases[stage.phases.length - 1]}`;
+  const later = CORE_STAGES.find(s => s.id > stage.id && !stageStatus(s).complete);
+  const laterStatus = later ? stageStatus(later) : null;
+  const laterHref = laterStatus ? (laterStatus.nextLesson ? `#/learn/${laterStatus.nextLesson}` : `#/test/p${String(laterStatus.nextTest).padStart(2, '0')}`) : '';
+
+  container.innerHTML = `
+    <div class="certificate certificate-stage" data-testid="stage-certificate">
+      <div class="cert-border">
+        <div class="cert-content">
+          <h1>Stage Certificate</h1>
+          <div class="cert-learner">${name}</div>
+          <div class="cert-title">${escapeText(stage.title)}</div>
+          <div class="cert-subtitle">Quantum from Scratch, stage ${stage.id} of ${CORE_STAGES.length} (${phaseLabel})</div>
+          <div class="cert-body">
+            <p>This certifies that ${name} has completed:</p>
+            <ul>
+              <li>${st.lessonsTotal} lessons</li>
+              <li>${st.testsTotal} phase test${st.testsTotal === 1 ? '' : 's'} (passed with ≥80%)</li>
+            </ul>
+            <p class="cert-date">Earned on ${date}</p>
+          </div>
+          <div class="cert-code">Verification code: <strong>${cert.code}</strong></div>
+          <div class="cert-footer">
+            <p>Francesco Andreoli</p>
+            <p class="cert-link">quantumfromscratch.com</p>
+          </div>
+        </div>
+      </div>
+      <div class="cert-storage-info">
+        <p><small>A free certificate of completion for one stage of the course, not an accredited qualification. It is stored in this browser.</small></p>
+      </div>
+      <div class="cert-actions">
+        <button class="btn btn-primary" id="print-cert">Print certificate</button>
+        <button class="btn btn-quiet" id="share-cert">Copy share link</button>
+        ${later ? `<a class="btn btn-quiet" href="${laterHref}" data-testid="stage-next">Start stage ${later.id}: ${escapeText(later.title)}</a>` : `<a class="btn btn-quiet" href="#/certificate">Course certificate</a>`}
+        <span id="copy-feedback" role="status" style="margin-left: 1rem; color: var(--highlight);"></span>
+      </div>
+    </div>`;
+
+  container.querySelector('#print-cert').addEventListener('click', () => window.print());
+  container.querySelector('#share-cert').addEventListener('click', async () => {
+    const feedback = container.querySelector('#copy-feedback');
+    const shareUrl = `https://quantumfromscratch.com/#/verify?name=${encodeURIComponent(cert.learnerName)}&code=${encodeURIComponent(cert.code)}&stage=${stage.id}`;
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      feedback.textContent = 'Share link copied.';
+    } catch {
+      feedback.textContent = 'Could not copy. The code above also works on the verify page.';
+    }
+    logEvent('Stage certificate shared', { stage: String(stage.id) });
   });
 }

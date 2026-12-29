@@ -4920,3 +4920,73 @@ main .hire-page a.btn-primary { color: var(--on-hl); }
 .feedback-box.feedback-done > :not(.feedback-title):not(.feedback-ok) { display: none; }
 .certificate .feedback-box { margin: 2rem auto 0; width: min(640px, calc(100% - 2rem)); box-sizing: border-box; }
 @media print { .feedback-box { display: none !important; } }
+
+/* Stage certificates and the "next certificate" line */
+.hero-note {
+  margin: 0.9rem 0 0;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+.milestone {
+  margin-top: 0.9rem;
+  padding: 0.75rem 0.9rem;
+  border-left: 3px solid var(--highlight);
+  background: var(--gray-1);
+  text-align: left;
+}
+.milestone-text { margin: 0; font-size: 0.95rem; }
+.milestone-bar {
+  margin-top: 0.55rem;
+  height: 6px;
+  background: var(--gray-2);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.milestone-bar span { display: block; height: 100%; background: var(--highlight); }
+.milestone-earned { margin: 0.5rem 0 0; font-size: 0.85rem; }
+.stage-earned {
+  margin-top: 0.9rem;
+  padding: 0.9rem;
+  border: 2px solid var(--highlight);
+  background: var(--gray-1);
+}
+.stage-earned p { margin: 0 0 0.75rem; }
+.stage-cert-line { margin: 0.4rem 0 0; font-size: 0.9rem; opacity: 0.85; }
+.stage-cert-line.earned { opacity: 1; }
+.stage-certs-title { margin-top: 2.5rem; }
+.stage-certs {
+  list-style: none;
+  margin: 1rem 0 1.5rem;
+  padding: 0;
+  border-top: 1px solid var(--gray-2);
+}
+.stage-cert {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding: 0.8rem 0;
+  border-bottom: 1px solid var(--gray-2);
+}
+.stage-cert-name { font-weight: 600; }
+.stage-cert-name .stage-kicker { margin-right: 0.5rem; }
+.stage-cert-left { font-size: 0.9rem; opacity: 0.8; }
+.stage-certs-all { margin-bottom: 2rem; }
+.cert-name-input {
+  font-size: 16px;
+  min-height: 44px;
+  padding: 0.75rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--gray-2);
+  background: var(--gray-1);
+  color: var(--white);
+  width: 100%;
+  max-width: 400px;
+  display: block;
+  margin: 1rem 0;
+  box-sizing: border-box;
+}
+@media print {
+  .milestone, .stage-earned { display: none !important; }
+}

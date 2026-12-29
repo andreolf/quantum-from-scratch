@@ -2,6 +2,7 @@ import { store } from '../store.js';
 import { firstLessonOf, isTestOut, STAGES } from '../course.js';
 import { mountHeroQubie, mythStripHtml, modeIcon } from '../fun.js';
 import { logEvent } from '../events.js';
+import { stageStatus, leftLabel, timeLabel } from '../stages.js';
 
 let heroBlochMounted = false;
 let heroBlochCleanup = null;
@@ -156,12 +157,20 @@ async function renderPhaseList(container) {
         <span class="stage-kicker">${stage.optional ? 'Optional' : `Stage ${stage.id}`}</span>
         <h3 class="stage-title">${stage.title}</h3>
         <p class="stage-promise">${stage.promise}</p>
+        ${stageCertLine(stage)}
       </div>
       ${phases.map(phaseCard).join('')}
     `;
   }).join('');
   
   container.innerHTML = html;
+}
+
+function stageCertLine(stage) {
+  if (stage.optional) return '';
+  const st = stageStatus(stage);
+  if (st.complete) return `<p class="stage-cert-line earned"><a class="btn btn-primary btn-small" href="#/certificate/stage/${stage.id}">Get your stage ${stage.id} certificate</a></p>`;
+  return `<p class="stage-cert-line">Certificate: ${st.started ? `${leftLabel(st)} to go, ${timeLabel(st.minutesLeft)}` : timeLabel(st.minutes)}</p>`;
 }
 
 function countCompletedInPhase(phaseId) {

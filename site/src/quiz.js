@@ -2,7 +2,8 @@ import { feedbackHtml, wireFeedback } from './feedback.js';
 import { store } from './store.js';
 import { quizReactionHtml } from './fun.js';
 import { logEvent } from './events.js';
-import { TEST_OUTS, firstLessonOf } from './course.js';
+import { TEST_OUTS, firstLessonOf, countsTowardCourse, stageOfPhase } from './course.js';
+import { milestoneHtml, stageStatus } from './stages.js';
 import { scrollBehavior } from './main.js';
 import { canUnlockCertificate } from './certificate.js';
 import katex from 'katex';
@@ -67,6 +68,7 @@ export function renderQuiz(container, questions, lessonId, opts = {}) {
         ${attempt.pointsEarned ? `<span class="points-earned">+${attempt.pointsEarned} points</span>` : ''}
       </div>
       ${quizReactionHtml(attempt.passed, lessonId.length + attempt.score + (attempt.attempts || 0))}
+      ${attempt.passed && !opts.noComplete && countsTowardCourse(lessonId) ? milestoneHtml() : ''}
     </div>`;
     
     // Show skip gate for self-check lessons
@@ -349,9 +351,22 @@ export async function renderPhaseTest(container, phaseId, questions, title = nul
       nextSteps += `<div style="margin-top: ${nextSteps ? '0.5' : '1'}rem;"><a href="#/learn/${reviewLesson}" class="btn btn-quiet">Review Phase ${phaseId} Lessons</a></div>`;
     }
     
+    // A passed test may finish a stage: offer its certificate, or show what is left.
+    let stageHtml = '';
+    const stage = stageOfPhase(phaseId);
+    if (everPassed && stage && !stage.optional) {
+      stageHtml = stageStatus(stage).complete
+        ? `<div class="stage-earned" data-testid="stage-earned">
+            <p><strong>Stage ${stage.id} complete: ${stage.title}.</strong> You have earned its certificate.</p>
+            <a href="#/certificate/stage/${stage.id}" class="btn btn-primary">Get your stage ${stage.id} certificate</a>
+          </div>`
+        : milestoneHtml();
+    }
+
     html += `<div class="test-result ${everPassed ? 'pass' : 'fail'}" role="status" tabindex="-1">
       <div class="test-score">Score: ${attempt.score}/${questions.length} (${pct}%)</div>
       <div class="${currentAttemptPassed ? 'test-pass' : 'test-fail'}">${statusMsg}</div>
+      ${stageHtml}
       ${nextSteps}
     </div>`;
     // Anyone who has passed this test has something to say about the phase.
@@ -440,6 +455,10 @@ export async function renderPhaseTest(container, phaseId, questions, title = nul
       store.set('phaseTests', tests);
       logEvent(passed ? 'Phase test passed' : 'Phase test missed', { phase: String(phaseId) });
       if (passed && !previouslyPassed && canUnlockCertificate()) logEvent('Certificate unlocked');
+      const doneStage = stageOfPhase(phaseId);
+      if (passed && !previouslyPassed && doneStage && !doneStage.optional && stageStatus(doneStage).complete) {
+        logEvent('Stage certificate unlocked', { stage: String(doneStage.id) });
+      }
       
       if (points > 0) {
         const data = store.data;
