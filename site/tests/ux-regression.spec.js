@@ -296,51 +296,6 @@ test.describe('UX Regression Tests - Bloch Canvas Touch', () => {
   });
 });
 
-test.describe('UX Regression Tests - Onboarding Dialog', () => {
-  test('dialog closes on Escape', async ({ context }) => {
-    // Clear localStorage to trigger onboarding
-    const page = await context.newPage();
-    await page.goto('/');
-    await page.waitForLoadState('networkidle');
-    await page.waitForTimeout(1000);
-    
-    // Dialog should be visible
-    const dialog = page.locator('[role="dialog"]');
-    await expect(dialog).toBeVisible();
-    
-    // Press Escape
-    await page.keyboard.press('Escape');
-    await page.waitForTimeout(500);
-    
-    // Dialog should be gone
-    await expect(dialog).not.toBeVisible();
-  });
-  
-  test('dialog traps Tab', async ({ context }) => {
-    const page = await context.newPage();
-    await page.goto('/');
-    await page.waitForLoadState('networkidle');
-    await page.waitForTimeout(1000);
-    
-    // Dialog should be visible
-    const dialog = page.locator('[role="dialog"]');
-    await expect(dialog).toBeVisible();
-    
-    // Tab through focusable elements
-    for (let i = 0; i < 6; i++) {
-      await page.keyboard.press('Tab');
-      await page.waitForTimeout(100);
-      
-      // Focus should stay within dialog
-      const focusedInDialog = await page.evaluate(() => {
-        const dialog = document.querySelector('[role="dialog"]');
-        return dialog && dialog.contains(document.activeElement);
-      });
-      expect(focusedInDialog).toBe(true);
-    }
-  });
-});
-
 test.describe('UX Regression Tests - Phase Test Retake', () => {
   test.use({ viewport: { width: 390, height: 844 }, hasTouch: true });
   

@@ -195,6 +195,8 @@ export function renderQuiz(container, questions, lessonId, opts = {}) {
       
       if (passed && !opts.noComplete) {
         store.completeLesson(lessonId, points);
+        // Someone who has passed a quiz no longer needs the first-visit note
+        if (!store.get('hasSeenOnboarding')) store.set('hasSeenOnboarding', true);
         
         // Update points pill immediately
         const pill = document.getElementById('pts-pill');

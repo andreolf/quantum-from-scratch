@@ -1,7 +1,6 @@
 import { test, expect } from '@playwright/test';
 
 test.describe('Run 12 New Tests', () => {
-  // Fresh contexts show the onboarding dialog, which makes the page inert and swallows clicks.
   // Seed once per test (guarded so reloads keep the progress made during the test).
   test.beforeEach(async ({ page }) => {
     await page.addInitScript(() => {

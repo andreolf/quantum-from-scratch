@@ -10,7 +10,6 @@ import { renderProgress } from './views/progress.js';
 import { renderVerify } from './views/verify.js';
 import { renderResources } from './views/resources.js';
 import { renderCertificate, renderStageCertificate } from './certificate.js';
-import { showOnboarding } from './onboarding.js';
 import { renderPhaseTestView } from './views/phase-test.js';
 import { render404 } from './views/404.js';
 import { renderTestOut } from './views/test-out.js';
@@ -351,8 +350,4 @@ window.addEventListener('load', () => {
 
   initTheme((theme) => logEvent('Theme chosen', { theme }));
   route();
-  showOnboarding();
-  // Skipped on the jobs and career pages (see onboarding.js), so ask again on
-  // each move until it has been shown.
-  window.addEventListener('hashchange', showOnboarding);
 });

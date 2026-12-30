@@ -6,7 +6,8 @@ import { beginnerDiagramsHtml } from '../diagrams.js';
 import { logEvent } from '../events.js';
 import { renderQuiz } from '../quiz.js';
 import { scrollBehavior } from '../main.js';
-import { PHASE_LESSON_COUNTS, TEST_OUT_BY_PHASE, TEST_OUTS, countsTowardCourse, firstLessonOf, lessonPosition } from '../course.js';
+import { PHASE_LESSON_COUNTS, TEST_OUT_BY_PHASE, TEST_OUTS, countsTowardCourse, firstLessonOf, lessonPosition, isTestOut } from '../course.js';
+import { lessonMinutes } from '../stages.js';
 
 // Lab registry: maps div IDs to dynamic import paths (code-split for performance)
 // Add new labs here for automatic mounting (parallel PRs merge cleanly)
@@ -273,6 +274,38 @@ function setupLessonRail(container, lessonId) {
   }
 }
 
+// Where the lesson sits, how long it takes and that a short quiz ends it.
+function lessonMetaHtml(lessonId, lesson, mode) {
+  if (isTestOut(lessonId)) return '';
+  const { phase, num, total } = lessonPosition(lessonId);
+  const beginnerQuiz = Array.isArray(lesson.beginnerQuiz) && lesson.beginnerQuiz.length ? lesson.beginnerQuiz : null;
+  const count = (mode === 'beginner' && beginnerQuiz ? beginnerQuiz : lesson.quiz || []).length;
+  const quiz = count ? ` · <button type="button" class="lesson-meta-quiz" data-testid="jump-to-quiz">${count} question${count === 1 ? '' : 's'} at the end</button>` : '';
+  return `<p class="lesson-meta" data-testid="lesson-meta">Phase ${phase}, lesson ${num} of ${total} · about ${lessonMinutes(phase)} minutes${quiz}</p>`;
+}
+
+// A first visit used to open a popup that asked for a reading mode before
+// anything could be read. Now the lesson opens in Beginner and says so once,
+// in the page. Someone who lands mid-course is also pointed to lesson 1.
+function firstVisitHtml(lessonId, mode) {
+  if (store.get('hasSeenOnboarding') || isTestOut(lessonId)) return '';
+  const started = Object.keys(store.get('completedLessons') || {}).length > 0;
+  const midCourse = !started && lessonId !== 'p00-l01';
+  const other = mode === 'beginner' ? 'advanced' : 'beginner';
+  const modeLine = mode === 'beginner'
+    ? `You are reading in <strong>Beginner</strong> mode: everyday pictures, no equations.${midCourse ? '' : ' Advanced adds the maths.'}`
+    : `You are reading in <strong>Advanced</strong> mode: friendly maths, with optional Go deeper boxes.${midCourse ? '' : ' Beginner uses everyday pictures instead.'}`;
+  return `
+    <div class="first-visit" data-testid="first-visit">
+      <p>${midCourse ? 'New here? This lesson is part of a free course. Lesson 1 takes about 5 minutes. ' : ''}${modeLine}</p>
+      <div class="first-visit-actions">
+        ${midCourse ? '<a class="btn btn-primary btn-small" href="#/learn/p00-l01" data-testid="first-visit-start">Start at lesson 1</a>' : ''}
+        <button type="button" class="btn btn-quiet btn-small" data-first-mode="${other}">Switch to ${other === 'advanced' ? 'Advanced' : 'Beginner'}</button>
+        <button type="button" class="btn btn-quiet btn-small" data-first-ok>Got it</button>
+      </div>
+    </div>`;
+}
+
 export async function renderLesson(lessonId, container) {
   // Clean up any existing labs, listeners, and rail before re-rendering
   labCleanups.forEach(cleanup => cleanup());
@@ -314,6 +347,7 @@ export async function renderLesson(lessonId, container) {
         <div class="lesson-head">
           <div class="wrap">
             <h1>${lesson.title}</h1>
+            ${lessonMetaHtml(lessonId, lesson, mode)}
             ${testOutHtml(lessonId)}
           </div>
         </div>
@@ -324,6 +358,7 @@ export async function renderLesson(lessonId, container) {
           </div>
         </div>
         <div class="wrap">
+          ${firstVisitHtml(lessonId, mode)}
           <div class="lesson-body-wrapper">
             <div class="lesson-body">
               ${bodyHtml}
@@ -462,10 +497,39 @@ export async function renderLesson(lessonId, container) {
       }, { signal: lessonAbortController.signal });
     });
 
+    // The lesson facts link scrolls to the quiz
+    container.querySelector('.lesson-meta-quiz')?.addEventListener('click', () => {
+      const quiz = container.querySelector('.lesson-quiz-container');
+      const switcher = container.querySelector('.depth-switcher');
+      if (!quiz) return;
+      const top = quiz.getBoundingClientRect().top + window.scrollY - (switcher ? switcher.offsetHeight : 0) - 8;
+      window.scrollTo({ top, behavior: scrollBehavior() });
+      logEvent('Jumped to quiz', { lesson: lessonId });
+    }, { signal: lessonAbortController.signal });
+
+    // The first-visit note goes away for good once it is answered
+    const firstVisit = container.querySelector('.first-visit');
+    if (firstVisit) {
+      const seen = () => store.set('hasSeenOnboarding', true);
+      firstVisit.querySelector('[data-first-ok]').addEventListener('click', () => { seen(); firstVisit.remove(); });
+      firstVisit.querySelector('[data-first-mode]').addEventListener('click', (e) => {
+        const newMode = e.currentTarget.getAttribute('data-first-mode');
+        seen();
+        store.setMode(newMode);
+        logEvent('Mode chosen', { mode: newMode, where: 'first visit' });
+        renderLesson(lessonId, container);
+      });
+      firstVisit.querySelector('[data-testid="first-visit-start"]')?.addEventListener('click', () => {
+        seen();
+        logEvent('Start at lesson 1 clicked', { from: lessonId });
+      });
+    }
+
     container.querySelectorAll('.depth-switcher [data-mode]').forEach(btn => {
       btn.addEventListener('click', () => {
         const newMode = btn.getAttribute('data-mode');
         if (newMode === store.getMode()) return;
+        store.set('hasSeenOnboarding', true);
         store.setMode(newMode);
         logEvent('Mode chosen', { mode: newMode, where: 'lesson' });
         

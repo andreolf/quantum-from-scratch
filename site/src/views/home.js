@@ -40,6 +40,7 @@ export function renderHome() {
     card.insertAdjacentHTML('afterbegin', `<span class="depth-face">${modeIcon(depth)}</span>`);
     card.addEventListener('click', () => {
       store.setMode(depth);
+      store.set('hasSeenOnboarding', true); // they have just chosen, so the lesson need not explain modes
       logEvent('Mode chosen', { mode: depth, where: 'home' });
       window.location.hash = '#/learn/p00-l01';
     });
