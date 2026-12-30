@@ -199,41 +199,6 @@ test.describe('Skip Gates', () => {
     await expect(page.locator('.skip-gate')).not.toBeVisible();
   });
 
-  test('onboarding depth selection applies to current lesson immediately', async ({ page }) => {
-    // Clear onboarding flag to trigger modal
-    await page.addInitScript(() => {
-      localStorage.setItem('quantum-from-scratch', JSON.stringify({
-        depthLevel: 'standard',
-        completedLessons: {},
-        quizScores: {},
-        totalPoints: 0,
-        streak: 0,
-        lastVisit: null,
-        certificates: [],
-        skippedPhases: {},
-        hasSeenOnboarding: false
-      }));
-    });
-    
-    await page.goto('/#/learn/p03-l01', { waitUntil: 'networkidle' });
-    
-    // Onboarding modal should appear
-    await expect(page.locator('.onboarding-overlay')).toBeVisible();
-    
-    // Select "Beginner"
-    await page.locator('.onboarding-opt[data-level="beginner"]').click();
-    
-    // Modal should close
-    await expect(page.locator('.onboarding-overlay')).not.toBeVisible();
-    
-    // Mode switch should show "Beginner" as active
-    await expect(page.locator('.depth-switcher button[data-mode="beginner"]')).toHaveClass(/active/);
-    await expect(page.locator('.lesson-body details.go-deeper')).toHaveCount(0);
-    
-    // Content should be the Beginner version
-    await expect(page.locator('.lesson-body')).toBeVisible();
-  });
-
   test('skip gate shows correct next phase links', async ({ page }) => {
     // Set up passed quiz before first page load
     await page.addInitScript(() => {

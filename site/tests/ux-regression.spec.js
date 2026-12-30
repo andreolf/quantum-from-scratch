@@ -1,7 +1,10 @@
 import { test, expect } from '@playwright/test';
 
-// Most tests need onboarding dismissed
+// Most tests need the first-visit note dismissed
 test.beforeEach(async ({ page }) => {
+  // Lessons may embed a YouTube player. None of these tests is about the video,
+  // and its network traffic makes page loads hang on a slow connection.
+  await page.route(/youtube(-nocookie)?\.com|ytimg\.com|googlevideo\.com|doubleclick\.net/, (route) => route.abort());
   await page.addInitScript(() => {
     localStorage.setItem('quantum-from-scratch', JSON.stringify({
       hasSeenOnboarding: true,
@@ -293,51 +296,6 @@ test.describe('UX Regression Tests - Bloch Canvas Touch', () => {
     // Page should have scrolled (or at least not be blocked)
     // The key is that touch-action: pan-y allows vertical scrolling
     expect(finalScrollY).toBeDefined();
-  });
-});
-
-test.describe('UX Regression Tests - Onboarding Dialog', () => {
-  test('dialog closes on Escape', async ({ context }) => {
-    // Clear localStorage to trigger onboarding
-    const page = await context.newPage();
-    await page.goto('/');
-    await page.waitForLoadState('networkidle');
-    await page.waitForTimeout(1000);
-    
-    // Dialog should be visible
-    const dialog = page.locator('[role="dialog"]');
-    await expect(dialog).toBeVisible();
-    
-    // Press Escape
-    await page.keyboard.press('Escape');
-    await page.waitForTimeout(500);
-    
-    // Dialog should be gone
-    await expect(dialog).not.toBeVisible();
-  });
-  
-  test('dialog traps Tab', async ({ context }) => {
-    const page = await context.newPage();
-    await page.goto('/');
-    await page.waitForLoadState('networkidle');
-    await page.waitForTimeout(1000);
-    
-    // Dialog should be visible
-    const dialog = page.locator('[role="dialog"]');
-    await expect(dialog).toBeVisible();
-    
-    // Tab through focusable elements
-    for (let i = 0; i < 6; i++) {
-      await page.keyboard.press('Tab');
-      await page.waitForTimeout(100);
-      
-      // Focus should stay within dialog
-      const focusedInDialog = await page.evaluate(() => {
-        const dialog = document.querySelector('[role="dialog"]');
-        return dialog && dialog.contains(document.activeElement);
-      });
-      expect(focusedInDialog).toBe(true);
-    }
   });
 });
 

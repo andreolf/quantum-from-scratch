@@ -10,7 +10,7 @@ export const stageById = (id) => CORE_STAGES.find(s => s.id === Number(id)) || n
 // Minutes per lesson, from how long learners took between quiz passes in
 // December 2026: the orientation lessons are short, the rest run about 15.
 const TEST_MINUTES = 10;
-const lessonMinutes = (phase) => (phase === 0 ? 5 : 15);
+export const lessonMinutes = (phase) => (phase === 0 ? 5 : 15);
 
 export function timeLabel(minutes) {
   if (minutes <= 0) return '';

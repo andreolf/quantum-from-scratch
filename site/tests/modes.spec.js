@@ -119,13 +119,15 @@ for (const vp of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
   });
 }
 
-test('onboarding offers Beginner and Advanced, skip keeps Beginner', async ({ page }) => {
+test('a first visit opens in Beginner with no popup, and the note can switch mode', async ({ page }) => {
   await page.goto('#/learn/p03-l01');
-  await expect(page.locator('.onboarding-overlay')).toBeVisible();
-  await expect(page.locator('.onboarding-opt')).toHaveCount(2);
-  await page.locator('.onboarding-skip').click();
-  await expect(page.locator('.onboarding-overlay')).toBeHidden();
+  await expect(page.locator('[role="dialog"]')).toHaveCount(0);
   await expect(page.locator('.depth-switcher button[data-mode="beginner"]')).toHaveClass(/active/);
+  const note = page.getByTestId('first-visit');
+  await expect(note).toContainText('You are reading in Beginner mode');
+  await note.getByRole('button', { name: 'Switch to Advanced' }).click();
+  await expect(page.locator('.depth-switcher button[data-mode="advanced"]')).toHaveClass(/active/);
+  await expect(page.getByTestId('first-visit')).toHaveCount(0);
 });
 
 test('a reader with no saved mode gets Beginner', async ({ page }) => {

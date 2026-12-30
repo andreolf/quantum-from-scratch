@@ -1,4 +1,4 @@
-import{A as e,C as t,E as n,O as r,S as i,_ as a,b as o,g as s,k as c,v as l,w as u,x as d,y as f}from"./index-CyYcmaFX.js";var p=(e,t,n=1,r=l)=>`<g transform="translate(${e} ${t}) scale(${n})" stroke="${r}">
+import{A as e,C as t,E as n,O as r,S as i,_ as a,b as o,g as s,k as c,v as l,w as u,x as d,y as f}from"./index-DrDTQqwI.js";var p=(e,t,n=1,r=l)=>`<g transform="translate(${e} ${t}) scale(${n})" stroke="${r}">
   <rect x="-18" y="-22" width="36" height="26" rx="4" /><path d="M0 -22 V-32" /><circle cx="0" cy="-35" r="3" />
   <circle cx="-7" cy="-10" r="2.4" fill="${r}" stroke="none" /><circle cx="7" cy="-10" r="2.4" fill="${r}" stroke="none" />
   <path d="M-6 -2 H6" /><rect x="-12" y="8" width="24" height="16" rx="3" /><path d="M-6 24 V30 M6 24 V30" />
