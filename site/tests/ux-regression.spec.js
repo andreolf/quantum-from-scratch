@@ -1,7 +1,10 @@
 import { test, expect } from '@playwright/test';
 
-// Most tests need onboarding dismissed
+// Most tests need the first-visit note dismissed
 test.beforeEach(async ({ page }) => {
+  // Lessons may embed a YouTube player. None of these tests is about the video,
+  // and its network traffic makes page loads hang on a slow connection.
+  await page.route(/youtube(-nocookie)?\.com|ytimg\.com|googlevideo\.com|doubleclick\.net/, (route) => route.abort());
   await page.addInitScript(() => {
     localStorage.setItem('quantum-from-scratch', JSON.stringify({
       hasSeenOnboarding: true,
