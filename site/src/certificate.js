@@ -3,6 +3,7 @@ import { store } from './store.js';
 import { TOTAL_LESSONS, allLessonIds } from './course.js';
 import { CORE_STAGES, stageById, stageStatus, leftLabel, timeLabel } from './stages.js';
 import { logEvent } from './events.js';
+import { shareBlockHtml, wireShare } from './share.js';
 
 const escapeText = (text) => {
   const div = document.createElement('div');
@@ -206,10 +207,12 @@ export async function renderCertificate(container) {
         <button class="btn btn-quiet" id="share-cert" style="margin-left: 0.5rem;">Share Verification Link</button>
         <span id="copy-feedback" style="margin-left: 1rem; color: var(--highlight); display: none;"></span>
       </div>
+      ${shareBlockHtml({ course: true }, cert)}
       ${feedbackHtml({ title: 'You finished the course. How was it?' })}
     </div>
   `;
   wireFeedback(container, { where: 'certificate' });
+  wireShare(container, { course: true }, cert);
   
   document.getElementById('print-cert')?.addEventListener('click', () => window.print());
   
@@ -361,22 +364,11 @@ export async function renderStageCertificate(container, stageId) {
       </div>
       <div class="cert-actions">
         <button class="btn btn-primary" id="print-cert">Print certificate</button>
-        <button class="btn btn-quiet" id="share-cert">Copy share link</button>
         ${later ? `<a class="btn btn-quiet" href="${laterHref}" data-testid="stage-next">Start stage ${later.id}: ${escapeText(later.title)}</a>` : `<a class="btn btn-quiet" href="#/certificate">Course certificate</a>`}
-        <span id="copy-feedback" role="status" style="margin-left: 1rem; color: var(--highlight);"></span>
       </div>
+      ${shareBlockHtml({ stage }, cert)}
     </div>`;
 
   container.querySelector('#print-cert').addEventListener('click', () => window.print());
-  container.querySelector('#share-cert').addEventListener('click', async () => {
-    const feedback = container.querySelector('#copy-feedback');
-    const shareUrl = `https://quantumfromscratch.com/#/verify?name=${encodeURIComponent(cert.learnerName)}&code=${encodeURIComponent(cert.code)}&stage=${stage.id}`;
-    try {
-      await navigator.clipboard.writeText(shareUrl);
-      feedback.textContent = 'Share link copied.';
-    } catch {
-      feedback.textContent = 'Could not copy. The code above also works on the verify page.';
-    }
-    logEvent('Stage certificate shared', { stage: String(stage.id) });
-  });
+  wireShare(container, { stage }, cert);
 }
