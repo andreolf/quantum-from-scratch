@@ -209,6 +209,11 @@ async function route() {
     homeView.hidden = true;
     pageView.hidden = false;
     await renderTestOut(pageView, path.split('/')[2]);
+  } else if (path.startsWith('/certified/')) {
+    homeView.hidden = true;
+    pageView.hidden = false;
+    const { renderCertified } = await import('./views/certified.js');
+    await renderCertified(pageView, path.split('/')[2]);
   } else if (path.startsWith('/certificate/stage/')) {
     homeView.hidden = true;
     pageView.hidden = false;

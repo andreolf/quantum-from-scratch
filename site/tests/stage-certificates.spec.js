@@ -51,8 +51,7 @@ test('a stage certificate is locked until the lessons and the test are done', as
   await expect(page.getByRole('heading', { name: 'No such certificate' })).toBeVisible();
 });
 
-test('finishing stage 1 offers its certificate, which can be made, shared and checked', async ({ page, context }) => {
-  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+test('finishing stage 1 offers its certificate, which can be made and checked', async ({ page }) => {
   await seed(page, { completedLessons: lessons(phase0), phaseTests: { 'phase-test-0': await passedTest(page, 0) } });
 
   await page.goto('?analytics=off#/test/p00');
@@ -75,13 +74,8 @@ test('finishing stage 1 offers its certificate, which can be made, shared and ch
   const events = await page.evaluate(() => window.__qfsEvents.filter((e) => e[0] === 'Stage certificate made').map((e) => e[1]));
   expect(events).toEqual([{ stage: '1' }]);
 
-  await page.getByRole('button', { name: 'Copy share link' }).click();
-  await expect(page.locator('#copy-feedback')).toHaveText('Share link copied.');
-  const link = await page.evaluate(() => navigator.clipboard.readText());
-  expect(link).toContain('stage=1');
-
-  // The link checks out; an edited name does not.
-  const hash = link.slice(link.indexOf('#'));
+  // The old verify link for a stage still checks out; an edited name does not.
+  const hash = `#/verify?name=Ada%20Example&code=${code}&stage=1`;
   await page.goto('?analytics=off' + hash);
   await expect(page.getByTestId('verify-stage')).toContainText('Stage 1 certificate: Orientation');
   await expect(page.getByTestId('verify-stage')).toContainText('Ada Example');

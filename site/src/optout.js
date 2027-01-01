@@ -13,7 +13,10 @@ export function analyticsOff() {
     flag = localStorage.getItem(KEY);
     if (want === 'off' || want === 'on') {
       // Drop the switch from the address bar so it is not shared by accident.
-      history.replaceState(null, '', location.pathname + location.hash);
+      // Anything else in the query (a shared certificate's name and code) stays.
+      const rest = new URLSearchParams(location.search);
+      rest.delete('analytics');
+      history.replaceState(null, '', location.pathname + (rest.size ? `?${rest}` : '') + location.hash);
       notice(want === 'off'
         ? 'Visits from this browser are no longer counted.'
         : 'Visits from this browser are counted again.');

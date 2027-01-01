@@ -297,6 +297,11 @@ export function cardFor(page) {
     const term = typeof data.term === 'string' ? data.term : (data.term.term || data.term.title || data.term.name || plainTitle(page));
     return { slug, label: 'Glossary', title: String(term), meta: TAGLINE };
   }
+  if (page.kind === 'certificate') {
+    return data.course
+      ? { slug, label: 'Certificate of completion', title: 'Quantum from Scratch', meta: TAGLINE }
+      : { slug, label: `Certificate · Stage ${data.stage} of ${data.stages}`, title: data.stageTitle, meta: TAGLINE };
+  }
   const section = page.route.split('/')[1] || '';
   const title = plainTitle(page) || lib.SITE_NAME;
   let label = SECTION_LABELS[section] || (section ? section.charAt(0).toUpperCase() + section.slice(1).replace(/-/g, ' ') : lib.SITE_NAME);

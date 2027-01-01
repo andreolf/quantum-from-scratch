@@ -4963,3 +4963,27 @@ main .hire-page a.btn-primary { color: var(--on-hl); }
   .lesson-head .lesson-meta, .lesson > .wrap > .first-visit { grid-column: 1 / 2; }
 }
 @media print { .first-visit { display: none !important; } }
+
+/* Sharing a certificate, and the public page a shared link opens */
+.cert-share {
+  margin: 2rem auto 0;
+  width: min(640px, calc(100% - 2rem));
+  box-sizing: border-box;
+  padding: 1rem 1.1rem 1.1rem;
+  border-left: 3px solid var(--highlight);
+  background: var(--gray-1);
+  text-align: left;
+}
+.cert-share h2 { margin: 0 0 0.35rem; font-size: 1.15rem; }
+.cert-share p { margin: 0 0 0.8rem; font-size: 0.95rem; }
+.cert-share-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.cert-share-status { margin: 0.7rem 0 0 !important; min-height: 1.2em; color: var(--highlight); }
+.certified-cta { margin-top: 2rem; margin-bottom: 3rem; text-align: center; }
+.certified-cta h2 { margin-bottom: 0.5rem; }
+.certified-cta p + p { margin-top: 1.1rem; }
+.certified-plain ul { padding-left: 1.25rem; }
+.certified-plain .verify-error { margin-bottom: 1rem; }
+.certified-cta p { max-width: 40rem; margin-left: auto; margin-right: auto; }
+.certified-plain + .certified-cta { text-align: left; }
+.certified-plain + .certified-cta p { margin-left: 0; }
+@media print { .cert-share, .certified-cta { display: none !important; } }
